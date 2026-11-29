@@ -22,5 +22,35 @@
    "closed": 0
   }
  ],
- "info": "TapTap 운영사. Torchlight, 心动小镇 등. 공고 대부분 개발·광고."
+ "info": {
+  "summary": "TapTap 운영사. Torchlight, 心动小镇 등. 공고 대부분 개발·광고.",
+  "hq": {
+   "city": "중국 상하이",
+   "address": "上海市静安区万荣路700号A1"
+  },
+  "size": "2,000명+ (2021년 기준)",
+  "benefits": [
+   "경업금지 계약 없음",
+   "996 강제 없음",
+   "무제한 휴가",
+   "심리 상담(EAP)",
+   "생일·근속 선물"
+  ],
+  "benefits_src": "https://www.xd.com/hr/?lang=zh",
+  "info_checked": "2026-11-26"
+ },
+ "photos": [
+  {
+   "file": "art/office/xd-1.webp",
+   "src_page": "https://www.xd.com/hr/?lang=zh",
+   "kind": "office",
+   "cap": "상하이 사무실"
+  },
+  {
+   "file": "art/office/xd-2.webp",
+   "src_page": "https://www.xd.com/hr/?lang=zh",
+   "kind": "office",
+   "cap": "사내 카페"
+  }
+ ]
 }

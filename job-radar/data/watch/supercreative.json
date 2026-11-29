@@ -18,5 +18,43 @@
  "new_count": 0,
  "closed_count": 0,
  "history": [],
- "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAAAwFBMVEX///////7//v///v7//v3//f3//vr//fz//fv//Pv/9vD/9fD/9O3/7eb/4NT/2sr/yrb/vqL/qon/lG7/jGH/ilr/glb/dUj/cT3/bDP/bCv/YiD/WSL/WR3/WBb/VhH/VAz/VAb/VAP/Uw7/UwT/UgT/UwP/UgP/UQP/UwL/UQL/UwH/UQH/UQD/UAH/UAD/TQf/TwD/TQD/TAD/SwD/SAb/SQD/RwD/RQD/QwD/QgD/QQL/QQD/PwD/PgD/OQH8H9SbAAADdUlEQVR42u2c7XKqMBBAo2gpVkFEi61V/KBaaIQhahqtH+//Vhd7O+303oR2Rn4k6R5+Oewwc1wwycoGIQAAAAAAAAAAAAAAAOBbTIRaHX8wuYiB37HfLqWCb9MbUUqyiyCUBl4L1VXwbQ92JIpwehE4jsh24MpvbCKXrsMLbd+dwxXryH5Xm8ihySItieiJtSU3NpqDdWm+aRqTkW3InWJvF6YlEm57cvu2ApKUKZwkj7bUwh0apaUSvXhSC/s0LlcYr+6lFh4QXK5wkgVSC0+yfxI0F/FT42yikvCSbJkALYUxCXwRj5mGwvNtXxTYCNZYQ2HWN0yDQ91oBis9hVGNOwNF+gnjKI6nvyjDy3wFT8mx4BnWTDibDYfDh6HfEmBrJjw9eo2b/HBmwYxPotc4nAujav7Z2REBqXbChpUfDoswH/2EkXUu+LBLFxOqCdNpxEdX4dN2xydbaiicT6jaAtwxwfoJF3Cl3zj8JlwxuVhmU1NhUfkaaShsWdcc8uTqKlwUpp9wxHxXQFvP9fCSHrhsT3e5ro4FgDjkMtn4mgoLmDNdhZOYy+SrMI4FYAVLPGse56rPp7Aoak3JUrkSz4OAW1T9EM5GoqggU2wcPniN5g2Xxuew9Hxw+VHNRucwVbLEUzzxiI4u/3wVdY5TBUs8fL4I86MsQ0FhZFWE1Cq5cJzM8wxf885bamb4m1t6mT4f3Sr3rSQ1M1z4glVj9rphm5PLjzKVyzAmo7tC+o5t247jic5/vDuhzMRjxV7E0P346i3+9kS5AWy9VO7fw0UBIRk161Z+dF8n/Aisy+Lh/dtYjxr5L1cd9fah5qslEAZhEAZhEAZhEAZhEAZhEC5H+DVMuOib4eh3Zfj2tOGjXgHgJ8IItc6Vnv9xbG8/11JYiGpFvJ8KG3UuVk1XYQGWhhlumpYpxLL0E64UX8jVSzglk163kD7FWgmn2W5fxIHqNQ6fe78LmUaKzLRGZbfTppK30/ZLb5gmA6mFS2+JX9Cu1ML2uNxND9IkcaQWRt1tqdtazJkv9z4eRmuwKvEpxsnYrkgtbKI2eyrtMcaPW1f+zXg6bDUv6X4mzJN/S606ckcsW1w8HONFymYuqlVkF85TYvcmdJVdyIomvs3vL5fPGDnefXDZFnHBfbeNilufAAAAAAAAAAAAAAAAgL/8AQ6RIdNsKxBVAAAAAElFTkSuQmCC"
+ "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAAAwFBMVEX///////7//v///v7//v3//f3//vr//fz//fv//Pv/9vD/9fD/9O3/7eb/4NT/2sr/yrb/vqL/qon/lG7/jGH/ilr/glb/dUj/cT3/bDP/bCv/YiD/WSL/WR3/WBb/VhH/VAz/VAb/VAP/Uw7/UwT/UgT/UwP/UgP/UQP/UwL/UQL/UwH/UQH/UQD/UAH/UAD/TQf/TwD/TQD/TAD/SwD/SAb/SQD/RwD/RQD/QwD/QgD/QQL/QQD/PwD/PgD/OQH8H9SbAAADdUlEQVR42u2c7XKqMBBAo2gpVkFEi61V/KBaaIQhahqtH+//Vhd7O+303oR2Rn4k6R5+Oewwc1wwycoGIQAAAAAAAAAAAAAAAOBbTIRaHX8wuYiB37HfLqWCb9MbUUqyiyCUBl4L1VXwbQ92JIpwehE4jsh24MpvbCKXrsMLbd+dwxXryH5Xm8ihySItieiJtSU3NpqDdWm+aRqTkW3InWJvF6YlEm57cvu2ApKUKZwkj7bUwh0apaUSvXhSC/s0LlcYr+6lFh4QXK5wkgVSC0+yfxI0F/FT42yikvCSbJkALYUxCXwRj5mGwvNtXxTYCNZYQ2HWN0yDQ91oBis9hVGNOwNF+gnjKI6nvyjDy3wFT8mx4BnWTDibDYfDh6HfEmBrJjw9eo2b/HBmwYxPotc4nAujav7Z2REBqXbChpUfDoswH/2EkXUu+LBLFxOqCdNpxEdX4dN2xydbaiicT6jaAtwxwfoJF3Cl3zj8JlwxuVhmU1NhUfkaaShsWdcc8uTqKlwUpp9wxHxXQFvP9fCSHrhsT3e5ro4FgDjkMtn4mgoLmDNdhZOYy+SrMI4FYAVLPGse56rPp7Aoak3JUrkSz4OAW1T9EM5GoqggU2wcPniN5g2Xxuew9Hxw+VHNRucwVbLEUzzxiI4u/3wVdY5TBUs8fL4I86MsQ0FhZFWE1Cq5cJzM8wxf885bamb4m1t6mT4f3Sr3rSQ1M1z4glVj9rphm5PLjzKVyzAmo7tC+o5t247jic5/vDuhzMRjxV7E0P346i3+9kS5AWy9VO7fw0UBIRk161Z+dF8n/Aisy+Lh/dtYjxr5L1cd9fah5qslEAZhEAZhEAZhEAZhEAZhEC5H+DVMuOib4eh3Zfj2tOGjXgHgJ8IItc6Vnv9xbG8/11JYiGpFvJ8KG3UuVk1XYQGWhhlumpYpxLL0E64UX8jVSzglk163kD7FWgmn2W5fxIHqNQ6fe78LmUaKzLRGZbfTppK30/ZLb5gmA6mFS2+JX9Cu1ML2uNxND9IkcaQWRt1tqdtazJkv9z4eRmuwKvEpxsnYrkgtbKI2eyrtMcaPW1f+zXg6bDUv6X4mzJN/S606ckcsW1w8HONFymYuqlVkF85TYvcmdJVdyIomvs3vL5fPGDnefXDZFnHBfbeNilufAAAAAAAAAAAAAAAAgL/8AQ6RIdNsKxBVAAAAAElFTkSuQmCC",
+ "info": {
+  "hq": {
+   "city": "경기 성남 (판교)",
+   "address": "경기도 성남시 분당구 판교역로 192번길 12 5·6층"
+  },
+  "benefits": [
+   "복지포인트 연 230만~300만원",
+   "조식 제공 + 중·석식 13,000원",
+   "무이자 사내 대출 최대 1억원",
+   "이사비 최대 200만원 (2년마다)",
+   "음료·간식 무제한",
+   "교육비·스터디·사내 도서관",
+   "장기근속 포상 휴가·휴가비",
+   "팀 워크숍·운영비·회식비"
+  ],
+  "benefits_src": "https://recruit.supercreative.kr/",
+  "info_checked": "2026-11-26"
+ },
+ "photos": [
+  {
+   "file": "art/office/supercreative-1.webp",
+   "src_page": "https://supercreative.kr/ko/culture/culture",
+   "kind": "office",
+   "cap": "사내 카페"
+  },
+  {
+   "file": "art/office/supercreative-2.webp",
+   "src_page": "https://supercreative.kr/ko/company/company",
+   "kind": "office",
+   "cap": "라운지"
+  },
+  {
+   "file": "art/office/supercreative-3.webp",
+   "src_page": "https://recruit.supercreative.kr/",
+   "kind": "office",
+   "cap": "업무 공간"
+  }
+ ]
 }

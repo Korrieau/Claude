@@ -21,5 +21,32 @@
  "name": "HoYoverse",
  "new_count": 7,
  "open_count": 13,
- "verified": "2026-11-23"
+ "verified": "2026-11-23",
+ "info": {
+  "hq": {
+   "city": "싱가포르",
+   "kr": "서울 오피스 있음 (공식 소개 기준)"
+  },
+  "info_checked": "2026-11-26"
+ },
+ "photos": [
+  {
+   "file": "art/office/hoyoverse-1.webp",
+   "src_page": "https://www.hoyoverse.com/en-us/careers",
+   "kind": "office",
+   "cap": "사무실 라운지"
+  },
+  {
+   "file": "art/office/hoyoverse-2.webp",
+   "src_page": "https://www.hoyoverse.com/en-us/careers",
+   "kind": "office",
+   "cap": "사내 행사 공간"
+  },
+  {
+   "file": "art/office/hoyoverse-3.webp",
+   "src_page": "https://www.hoyoverse.com/en-us/careers",
+   "kind": "office",
+   "cap": "사무실"
+  }
+ ]
 }

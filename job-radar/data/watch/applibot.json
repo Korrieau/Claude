@@ -22,5 +22,13 @@
    "closed": 0
   }
  ],
- "info": "사이버에이전트 계열 게임사. 치이카와 포켓. 굿즈 사업부."
+ "info": {
+  "summary": "사이버에이전트 계열 게임사. 치이카와 포켓. 굿즈 사업부.",
+  "hq": {
+   "city": "일본 도쿄",
+   "address": "Abema Towers, 40-1 Udagawacho, Shibuya-ku, Tokyo"
+  },
+  "founded": "2010",
+  "info_checked": "2026-11-26"
+ }
 }
