@@ -322,3 +322,10 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - 앱: 공고 상세 "회사 정보"와 회사 탭 카드에 사진 줄(누르면 크게, ←→·Esc), 본사·규모·설립, 복지 칩. 데이터가 없으면 아무것도 안 나옴.
 - 아티팩트 파일 수 한도 511개. 새 사진을 올리기 전 Artifact list `scope:"files"`로 개수를 확인하고, 넘치면 `art/c` 중 내용이 같은 이미지를 하나로 합친다(ART_X 값을 대표 파일로 바꾸고 나머지는 publish `files`에 null).
 - 1차 수집(42곳): 본사 40, 복지 22, 사진 25곳. 공식 자료 없음: 프로젝트문, 빅게임스튜디오(본사·복지·사진 모두), 사진 없음: 미호요, 하이퍼그리프, 넷이즈, 레벨 인피니트, 산바오, 서산쥐, 블루포치, 레벨5, KLab, 아프리봇, 반다이남코코리아, 스퀘어 에닉스, Aiming, EXNOA, 네오플, 요스타(CN 외) 등.
+
+### 2차 보강 (2026-11-29)
+- 사진·복지가 비어 있던 서브컬처 회사를 다시 수집. 출처: 회사 채용 사이트, 회사가 직접 올린 Green·Famitsu 회사 페이지와 공고(待遇・福利厚生 / display_welfare), 게임잡 기업 페이지 사진, 자사 ATS 공고 원문(HRMOS·Ashby·Moka)의 복지 항목.
+- Famitsu 공고 API `syscareer.famitsu.com/api/job_detail?job_id=JN...` 의 `job_detail.display_welfare`·`display_holiday`, `company.number_employees`·`date_establishment`에서 복지·규모·설립을 읽는다.
+- 아티팩트 파일 수 한도 때문에 2차 사진(49장)은 **에셋 저장소**에 올림 (페이지 capabilities에 `assets` 추가). DB `photos[].file`은 `/_blob/<id>`, `photos[].asset`은 id. 원본은 repo `art/office/`에 백업.
+- 앞으로 사진은 모두 에셋으로 올린다: Artifact publish `asset:true` + `file_paths`(한 번에 25개) → 결과 url을 `photos[].file`에 저장.
+- 아직 없음: 하이퍼그리프·넷이즈·서산쥐·블루포치·페이퍼게임즈(사진 추가분)·요스타 CN 복지 (공식 사이트에 사진·복지 글이 없거나 위챗에만 있음), 프로젝트문, 빅게임스튜디오, 아프리봇(사이버에이전트 그룹 공통), 애니플렉스·Aniplex USA·BNEA·SEGA of America·퍼펙트월드.

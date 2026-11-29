@@ -1,0 +1,61 @@
+{
+ "added": "2026-11-23",
+ "candidate_urls": [],
+ "careers_url": "https://www.green-japan.com/company/4554",
+ "category": "game",
+ "category_label": "게임",
+ "closed_count": 0,
+ "country": "JP",
+ "history": [
+  {
+   "closed": 0,
+   "date": "2026-11-23",
+   "new": 6,
+   "open": 6
+  }
+ ],
+ "info": {
+  "address": "일본",
+  "founded": "2013",
+  "size": "455명",
+  "hq": {
+   "city": "일본 도쿄",
+   "address": "東京都品川区西品川1-1-1 住友不動産大崎ガーデンタワー"
+  },
+  "info_checked": "2026-11-29"
+ },
+ "ip_focus": false,
+ "last_checked": "2026-11-23",
+ "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAAAwFBMVEX///////3///r+///9///+//39//n7//v//v/+/v7//f///P///v3+/vn+/Pz9/v38/Pz8/fj4/Pz6+vn69vbu9Pnj5uza1t60tcetmKdwgqZbbplUZphBYJ0/YaA/Xpk+YJ0+Xp4+Xps+Xpg7YaA8YZg8X588X5c6X508Xp49XprgOTHiNCvjMizmMCvgMSriKSfCPUBEW5JAXZpBWZo/XZs/W5w9XZw7XZ48W545W5Y5WJI5VI40Uo41T440TIckkMDuAAAOWElEQVR42u2bC3eaSheGuSpXYUBBUUAEuTVtWgjgBeX//6tvD5A05uScapK2+dbibZrVZWHgYe/Zl2EkiEGDBg0aNGjQoEGDBg0aNGjQoEGDBg0aNGjQoEGDBg16s0Y6Y8yfa8ZznMCMJyJtLub/psXcnNDt+awsmc/PHiGOY+jnVyCZ5wdoI5LklYtTFEEg+2M5jtR0gjDMubUEWdbcnBGEPpmwJPlBwJQ2W56OdX3s1KxmBC+KjKbo5OL7/b/q+48pzeHzGY2YN935dX2qTQKRHHtxcxPGarIaH1HXMPxYphTCah76C55XM5oXhP7ZkBSlMoa1wkcf9nBCXa8sk+F1WWI+gpbnFZVYnIIgWMPfIAyc/WpGyYIojEc6tfj+rdPdhb59vfv27f5LDwwDzE/41CCEv5lBIIqkXgKfnGAd4iscljOaIgEYPmkvGOyXs5EscT3wWCf0RXY+eE77/4Hj2cdzbc3AyMpH8CqqSphZHgSpH/lR5PsJAMuIEkSW1cgn4K8X6oAfLTxCYOFuAFALzF2634S2zs4urfZesj4udVLgsIW3fnvBNQDLSH58RLpmLJvc2eCxojTGWq+jZmVyuvYRFlZVdbas7SqJ2tv1/c1hNSNliuAkAQN/eV3391+egKkWOO5Oj1pgQeQugAHPSSI3z30AnpE8p3bAWC4AkxNqxHYWhttpnMr1e0Up1sGuV4aifwQwjDI/2XmebrcJVrU+rmacSDCMJIKvf3+06T/1BEyASzeOv0mqqvL2LbAoCv8Ajrep60cxPE9GoQD4FHhJBed4D8sZPCClA1Z4C7xlnbkhvpkqd928qKpk55wtBr0XdjzmRMSaWbIuNvAYEw+UhABMTMhH4Kc5jJnbX996/CdgGoDPju96cIteBcATbiS9tPApiDzPz9MQ5jA7FgD47FRwRfiBT0gBpj3L8DIizcYOd14epWG4cUsPu3aaxIlX1Ma7o/SY4Sa6ZtX25pkSMAEhswzDChoGvsMGvru/v8MzF//z7r4z+RMwPPkWuD29BebR6BXg0vPLCgNTSgu8Ttsz1hiYGUkAzMgIwpsNz70EYC/1qyRJATiNq9xu5h/g0CSefs7mFWB2POaxhR/jMtAC6H1vaax3AzuXwBOWYRFhZL5denBoEnq2a9tr8OvCTQH4ZL0bVxARadTlPn0FmBxpzDOXBvNiG99jG9/ftx99//KxwALNSFN4/nYBvAV4tF03TXMsPC/P/DT3jst3R2kBO3TjeK9ZmGQ1RiQWP3p9aYkB+NvXL4+f3Wbh+ApgSqbBo4uyBJvunHo5N+dZ5nmFj4Hxfb1Tok6DQ9v+a8AcP5Z1bWoanRZgVfBp4L7/8fiZIXfDfBgw1KgapEgPA0cOfNzGf3uXQLLM4b6Md+dgxcjKvZ+9BswLY4Q0TewP7YDvvuBYha/LECStMR8OTM5Wh9aj/Wh9nhPTqTpbHYMYaoT3AVMkzQCPLmKH9v2i0wUwzbGUxIyFViqHJzME6Q5YmQg81J4KfQtwO4fzCrKeRr4OzNGIMlbpGn/oR+Fpzk8nYPID1DQRJL33uDRF8vQI4QidJ8nrwBeFehuucf5tS2iD4S9G+yBgSN0AnPURNHJOYOEJMQPgpEziXbB7BzDLEhMZSUaWbQDY/SzAtAzAfmvh1G+BR6S2fIC0HAZJ8B4LswwnIQRFnB0nSZ63tH8fmGZkCuZwB+wmUHQjJM9WTd0re/scZhjISODQcRUnlVc+N/BvA45/CQyFlqwtj+s1RnbjAEqrKZoapmGaODGYxvQdLs0pirE67KCCriDPFUV6+OvAFMNA3wV5uAPGbYahTOVnw7y9eWChC8Y9eQWVeRF6hX1cwpO9Avj+9wKTU9y6bdZtmI6h8phNJqoKjo0QzpFvB1YQjFwHSeG7buHtH7J6/tRC/LU5TNK0pBPmsW2sK9etPLuxNFFXKUogSYpUmLd3SzySjdVDkrbhqvCcZgFzx/69Fv4lcLv+oivWaXvw3fbOUue8oHVEkdx7S6zJFHfkRZ+A8SoWAId/2cLdghOE0m0QFBkmzg+4J9RlKIPetYxFELgpCft8BMC4iFseg08AzKsq9OdBUGX9vSUnTKy8a70Sj4rrl7gHts8Wo6u/HTi+AhiHF8JsfgJvgh22saa8z8Jqu8QUFV47KNyiin6/S18JTOjEorHTqC//dju3mdOa9K4eCUJh45RR1CbgIscOjXBb9jmAkTaz6m2cdsC+G26wjd/cNbAMo2szCMmF629KKMq3taVB5Neuy8N/AFhSJWNVB+1CbVoBcHKsTTDJSBCktwDTypRZNE7bhOVFEBwyQ9FFDLz9HMBQ5RNm5tu+7/pRGvnJzs1qk5wiQXwDMENzE9as7XWKHdhPQwf8BSmfCpiDMt+sj9AjVSl+E7IrswysMpWENyQnhpUnEKHjoi3f0tiBlkRH0nXA938EmOckGYiz0tntUnDrxPNKG4pMFU3ekJxUFTdJQdhdKg78DE8P9g9Y+BxcbWGO5FSwceaEeBW+ShKvdE4WDdX0W5btGLP2dh0adugFpPVrLfzHgAkSF9WZ7xRQYqYxROx43bTrH7fXlDjhOnm3TpnihUGEVOqTAUO7roynQHxw3LJIoyjyo3UJgesWYCjAaZZqF7qd0PXh0eVF5dUmiyhe+RxzmKFb63KCwING2MbHoMorr/KjyM1x+rwNmKNklTSzPNz5LXAJDs3oMsWMpU8RpSGDCAKYRcJ/yJGC5/E+3OBo7Vd55jYmeSOwLKv4RUPouT5e6LAPK0NVJfKzAHMcZFqOZDuRnKjS86YKkjQF6PIBmuOb1jgIgZLxuqybAHAUxWGV11CyiSLBos8BLAgTmaJYQWwlKaKMVynCbRSlJRDjt6o3AIO7yFPFyI7pLqlyAN7BE2MQjMxRnyRKY2BZUaROylhBeF2mgXKraoETSKE3CIB1zTqt02qzKdw08XD1ovMQJdjRJwHmSKRrj5rNZtoITRmrKcKdu/GKXXDbC2IoUWFK4ArVLTw399q1BAZEE58kLUH6VRlj+VMm0W648cIdVJjuLq4Xt9SUI0Qa2aGCM9NN4j60WyYmwMsStwDf338FYFr4d+AUAxMSzBUIuTCVnoDX0I7CdMSviMixhPd4PNsBQCgAzLIiBObD/nDY7/fHI1hEVRB+VHGUpv4uqG+JWhpCjHW2+xc3fllmBjnp7/sG4K+QiwFY/G8LoxErTCQJItCY6ZcxHoF9bw/Dj0fPgNtopLAtMGnmnuu6tm1vtxBT0RiR83odJ2HqV85NwDAbsEN3N7WJ2yZJ4G4HvvsVMLYwQmOWIkl2rPwDuH0JSPIy+unSl8DZvuv8PVxMIhoPvU6Lm4HJqQwODQ+vgwpOlq7KDPObgEWG4QSoIgSxf6ZPwFDvHFczSUQt8OY/gPd2axM8tJ2W+9uBGesUxI/AcW1yU+EtwNe4tDpFOkJIV/Vp/6akncM+ABd5DsNPAJi2mn6rRRu02B7YyKoeGJyQn6pTHoB9DLwJbglaCq6h420/hW1okqaT3wZMUD9nEuovvwDg0otS1z/AATqkn2Xdrymtj5ZG9cA4KHfApXeyiKk2pfFczzuXviEtccbqoYRyI8FOZ+MmSRcFivoNwKlvLRY/txhrfL9V7zFopTHeKEpARHGjtOvZThYjP1k4713aj3fZnGAhZiVB7CcAHFwJDHNJ1vF2r8L3kyTPogAcmtAl/mkD6C1p6eu3X6SljXdumvP53OAfKH/VfrE5cyMfer00jdNmaS2sGq9Y4Z2Wvn2GigB8mmE5AF4dizKHUqGqkkNmWVbth9AQe5tou7vy/TAnSlO8WWeDnycApxCxCJV/VjvcAvzLwgMmTCfH2Tr7BaF0e3Zny2MU5SW2KEza0+mI34lC35f5G699/pDBOGGigKd7+8LH2/A26+p0Onnt6nFZRNur92lxSJmtjut2FWsb5Q4AKRd3/KGV1qOiqoyC8yMwXl134gqHqXX3SPDdeJs0XTuHpTaWJRqAOUonrCbYe37qeY+Prr3vsoqd85Uxi6VwROxLjijybJgKKvGHgdHIyPZhjG8CTJv2wdOrkiQM8eKNzBHKmIU+Br8jCCBElVV3ZPeEwBk8rzao677RgAfB56ctsNNYNJL/MDDeUr1o7Dh6+u8WGSrrnX2yNAVR0PiPWE4aKbhj36V+XlyMllb21duHEZot67BPAa59wHmS/NPAnKrPwM22lxRuldh1ZnBIJjmOxL8Qts6Dk0aXg222KTR3E/U6YMiBTtQ70QPUL+RUZf4L+PhLYPpK4PgJWBSno9nytLWf3LnNYKlTQ5OrUrIA85eCfEJS+AWxt4b0dTHa+lib1PQ6YGhAyiAOO4FjaEjm+RdbXCYAfHC6Q4IdVHoyxT6v09Ru6+FdC/zDePH2UmqBw0vh72g4Py0soikLNj44juOVVbKL42i7Df0G94Ai5EeagF88T+Il6XldF44H0xvy0XYLp3j7ZmXSUyRexTtbNYdj+22Y4/F4wq9GqRc7CGio9LXl+dDthjqewMLUBXBr4e/f79uf7z8M5hK43QG1PxzrFzruIQ/3h5IjpAvEfFmfj3vP8Tzbj+pTvVrMCO3SbiQ4rmnBYdV6vbY32+32WDcZ1CoqeeXOh/mzlnq5mjNTWXoJTEukZv08CEbn6Iv3OKr0tI8YZAiXA4hglNXyNa0WRL+WTFIy0nVCMxdW1m8zW1pzaKym8uVqMylDnd0d1tRN960lOI7RFYq6btVypj0XowMw/wKYIST1+UGqwNEXc5hXoA940kS7jAEqj8++vM6jnu6RpBCCbgI6c8PEX0ozjRlDjKC7kF+8ExyNRjpqD8OlKRwIx5E6wntbPuqbaYMGDRo0aNCgQYMGDRo0aNCgQYMGDRo0aNCgQYMGDRr0/6//AZlTCoZDQgtVAAAAAElFTkSuQmCC",
+ "method": "green",
+ "method_note": "Green(일본 채용 사이트)으로 추적",
+ "minor": true,
+ "name": "アトラス",
+ "new_count": 6,
+ "open_count": 6,
+ "verified": "2026-11-23",
+ "photos": [
+  {
+   "file": "/_blob/f86b15ae43de5420ccefaa02994a6a6c",
+   "src_page": "https://www.green-japan.com/company/4554",
+   "kind": "office",
+   "cap": "오피스 입구",
+   "asset": "f86b15ae43de5420ccefaa02994a6a6c"
+  },
+  {
+   "file": "/_blob/a96d19fd00be5161f6a6a2972768c31d",
+   "src_page": "https://www.atlus.co.jp/recruit/",
+   "kind": "office",
+   "cap": "라이브러리 라운지",
+   "asset": "a96d19fd00be5161f6a6a2972768c31d"
+  },
+  {
+   "file": "/_blob/3823c3c58d2605bd48275278609b78f2",
+   "src_page": "https://www.atlus.co.jp/recruit/",
+   "kind": "office",
+   "cap": "사운드 스튜디오",
+   "asset": "3823c3c58d2605bd48275278609b78f2"
+  }
+ ],
+ "id": "c-a6eb0891"
+}

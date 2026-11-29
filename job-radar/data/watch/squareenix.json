@@ -17,12 +17,46 @@
  "verified": "2026-11-23",
  "logo": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAPAAAAB4CAMAAAD7aI8VAAAAwFBMVEX///////7+///7/////v7+/v7//f39/v79/f38/f39/Pz7+/v6+vr5+fn49vf29vb19vb09PTw8PDo6Ojo2drZ2trW1tbCvL2to6OcnJyolZaQkZGQkJCLjIyGh4d7e3vuUlpzdHRvcHBvb3BYWFhHRUY9PT00NDQzNDQwMTHrISnrDxcrISEJDQ0KDAwJDAwJCwsICwsHCgoICQkGCgoGCQkGBwcFCAgECAgFBwcEBwcEBgYFBQUDBQUBAQEAAABKqbt+AAACnElEQVR42u3Z23aaQBQG4GnrxClIE+MBKB5qABMbiYeEaFGY93+rDFiJwNB29SrD+r/bzUV+Z6N7dggBAAAAAAAAAAAAAAAAAAAAAAAAAPgoqN6R0WhW1To1NFXjstoSa+gJ35ojZ1TijGzzW/pxEEnx9IBJqIrnS/XxMuEy6weLUI1MeQ1PyQ5gaaDdSmITc24RnYyPQapcDo5TFQMzMgji1S562ZaF0S5I7ruUTPg2EsKXoiCZqRnY4jsRR9KxUbSLn01yDlx9wFUz8CQReWJv5t5dcmd+so9WoqdPgX8l7nQ2LZhZKn5pMTITeQ6vvUrFPKzXwat9Crw/8F4zfpEYuUsDH4dMY5cMZmdtO84DD5nOiqjKgQel9qRk4NiOPRqyc+BBM8aQPDBltOj3A1oxcCuneOB+taQbhtFhxcCtTw054cPwtqKTlUsn/CWnbOBp+qtzWC4q5t5okI6W74GviPkj1yctNQPb2Vwhn5YDU4yWl4G/P+b65ErNwOZzJEatcFu12fBljxYCW48/zxQNTJnh81Bkq9iKj2HF3wePhgRObw9z+e0w3kfbxCMNa+l0xOiarl81f4r3W+6Thn1p1e9xeksehnzebtikdXqPxVz8uahNpYFbVznFM5cxeWBl2/gf3uymtjST01g5cPV62LAlbndRDNyQBYBm2jWcZbILuX+etJJJ5QlLV/BNpX7d1pknF4NHesQVc125pZa45ntxUF7AnoRitAz4hNSvaf22els8Ld3SbsIaq+PTUAROVrKimoEJ013+B3Z2PZR3PFcysGhr23+4l/Os9F+LzkJeXbhfVQws/mR6cy11k1WJ0ZWXu9eKzlTa/5SaNUiXVrV/KQMAAAAAAAAAAAAAAAAAAAAAAADAR/MGrDvpsfsXKDQAAAAASUVORK5CYII=",
  "info": {
-  "hq": {
-   "city": "일본 도쿄",
-   "address": "東京都新宿区新宿6丁目27番30号 新宿イーストサイドスクエア"
-  },
-  "size": "4,290명 (그룹)",
   "founded": "1975",
-  "info_checked": "2026-11-26"
- }
+  "hq": {
+   "address": "東京都新宿区新宿6丁目27番30号 新宿イーストサイドスクエア",
+   "city": "일본 도쿄"
+  },
+  "info_checked": "2026-11-29",
+  "size": "4,290명 (그룹)",
+  "benefits": [
+   "교통비 전액",
+   "재택근무 제도",
+   "플렉스 근무 (하루 표준 7.5시간)",
+   "사원 할인",
+   "건강보험조합 휴양소·건강검진",
+   "사내 스트레칭·마사지 룸",
+   "사내 요가 교실·체력 측정·걷기 행사",
+   "완전 주5일 (토·일·공휴일)·연말연시 휴가"
+  ],
+  "benefits_src": "https://www.green-japan.com/company/3739/job/322700"
+ },
+ "photos": [
+  {
+   "file": "/_blob/58ca293d557b270e2975129eb83416df",
+   "src_page": "https://www.green-japan.com/company/3739",
+   "kind": "office",
+   "cap": "신주쿠 본사 로비",
+   "asset": "58ca293d557b270e2975129eb83416df"
+  },
+  {
+   "file": "/_blob/4aa874bbf624b876aec0ff8d403f5ad9",
+   "src_page": "https://www.green-japan.com/company/3739",
+   "kind": "office",
+   "cap": "라운지",
+   "asset": "4aa874bbf624b876aec0ff8d403f5ad9"
+  },
+  {
+   "file": "/_blob/8586d1a59e991d46f817b05fc5863fb2",
+   "src_page": "https://www.green-japan.com/company/3739",
+   "kind": "office",
+   "cap": "카페테리아",
+   "asset": "8586d1a59e991d46f817b05fc5863fb2"
+  }
+ ]
 }

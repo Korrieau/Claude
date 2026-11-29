@@ -22,31 +22,42 @@
  ],
  "minor": false,
  "info": {
-  "hq": {
-   "city": "일본 도쿄",
-   "address": "東京都品川区大崎2丁目1番1号 ThinkPark Tower 19階"
-  },
   "founded": "2001",
-  "info_checked": "2026-11-26"
+  "hq": {
+   "address": "東京都品川区大崎2丁目1番1号 ThinkPark Tower 19階",
+   "city": "일본 도쿄"
+  },
+  "info_checked": "2026-11-29",
+  "size": "275명",
+  "benefits": [
+   "리모트 근무 (주 1일 출근 등)",
+   "부업·단축·시차 출근 제도",
+   "육아 수당·출산 일시금",
+   "우리사주·확정기여 연금",
+   "사내 카페·사내 마사지",
+   "사내 동아리",
+   "리프레시 휴가·연간 휴일 120일"
+  ],
+  "benefits_src": "https://career.famitsu.com/job-detail/JN00512996"
  },
  "photos": [
   {
+   "cap": "본사 (ThinkPark Tower)",
    "file": "art/office/drecom-1.webp",
-   "src_page": "https://drecom.co.jp/company/",
    "kind": "hq",
-   "cap": "본사 (ThinkPark Tower)"
+   "src_page": "https://drecom.co.jp/company/"
   },
   {
+   "cap": "업무 공간",
    "file": "art/office/drecom-2.webp",
-   "src_page": "https://drecom.co.jp/recruit/",
    "kind": "office",
-   "cap": "업무 공간"
+   "src_page": "https://drecom.co.jp/recruit/"
   },
   {
+   "cap": "사무실 복도",
    "file": "art/office/drecom-3.webp",
-   "src_page": "https://drecom.co.jp/recruit/",
    "kind": "office",
-   "cap": "사무실 복도"
+   "src_page": "https://drecom.co.jp/recruit/"
   }
  ]
 }

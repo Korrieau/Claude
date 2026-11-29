@@ -27,26 +27,34 @@
    "city": "싱가포르",
    "kr": "서울 오피스 있음 (공식 소개 기준)"
   },
-  "info_checked": "2026-11-26"
+  "info_checked": "2026-11-29",
+  "benefits": [
+   "(미국 LA 공고 기준) 본인·가족 건강보험료 100% 회사 부담",
+   "넉넉한 유급휴가",
+   "401K 퇴직연금",
+   "생명·장애 보험",
+   "연중 팀 빌딩 활동"
+  ],
+  "benefits_src": "https://jobs.ashbyhq.com/hoyoverse/05155f73-0acc-4d7d-82ad-3db8265fe435"
  },
  "photos": [
   {
+   "cap": "사무실 라운지",
    "file": "art/office/hoyoverse-1.webp",
-   "src_page": "https://www.hoyoverse.com/en-us/careers",
    "kind": "office",
-   "cap": "사무실 라운지"
+   "src_page": "https://www.hoyoverse.com/en-us/careers"
   },
   {
+   "cap": "사내 행사 공간",
    "file": "art/office/hoyoverse-2.webp",
-   "src_page": "https://www.hoyoverse.com/en-us/careers",
    "kind": "office",
-   "cap": "사내 행사 공간"
+   "src_page": "https://www.hoyoverse.com/en-us/careers"
   },
   {
+   "cap": "사무실",
    "file": "art/office/hoyoverse-3.webp",
-   "src_page": "https://www.hoyoverse.com/en-us/careers",
    "kind": "office",
-   "cap": "사무실"
+   "src_page": "https://www.hoyoverse.com/en-us/careers"
   }
  ]
 }

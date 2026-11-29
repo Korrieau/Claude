@@ -20,6 +20,36 @@
   "hq": {
    "city": "중국 상하이"
   },
-  "info_checked": "2026-11-26"
- }
+  "info_checked": "2026-11-29",
+  "benefits": [
+   "5대 보험·주택공적금",
+   "상업 의료보험",
+   "명절 선물",
+   "명확한 승진 경로·프로젝트 간 이동 장려"
+  ],
+  "benefits_src": "https://jobs.sunborngame.com/social-recruitment/micateam/142158/#/"
+ },
+ "photos": [
+  {
+   "file": "/_blob/ba5d97e7badd72f24b4bdbc58a2a4374",
+   "src_page": "https://www.green-japan.com/company/11148",
+   "kind": "office",
+   "cap": "일본 법인 사무실 입구",
+   "asset": "ba5d97e7badd72f24b4bdbc58a2a4374"
+  },
+  {
+   "file": "/_blob/29c313ee9d1ba814b8f5be6612b3d30c",
+   "src_page": "https://www.green-japan.com/company/11148",
+   "kind": "office",
+   "cap": "일본 법인 라운지",
+   "asset": "29c313ee9d1ba814b8f5be6612b3d30c"
+  },
+  {
+   "file": "/_blob/9dbac55667b54457c94808134af4933f",
+   "src_page": "https://www.green-japan.com/company/11148",
+   "kind": "office",
+   "cap": "일본 법인 회의실",
+   "asset": "9dbac55667b54457c94808134af4933f"
+  }
+ ]
 }

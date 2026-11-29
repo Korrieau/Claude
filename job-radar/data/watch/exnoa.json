@@ -23,8 +23,32 @@
  "minor": false,
  "info": {
   "hq": {
-   "city": "일본 도쿄"
+   "city": "일본 도쿄",
+   "address": "東京都港区六本木3-2-1 住友不動産六本木グランドタワー"
   },
-  "info_checked": "2026-11-26"
- }
+  "info_checked": "2026-11-29"
+ },
+ "photos": [
+  {
+   "file": "/_blob/64bcbd3b57c7431811f30c69bdf3d2d7",
+   "src_page": "https://www.green-japan.com/company/8492",
+   "kind": "office",
+   "cap": "사내 카페테리아",
+   "asset": "64bcbd3b57c7431811f30c69bdf3d2d7"
+  },
+  {
+   "file": "/_blob/5c069ceab26bc9c4a241fec21e21e7a8",
+   "src_page": "https://www.green-japan.com/company/8492",
+   "kind": "office",
+   "cap": "오피스 복도",
+   "asset": "5c069ceab26bc9c4a241fec21e21e7a8"
+  },
+  {
+   "file": "/_blob/d7cd89171429da90cfa7a24e22cfd87a",
+   "src_page": "https://www.green-japan.com/company/8492",
+   "kind": "office",
+   "cap": "오피스 입구",
+   "asset": "d7cd89171429da90cfa7a24e22cfd87a"
+  }
+ ]
 }

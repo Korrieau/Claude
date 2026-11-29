@@ -1,0 +1,68 @@
+{
+ "added": "2026-11-23",
+ "candidate_urls": [],
+ "careers_url": "https://www.green-japan.com/company/3632",
+ "category": "game",
+ "category_label": "게임",
+ "closed_count": 0,
+ "country": "JP",
+ "history": [
+  {
+   "closed": 0,
+   "date": "2026-11-23",
+   "new": 3,
+   "open": 3
+  }
+ ],
+ "info": {
+  "address": "일본",
+  "founded": "1955",
+  "size": "790명",
+  "benefits": [
+   "리프레시 휴가·결혼 휴가·배우자 출산 휴가",
+   "플렉스 근무·육아/간병 단축근무",
+   "사원 식당·무료 음료·매점",
+   "자격 취득 장려금",
+   "퇴직금·재형저축·우리사주",
+   "복리후생 서비스(리로클럽)",
+   "결혼·출산 축하금",
+   "동아리·가족 행사·그룹사 할인"
+  ],
+  "benefits_src": "https://hrmos.co/pages/bandainamcoent/jobs/10203000000",
+  "info_checked": "2026-11-29"
+ },
+ "ip_focus": false,
+ "last_checked": "2026-11-23",
+ "logo": "data:image/png;base64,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",
+ "method": "green",
+ "method_note": "Green(일본 채용 사이트)으로 추적",
+ "minor": true,
+ "name": "バンダイナムコエンターテインメント",
+ "new_count": 3,
+ "open_count": 3,
+ "verified": "2026-11-23",
+ "photos": [
+  {
+   "file": "/_blob/2243b34d3d433f99a4769d25394a729f",
+   "src_page": "https://www.green-japan.com/company/3632",
+   "kind": "hq",
+   "cap": "본사 (반다이남코 미래연구소)",
+   "asset": "2243b34d3d433f99a4769d25394a729f"
+  },
+  {
+   "file": "/_blob/cea99d6f07bf5aa91bec461df242f8aa",
+   "src_page": "https://www.green-japan.com/company/3632",
+   "kind": "office",
+   "cap": "업무 공간",
+   "asset": "cea99d6f07bf5aa91bec461df242f8aa"
+  },
+  {
+   "file": "/_blob/cb3027614982c49c254ede0a4bc08c4a",
+   "src_page": "https://www.green-japan.com/company/3632",
+   "kind": "office",
+   "cap": "카페 공간",
+   "asset": "cb3027614982c49c254ede0a4bc08c4a"
+  }
+ ],
+ "id": "c-f5a29c45"
+}

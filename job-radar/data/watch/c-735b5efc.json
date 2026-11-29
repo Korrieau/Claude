@@ -1,0 +1,73 @@
+{
+ "added": "2026-11-23",
+ "candidate_urls": [],
+ "careers_url": "https://www.green-japan.com/company/2471",
+ "category": "vtuber",
+ "category_label": "버추얼·버튜버",
+ "closed_count": 0,
+ "country": "JP",
+ "history": [
+  {
+   "closed": 0,
+   "date": "2026-11-23",
+   "new": 2,
+   "open": 2
+  }
+ ],
+ "info": {
+  "address": "일본",
+  "founded": "1990",
+  "size": "187명",
+  "hq": {
+   "city": "일본 교토",
+   "address": "京都府京都市下京区四条通柳馬場東入立売東町12-1 日土地京都四条通ビル"
+  },
+  "benefits": [
+   "게임기 포함 기기 구입비 연 5만엔",
+   "영화 관람비 매월 2인분 전액",
+   "스킬업·도서비 연 최대 10만엔 (포노카츠)",
+   "회식·프리뷰·출시 파티 비용 지원",
+   "사내 바·동아리",
+   "점심 보조",
+   "겸업·부업 제도",
+   "건강검진·독감 접종 보조",
+   "긴 골든위크·여름휴가·창립기념일"
+  ],
+  "benefits_src": "https://career.famitsu.com/job-detail/JN00499336",
+  "info_checked": "2026-11-29"
+ },
+ "ip_focus": true,
+ "last_checked": "2026-11-23",
+ "logo": "data:image/png;base64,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",
+ "method": "green",
+ "method_note": "Green(일본 채용 사이트)으로 추적",
+ "minor": true,
+ "name": "ポノス",
+ "new_count": 2,
+ "open_count": 2,
+ "verified": "2026-11-23",
+ "photos": [
+  {
+   "file": "/_blob/a32405c7fc9a3c5b79aad2d5c6415173",
+   "src_page": "https://www.ponos.jp/recruit/park/",
+   "kind": "office",
+   "cap": "오피스 입구",
+   "asset": "a32405c7fc9a3c5b79aad2d5c6415173"
+  },
+  {
+   "file": "/_blob/4a4837e91de0221faa9869af15e150cb",
+   "src_page": "https://www.ponos.jp/recruit/park/",
+   "kind": "office",
+   "cap": "업무 공간",
+   "asset": "4a4837e91de0221faa9869af15e150cb"
+  },
+  {
+   "file": "/_blob/393245e2736f11a8015c50c9064f3774",
+   "src_page": "https://www.ponos.jp/recruit/park/",
+   "kind": "office",
+   "cap": "라운지",
+   "asset": "393245e2736f11a8015c50c9064f3774"
+  }
+ ],
+ "id": "c-735b5efc"
+}

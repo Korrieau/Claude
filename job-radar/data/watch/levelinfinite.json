@@ -20,6 +20,15 @@
   "hq": {
    "city": "싱가포르"
   },
-  "info_checked": "2026-11-26"
- }
+  "info_checked": "2026-11-29"
+ },
+ "photos": [
+  {
+   "file": "/_blob/1934fb98cb43d2f062c1bd0aa2af50ec",
+   "src_page": "https://www.levelinfinite.com/support/",
+   "kind": "office",
+   "cap": "오피스",
+   "asset": "1934fb98cb43d2f062c1bd0aa2af50ec"
+  }
+ ]
 }
