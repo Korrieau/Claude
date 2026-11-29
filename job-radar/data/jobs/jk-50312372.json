@@ -1,0 +1,58 @@
+{
+  "added": "2026-11-23",
+  "career_req": "경력무관",
+  "checked": "2026-11-25",
+  "company": "헤드헌팅 (대기업)",
+  "company_id": "headhunt",
+  "conditions": [
+    "분야: 게임·애니메이션, 경영·비즈니스기획"
+  ],
+  "country": "KR",
+  "deadline": "2026-12-04 마감",
+  "deadline_date": "2026-12-04",
+  "duties": [],
+  "game": "",
+  "job_type": "publish",
+  "lang_original_label": "한국어",
+  "lite": true,
+  "location": "경기 성남시",
+  "min_years_months": 0,
+  "needs": [
+    {
+      "detail": "필수 조건. 기준 예시: HSK 5~6급",
+      "title": "중국어 비즈니스"
+    }
+  ],
+  "posted": "",
+  "prefs": [],
+  "quals": [],
+  "raw": "",
+  "reqs": [
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "any": [
+          "zh"
+        ],
+        "min": "비즈니스",
+        "type": "lang"
+      },
+      "status": "no",
+      "text": "중국어 비즈니스"
+    },
+    {
+      "kind": "plus",
+      "reason": "넷마블 게임사업PM (SQC) 8개월",
+      "status": "ok",
+      "text": "게임 업계 실무 경력"
+    }
+  ],
+  "source": "잡코리아",
+  "summary": "경력무관 · 경기 성남시. 분야: 게임·애니메이션, 경영·비즈니스기획",
+  "tags": [
+    "경력무관"
+  ],
+  "title": "[사업] 중화권 사업개발(BD) 담당/게임사 경력자/세계적 게임사/중국어",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50312372"
+}

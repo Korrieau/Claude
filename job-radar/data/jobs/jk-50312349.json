@@ -1,0 +1,58 @@
+{
+  "added": "2026-11-23",
+  "career_req": "경력5년↑",
+  "checked": "2026-11-25",
+  "company": "헤드헌팅 (대기업 계열사·자회사)",
+  "company_id": "headhunt",
+  "conditions": [
+    "분야: 협회·단체, 경영·비즈니스기획, 웹기획, 컨설턴트"
+  ],
+  "country": "KR",
+  "deadline": "2026-12-04 마감",
+  "deadline_date": "2026-12-04",
+  "duties": [],
+  "game": "",
+  "job_type": "service",
+  "lang_original_label": "한국어",
+  "lite": true,
+  "location": "서울 강남구",
+  "min_years_months": 60,
+  "needs": [
+    {
+      "detail": "현재 8개월. 52개월 더 필요",
+      "title": "게임 경력 5년 이상"
+    }
+  ],
+  "posted": "",
+  "prefs": [],
+  "quals": [],
+  "raw": "",
+  "reqs": [
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "any": [
+          "en"
+        ],
+        "min": "비즈니스",
+        "type": "lang"
+      },
+      "status": "no",
+      "text": "영어 비즈니스"
+    },
+    {
+      "kind": "plus",
+      "reason": "넷마블 게임사업PM (SQC) 8개월",
+      "status": "part",
+      "text": "게임 업계 실무 경력"
+    }
+  ],
+  "source": "잡코리아",
+  "summary": "경력5년↑ · 서울 강남구. 분야: 협회·단체, 경영·비즈니스기획, 웹기획, 컨설턴트",
+  "tags": [
+    "경력5년↑"
+  ],
+  "title": "스타트업 글로벌 진출 및 프로그램 기획,운영/영어/세계적 게임사 계열사",
+  "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50312349"
+}

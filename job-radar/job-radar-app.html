@@ -1314,7 +1314,7 @@ function score(j){
   const shrink = v => nReq ? conf*v + (1-conf)*base*0.55 : 0;
   const rawReq = reqs.reduce((a,r)=>a+(r.kind==="must"?pts(r,mw):pts(r,pw)),0);
   let total = shrink(rawReq) + career.pts;
-  const thin = !!j.lite && !musts.length && !(j.quals||[]).length;
+  const thin = !!j.lite && !musts.length && !(j.quals||[]).length && !(S.bodies?.[j.id]?.quals||[]).length;
   if(thin){ total=Math.min(total,70); }
   // Hard gates: an unmet must-have language or a large experience gap caps the score.
   const langMiss = musts.filter(r=>r.rule&&r.rule.type==="lang"&&r.status==="no");
