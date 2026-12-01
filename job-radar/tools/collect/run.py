@@ -11,7 +11,7 @@ Korean-language hits (ko=true) are kept even when the title filter is unsure.
 import argparse, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import Index, in_scope, EXCL_CO, KO_RE, OUT_RE, strip_tags
-import sources, sources2
+import sources, sources2, sources3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JK_QUERIES = ["넥슨", "넥슨게임즈", "네오플", "서브컬처 게임", "게임 사업PM", "게임 마케팅 인턴", "게임 운영 신입", "일본어 게임 사업",
@@ -21,7 +21,10 @@ MOKA = {"pwrd": "https://app.mokahr.com/social-recruitment/pwrd/142341#/jobs",
         "yostar": "https://app.mokahr.com/social-recruitment/yostar/145292#/jobs",
         "hypergryph": "https://jobs.hypergryph.com/apply/hypergryph/26325/#/jobs",
         "sunborn": "https://jobs.sunborngame.com/social-recruitment/micateam/142158/#/jobs"}
-FEISHU = {"kuro": "kurogame.jobs.feishu.cn", "papergames": "career.papegames.com", "xd": "xd-legacy.jobs.feishu.cn", "manjuu": "ooia5293gn.jobs.feishu.cn"}
+# papergames (Infinity Nikki) dropped on purpose (user decision 2026-12-01)
+FEISHU = {"kuro": ("kurogame.jobs.feishu.cn", "kuro", "쿠로게임즈"), "xd": ("xd-legacy.jobs.feishu.cn", "xd", "XD (심동)"),
+          "manjuu": ("ooia5293gn.jobs.feishu.cn", "manjuu", "만쥬 (Manjuu)")}
+MOKA_ALL = {"bluepoch": ("https://app.mokahr.com/social-recruitment/blueinteractive/38433#/jobs", "c-bluepoch", "블루포치 (Bluepoch)")}
 KW = ["韩语", "韩国"]
 # reviewed-and-rejected postings (url or key) so later runs don't show them again
 SKIP_FILE = os.path.join(HERE, "..", "..", "data", "skip.json")
@@ -29,11 +32,15 @@ SKIP = set(json.load(open(SKIP_FILE))) if os.path.exists(SKIP_FILE) else set()
 
 
 def pw(*a):
-    r = subprocess.run(["node", os.path.join(HERE, "pw.js"), *a], capture_output=True, text=True, timeout=900)
-    try:
-        return json.loads(r.stdout or "[]")
-    except Exception:
-        print("pw failed", a[:2], r.stderr[-300:], file=sys.stderr); return []
+    for attempt in range(2):  # one retry when a browser source comes back empty (flaky under load)
+        r = subprocess.run(["node", os.path.join(HERE, "pw.js"), *a], capture_output=True, text=True, timeout=900)
+        try:
+            got = json.loads(r.stdout or "[]")
+        except Exception:
+            print("pw failed", a[:2], r.stderr[-300:], file=sys.stderr); got = []
+        if got or a[0] not in ("feishu", "mokaall", "mihoyo", "anycolor"):
+            return got
+    return got
 
 
 def main():
@@ -52,7 +59,10 @@ def main():
               ("atlus", sources2.atlus), ("axol", sources2.axol), ("herp", sources2.herp), ("jobcan", sources2.jobcan_donuts),
               ("wantedly", sources2.wantedly)]
     steps += [(f"moka:{k}", (lambda u: lambda: pw("moka", u, *KW))(u)) for k, u in MOKA.items()]
-    steps += [(f"feishu:{k}", (lambda h: lambda: pw("feishu", h, *KW))(h)) for k, h in FEISHU.items()]
+    # Feishu: whole board (keyword URL param is ignored by the API); Korean hits are flagged by KO_RE on the posting text
+    steps += [(f"feishu:{k}", (lambda h, c, n: lambda: sources3.feishu_items(pw("feishu", h), c, n))(h, c, n)) for k, (h, c, n) in FEISHU.items()]
+    steps += [(f"mokaall:{k}", (lambda u, c, n: lambda: sources3.moka_items(pw("mokaall", u), c, n))(u, c, n)) for k, (u, c, n) in MOKA_ALL.items()]
+    steps += [("mihoyo", lambda: sources3.mihoyo_items(pw("mihoyo"))), ("ninehire", sources3.ninehire), ("anycolor", lambda: sources3.anycolor_items(pw("anycolor")))]
     from concurrent.futures import ThreadPoolExecutor
     run = [(n, f) for n, f in steps if want(n.split(":")[0])]
     def go(nf):
@@ -75,7 +85,7 @@ def main():
             C.append(c)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     # sources whose list is complete (every open posting): close.py may treat a missing posting as taken down
-    FULL = {"greenhouse", "lever", "smilegate", "greeting", "axol", "herp", "jobcan", "wantedly", "level5"}
+    FULL = {"greenhouse", "lever", "smilegate", "greeting", "axol", "herp", "jobcan", "wantedly", "level5", "ninehire", "anycolor", "mihoyo"}
     full = {}
     for name, got in results:
         if name in FULL and got:

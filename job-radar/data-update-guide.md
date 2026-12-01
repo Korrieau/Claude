@@ -115,7 +115,7 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 | HRMOS (일본) | `https://hrmos.co/pages/{회사}/jobs?page=N` curl로 목록 (`<a href=".../jobs/ID"> ... <h2>제목</h2>`), 상세도 curl. 회사: cover-corp, bravegroup, cygames, sega, square-enix, colopl, klab, gungho, sumzap, yostar, nexon(재팬), gree. ANYCOLOR는 recruit.anycolor.co.jp/career/ 에 있는 hrmos 링크로 수집 |
 | axol (일본) | 목록 `job.axol.jp/{x}/c/{회사}/job/list` (도호는 `/public/job/list`), 상세 `/job/detail/ID`. 회사: toho(bx), sonymusic(hy, 애니플렉스 모회사), kadokawa(jn). "【社員紹介】" 붙은 공고는 중복이라 제외 |
 | HERP / jobcan (일본) | 굿스마일 `herp.careers/v1/goodsmile`, Donuts `recruit.jobcan.jp/donuts/list/all/all/N` (게임사업부·ANYLAND만) |
-| 페이퍼게임즈·빌리빌리·요스타(상하이) | 페이퍼게임즈 Feishu `papergames.jobs.feishu.cn/social/position/list?current=N&limit=100` (응답 수집), 빌리빌리 jobs.bilibili.com 페이지 안에서 `POST /api/srs/position/positionList` (pageSize 100, workTypeList ["3"]), 요스타 Moka `app.mokahr.com/social-recruitment/yostar/145292#/jobs` |
+| 페이퍼게임즈·빌리빌리·요스타(상하이) | (페이퍼게임즈는 수집 제외 — 2026-12-01 사용자 결정) 페이퍼게임즈 Feishu `papergames.jobs.feishu.cn/social/position/list?current=N&limit=100` (응답 수집), 빌리빌리 jobs.bilibili.com 페이지 안에서 `POST /api/srs/position/positionList` (pageSize 100, workTypeList ["3"]), 요스타 Moka `app.mokahr.com/social-recruitment/yostar/145292#/jobs` |
 | NHN·SOOP·넥슨 아메리카·반다이남코 미국 | NHN `careers.nhn.com/v1/job-postings?page=0&size=200`, SOOP `recruit.sooplive.com/recruit_list.php`, 넥슨 아메리카 `careers.jobscore.com/careers/nexonamericainc`, 반다이남코 미국 Greenhouse `bandainamco` |
 | 산바오 (Moka) | `jobs.sunborngame.com/social-recruitment/micateam/142158/#/` 홈에서 직무 분류(市场运营类·商务类·项目管理类·本地化类·产品策划类·质量管理类)를 하나씩 눌러 목록 수집 (페이지 넘김만으로는 일부 누락) |
 | MIXI / DeNA | MIXI HERP `herp.careers/v1/mixigroup`, DeNA Green `green-japan.com/company/1324`, DeNA Games Tokyo HERP `herp.careers/v1/dgtrecruit` |
@@ -294,7 +294,7 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 매번 사이트 접근법을 새로 찾지 말고 이 도구부터 돌릴 것.
 1. DB 내보내기: ArtifactData list → jobs, jobpacks, profile (limit 1000, out_dir=<scratch>/export).
 2. `python3 job-radar/tools/collect/run.py --export <scratch>/export --out <scratch>/cand.json`
-   - 소스: HRMOS 전체 org·전체 페이지, NetEase·Tencent 한국어 키워드, Famitsu(韓国 포함), HoYoverse Ashby, GameJob 전체, JobKorea 검색(넥슨·신생 스튜디오 등), Moka(퍼펙트월드·요스타·하이퍼그리프)·Feishu(쿠로·페이퍼·XD) 韩语/韩国 검색.
+   - 소스: HRMOS 전체 org·전체 페이지, NetEase·Tencent 한국어 키워드, Famitsu(韓国 포함), HoYoverse Ashby, GameJob 전체, JobKorea 검색(넥슨·신생 스튜디오 등), Moka(퍼펙트월드·요스타·하이퍼그리프) 韩语/韩国 검색, Feishu(쿠로·XD·만쥬)는 게시판 전체.
    - `--only hrmos,netease` 로 일부만 실행 가능.
    - 범위 필터(직군·웹툰·성우 제외), 숨긴 회사·공고, 제외 회사(EXCL_CO), 기존 공고(url·제목 유사도), `data/skip.json`(검토 후 제외한 공고)를 모두 걸러서 한 줄 목록만 출력.
 3. 후보만 상세 확인(sources.hrmos_detail / jobkorea_detail, `node pw.js page <url>`) → 번역·팩 작성.
@@ -337,4 +337,14 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - 시간 단축: run.py는 소스를 동시에 4개씩 실행하고 `listed.json`(소스별 전체 목록)을 남김. 기존 공고 마감 확인은 공고를 하나씩 열지 말고 `python3 job-radar/tools/collect/close.py --export <export> --listed <dir>/listed.json --out <dir>/close` → 나온 writes_N.json(25건씩)을 그대로 batch로 보냄 (기존 single doc은 if_version 추가). 마감일 지난 공고 + 게임잡·HRMOS 목록에서 사라진 공고를 한 번에 처리.
 - run.py 추가 소스 (2026-12-01, tools/collect/sources2.py): Greenhouse(crunchyroll·ncamerica·neteasegames·vizmedia·bandainamco), Lever neowiz, 시프트업(진행중만), 스마일게이트 API(curl 직접 호출 됨), GreetingHR(카카오게임즈·더앤트·에피드, `__NEXT_DATA__`), 사람인(검색어 8개, UA Mozilla/5.0), Green Japan(검색어 6개×2쪽, 목록만), 레벨 인피니트, 레벨5, 아틀라스 SONAR, axol(도호·소니뮤직·카도카와), HERP(굿스마일·MIXI·DeNA Games Tokyo), jobcan(Donuts), Wantedly(thinkr), Moka 산바오(키워드 검색), Feishu 만쥬. 소스 안에서 한 번 재시도, 실패하면 건너뜀.
 - 전체 목록을 받는 소스(greenhouse·lever·smilegate·greeting·axol·herp·jobcan·wantedly·level5)는 listed.json의 `full`에 기록 → close.py가 목록에서 사라진 공고도 "공고 내려감"으로 처리 (회사·호스트가 같은 공고만).
-- 아직 run.py가 못 다루는 소스: NCSOFT careers(요청 헤더를 브라우저에서 잡아야 하고 curl은 HTML만 받음), miHoYo ATS(페이지 안 POST 필요 → 기존 방식으로 따로 확인), 블루포치 Moka(주소 미확인), 산바오 Moka 전체(직무 분류를 눌러야 해서 키워드 검색만), 반다이남코코리아·라이온하트·엔픽셀 ninehire(화면에서만 목록이 나옴, 서버 응답엔 비어 있음), ANYCOLOR(hrmos 링크를 찾지 못함), 시프트업 마감 공고(status end)는 일부러 제외. 이 소스들은 수집 때 따로 확인, 목록만 보고 신규만.
+- 2차 개선 (2026-12-01):
+  - **Feishu 0건 원인**: `?keywords=` 주소 값은 API에 적용되지 않음(항상 0건). 목록 API(`/api/v1/search/job/posts`)는 페이지가 직접 서명해서 호출하고 첫 요청은 405, 재요청이 200. → `pw.js feishu <host>`가 `/index/position/list?current=N&limit=100`을 페이지마다 열어 200 응답을 잡아 전체 공고를 받음(쿠로·XD·만쥬). 한국어 여부는 본문 KO_RE로 표시. 상세 주소 `/index/position/{id}/detail`.
+  - **페이퍼게임즈(Infinity Nikki)는 수집 대상에서 뺌** (사용자 결정). run.py FEISHU 목록에서 제거.
+  - miHoYo: `pw.js mihoyo` — jobs.mihoyo.com을 연 뒤 페이지 안에서 `/ats-portal/v1/job/list` POST (hireType 1, channelDetailIds [1], pageSize 100, 총 약 211건). 주소 `https://jobs.mihoyo.com/#/position/{id}` (DB 기존 주소와 동일).
+  - 블루포치 Moka(blueinteractive/38433): `pw.js mokaall <url>` — 목록 하단 `next-page` 버튼(클래스에 next-page 포함)를 눌러 전체 수집(키워드 검색 아님). company_id c-bluepoch.
+  - ninehire(반다이남코코리아·라이온하트·엔픽셀): 홈페이지가 부르는 공개 JSON `https://{site}.ninehire.site/_backend/identity-access/homepage/recruitments?companyId=<uuid>&page=1&countPerPage=100` 를 curl로 호출(로그인 불필요). 공고 주소 `/job_posting/{addressKey}`. companyId: 반다이 762ed530-2d8f-11f1-8efc-6569138f14ee, 라이온하트 98ee94f0-fa9f-11ed-b5ba-1536259098fa, 엔픽셀 d69b6820-917a-11ed-ae38-7ba87f0f7180. 라이온하트·엔픽셀 company_id는 c-lionheart·c-npixel(DB에 없으면 새로 만들 것).
+  - ANYCOLOR: `pw.js anycolor` — 채용 페이지가 앱 키 헤더를 붙여 부르는 `api.anycolor.co.jp/recruits` 응답을 페이지에서 잡음(키 없이 curl 하면 Invalid App Key). 카테고리별 `recruitLinks` = HRMOS 공고 주소.
+  - 테스트(2026-12-01, 원본 수): 쿠로 393·XD 50·만쥬 56·블루포치 57·miHoYo 211·ninehire 35·ANYCOLOR 129 / 후보 총 582. 브라우저 소스가 비어 오면 run.py가 한 번 재시도.
+- 코드: tools/collect/sources3.py (ninehire·ANYCOLOR·miHoYo·Feishu·Moka 변환).
+- **여전히 run.py 밖**: NCSOFT careers (페이지가 `/interface/apply/list`를 불러오지만 목록이 "총 0건"으로 뜨는 때가 많고, 같은 요청을 다시 보내면 403, 페이지 넘김 방법도 못 찾음 → 한 번 재시도 후 건너뜀. 게임잡 등으로 수집), 산바오 Moka 전체(직무 분류를 눌러야 함, 키워드 검색만), 시프트업 마감 공고(일부러 제외).
+- **마감 공고 보관** `tools/collect/archive.py`: `python3 job-radar/tools/collect/archive.py --export <export> --out <dir> [--days 30] [--versions v.json]`. 마감일(deadline_date → deadline 문자열 날짜 → checked)이 30일 넘은 닫힌 공고를 찾아 `full/`(전체 복사본 → 새 컬렉션 `jobs_archive`)와 `stub/`(원본 자리에 `{archived:true, closed:true, id, company_id, title}`)을 만들고, 12건씩(쓰기 24개) `writes_N.json` 배치 파일을 씀. 스크립트는 DB에 쓰지 않음. 원본 doc 쓰기는 if_version 필수 → ArtifactData list 결과의 버전을 `{doc_id: version}` JSON으로 만들어 `--versions`에 넘길 것. jobpacks 안의 공고는 대상 아님.
