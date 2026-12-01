@@ -8,10 +8,10 @@ Runs every source, keeps in-scope titles, drops known/hidden/excluded ones, and 
 candidate list (one line per posting) for the agent to review, translate and pack.
 Korean-language hits (ko=true) are kept even when the title filter is unsure.
 """
-import argparse, json, os, subprocess, sys
+import argparse, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import Index, in_scope, EXCL_CO, KO_RE, OUT_RE, strip_tags
-import sources
+import sources, sources2
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 JK_QUERIES = ["넥슨", "넥슨게임즈", "네오플", "서브컬처 게임", "게임 사업PM", "게임 마케팅 인턴", "게임 운영 신입", "일본어 게임 사업",
@@ -19,8 +19,9 @@ JK_QUERIES = ["넥슨", "넥슨게임즈", "네오플", "서브컬처 게임", "
               "레벨인피니트", "에피드게임즈", "디나미스원", "컨트롤나인", "빅게임스튜디오", "슈퍼크리에이티브", "라이온하트"]
 MOKA = {"pwrd": "https://app.mokahr.com/social-recruitment/pwrd/142341#/jobs",
         "yostar": "https://app.mokahr.com/social-recruitment/yostar/145292#/jobs",
-        "hypergryph": "https://jobs.hypergryph.com/apply/hypergryph/26325/#/jobs"}
-FEISHU = {"kuro": "kurogame.jobs.feishu.cn", "papergames": "career.papegames.com", "xd": "xd-legacy.jobs.feishu.cn"}
+        "hypergryph": "https://jobs.hypergryph.com/apply/hypergryph/26325/#/jobs",
+        "sunborn": "https://jobs.sunborngame.com/social-recruitment/micateam/142158/#/jobs"}
+FEISHU = {"kuro": "kurogame.jobs.feishu.cn", "papergames": "career.papegames.com", "xd": "xd-legacy.jobs.feishu.cn", "manjuu": "ooia5293gn.jobs.feishu.cn"}
 KW = ["韩语", "韩国"]
 # reviewed-and-rejected postings (url or key) so later runs don't show them again
 SKIP_FILE = os.path.join(HERE, "..", "..", "data", "skip.json")
@@ -45,6 +46,11 @@ def main():
     steps = [("hrmos", lambda: sources.hrmos()), ("netease", sources.netease), ("tencent", sources.tencent),
              ("famitsu", sources.famitsu), ("hoyoverse", sources.ashby_hoyoverse),
              ("gamejob", lambda: pw("gamejob")), ("jobkorea", lambda: pw("jobkorea", *JK_QUERIES))]
+    steps += [("greenhouse", sources2.greenhouse), ("lever", sources2.lever_neowiz), ("shiftup", sources2.shiftup),
+              ("smilegate", sources2.smilegate), ("greeting", sources2.greeting), ("saramin", sources2.saramin),
+              ("greenjp", sources2.green_japan), ("levelinfinite", sources2.levelinfinite), ("level5", sources2.level5),
+              ("atlus", sources2.atlus), ("axol", sources2.axol), ("herp", sources2.herp), ("jobcan", sources2.jobcan_donuts),
+              ("wantedly", sources2.wantedly)]
     steps += [(f"moka:{k}", (lambda u: lambda: pw("moka", u, *KW))(u)) for k, u in MOKA.items()]
     steps += [(f"feishu:{k}", (lambda h: lambda: pw("feishu", h, *KW))(h)) for k, h in FEISHU.items()]
     from concurrent.futures import ThreadPoolExecutor
@@ -58,15 +64,26 @@ def main():
     # browser sources are heavier: 3 at a time is enough for this container
     with ThreadPoolExecutor(max_workers=4) as ex:
         results = list(ex.map(go, run))
+    RAW = {}
     listed = {}  # every key/url seen per source, for close.py
     for name, got in results:
         print(f"{name}: {len(got)} raw", file=sys.stderr)
+        RAW[name] = len(got)
         listed[name] = sorted({c.get("key") or c.get("url") for c in got if c.get("key") or c.get("url")})
         for c in got:
             c.setdefault("src", name)
             C.append(c)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    json.dump({"date": __import__("common").TODAY, "listed": listed}, open(os.path.join(os.path.dirname(os.path.abspath(a.out)), "listed.json"), "w"))
+    # sources whose list is complete (every open posting): close.py may treat a missing posting as taken down
+    FULL = {"greenhouse", "lever", "smilegate", "greeting", "axol", "herp", "jobcan", "wantedly", "level5"}
+    full = {}
+    for name, got in results:
+        if name in FULL and got:
+            full[name] = {"cids": sorted({c.get("company_id") for c in got if c.get("company_id")}),
+                          "urls": sorted({c["url"] for c in got}),
+                          "hosts": sorted({re.sub(r"^https?://([^/]+).*", r"\1", c["url"]) for c in got}),
+                          "tokens": sorted({re.sub(r"^[a-z]+-", "", str(c["key"])) for c in got if c.get("key")})}
+    json.dump({"date": __import__("common").TODAY, "listed": listed, "full": full}, open(os.path.join(os.path.dirname(os.path.abspath(a.out)), "listed.json"), "w"))
     keep, seen = [], set()
     for c in C:
         cid = c.get("company_id")
@@ -87,6 +104,8 @@ def main():
     json.dump(keep, open(a.out, "w"), ensure_ascii=False, indent=0)
     for c in keep:  # compact listing for the agent
         print(f"{'KO ' if c['ko'] else ''}{c['src']} | {c.get('company') or ''} | {c['title_original'][:70]} | {c['url']}")
+    from collections import Counter
+    print("candidates per source:", dict(Counter(c['src'] for c in keep)), file=sys.stderr)
     print(f"{len(keep)} candidates -> {a.out}", file=sys.stderr)
 
 

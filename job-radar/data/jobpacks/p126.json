@@ -1,0 +1,867 @@
+{
+  "items": {
+    "gj-281022": {
+      "added": "2026-12-01",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-12-01",
+      "company": "데브캣",
+      "company_id": "c-90f741b2",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [
+        "해외 시장과 유저의 특성을 바탕으로 라이브 서비스에 필요한 시스템, 콘텐츠 및 BM을 기획합니다.",
+        "기획한 시스템과 콘텐츠가 게임에 구현될 수 있도록 기획서를 작성하고 관련 데이터 작업을 진행합니다.",
+        "국내에서 서비스 중인 콘텐츠를 해외 시장과 서비스 환경에 맞게 적용하고, 필요한 개선 사항과 신규 요소를 기획합니다.",
+        "국가별 업데이트 빌드에 적용할 콘텐츠와 데이터의 범위를 구성하고, 기획 의도와 사양에 맞게 반영되었는지 확인합니다.",
+        "다양한 유관 부서와 협업하여 기획한 내용을 실제 서비스까지 완성합니다.",
+        "라이브 지표와 유저 반응을 분석하여 시스템, 콘텐츠 및 BM의 개선안을 도출하고 기획에 반영합니다."
+      ],
+      "game": "마비노기 모바일",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "prefs": [
+        "마비노기 모바일을 비롯한 MMORPG에 대한 높은 이해도를 가지신 분",
+        "게임의 이야기가 주는 감동을 즐기고 사랑하는 분",
+        "모바일 게임의 글로벌 론칭 또는 해외 라이브 서비스 경험이 있으신 분",
+        "기획부터 데이터 작업, QA 및 업데이트 반영까지 라이브 기획의 전 과정을 경험하신 분",
+        "동일한 콘텐츠를 국가별 사양과 서비스 환경에 맞게 조정해 본 경험이 있으신 분",
+        "라이브 콘텐츠를 시스템과 데이터로 구현해 본 경험이 있으신 분"
+      ],
+      "quals": [
+        "라이브 서비스 중인 게임에서 3년 이상의 실무 경험을 갖추신 분",
+        "MMORPG의 시스템과 콘텐츠 구조에 대한 이해를 바탕으로 기획서를 작성하고 데이터 작업을 수행할 수 있으신 분",
+        "기획한 시스템과 콘텐츠를 실제 라이브 서비스에 구현하고 적용해 본 경험이 있으신 분",
+        "라이브 업데이트 과정에서 기획 사양과 데이터의 반영 여부를 검토해 본 경험이 있으신 분",
+        "문제를 논리적으로 분석하고 해결 방안을 구체적인 기획으로 표현할 수 있으신 분",
+        "다양한 직군과 협업하며 유연한 커뮤니케이션이 가능하신 분"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 3년 이상"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "마비노기 모바일 해외 라이브 서비스 기획 (넥슨 데브캣). 라이브 서비스 실무 3년 이상.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[마비노기 모바일] 해외 라이브 서비스 기획자",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=281022"
+    },
+    "gj-286448": {
+      "added": "2026-12-01",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-12-01",
+      "company": "111퍼센트",
+      "company_id": "111percent",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 36,
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "원어민",
+            "type": "lang"
+          },
+          "status": "ask",
+          "text": "일본어 원어민"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 3년 이상"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "111퍼센트 일본 로컬라이제이션 담당자. 일본어 원어민 우대, 경력 3년 이상.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[111퍼센트] 일본 로컬라이제이션 담당자 (일본어 원어민 우대)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286448"
+    },
+    "gj-287140": {
+      "added": "2026-12-01",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-12-01",
+      "company": "엔씨소프트 (NC)",
+      "company_id": "ncsoft",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "2026-12-04 마감",
+      "deadline_date": "2026-12-04",
+      "duties": [
+        "해당 포지션은 휴직 등 대체 채용을 위한 공고입니다.",
+        "1. 마케팅 계획 검토",
+        "IP별 마케팅 계획과 예산의 적정성을 검토하고, 보다 효과적인 마케팅 방향을 함께 제안합니다.",
+        "캠페인의 목표와 기대 성과가 IP의 사업 목표와 잘 연결되어 있는지 점검합니다.",
+        "2. 마케팅 성과 분석",
+        "캠페인 성과를 데이터 기반으로 분석하여 시사점을 도출하고, 다음 마케팅 전략에 반영될 수 있도록 지원합니다.",
+        "캠페인 진행 과정에서 주요 지표의 흐름을 살피고, 필요한 경우 방향 조정을 제안합니다.",
+        "3. 전사 마케팅 운영 관리"
+      ],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "location": "경기 성남시",
+      "min_years_months": 36,
+      "prefs": [],
+      "quals": [
+        "학력 : 학사 이상",
+        "경력 : 3년 ~",
+        "이런 역량을 갖추신 분을 찾고 있습니다(필수)",
+        "마케팅 기획, 성과 분석, 예산 관리 등 관련 분야 경력이 3년 이상인 분",
+        "마케팅 데이터를 이해하고 분석하여 인사이트를 도출할 수 있는 분",
+        "분석 내용을 논리적인 보고서로 구성하고 명확하게 전달할 수 있는 분",
+        "다양한 유관 부서와 원활하게 소통하고 협업할 수 있는 분",
+        "새로운 업무에 빠르게 적응하고 주도적으로 수행할 수 있는 분"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 3년 이상"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "NC 통합 마케팅 관리·성과 분석·예산 관리 및 인사이트 도출 (계약직). 경력 3년 이상, ~12/04.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[NC][계약직] 통합 마케팅 관리 및 인사이트 담당자",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287140"
+    },
+    "gj-287453": {
+      "added": "2026-12-01",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-12-01",
+      "company": "엔씨소프트 (NC)",
+      "company_id": "ncsoft",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "2026-12-16 마감",
+      "deadline_date": "2026-12-16",
+      "duties": [
+        "1. 빌드 환경 세팅 및 관리",
+        "빌드 환경을 세팅합니다.",
+        "개발팀이 안정적으로 작업할 수 있도록 빌드 환경을 점검합니다.",
+        "효율적인 빌드 관리를 위한 솔루션 및 환경 개선을 진행합니다.",
+        "개선 과정에서 개발팀과 소통하며 필요한 부분을 함께 조율합니다.",
+        "2. 빌드 배포",
+        "개발 최종 산출물인 빌드의 스펙과 결과물을 관리합니다.",
+        "유관 부서에 배포 관련 내용을 공지하고 후속 작업이 진행될 수 있게 합니다."
+      ],
+      "game": "AION2",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "prefs": [
+        "Technical PM 경험이 있으신 분",
+        "CI/CD 도구 (Teamcity) 에 대한 높은 이해도와 사용 경험이 있으신 분",
+        "언리얼 엔진 / 퍼포스을 사용한 빌드 경험이 있으신 분",
+        "빌드 환경 개선을 위한 자동화 능력을 갖추신 분",
+        "프로그래밍 관련 학과 출신",
+        "적극적이신 분"
+      ],
+      "quals": [
+        "학력 : 없음",
+        "경력 : 2년 ~",
+        "이런 역량을 갖추신 분을 찾고 있습니다(필수)",
+        "빌드 매니징 경험이 있으신 분",
+        "이런 역량도 있다면 더욱 도움이 됩니다(우대)"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 2년 이상"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "아이온2 빌드 환경·배포·개발 태스크를 관리하는 개발 PM. 경력 2년 이상, ~12/16.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[NC][AION2] 빌드 관리 PM (빌드 매니저)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287453"
+    },
+    "jk-50192674": {
+      "added": "2026-12-01",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-12-01",
+      "company": "그라비티",
+      "company_id": "gravity",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [
+        "PC / 콘솔(Steam / NS / PS / XBOX) 서비스 및 사업 추진",
+        "PC / 콘솔 타이틀의 KPI 관리/분석/운영",
+        "PC / 콘솔 게임 퍼블리싱 및 개발사 커뮤니케이션",
+        "PC / 콘솔 게임 업계 동향 조사, 분석 및 경쟁 환경 분석"
+      ],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "location": "서울 마포구",
+      "min_years_months": 36,
+      "prefs": [],
+      "quals": [
+        "사업 PM으로 3년 이상의 글로벌 서비스 경험을 갖춘 분",
+        "원어민 수준의 영어 or 일본어 활용이 가능한 분",
+        "PC / 콘솔 다양한 게임 플레이 경험과 분석적 사고 및 지표 분석 능력을 갖춘 분"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en",
+              "ja"
+            ],
+            "min": "원어민",
+            "type": "lang"
+          },
+          "status": "ask",
+          "text": "영어 또는 일본어 원어민"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 3년 이상"
+        }
+      ],
+      "source": "잡코리아",
+      "summary": "그라비티 PC·콘솔 사업PM. 글로벌 서비스 경력 3년 이상, 영어 또는 일본어 원어민 수준.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[그라비티] PC / 콘솔 사업PM 경력 채용",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50192674"
+    },
+    "jk-50195723": {
+      "added": "2026-12-01",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-12-01",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [
+        "영어권 및 일본 등 글로벌 프로젝트 런칭 준비 및 관리",
+        "라이브 서비스 운영 및 지표 관리",
+        "데이터 분석 기반 서비스 개선 및 어뷰징 대응",
+        "글로벌 유저 커뮤니케이션 및 해외 법인/외주사 협업"
+      ],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "location": "경기 성남시",
+      "min_years_months": 36,
+      "prefs": [
+        "글로벌 게임 런칭 또는 운영 경험을 보유하신 분",
+        "해외 게임 시장과 MMORPG 장르에 대한 높은 이해도를 가지신 분",
+        "데이터 기반 분석 및 문제 해결 능력이 뛰어나신 분",
+        "게임 운영 툴 사용 경험이 있으신 분",
+        "SQL, Python 등을 통한 데이터 분석 또는 자동화 경험이 있으신 분",
+        "Cursor, Github Copilot, Claude CLI 등 AI를 통한 프로그램 개발 경험이 있으신 분"
+      ],
+      "quals": [
+        "게임 운영 서비스 또는 게임 커뮤니티 운영 경험을 3년 이상 보유하신 분",
+        "체계적인 프로젝트 관리 능력으로 런칭을 성공적으로 이끌 수 있는 분",
+        "비지니스 수준 이상의 영어 또는 일본어 구사 능력이 있으신 분",
+        "MS Office 프로그램(Excel, Word, PowerPoint 등) 활용 능력 보유하신 분"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en",
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "ask",
+          "text": "영어 또는 일본어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 3년 이상"
+        }
+      ],
+      "source": "잡코리아",
+      "summary": "넥슨 글로벌 라이브 서비스·영어권/일본 런칭 관리. 운영 3년 이상, 영어 또는 일본어 비즈니스.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[해외전략본부] 글로벌 라이브 서비스 담당자",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50195723"
+    },
+    "jk-50236904": {
+      "added": "2026-12-01",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-12-01",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [
+        "중국 권역 론칭 및 라이브 마케팅 전략 수립과 실행",
+        "타 게임사의 현지 마케팅 성공 사례 리서치 및 벤치마킹 제안",
+        "중국 현지 주요 플랫폼/파트너사 협업 채널 관리 및 마케팅 협업 액션 발굴/기획/추진",
+        "중국 현지 KOL/KOC(인플루언서) 섭외/계약, 발행 검수 관리",
+        "중국 온·오프라인 게임 행사 기획/운영 및 중국 SNS 커뮤니티 채널 관리",
+        "중국 시장, 경쟁작 동향 분석과 마케팅 성과 데이터 분석 및 개선안 도출",
+        "사내 유관부서 및 중국 현지 파트너사 간 커뮤니케이션 및 업무 조율"
+      ],
+      "game": "빈딕투스: 디파잉 페이트",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "prefs": [
+        "Steam/Playstation 혹은 그 외 플랫폼(Xbox/Epic/Switch2 등) 통한 업무 경험 보유하신 분",
+        "다양한 액션 장르 스팀&콘솔 게임 플레이 경험과 이해도가 있으신 분",
+        "게임 관련 플랫폼/매체/대행사 등 여러 중국 현지 파트너사와의 다양한 협업 경험이 있으신 분"
+      ],
+      "quals": [
+        "5년 이상 중국 게임 서비스 혹은 중국 마케팅 협업 업무 경력을 가지신 분",
+        "비즈니스 레벨 이상의 중국어 커뮤니케이션 역량을 갖추신 분",
+        "중국 게임 산업,플랫폼,문화에 대한 높은 이해도가 있으신 분",
+        "데이터 분석 기반 문제 정의/솔루션 제안 역량을 가지신 분",
+        "분석리포트, 보고서 등 우수한 문서화 작업(엑셀,PPT 등) 스킬을 가지신 분",
+        "다양한 생성형 AI 활용 경험과 이를 통한 업무 자동화/효율화 역량을 가지신 분",
+        "높은 도전 의식과 적극성, 진취적인 성향을 가지신 분"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "ask",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 5년 이상"
+        }
+      ],
+      "source": "잡코리아",
+      "summary": "빈딕투스 중국 사업·마케팅 협업. 중국 게임 서비스/마케팅 5년 이상, 중국어 비즈니스.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[빈딕투스: 디파잉 페이트] 중국 사업/마케팅 담당자",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50236904"
+    },
+    "jk-50364563": {
+      "added": "2026-12-01",
+      "career_req": "신입·경력",
+      "checked": "2026-12-01",
+      "company": "케이앤웍스 (카카오게임즈 파트너)",
+      "company_id": "c-bb969c0a",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "2026-12-01 마감",
+      "deadline_date": "2026-12-01",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "prefs": [],
+      "quals": [],
+      "raw": "/ 이메일 class=\"devChargeEmail\" -->",
+      "reqs": [],
+      "source": "잡코리아",
+      "summary": "PC/모바일게임 CS 담당자 (카카오게임즈 파트너 채용). 마감 임박.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[카카오게임즈 파트너사] PC/모바일게임 CS 담당자",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50364563"
+    },
+    "jk-50364586": {
+      "added": "2026-12-01",
+      "career_req": "신입·경력",
+      "checked": "2026-12-01",
+      "company": "케이앤웍스 (카카오게임즈 파트너)",
+      "company_id": "c-bb969c0a",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "2026-12-01 마감",
+      "deadline_date": "2026-12-01",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "prefs": [],
+      "quals": [],
+      "raw": "/ 이메일 class=\"devChargeEmail\" -->",
+      "reqs": [],
+      "source": "잡코리아",
+      "summary": "모바일게임 국내 CS 담당자 (카카오게임즈 파트너 채용). 마감 임박.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[카카오게임즈 파트너사] 모바일게임 국내 CS 담당자",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50364586"
+    },
+    "jk-50364593": {
+      "added": "2026-12-01",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-12-01",
+      "company": "케이앤웍스 (카카오게임즈 파트너)",
+      "company_id": "c-bb969c0a",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "2026-12-01 마감",
+      "deadline_date": "2026-12-01",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 12,
+      "prefs": [],
+      "quals": [],
+      "raw": "/ 이메일 class=\"devChargeEmail\" -->",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 1년 이상"
+        }
+      ],
+      "source": "잡코리아",
+      "summary": "모바일/PC게임 커뮤니티·SNS 관리 담당자 (카카오게임즈 파트너 채용). 마감 임박.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[카카오게임즈 파트너사] 모바일/PC게임 커뮤니티·SNS 관리 담당자",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50364593"
+    },
+    "jk-50365012": {
+      "added": "2026-12-01",
+      "career_req": "신입·경력",
+      "checked": "2026-12-01",
+      "company": "케이앤웍스 (카카오게임즈 파트너)",
+      "company_id": "c-bb969c0a",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "2026-12-01 마감",
+      "deadline_date": "2026-12-01",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "prefs": [],
+      "quals": [],
+      "raw": "/ 이메일 class=\"devChargeEmail\" -->",
+      "reqs": [],
+      "source": "잡코리아",
+      "summary": "모바일게임 글로벌 커뮤니티 관리 담당자 (카카오게임즈 파트너 채용). 마감 임박.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[카카오게임즈 파트너사] 모바일게임 글로벌 커뮤니티 관리 담당자",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50365012"
+    },
+    "jk-50369666": {
+      "added": "2026-12-01",
+      "career_req": "경력무관",
+      "checked": "2026-12-01",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [
+        "게임 경험 분석가는 전문 UX 리서치 방법론을 바탕으로 유저가 게임에서 느끼는 다양한 경험을 관찰 및 분석하고,",
+        "더욱 몰입감 있고 즐거운 플레이를 위한 개선 방향을 제시합니다.",
+        "넥슨에서 라이브 서비스 중이거나 개발 중인 게임의 사용자 경험 측정/분석 및 개선안 제안",
+        "다양한 게임들의 특성을 파악 후 유저 데이터 기반 인사이트 도출",
+        "전문 분야(HCI, 인지심리 등)와 UX 방법론을 활용한 유저 리서치(FGT, UT, FGI 등) 설계, 사용자 경험 측정",
+        "유저 리서치에 기반한 사용자 관찰 및 측정 결과 데이터 분석을 통한 인사이트 도출 및 개선안 프레젠테이션"
+      ],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "prefs": [
+        "넥슨 라이브 게임(FC온라인, 메이플스토리, 던전앤파이터, 퍼스트디센던트 등)을 평소 즐기시는 분",
+        "UX 관련 대학원(HCI, 인지공학, 산업공학 등)에서 심화 방법론이나 분석법을 전공하신 분",
+        "유사 업계(게임, IT, 리서치, UX 컨설팅 등)에서 심화 방법론이나 분석법의 경험이 있으신 분",
+        "주체적으로 일을 만들고 리드하는 것을 좋아하시는 분",
+        "Python, R, SQL 등을 활용한 데이터 분석 경험이 있으신 분"
+      ],
+      "quals": [
+        "문제 해결을 위해 연구 가설을 설계하고 검증해 본 경험이 있으신 분",
+        "UX 리서치(양적/질적) 설계 및 수행이 가능하신 분",
+        "UX 리서치 방법에 대한 이론/실무적인 지식을 가지신 분",
+        "설문, 심층 인터뷰, 사용성 테스트 등의 사용자 조사 경험이 있으신 분",
+        "리서치 결과를 유관 부서에 효과적으로 전달할 수 있는 분",
+        "게임에 대한 이해도가 있고, 게임 트렌드 변화에 관심을 갖고 계신 분",
+        " [필수제출] 업무 관련 포트폴리오 (UX 리서치 사례 포함)"
+      ],
+      "reqs": [],
+      "source": "잡코리아",
+      "summary": "넥슨 게임검증실 UX 분석가 (계약직). 유저 리서치·UX 분석, 경력 무관.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[빅게임본부] 게임검증실 UX 분석가 (계약직)",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50369666"
+    },
+    "jk-50385766": {
+      "added": "2026-12-01",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-12-01",
+      "company": "리드커리어 (카카오게임즈 파견)",
+      "company_id": "c-leadcareer",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "2026-12-02 마감",
+      "deadline_date": "2026-12-02",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 12,
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 1년 이상"
+        }
+      ],
+      "source": "잡코리아",
+      "summary": "커뮤니티 운영(CM) 사무직원 (카카오게임즈 파트너 채용). 마감 임박.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[카카오게임즈 파견] 커뮤니티 운영(CM) 사무직원",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50385766"
+    },
+    "jk-50412370": {
+      "added": "2026-12-01",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-12-01",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [
+        "크리에이터, 플랫폼 생태계 분석을 통한 신규 사업 기회 발굴",
+        "신규 과제의 사업 모델 및 서비스 구조 수립",
+        "사내외 유관 조직 및 파트너와의 협업 리딩",
+        "신규 과제의 PoC 기획부터 출시까지 전 과정 추진 및 관리",
+        "성과 지표 설계, 결과 분석 및 후속 과제 제안"
+      ],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "prefs": [
+        "크리에이터, 영상, 라이브 스트리밍 관련 서비스의 기획 또는 사업화 경험이 있으신 분",
+        "커뮤니티, 리워드 서비스의 사업 구조 설계 및 출시 경험이 있으신 분",
+        "게임 사업 또는 게임 연계 서비스 PM 경험이 있으신 분",
+        "외부 파트너와의 협업을 실제 서비스 출시로 연결해 보신 분",
+        "서비스 정책 및 기능 설계 등 서비스 기획에 대한 이해가 있으신 분",
+        "불확실한 신규 과제를 빠르게 검증하고 실행으로 옮겨 보신 분"
+      ],
+      "quals": [
+        "사업개발 또는 서비스 기획 경력이 5년 이상이신 분",
+        "신규 사업이나 서비스를 기획 단계부터 출시까지 주도해 보신 분",
+        "사업 가설 수립, 성과 지표 설계 및 결과 분석 역량을 갖추신 분",
+        "여러 조직 및 외부 파트너와 이해관계를 조율하며 과제를 추진해 보신 분"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 5년 이상"
+        }
+      ],
+      "source": "잡코리아",
+      "summary": "넥슨 크리에이터 서비스 사업개발. 사업개발·서비스 기획 경력 5년 이상.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[미디어커넥티드본부] 크리에이터 서비스 사업개발 담당자",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50412370"
+    },
+    "jk-50412645": {
+      "added": "2026-12-01",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-12-01",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [
+        "연예인 캐릭터 및 IP 제휴 사업 관리",
+        "캐릭터 및 외부 IP 제휴 프로젝트의 기획, 섭외, 계약, 제작, 출시 전 과정 관리",
+        "성과 분석, 피드백 도출 및 리포팅을 통한 차기 전략 수립",
+        "라이브 방송 및 쇼케이스 문서 제작/관리",
+        " 분기별 라이브 방송 쇼케이스 자료(PPT) 제작",
+        "라이브 방송 준비를 위한 유관부서 커뮤니케이션 및 리소스 관리",
+        "MD 제작 및 계약 관리",
+        " 캐릭터 및 프로모션용 MD 상품 기획"
+      ],
+      "game": "서든어택",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "prefs": [
+        "서든어택 게임 경험 및 이해도가 있으신 분",
+        "포토샵, AI 기반 툴 활용 능력을 보유하신 분",
+        "MD(굿즈) 상품 기획 및 제작 경험을 보유하신 분",
+        "SNS 채널 운영 경험이 있으신 분"
+      ],
+      "quals": [
+        "게임 마케팅 또는 제휴 사업 경력 2년 이상이신 분",
+        "대외용 고품질 문서(PPT) 제작 및 관련 경험이 있으신 분",
+        "유관 부서와의 원활한 커뮤니케이션 및 협업이 가능하신 분",
+        "유연하게 대응하며 문제해결이 가능하신 분",
+        "데이터 기반 성과 분석 및 개선안 도출/제안이 가능하신 분",
+        "[필수제출] 경력기술서, 업무 포트폴리오"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 2년 이상"
+        }
+      ],
+      "source": "잡코리아",
+      "summary": "서든어택 마케팅·제휴 사업 담당. 경력 2년 이상.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[슈터본부] AG시너지실 서든어택 마케팅 담당자",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50412645"
+    },
+    "jk-50412869": {
+      "added": "2026-12-01",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-12-01",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [
+        "인게임 스토리 컨텐츠 및 캐릭터 대사의 영어 현지화",
+        "현지화 일정 조율 및 프로젝트 진행 관리",
+        "현지화 리소스(파일/버전/외주 발주납품) 관리",
+        "개발 및 사업 부서 및 외주 업체와의 커뮤니케이션"
+      ],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "prefs": [
+        "게임 현지화 PM 또는 프로젝트 운영 경험이 있으신 분",
+        "CAT Tool(memoQ 등) 활용 경험이 있으신 분",
+        "외주 업체 계약/비용 처리 경험이 있으신 분",
+        "LQA 프로세스 이해도가 높으신 분",
+        "영어권 대중문화, 서브컬처 팬덤 문화에 대한 이해도가 높으신 분"
+      ],
+      "quals": [
+        "프로젝트 현지화 업무 담당 및 운영 경험이 있으신 분",
+        "벤더 커뮤니케이션 또는 유사한 조율 업무 경험이 있으신 분",
+        "관리 업무 경력 2년 이상이신 분",
+        "[필수제출] 직접 작업한 게임/영화/웹툰 등의 한국어 > 영어 번역 결과물 (내러티브-대사 포함 필수)"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "원어민",
+            "type": "lang"
+          },
+          "status": "ask",
+          "text": "영어 원어민"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "status": "ask",
+          "text": "경력 2년 이상"
+        }
+      ],
+      "source": "잡코리아",
+      "summary": "넥슨 해외라이브OPS실 영어 현지화 코디네이터. 스토리·캐릭터 대사 영어 현지화 관리, 경력 2년 이상.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[해외전략본부] 해외라이브OPS실 로컬라이제이션 코디네이터 (영어)",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50412869"
+    },
+    "jk-50412972": {
+      "added": "2026-12-01",
+      "career_req": "경력무관",
+      "checked": "2026-12-01",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [
+        "인게임 스토리 컨텐츠 및 캐릭터 대사의 영어 현지화",
+        "인게임 콘텐츠 관련 제반 텍스트의 영어 현지화",
+        "현지화 업무를 위한 자료 조사 및 부서 내 소통"
+      ],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "prefs": [
+        "한국어와 영어 양쪽 언어를 통한 다양한 장르의 게임플레이 경험이 풍부하신 분",
+        "영미권 대중 문화, 게임 문화, 서양/일본 애니메이션 팬덤 문화에 대한 이해도가 높으신 분",
+        "기초적인 수준 이상의 일본어 가능하신 분"
+      ],
+      "quals": [
+        "한국어 원문의 의도와 뉘앙스를 정확히 이해하고, 자연스러운 영어로 표현할 수 있으신 분",
+        "세심하게 다듬은 글을 통해 콘텐츠의 몰입도와 흥미를 높일 수 있으신 분",
+        "언어의 미묘한 차이와 뉘앙스를 섬세하게 파악할 수 있으신 분",
+        "[필수제출] A portfolio of sample translations that demonstrates your ability to produce natural and distinct character",
+        "voices across a wide range of registers and personality types"
+      ],
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "원어민",
+            "type": "lang"
+          },
+          "status": "ask",
+          "text": "영어 원어민"
+        }
+      ],
+      "source": "잡코리아",
+      "summary": "넥슨 서브컬처 게임 영어 현지화 (스토리·캐릭터 대사). 경력 무관.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[해외전략본부] 해외라이브OPS실 서브컬쳐 게임 로컬라이제이션 (영어)",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50412972"
+    },
+    "jk-50444350": {
+      "added": "2026-12-01",
+      "career_req": "경력",
+      "checked": "2026-12-01",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "prefs": [],
+      "quals": [],
+      "raw": "넥슨코리아\n사업·해외사업 전 분야 모집\n게임사업3해외사업4\n포지션 정보\n게임사업3\n슈터본부 AG시너지실 서든어택 마케팅 담당자공고확인\n미디어커넥티드본부 크리에이터 서비스 사업개발 담당자공고확인\n플랫폼본부 UA실 UA 매니저공고확인\n해외사업4\n빈딕투스: 디파잉 페이트 중국 사업/마케팅 담당자공고확인\n해외전략본부 글로벌 라이브 서비스 담당자공고확인\n해외전략본부 해외라이브OPS실 로컬라이제이션 코디네이터(영어)공고확인\n해외전략본부 해외라이브OPS실 서브컬쳐 게임 로컬라이제이션(영어)공고확인\n전형절차\n서류전형>직무테스트>면접전형>최종합격\n•포지션에 따라 필요 역량 및 요구 조건이 달라, 일부 전형 절차가 상이할 수 있습니다. 자세한 내용은 공고를 확인해 주세요.\n•포지션 간 중복지원 가능합니다.\n기타사항\n•본 공고는 채용 완료 시 조기 마감될 수 있습니다.\n•서류 검토 기간은 최대 1개월이 소요될 수 있으며, 서류 전형 이후 일정은 합격자에 한해 개별 안내 드립니다.\n•국가보훈 대상자 및 장애인은 관련 법령에 의거하여 우대합니다.\n•입사 후 3개월간 수습기간이 적용되며, 해당 기간 동안 급여, 인사제도 등은 모두 동일하게 제공됩니다.\n•입사지원서 및 자격사항이 사실과 다르거나 부정행위가 발견되는 경우 입사가 취소될 수 있습니다.\n넥슨코리아 채용 공고 전체 보기",
+      "reqs": [],
+      "source": "잡코리아",
+      "summary": "넥슨 게임사업·해외사업 전 분야 상시 모집 (경력).",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[넥슨] 사업·해외사업 전 분야 모집 (게임사업/해외사업)",
+      "url": "https://www.jobkorea.co.kr/Recruit/GI_Read/50444350"
+    }
+  },
+  "updated": "2026-12-01"
+}
