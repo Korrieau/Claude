@@ -1523,28 +1523,24 @@ function tabbar(cur){
 function fsBtn(){ try{ if(!document.fullscreenEnabled||document.fullscreenElement) return ""; }catch(_){ return ""; } return `<button class="gbtn" id="fsBtn" aria-label="전체 화면">전체화면</button>`; }
 const COLLECT_TRIG="trig_01JbYvM7kkXKmzULs67YEmco";
 function collectAt(){ try{ return +localStorage.getItem("jr_collect_at")||0; }catch(_){ return 0; } }
-// Live run state from the trigger (works for runs started anywhere), falls back to this device's last start.
-let COLLECT={at:0,running:false,checked:0,arm:0};
-function collectRunAt(){ if(COLLECT.checked) return COLLECT.running?COLLECT.at:0; const t=collectAt(); return t&&Date.now()-t<70*60e3?t:0; }
-async function collectPoll(){
-  let mcp=null; try{ mcp=await window.claude?.use?.("mcp"); }catch(_){}
-  if(!mcp) return;
+// Run state: this device's start time. The trigger is asked only when the user taps the button
+// (automatic polling made claude.ai show a connector prompt again and again).
+let COLLECT={at:0,running:false,arm:0};
+function collectRunAt(){ const t=COLLECT.running?COLLECT.at:collectAt(); return t&&Date.now()-t<120*60e3?t:0; }
+async function collectState(mcp){
   try{
     const r=await mcp.callTool("Claude Code Remote","get_trigger",{trigger_id:COLLECT_TRIG},{cache:false});
-    const tr=(r&&(r.payload||r.structuredContent||r))?.trigger||(r?.payload?.trigger); const lr=tr?.last_run||{};
-    const fired=Date.parse(lr.fired_at||tr?.last_fired_at||"")||0, fin=Date.parse(lr.finished_at||"")||0;
-    const was=COLLECT.running;
-    COLLECT={...COLLECT,at:fired,running:!!fired&&!fin&&Date.now()-fired<3*3600e3,checked:Date.now(),status:lr.status||""};
-    if(was&&!COLLECT.running) toast(/SUCC/.test(COLLECT.status)?"수집이 끝났습니다. '오늘의 변화'를 확인하세요":"수집이 중간에 멈췄습니다 (사용량 한도일 수 있음)");
-    scheduleRender();
-  }catch(_){}
-  clearTimeout(COLLECT.tm); COLLECT.tm=setTimeout(collectPoll,COLLECT.running?120e3:600e3);
+    const s=JSON.stringify(r||{}).replace(/\\"/g,'"');
+    const lr=(s.match(/"last_run"\s*:\s*\{[^}]*\}/)||[""])[0];
+    const fired=Date.parse((lr.match(/"fired_at"\s*:\s*"([^"]+)"/)||[])[1]||"")||0;
+    const fin=Date.parse((lr.match(/"finished_at"\s*:\s*"([^"]+)"/)||[])[1]||"")||0;
+    return {fired,running:!!fired&&!fin&&Date.now()-fired<3*3600e3};
+  }catch(_){ return null; }
 }
-setTimeout(collectPoll,1500);
 // Expected run length (minutes); progress is time-based, capped at 95% until the run reports finished.
 const COLLECT_EXP=50;
 function collectProg(t){ const el=Math.max(0,Math.floor((Date.now()-t)/60e3)); const pct=Math.min(95,Math.round(el/COLLECT_EXP*100));
-  const txt=el<COLLECT_EXP?`수집 중 ${pct}% · 약 ${COLLECT_EXP-el}분 남음`:`마무리 중 · ${el}분 경과`; return {pct,txt,el}; }
+  const txt=el<COLLECT_EXP?`수집 중 ${pct}% · 약 ${COLLECT_EXP-el}분 남음`:(el<90?`마무리 중 · ${el}분 경과`:"끝났을 수 있음 · 알림 확인"); return {pct,txt,el}; }
 function collectBtn(){ const t=collectRunAt(), arm=COLLECT.arm&&Date.now()-COLLECT.arm<5000; const g=t?collectProg(t):null;
   return `<button class="gbtn cbtn" id="collectBtn" ${t?`aria-busy="true" style="--p:${g.pct}%" title="${new Date(t).toTimeString().slice(0,5)} 시작 · 보통 ${COLLECT_EXP}분 안팎"`:""} aria-label="공고 수집 실행">${t?g.txt:arm?"한 번 더 누르면 시작":"수집"}</button>`; }
 // Update the gauge in place every 30s (no full re-render).
@@ -1556,13 +1552,15 @@ async function runCollect(b){
   COLLECT.arm=0;
   let mcp=null; try{ mcp=await window.claude?.use?.("mcp"); }catch(_){}
   if(!mcp){ toast("이 화면에서는 수집을 시작할 수 없습니다. claude.ai에서 열어 주세요"); render(); return; }
-  b.disabled=true; b.textContent="시작 중…";
+  b.disabled=true; b.textContent="확인 중…";
+  const st=await collectState(mcp);
+  if(st&&st.running){ COLLECT={...COLLECT,at:st.fired,running:true}; try{ localStorage.setItem("jr_collect_at",String(st.fired)); }catch(_){} toast("이미 수집이 돌고 있습니다"); render(); return; }
+  b.textContent="시작 중…";
   try{
     await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:COLLECT_TRIG,text:"On-demand run started from the app's collect button. Treat it like the daily run for today's date."},{cache:false});
     try{ localStorage.setItem("jr_collect_at",String(Date.now())); }catch(_){}
-    COLLECT={...COLLECT,at:Date.now(),running:true,checked:Date.now()};
-    toast("수집을 시작했습니다 (40분~1시간, 끝나면 알림)");
-    clearTimeout(COLLECT.tm); COLLECT.tm=setTimeout(collectPoll,120e3);
+    COLLECT={...COLLECT,at:Date.now(),running:true};
+    toast("수집을 시작했습니다 (약 50분, 끝나면 휴대폰 알림)");
   }catch(e){
     const c=e&&e.code;
     toast(c==="server_not_connected"?"claude.ai 설정 → 커넥터에서 Claude Code Remote를 켜 주세요":c==="not_in_manifest"||c==="approval_required"||c==="not_granted"?"수집 권한이 허용되지 않았습니다. 앱 권한에서 허용해 주세요":"수집 시작 실패 — 잠시 후 다시 눌러 주세요");
