@@ -84,6 +84,9 @@ def main():
                           "hosts": sorted({re.sub(r"^https?://([^/]+).*", r"\1", c["url"]) for c in got}),
                           "tokens": sorted({re.sub(r"^[a-z]+-", "", str(c["key"])) for c in got if c.get("key")})}
     json.dump({"date": __import__("common").TODAY, "listed": listed, "full": full}, open(os.path.join(os.path.dirname(os.path.abspath(a.out)), "listed.json"), "w"))
+    # Job boards (Saramin, Green Japan) return many non-game jobs: keep only titles/companies with game/subculture context.
+    GAME_CTX = __import__("re").compile(r"게임|game|ゲーム|游戏|서브컬|アニメ|애니|IP|VTuber|버튜버|ライセンス|라이선|굿즈|グッズ|エンタメ|엔터|퍼블리싱|パブリッシ|넥슨|스마일게이트|카카오게임즈|쿠로|호요|요스타|미호요", __import__("re").I)
+    C = [c for c in C if c.get("src") not in ("Saramin", "GreenJP") or GAME_CTX.search(" ".join(str(c.get(k) or "") for k in ("title_original", "company", "ctx")))]
     keep, seen = [], set()
     for c in C:
         cid = c.get("company_id")
