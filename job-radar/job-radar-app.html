@@ -962,7 +962,7 @@ body,body::before,.boot{background:#111!important}
 /* primary actions: PRE-REGISTER style */
 .cta .p,.btn:not(.ghost),.mbtn,.cbtn{background:var(--acg)!important;color:#fff!important;border:0!important;border-radius:2px!important;letter-spacing:.04em}
 .cbtn{height:30px;padding:0 16px;font:700 12px/1 var(--ko)}
-.cbtn[aria-busy]{background:#2A2A2A!important;color:#9BE7FF!important}
+.cbtn[aria-busy]{background:linear-gradient(90deg,rgba(5,165,255,.42) var(--p,0%),#2A2A2A var(--p,0%))!important;color:#E6F7FF!important;width:auto;min-width:150px;white-space:nowrap;font-variant-numeric:tabular-nums;transition:background .6s}
 .cta a{border-radius:2px}
 /* NEW badges */
 .th-n,.newb,.row-co em.nw{background:var(--acg)!important;color:#fff!important;border-radius:2px!important}
@@ -1541,8 +1541,14 @@ async function collectPoll(){
   clearTimeout(COLLECT.tm); COLLECT.tm=setTimeout(collectPoll,COLLECT.running?120e3:600e3);
 }
 setTimeout(collectPoll,1500);
-function collectBtn(){ const t=collectRunAt(), arm=COLLECT.arm&&Date.now()-COLLECT.arm<5000;
-  return `<button class="gbtn cbtn" id="collectBtn" ${t?'aria-busy="true"':""} aria-label="공고 수집 실행">${t?`수집 중 · ${new Date(t).toTimeString().slice(0,5)} 시작`:arm?"한 번 더 누르면 시작":"수집"}</button>`; }
+// Expected run length (minutes); progress is time-based, capped at 95% until the run reports finished.
+const COLLECT_EXP=50;
+function collectProg(t){ const el=Math.max(0,Math.floor((Date.now()-t)/60e3)); const pct=Math.min(95,Math.round(el/COLLECT_EXP*100));
+  const txt=el<COLLECT_EXP?`수집 중 ${pct}% · 약 ${COLLECT_EXP-el}분 남음`:`마무리 중 · ${el}분 경과`; return {pct,txt,el}; }
+function collectBtn(){ const t=collectRunAt(), arm=COLLECT.arm&&Date.now()-COLLECT.arm<5000; const g=t?collectProg(t):null;
+  return `<button class="gbtn cbtn" id="collectBtn" ${t?`aria-busy="true" style="--p:${g.pct}%" title="${new Date(t).toTimeString().slice(0,5)} 시작 · 보통 ${COLLECT_EXP}분 안팎"`:""} aria-label="공고 수집 실행">${t?g.txt:arm?"한 번 더 누르면 시작":"수집"}</button>`; }
+// Update the gauge in place every 30s (no full re-render).
+setInterval(()=>{ const t=collectRunAt(); if(!t) return; const g=collectProg(t); document.querySelectorAll("#collectBtn,#collectBtnS").forEach(b=>{ b.style.setProperty("--p",g.pct+"%"); b.textContent=g.txt; }); },30e3);
 async function runCollect(b){
   if(collectRunAt()){ toast("이미 수집 중입니다. 끝나면 '오늘의 변화'에 올라옵니다"); return; }
   // two-tap confirm (window.confirm is blocked inside the claude.ai frame)
