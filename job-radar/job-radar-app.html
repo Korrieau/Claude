@@ -1531,7 +1531,9 @@ function collectRunAt(){ const m=COLLECT.meta; if(!m||!m.started_at||m.finished_
 // Expected run length (minutes); progress is time-based, capped at 95% until the run reports finished.
 const COLLECT_EXP=50;
 function collectProg(t){ const el=Math.max(0,Math.floor((Date.now()-t)/60e3)); const m=COLLECT.meta||{}; const pct=typeof m.pct==="number"?Math.max(1,Math.min(99,m.pct)):Math.min(95,Math.round(el/COLLECT_EXP*100));
-  const txt=el<COLLECT_EXP?`수집 중 ${pct}% · 약 ${COLLECT_EXP-el}분 남음`:(el<90?`마무리 중 · ${el}분 경과`:"끝났을 수 있음 · 알림 확인"); return {pct,txt,el}; }
+  // Remaining time: from the run's own pct when it reports one, else from the expected length.
+  const left=typeof m.pct==="number"&&m.pct>0?Math.max(1,Math.round(el*(100-pct)/pct)):COLLECT_EXP-el;
+  const txt=el>=150?"끝났을 수 있음 · 알림 확인":left>0?`수집 중 ${pct}% · 약 ${left}분 남음`:`마무리 중 ${pct}% · ${el}분 경과`; return {pct,txt,el}; }
 function collectBtn(){ const t=collectRunAt(); const g=t?collectProg(t):null; const m=COLLECT.meta||{};
   const tip=t?`${new Date(t).toTimeString().slice(0,5)} 시작${m.stage?` · ${m.stage}`:""}`:(m.finished_at?`마지막 수집 ${String(m.finished_at).slice(5,16).replace("T"," ")}`:"");
   return `<button class="gbtn cbtn" id="collectBtn" ${t?`aria-busy="true" style="--p:${g.pct}%"`:""} title="${esc(tip)}" aria-label="공고 수집 상태">${t?g.txt:"수집"}</button>`; }
