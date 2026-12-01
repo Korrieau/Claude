@@ -1536,7 +1536,10 @@ function collectProg(t){ const el=Math.max(0,Math.floor((Date.now()-t)/60e3)); c
   const txt=el>=150?"끝났을 수 있음 · 알림 확인":left>0?`수집 중 ${pct}% · 약 ${left}분 남음`:`마무리 중 ${pct}% · ${el}분 경과`; return {pct,txt,el}; }
 function collectBtn(){ const t=collectRunAt(); const g=t?collectProg(t):null; const m=COLLECT.meta||{};
   const tip=t?`${new Date(t).toTimeString().slice(0,5)} 시작${m.stage?` · ${m.stage}`:""}`:(m.finished_at?`마지막 수집 ${String(m.finished_at).slice(5,16).replace("T"," ")}`:"");
-  return `<button class="gbtn cbtn" id="collectBtn" ${t?`aria-busy="true" style="--p:${g.pct}%"`:""} title="${esc(tip)}" aria-label="공고 수집 상태">${t?g.txt:"수집"}</button>`; }
+  return `<button class="gbtn cbtn" id="collectBtn" ${t?`aria-busy="true" style="--p:${g.pct}%"`:""} title="${esc(tip)}" aria-label="공고 수집 상태">${t?g.txt:collectDoneTxt(m)}</button>`; }
+// Last run result, shown on the button when idle (e.g. "수집 완료 · 12/01 11:20").
+function collectDoneTxt(m){ const f=Date.parse(m&&m.finished_at||""); if(!f) return "수집"; const d=new Date(Math.min(f,Date.now())); const p=n=>String(n).padStart(2,"0");
+  return `수집 ${m.status==="중단"?"중단":"완료"} · ${p(d.getMonth()+1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; }
 setInterval(()=>{ const t=collectRunAt(); if(!t) return; const g=collectProg(t); document.querySelectorAll("#collectBtn,#collectBtnS").forEach(b=>{ b.style.setProperty("--p",g.pct+"%"); b.textContent=g.txt; }); },30e3);
 function runCollect(b){
   const t=collectRunAt(), m=COLLECT.meta||{};

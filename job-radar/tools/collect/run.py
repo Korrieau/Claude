@@ -47,17 +47,26 @@ def main():
              ("gamejob", lambda: pw("gamejob")), ("jobkorea", lambda: pw("jobkorea", *JK_QUERIES))]
     steps += [(f"moka:{k}", (lambda u: lambda: pw("moka", u, *KW))(u)) for k, u in MOKA.items()]
     steps += [(f"feishu:{k}", (lambda h: lambda: pw("feishu", h, *KW))(h)) for k, h in FEISHU.items()]
-    for name, fn in steps:
-        if not want(name.split(":")[0]):
-            continue
+    from concurrent.futures import ThreadPoolExecutor
+    run = [(n, f) for n, f in steps if want(n.split(":")[0])]
+    def go(nf):
+        n, f = nf
         try:
-            got = fn()
+            return n, f()
         except Exception as e:
-            print(name, "ERR", e, file=sys.stderr); got = []
+            print(n, "ERR", e, file=sys.stderr); return n, []
+    # browser sources are heavier: 3 at a time is enough for this container
+    with ThreadPoolExecutor(max_workers=4) as ex:
+        results = list(ex.map(go, run))
+    listed = {}  # every key/url seen per source, for close.py
+    for name, got in results:
         print(f"{name}: {len(got)} raw", file=sys.stderr)
+        listed[name] = sorted({c.get("key") or c.get("url") for c in got if c.get("key") or c.get("url")})
         for c in got:
             c.setdefault("src", name)
             C.append(c)
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    json.dump({"date": __import__("common").TODAY, "listed": listed}, open(os.path.join(os.path.dirname(os.path.abspath(a.out)), "listed.json"), "w"))
     keep, seen = [], set()
     for c in C:
         cid = c.get("company_id")

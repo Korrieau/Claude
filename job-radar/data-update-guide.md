@@ -334,3 +334,4 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - 앱 수집 버튼은 커넥터 없이 DB 문서 `meta/collect`를 읽어 게이지를 보여줌 (사용자 계정에 Claude Code Remote 커넥터가 없음 → 앱에서 직접 실행 불가, 채팅에서 "수집" 요청으로 실행).
 - 수집 작업은 시작 시 `{started_at, stage, pct:0}`, 단계마다 `stage`(짧은 한국어)·`pct`(0~100) 갱신, 끝나면 `finished_at`(ISO)·`status`("완료"/"중단") 기록.
 - ArtifactData file_path는 반드시 세션 scratchpad 안의 실제 파일 경로 사용 (밖의 심볼릭 링크 → 승인 대기에 걸려 수집이 멈춤).
+- 시간 단축: run.py는 소스를 동시에 4개씩 실행하고 `listed.json`(소스별 전체 목록)을 남김. 기존 공고 마감 확인은 공고를 하나씩 열지 말고 `python3 job-radar/tools/collect/close.py --export <export> --listed <dir>/listed.json --out <dir>/close` → 나온 writes_N.json(25건씩)을 그대로 batch로 보냄 (기존 single doc은 if_version 추가). 마감일 지난 공고 + 게임잡·HRMOS 목록에서 사라진 공고를 한 번에 처리.
