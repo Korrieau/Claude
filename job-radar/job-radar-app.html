@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Job Radar</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Archivo:wdth,wght@100..125,500..900&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+KR:wght@400;500;600;700;800;900&display=swap">
@@ -1226,7 +1227,7 @@ function evalReq(r){
 function impliedLang(j){
   if(j._il!==undefined) return j._il;
   const has=c=>(j.reqs||[]).some(r=>r.rule&&r.rule.type==="lang"&&(r.rule.any||[]).includes(c));
-  const t=[j.title_original||"",(j.raw||"").slice(0,1800),(S.bodies?.[j.id]?.raw||"").slice(0,1800)].join(" ");
+  const t=[j.title_original||"",rawOf(j).slice(0,1800),(S.bodies?.[j.id]?.raw||"").slice(0,1800)].join(" ");
   const kana=(t.match(/[\u3040-\u30ff]/g)||[]).length, han=(t.match(/[\u4e00-\u9fff]/g)||[]).length, hangul=(t.match(/[\uac00-\ud7a3]/g)||[]).length;
   let c=null;
   if(hangul>40) c=null;
@@ -1251,7 +1252,7 @@ function needMonths(j){
   if(!m&&explicitFree){ /* the posting itself says no experience needed */ }
   else if(!m){
     const B=S.bodies?.[j.id]||{};
-    const t=[j.career_req||"",j.title||"",j.title_original||"",(j.quals||[]).join(" "),(j.reqs||[]).filter(r=>r.kind==="must").map(r=>r.text+" "+(r.reason||"")).join(" "),(B.quals||[]).join?.(" ")||"",(j.raw||"").slice(0,4000),(B.raw||"").slice(0,6000)].join(" \n ");
+    const t=[j.career_req||"",j.title||"",j.title_original||"",(j.quals||[]).join(" "),(j.reqs||[]).filter(r=>r.kind==="must").map(r=>r.text+" "+(r.reason||"")).join(" "),(B.quals||[]).join?.(" ")||"",rawOf(j).slice(0,4000),(B.raw||"").slice(0,6000)].join(" \n ");
     const re=/(?:경력|경험|실무|업무|経験|実務|实务|工作经验|经验|experience)[^\d\n]{0,16}(?<![\d.])(\d{1,2})\s*(?:[-–~〜～]\s*\d{1,2}\s*)?(?:년|年|\+?\s*years?)|(?<![\d.])(\d{1,2})\s*(?:[-–~〜～]\s*\d{1,2}\s*)?(?:년|年)\s*(?:이상|以上|차)|(?<![\d.])(\d{1,2})\s*(?:[-–~〜～]\s*\d{1,2}\s*)?\+?\s*years?(?:\s+of)?(?:\s+[\w\/-]+){0,5}\s+experience|(?:minimum|at least|min\.?)\s*(?:of\s*)?(?<![\d.])(\d{1,2})\s*years?|(?<![\d.])(\d{1,2})\s*(?:[-–~〜～]\s*\d{1,2}\s*)?年(?:以上)?[^\n。，,]{0,16}(?:经验|経験|经历)/gi;
     const v=[...t.matchAll(re)].filter(x=>!/우대|歓迎|尚可|优先|加分|preferred|\bplus\b|nice to have/i.test(t.slice(x.index,x.index+x[0].length+26).split(/[。；;\n，,•·]/)[0])).map(x=>+(x[1]||x[2]||x[3]||x[4]||x[5])).filter(n=>n>=1&&n<=15);
     if(v.length){ m=Math.min(...v)*12; src="text"; }
@@ -1325,7 +1326,7 @@ function score(j){
   const LANG_CAP={"원어민":20,"비즈니스":45,"일상 회화":55,"기초":65,"학습 중":65};
   // Korean also wanted (Korea-market / Korean localization roles at foreign companies): a good match for a native Korean speaker.
   const koWanted = reqs.some(r=>r.rule&&r.rule.type==="lang"&&(r.rule.any||[]).includes("ko")) ||
-    /韩语|韓国語|韓国向け|韓国市場|韩国市场|韩服|Korean|한국어|한국 ?시장|한국 ?지역|한국향|Korea(?:n)? market|K-?market/i.test([j.title,j.title_original,(j.raw||"").slice(0,2500),(S.bodies?.[j.id]?.raw||"").slice(0,2500)].join(" "));
+    /韩语|韓国語|韓国向け|韓国市場|韩国市场|韩服|Korean|한국어|한국 ?시장|한국 ?지역|한국향|Korea(?:n)? market|K-?market/i.test([j.title,j.title_original,rawOf(j).slice(0,2500),(S.bodies?.[j.id]?.raw||"").slice(0,2500)].join(" "));
   const koTitle = /한국|韩国|韩语|韓国|Korea|Korean|\(韩\)|韩服/i.test([j.title,j.title_original].join(" "));
   const KO_LIFT = koTitle ? 25 : 15;
   langMiss.forEach(r=>{ const other=(r.rule.any||[]).includes("xx"); cap=Math.min(cap, (LANG_CAP[r.rule.min||"원어민"]??45)+(koWanted&&!other?KO_LIFT:0)); });
@@ -1361,7 +1362,7 @@ async function boot(){
   db.collection("watch").onSnapshot(s=>{ R.watch=s.docs.map(d=>({id:d.id,...d.data()})); S.allWatch=flat(R.watch,R.watchpacks); applyHide(); if(!s.metadata.fromCache) done("watch"); else scheduleRender(); }, onErr);
   db.collection("jobpacks").onSnapshot(s=>{ R.jobpacks=s.docs.map(d=>d.data()); S.allJobs=expire(flat(R.jobs,R.jobpacks)); applyHide(); if(!s.metadata.fromCache) done("jobpacks"); else scheduleRender(); }, onErr);
   db.collection("watchpacks").onSnapshot(s=>{ R.watchpacks=s.docs.map(d=>d.data()); S.allWatch=flat(R.watch,R.watchpacks); applyHide(); if(!s.metadata.fromCache) done("watchpacks"); else scheduleRender(); }, onErr);
-  db.collection("bodypacks").onSnapshot(s=>{ const m={}; s.docs.forEach(d=>Object.assign(m,d.data().items||{})); S.bodies=m; if(!s.metadata.fromCache) done("bodies"); else scheduleRender(); }, onErr);
+  db.collection("bodypacks").onSnapshot(s=>{ const m={}; s.docs.forEach(d=>Object.assign(m,d.data().items||{})); S.bodies=m; S.allJobs=expire(flat(R.jobs,R.jobpacks)); applyHide(); if(!s.metadata.fromCache) done("bodies"); else scheduleRender(); }, onErr);
   const mergeTr=()=>{ S.tr={...(R.trp||{}),...(R.tr1||{})}; };
   db.collection("tr").onSnapshot(s=>{ R.tr1=Object.fromEntries(s.docs.map(d=>[d.id,d.data()])); mergeTr(); if(!s.metadata.fromCache) done("tr"); else scheduleRender(); }, onErr);
   db.collection("trpacks").onSnapshot(s=>{ const m={}; s.docs.forEach(d=>Object.assign(m,d.data().items||{})); R.trp=m; mergeTr(); if(!s.metadata.fromCache) done("trp"); else scheduleRender(); }, onErr);
@@ -1409,8 +1410,9 @@ const IP_RE=/\bIP\b|licens|merchandis|consumer products|캐릭터|キャラク�
 const IP_BODY_RE=/캐릭터 ?(IP|굿즈|상품|사업|라이선스)|캐릭터 IP|IP ?(사업|비즈니스|라이선스|라이센싱)|라이선스|라이센싱|굿즈|キャラクター(グッズ|商品|ビジネス|IP)|ライセンス|版権|商品化|グッズ|licensing|merchandis|character (IP|licens|goods)|角色(IP|授权)|授权|周边/i;
 // IP/licensing postings count only when the IP is subculture: games, anime, VTuber, figures/TCG, light novels.
 const SUBIP_RE=/게임|game|ゲーム|游戏|手游|애니|アニメ|anime|动漫|动画|버튜버|버추얼|VTuber|Vtuber|ブイチューバー|二次元|서브컬|サブカル|ACG|피규어|フィギュア|TCG|トレカ|トレーディングカード|카드게임|라이트노벨|ライトノベル|ラノベ|声優|성우|코스프레|コスプレ|원신|니케|블루 ?아카|ブルアカ|ウマ娘|우마무스메|FGO|ポケモン|포켓몬|ガンダム|건담|ラブライブ|アイマス|プリキュア|원피스|ワンピース|주술회전|呪術|귀멸|鬼滅|ドラゴンボール|드래곤볼/i;
-const isSubIP=j=>{ const t=[j.title,j.title_original,j.game,j.summary,j.company,(j.raw||"").slice(0,1500)].join(" "); return SUB_CO.has(j.company_id)||SUBIP_RE.test(t); };
-const isSub=j=>SUB_CO.has(j.company_id)||((j.job_type==="ip"||IP_RE.test([j.title,j.title_original,j.game].join(" "))||IP_BODY_RE.test([j.summary,(j.raw||"").slice(0,2000)].join(" ")))&&isSubIP(j))||SUB_RE.test([j.company,j.title,j.title_original,j.game,j.summary,(j.raw||"").slice(0,1500)].join(" "));
+const rawOf=j=>j.raw||(j.rb&&S.bodies?.[j.id]?.raw)||""; /* rb: raw lives only in bodypacks */
+const isSubIP=j=>{ const t=[j.title,j.title_original,j.game,j.summary,j.company,rawOf(j).slice(0,1500)].join(" "); return SUB_CO.has(j.company_id)||SUBIP_RE.test(t); };
+const isSub=j=>SUB_CO.has(j.company_id)||((j.job_type==="ip"||IP_RE.test([j.title,j.title_original,j.game].join(" "))||IP_BODY_RE.test([j.summary,rawOf(j).slice(0,2000)].join(" ")))&&isSubIP(j))||SUB_RE.test([j.company,j.title,j.title_original,j.game,j.summary,rawOf(j).slice(0,1500)].join(" "));
 // Webtoon / web-novel / publishing companies and postings are out of scope.
 const WEBTOON_CO_RE=/웹툰|webtoon|레진|lezhin|리디|ridi|태피툰|tappytoon|키다리|kidari|투믹스|탑툰|봄툰|미스터블루|케나즈|와이랩|YLAB|디앤씨|D&C|학산|대원씨아이|서울미디어코믹스|코믹|만화|출판|북스|노벨|문피아|조아라|네이버웹|kakao ?page|카카오페이지|story ?(?:wiz|tree)|스토리위즈|스토리너스|스토리프트|씨엔씨레볼루션|드림커뮤니케이션|kodansha|講談社|yen ?press|集英社|小学館|kadokawa ?books/i;
 const WEBTOON_JOB_RE=/웹툰|웹소설|webtoon|web ?novel|장르소설|만화/i;
@@ -1424,7 +1426,7 @@ const KPOP_RE=/K-?POP|케이팝|케이 팝/i, VT_RE=/버추얼|버튜버|VTuber|
 const VOICE_RE=/성우|보이스 ?(디자이너|액터|녹음)|voice ?(actor|designer|director)|声优|配音|语音设计|語音|音效|サウンド|音声収録|사운드 ?디자이너|audio designer/i;
 const EXCL_CO=new Set(["lilith","devsisters"]);
 const isVoice=j=>EXCL_CO.has(j.company_id)||VOICE_RE.test((j.title||"")+" "+(j.title_original||""));
-const isKpop=j=>{ const t=[j.company,j.title,j.title_original,j.summary,(j.raw||"").slice(0,1500)].join(" "); if(VT_RE.test(t)) return false; return KPOP_CO.has(j.company_id)||KPOP_RE.test((j.title||"")+" "+(j.title_original||"")); };
+const isKpop=j=>{ const t=[j.company,j.title,j.title_original,j.summary,rawOf(j).slice(0,1500)].join(" "); if(VT_RE.test(t)) return false; return KPOP_CO.has(j.company_id)||KPOP_RE.test((j.title||"")+" "+(j.title_original||"")); };
 function isMinorCo(j){
   if(BIG_CO.has(j.company_id)||SUBGAME_CO.has(j.company_id)||GAME_CO.has(j.company_id)||SUB_CO.has(j.company_id)) return false;
   const w=coW(j.company_id); if(w&&!w.minor) return false;
@@ -1521,22 +1523,43 @@ function tabbar(cur){
 function fsBtn(){ try{ if(!document.fullscreenEnabled||document.fullscreenElement) return ""; }catch(_){ return ""; } return `<button class="gbtn" id="fsBtn" aria-label="전체 화면">전체화면</button>`; }
 const COLLECT_TRIG="trig_01JbYvM7kkXKmzULs67YEmco";
 function collectAt(){ try{ return +localStorage.getItem("jr_collect_at")||0; }catch(_){ return 0; } }
-function collectBtn(){ const t=collectAt(), run=t&&Date.now()-t<70*60e3;
-  return `<button class="gbtn cbtn" id="collectBtn" ${run?'aria-busy="true"':""} aria-label="공고 수집 실행">${run?`수집 중 · ${new Date(t).toTimeString().slice(0,5)}`:"수집"}</button>`; }
-async function runCollect(b){
-  const t=collectAt();
-  if(t&&Date.now()-t<70*60e3){ toast("이미 수집 중입니다. 끝나면 '오늘의 변화'에 올라옵니다"); return; }
-  if(!confirm("공고 수집을 시작할까요?\n40분~1시간 걸리고, 끝나면 휴대폰 알림이 옵니다.")) return;
+// Live run state from the trigger (works for runs started anywhere), falls back to this device's last start.
+let COLLECT={at:0,running:false,checked:0,arm:0};
+function collectRunAt(){ if(COLLECT.checked) return COLLECT.running?COLLECT.at:0; const t=collectAt(); return t&&Date.now()-t<70*60e3?t:0; }
+async function collectPoll(){
   let mcp=null; try{ mcp=await window.claude?.use?.("mcp"); }catch(_){}
-  if(!mcp){ toast("이 화면에서는 수집을 시작할 수 없습니다. claude.ai에서 열어 주세요"); return; }
+  if(!mcp) return;
+  try{
+    const r=await mcp.callTool("Claude Code Remote","get_trigger",{trigger_id:COLLECT_TRIG},{cache:false});
+    const tr=(r&&(r.payload||r.structuredContent||r))?.trigger||(r?.payload?.trigger); const lr=tr?.last_run||{};
+    const fired=Date.parse(lr.fired_at||tr?.last_fired_at||"")||0, fin=Date.parse(lr.finished_at||"")||0;
+    const was=COLLECT.running;
+    COLLECT={...COLLECT,at:fired,running:!!fired&&!fin&&Date.now()-fired<3*3600e3,checked:Date.now(),status:lr.status||""};
+    if(was&&!COLLECT.running) toast(/SUCC/.test(COLLECT.status)?"수집이 끝났습니다. '오늘의 변화'를 확인하세요":"수집이 중간에 멈췄습니다 (사용량 한도일 수 있음)");
+    scheduleRender();
+  }catch(_){}
+  clearTimeout(COLLECT.tm); COLLECT.tm=setTimeout(collectPoll,COLLECT.running?120e3:600e3);
+}
+setTimeout(collectPoll,1500);
+function collectBtn(){ const t=collectRunAt(), arm=COLLECT.arm&&Date.now()-COLLECT.arm<5000;
+  return `<button class="gbtn cbtn" id="collectBtn" ${t?'aria-busy="true"':""} aria-label="공고 수집 실행">${t?`수집 중 · ${new Date(t).toTimeString().slice(0,5)} 시작`:arm?"한 번 더 누르면 시작":"수집"}</button>`; }
+async function runCollect(b){
+  if(collectRunAt()){ toast("이미 수집 중입니다. 끝나면 '오늘의 변화'에 올라옵니다"); return; }
+  // two-tap confirm (window.confirm is blocked inside the claude.ai frame)
+  if(!(COLLECT.arm&&Date.now()-COLLECT.arm<5000)){ COLLECT.arm=Date.now(); toast("한 번 더 누르면 수집을 시작합니다 (40분~1시간)"); render(); setTimeout(()=>{ if(COLLECT.arm&&Date.now()-COLLECT.arm>=5000){ COLLECT.arm=0; render(); } },5100); return; }
+  COLLECT.arm=0;
+  let mcp=null; try{ mcp=await window.claude?.use?.("mcp"); }catch(_){}
+  if(!mcp){ toast("이 화면에서는 수집을 시작할 수 없습니다. claude.ai에서 열어 주세요"); render(); return; }
   b.disabled=true; b.textContent="시작 중…";
   try{
     await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:COLLECT_TRIG,text:"On-demand run started from the app's collect button. Treat it like the daily run for today's date."},{cache:false});
     try{ localStorage.setItem("jr_collect_at",String(Date.now())); }catch(_){}
-    toast("수집을 시작했습니다 (40분~1시간)");
+    COLLECT={...COLLECT,at:Date.now(),running:true,checked:Date.now()};
+    toast("수집을 시작했습니다 (40분~1시간, 끝나면 알림)");
+    clearTimeout(COLLECT.tm); COLLECT.tm=setTimeout(collectPoll,120e3);
   }catch(e){
     const c=e&&e.code;
-    toast(c==="server_not_connected"?"claude.ai 설정 → 커넥터에서 Claude Code Remote를 켜 주세요":c==="not_in_manifest"||c==="approval_required"?"수집 권한이 허용되지 않았습니다":"수집 시작 실패 — 잠시 후 다시 눌러 주세요");
+    toast(c==="server_not_connected"?"claude.ai 설정 → 커넥터에서 Claude Code Remote를 켜 주세요":c==="not_in_manifest"||c==="approval_required"||c==="not_granted"?"수집 권한이 허용되지 않았습니다. 앱 권한에서 허용해 주세요":"수집 시작 실패 — 잠시 후 다시 눌러 주세요");
   }
   render();
 }
@@ -2150,7 +2173,7 @@ JSON만 출력: {"summary":"2문장 요약 (경력·언어·근무지 핵심)","
 제목: ${j.title_original||j.title}
 근무지: ${j.location||j.country}
 원문:
-${(j.raw||"").slice(0,4000)}`;
+${rawOf(j).slice(0,4000)}`;
   try{
     const r=await sample.json(prompt,{modelTier:"default"});
     const doc={summary:String(r.summary||""),duties:(r.duties||[]).map(String).slice(0,12),quals:(r.quals||[]).map(String).slice(0,12),prefs:(r.prefs||[]).map(String).slice(0,10),at:today()};
@@ -2174,3 +2197,5 @@ async function exportCsv(){
 readHash();
 boot();
 </script>
+
+</body></html>
