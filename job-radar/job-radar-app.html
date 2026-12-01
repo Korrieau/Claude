@@ -1368,6 +1368,7 @@ async function boot(){
   db.collection("trpacks").onSnapshot(s=>{ const m={}; s.docs.forEach(d=>Object.assign(m,d.data().items||{})); R.trp=m; mergeTr(); if(!s.metadata.fromCache) done("trp"); else scheduleRender(); }, onErr);
   db.collection("news").onSnapshot(s=>{ S.news=s.docs.map(d=>({id:d.id,...d.data()})); if(!s.metadata.fromCache) done("news"); else scheduleRender(); }, onErr);
   db.collection("tests").onSnapshot(s=>{ S.tests=s.docs.map(d=>({id:d.id,...d.data()})); if(!s.metadata.fromCache) done("tests"); else scheduleRender(); }, onErr);
+  db.collection("meta").onSnapshot(s=>{ const d=s.docs.find(x=>x.id==="collect"); const v=d?d.data():null; COLLECT.meta=v; scheduleRender(); }, ()=>{});
   db.collection("status").onSnapshot(s=>{ S.status=Object.fromEntries(s.docs.map(d=>[d.id,d.data()])); if(!s.metadata.fromCache) done("status"); else scheduleRender(); }, onErr);
   db.doc("profile/me").onSnapshot(d=>{ S.profile = d.exists ? {...DEFAULT_PROFILE,...d.data()} : null; applyHide(); if(!d.metadata.fromCache) done("profile"); else scheduleRender(); }, onErr);
 }
@@ -1523,49 +1524,22 @@ function tabbar(cur){
 function fsBtn(){ try{ if(!document.fullscreenEnabled||document.fullscreenElement) return ""; }catch(_){ return ""; } return `<button class="gbtn" id="fsBtn" aria-label="전체 화면">전체화면</button>`; }
 const COLLECT_TRIG="trig_01JbYvM7kkXKmzULs67YEmco";
 function collectAt(){ try{ return +localStorage.getItem("jr_collect_at")||0; }catch(_){ return 0; } }
-// Run state: this device's start time. The trigger is asked only when the user taps the button
-// (automatic polling made claude.ai show a connector prompt again and again).
-let COLLECT={at:0,running:false,arm:0};
-function collectRunAt(){ const t=COLLECT.running?COLLECT.at:collectAt(); return t&&Date.now()-t<120*60e3?t:0; }
-async function collectState(mcp){
-  try{
-    const r=await mcp.callTool("Claude Code Remote","get_trigger",{trigger_id:COLLECT_TRIG},{cache:false});
-    const s=JSON.stringify(r||{}).replace(/\\"/g,'"');
-    const lr=(s.match(/"last_run"\s*:\s*\{[^}]*\}/)||[""])[0];
-    const fired=Date.parse((lr.match(/"fired_at"\s*:\s*"([^"]+)"/)||[])[1]||"")||0;
-    const fin=Date.parse((lr.match(/"finished_at"\s*:\s*"([^"]+)"/)||[])[1]||"")||0;
-    return {fired,running:!!fired&&!fin&&Date.now()-fired<3*3600e3};
-  }catch(_){ return null; }
-}
+// Run state comes from the DB doc meta/collect, written by the collection run itself
+// ({started_at, finished_at?, pct?, stage?, status?}). No connector needed.
+let COLLECT={meta:null};
+function collectRunAt(){ const m=COLLECT.meta; if(!m||!m.started_at||m.finished_at) return 0; const t=Date.parse(m.started_at)||0; return t&&Date.now()-t<4*3600e3?t:0; }
 // Expected run length (minutes); progress is time-based, capped at 95% until the run reports finished.
 const COLLECT_EXP=50;
-function collectProg(t){ const el=Math.max(0,Math.floor((Date.now()-t)/60e3)); const pct=Math.min(95,Math.round(el/COLLECT_EXP*100));
+function collectProg(t){ const el=Math.max(0,Math.floor((Date.now()-t)/60e3)); const m=COLLECT.meta||{}; const pct=typeof m.pct==="number"?Math.max(1,Math.min(99,m.pct)):Math.min(95,Math.round(el/COLLECT_EXP*100));
   const txt=el<COLLECT_EXP?`수집 중 ${pct}% · 약 ${COLLECT_EXP-el}분 남음`:(el<90?`마무리 중 · ${el}분 경과`:"끝났을 수 있음 · 알림 확인"); return {pct,txt,el}; }
-function collectBtn(){ const t=collectRunAt(), arm=COLLECT.arm&&Date.now()-COLLECT.arm<5000; const g=t?collectProg(t):null;
-  return `<button class="gbtn cbtn" id="collectBtn" ${t?`aria-busy="true" style="--p:${g.pct}%" title="${new Date(t).toTimeString().slice(0,5)} 시작 · 보통 ${COLLECT_EXP}분 안팎"`:""} aria-label="공고 수집 실행">${t?g.txt:arm?"한 번 더 누르면 시작":"수집"}</button>`; }
-// Update the gauge in place every 30s (no full re-render).
+function collectBtn(){ const t=collectRunAt(); const g=t?collectProg(t):null; const m=COLLECT.meta||{};
+  const tip=t?`${new Date(t).toTimeString().slice(0,5)} 시작${m.stage?` · ${m.stage}`:""}`:(m.finished_at?`마지막 수집 ${String(m.finished_at).slice(5,16).replace("T"," ")}`:"");
+  return `<button class="gbtn cbtn" id="collectBtn" ${t?`aria-busy="true" style="--p:${g.pct}%"`:""} title="${esc(tip)}" aria-label="공고 수집 상태">${t?g.txt:"수집"}</button>`; }
 setInterval(()=>{ const t=collectRunAt(); if(!t) return; const g=collectProg(t); document.querySelectorAll("#collectBtn,#collectBtnS").forEach(b=>{ b.style.setProperty("--p",g.pct+"%"); b.textContent=g.txt; }); },30e3);
-async function runCollect(b){
-  if(collectRunAt()){ toast("이미 수집 중입니다. 끝나면 '오늘의 변화'에 올라옵니다"); return; }
-  // two-tap confirm (window.confirm is blocked inside the claude.ai frame)
-  if(!(COLLECT.arm&&Date.now()-COLLECT.arm<5000)){ COLLECT.arm=Date.now(); toast("한 번 더 누르면 수집을 시작합니다 (40분~1시간)"); render(); setTimeout(()=>{ if(COLLECT.arm&&Date.now()-COLLECT.arm>=5000){ COLLECT.arm=0; render(); } },5100); return; }
-  COLLECT.arm=0;
-  let mcp=null; try{ mcp=await window.claude?.use?.("mcp"); }catch(_){}
-  if(!mcp){ toast("이 화면에서는 수집을 시작할 수 없습니다. claude.ai에서 열어 주세요"); render(); return; }
-  b.disabled=true; b.textContent="확인 중…";
-  const st=await collectState(mcp);
-  if(st&&st.running){ COLLECT={...COLLECT,at:st.fired,running:true}; try{ localStorage.setItem("jr_collect_at",String(st.fired)); }catch(_){} toast("이미 수집이 돌고 있습니다"); render(); return; }
-  b.textContent="시작 중…";
-  try{
-    await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:COLLECT_TRIG,text:"On-demand run started from the app's collect button. Treat it like the daily run for today's date."},{cache:false});
-    try{ localStorage.setItem("jr_collect_at",String(Date.now())); }catch(_){}
-    COLLECT={...COLLECT,at:Date.now(),running:true};
-    toast("수집을 시작했습니다 (약 50분, 끝나면 휴대폰 알림)");
-  }catch(e){
-    const c=e&&e.code;
-    toast(c==="server_not_connected"?"claude.ai 설정 → 커넥터에서 Claude Code Remote를 켜 주세요":c==="not_in_manifest"||c==="approval_required"||c==="not_granted"?"수집 권한이 허용되지 않았습니다. 앱 권한에서 허용해 주세요":"수집 시작 실패 — 잠시 후 다시 눌러 주세요");
-  }
-  render();
+function runCollect(b){
+  const t=collectRunAt(), m=COLLECT.meta||{};
+  if(t){ toast(`수집 중입니다${m.stage?` · ${m.stage}`:""}. 끝나면 휴대폰 알림이 옵니다`); return; }
+  toast("수집은 Claude 채팅에서 \"수집\"이라고 요청해 주세요. 시작되면 여기 게이지가 움직입니다");
 }
 function topbar(btn){
   return `<header class="top"><a class="logo" href="#home"><small>SUBCULTURE · GAME PM</small><b class="w"><i></i>JOB RADAR</b></a>${fsBtn()}${btn||""}<button class="menubtn" id="menuBtn" aria-label="전체 메뉴 열기"><i></i><i></i><i></i></button></header>`;

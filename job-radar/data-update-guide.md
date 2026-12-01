@@ -329,3 +329,8 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - 아티팩트 파일 수 한도 때문에 2차 사진(49장)은 **에셋 저장소**에 올림 (페이지 capabilities에 `assets` 추가). DB `photos[].file`은 `/_blob/<id>`, `photos[].asset`은 id. 원본은 repo `art/office/`에 백업.
 - 앞으로 사진은 모두 에셋으로 올린다: Artifact publish `asset:true` + `file_paths`(한 번에 25개) → 결과 url을 `photos[].file`에 저장.
 - 아직 없음: 하이퍼그리프·넷이즈·서산쥐·블루포치·페이퍼게임즈(사진 추가분)·요스타 CN 복지 (공식 사이트에 사진·복지 글이 없거나 위챗에만 있음), 프로젝트문, 빅게임스튜디오, 아프리봇(사이버에이전트 그룹 공통), 애니플렉스·Aniplex USA·BNEA·SEGA of America·퍼펙트월드.
+
+## 수집 진행 표시 (meta/collect) — 2026-12-01
+- 앱 수집 버튼은 커넥터 없이 DB 문서 `meta/collect`를 읽어 게이지를 보여줌 (사용자 계정에 Claude Code Remote 커넥터가 없음 → 앱에서 직접 실행 불가, 채팅에서 "수집" 요청으로 실행).
+- 수집 작업은 시작 시 `{started_at, stage, pct:0}`, 단계마다 `stage`(짧은 한국어)·`pct`(0~100) 갱신, 끝나면 `finished_at`(ISO)·`status`("완료"/"중단") 기록.
+- ArtifactData file_path는 반드시 세션 scratchpad 안의 실제 파일 경로 사용 (밖의 심볼릭 링크 → 승인 대기에 걸려 수집이 멈춤).
