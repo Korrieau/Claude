@@ -1150,6 +1150,47 @@ main .alert,.pad .alert,.hidebar .alert,main .alert.ask,.pad .alert.ask,.dt-top 
   body.dk .pane .ci-t{flex-basis:46%}
   .phv-n.p{left:24px}.phv-n.n{right:24px}
 }
+/* ===== v6: star, prev/next, presets, ko chip, since-visit, summary, suggest ===== */
+.row .stbtn{position:absolute;right:-6px;bottom:2px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font:400 21px/1 var(--ko);color:#6E737A;z-index:2}
+.row .stbtn.on{color:#FFD54A}
+.row .stbtn:active{transform:scale(.88)}
+.row-co em.nv{font-style:normal;border:1px solid var(--ac);color:var(--ac);font:800 9.5px/1 var(--ko);padding:2px 5px;border-radius:2px;letter-spacing:.02em}
+.pn{display:flex;align-items:center;gap:4px;flex:none}
+.pn button{width:30px;height:30px;border-radius:50%;background:#222;border:1px solid rgba(255,255,255,.22);color:#fff;font:700 16px/1 var(--mono);display:flex;align-items:center;justify-content:center}
+.pn button:disabled{opacity:.3}
+.pn small{font:700 10.5px/1 var(--mono);color:#9AA0A6;min-width:34px;text-align:center;white-space:nowrap}
+.srw{position:relative}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:40;background:#1B1B1B;border:1px solid rgba(255,255,255,.18);border-radius:6px;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.sug button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 14px;text-align:left;color:#EEE;font:600 14px/1.3 var(--ko);border-bottom:1px solid rgba(255,255,255,.07)}
+.sug button:last-child{border-bottom:0}
+.sug button span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sug button small{flex:none;font:700 10px/1 var(--ko);color:#9AA0A6;border:1px solid rgba(255,255,255,.2);padding:3px 5px;border-radius:2px}
+.sug button:hover,.sug button:focus-visible{background:#262626}
+.pset{align-items:center}
+.pset .pc{display:inline-flex;align-items:stretch;flex:0 0 auto}
+.pset .pc>button:first-child{height:30px;padding:0 10px;border:1px solid rgba(255,255,255,.2);background:#1B1B1B;color:#DDD;font:700 12px/1 var(--ko);white-space:nowrap}
+.pset .pc>button.px{height:30px;width:24px;border:1px solid rgba(255,255,255,.2);border-left:0;background:#1B1B1B;color:#8A8F96;font:700 11px/1 var(--ko)}
+.pset .pc>button[aria-pressed="true"]{border-color:var(--ac);color:#fff;background:rgba(5,165,255,.18)}
+.pset .ps-add{flex:0 0 auto;height:30px;padding:0 12px;border:1px dashed rgba(255,255,255,.35);background:transparent;color:#CFEFFF;font:700 12px/1 var(--ko);white-space:nowrap}
+.pform{display:flex;gap:6px;margin-top:8px}
+.pform input{flex:1;min-width:0;height:36px;border:1px solid rgba(255,255,255,.25);background:#1B1B1B;color:#fff;padding:0 10px;font:500 14px/1 var(--ko);border-radius:2px}
+.pform button{height:36px;padding:0 14px;border-radius:2px;font:800 12.5px/1 var(--ko);border:1px solid rgba(255,255,255,.25);color:#EEE;background:#1B1B1B}
+.pform button.go{background:var(--acg);border:0;color:#fff}
+.fsum{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}
+.fsum .fc{height:28px;padding:0 10px;border:1px solid rgba(5,165,255,.55);background:rgba(5,165,255,.12);color:#D5F1FF;font:700 12px/1 var(--ko);border-radius:2px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fsum .fr{height:28px;padding:0 6px;color:#9AA0A6;font:700 12px/1 var(--ko);text-decoration:underline}
+.ban{display:flex;flex-direction:column;gap:2px;width:100%;margin:0 0 10px;padding:12px 14px;text-align:left;background:#171717;border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--ac);border-radius:2px;color:#EEE;text-decoration:none}
+.ban>b{font:800 14.5px/1.3 var(--ko)}
+.ban>span{font:600 12px/1.3 var(--ko);color:#9AA0A6}
+button.ban{position:relative;padding-right:34px}
+button.ban i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:700 18px/1 var(--mono);font-style:normal;color:var(--ac)}
+.due-b{border-left-color:#FF5C7A;gap:6px}
+.due-b a{display:flex;align-items:center;gap:10px;min-height:34px;color:#EEE;text-decoration:none;border-top:1px solid rgba(255,255,255,.08);padding-top:6px}
+.due-b a .dd{flex:none;min-width:44px;font:800 12px/1 var(--mono);color:#FF8FA3}
+.due-b a .t{flex:1;min-width:0;font:600 13px/1.35 var(--ko);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.due-b a i{font:700 16px/1 var(--mono);font-style:normal;color:#8A8F96}
+@media (max-width:520px){.top:has(.pn) .back{font-size:0;flex:1}.top:has(.pn) .back .arr{font-size:14px}}
+@media (max-width:380px){.pn small{display:none}}
 </style>
 
 
@@ -1185,7 +1226,7 @@ const DEFAULT_PROFILE = {lang:{en:"원어민",ko:"원어민",ja:"못 함",zh:"�
 
 /* ---------- state ---------- */
 const S = {db:null, ready:false, failed:false, jobs:[], companies:[], tests:[], news:[], watch:[], wcat:"all", wcountry:"all", status:{}, profile:null, animUntil:0, lastRoute:"",
-  country:"all", sort:"fit", reach:"all", route:"jobs", param:null, showIntern:true};
+  country:"all", sort:"fit", reach:"all", route:"jobs", param:null, showIntern:true, ko:false, newOnly:false, sugOpen:false, psAdd:false, psName:""};
 
 /* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -1390,6 +1431,79 @@ function saveProfile(patch){
   const body = JSON.parse(JSON.stringify(S.profile));
   clearTimeout(saveProfile._t); saveProfile._t = setTimeout(()=>write(()=>S.db.doc("profile/me").set(body)), 400);
 }
+
+/* ---------- v6 helpers: since-last-visit, filters, presets, prev/next, suggest ---------- */
+const LV_KEY="jr_last_visit", SEEN_KEY="jr_seen_today";
+function lsGet(k){ try{ return localStorage.getItem(k); }catch(_){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(_){} }
+let LASTV=+lsGet(LV_KEY)||0, SEEN=new Set(); try{ SEEN=new Set(JSON.parse(lsGet(SEEN_KEY)||"[]")); }catch(_){}
+let _hiddenAt=0;
+// Only when the user leaves/hides the page (never on load). Skipped while data is still loading.
+function saveVisit(){ if(!S.ready) return; const now=Date.now(), d=new Date(now).toISOString().slice(0,10); lsSet(LV_KEY,String(now)); lsSet(SEEN_KEY,JSON.stringify((S.allJobs||[]).filter(j=>j.added===d).map(j=>j.id))); return now; }
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="hidden"){ _hiddenAt=saveVisit()||0; return; }
+  if(_hiddenAt&&Date.now()-_hiddenAt>30*60e3){ LASTV=+lsGet(LV_KEY)||_hiddenAt; try{ SEEN=new Set(JSON.parse(lsGet(SEEN_KEY)||"[]")); }catch(_){} _hiddenAt=0; scheduleRender(); } });
+window.addEventListener("pagehide",()=>{ saveVisit(); });
+// added is a date (no time): newer day = new; same day = new only if it was not in the list at the last leave.
+function isSince(j){ if(!LASTV||!j.added) return false; const d=new Date(LASTV).toISOString().slice(0,10); return j.added>d||(j.added===d&&!SEEN.has(j.id)); }
+function coName(id){ return (S.watch.find(w=>w.id===id)||{}).name||(S.jobs.find(j=>j.company_id===id)||{}).company||id; }
+const FSET=["reach","country","jtype","cof","q","ko","newOnly","showNonSub","showMinor","showIntern","sort"];
+function curFilter(){ return {reach:S.reach||"all",country:S.country||"all",jtype:S.jtype||null,cof:S.cof||null,q:(S.q||"").trim(),ko:!!S.ko,newOnly:!!S.newOnly,showNonSub:!!S.showNonSub,showMinor:!!S.showMinor,showIntern:S.showIntern!==false,sort:S.sort||"fit"}; }
+function filterChips(){ const c=[];
+  if(S.reach==="saved") c.push(["reach","★ 저장"]); else if(S.reach==="now") c.push(["reach","지금 지원 가능"]); else if(S.reach==="goal") c.push(["reach","목표"]);
+  if(S.country&&S.country!=="all") c.push(["country",(COUNTRIES.find(x=>x[0]===S.country)||[0,S.country])[1]]);
+  if(S.jtype) c.push(["jtype",TYPES[S.jtype]?.label||S.jtype]);
+  if(S.cof) c.push(["cof","회사: "+coName(S.cof)]);
+  if((S.q||"").trim()) c.push(["q","검색: "+S.q.trim()]);
+  if(S.ko) c.push(["ko","한국어"]);
+  if(S.newOnly) c.push(["newOnly","방문 후 새 공고"]);
+  if(S.showNonSub) c.push(["showNonSub","서브컬처 외 포함"]);
+  if(S.showMinor) c.push(["showMinor","소규모 회사 포함"]);
+  if(S.showIntern===false) c.push(["showIntern","인턴 제외"]);
+  return c; }
+function clearFilter(k){
+  if(k==="reach") S.reach="all"; else if(k==="country") S.country="all"; else if(k==="jtype") S.jtype=null; else if(k==="cof") S.cof=null;
+  else if(k==="q"){ S.q=""; S.sugOpen=false; } else if(k==="ko") S.ko=false; else if(k==="newOnly") S.newOnly=false;
+  else if(k==="showNonSub"){ S.showNonSub=false; applyHide(); } else if(k==="showMinor"){ S.showMinor=false; applyHide(); } else if(k==="showIntern"){ S.showIntern=true; applyHide(); }
+  S.limit=40; render(); }
+function resetFilters(){ Object.assign(S,{reach:"all",country:"all",jtype:null,cof:null,q:"",ko:false,newOnly:false,showNonSub:false,showMinor:false,showIntern:true,sugOpen:false,limit:40}); applyHide(); render(); }
+function presets(){ return Array.isArray(prof().filter_presets)?prof().filter_presets:[]; }
+function presetOn(p){ const c=curFilter(), m={...c,...(p.f||{})}; return FSET.every(k=>c[k]===m[k]); }
+function savePreset(){
+  const name=(S.psName||"").trim().slice(0,20); if(!name) return toast("이름을 입력해 주세요");
+  const list=presets().filter(p=>p.name!==name); if(list.length>=12) return toast("저장은 12개까지입니다. 하나를 지운 뒤 저장해 주세요");
+  S.psAdd=false; S.psName=""; saveProfile({filter_presets:[...list,{name,f:curFilter()}]}); toast("필터를 저장했습니다"); }
+function applyPreset(i){ const p=presets()[i]; if(!p) return; const f={...curFilter(),...(p.f||{})};
+  Object.assign(S,{reach:f.reach,country:f.country,jtype:f.jtype,cof:f.cof,q:f.q,ko:f.ko,newOnly:f.newOnly,showNonSub:f.showNonSub,showMinor:f.showMinor,showIntern:f.showIntern,sort:f.sort,limit:40,sugOpen:false});
+  applyHide(); render(); window.scrollTo(0,0); }
+function delPreset(i){ saveProfile({filter_presets:presets().filter((_,k)=>k!==i)}); }
+function toggleStar(id){ const st=S.status[id]?.status; if(!st) return setStatus(id,"관심"); if(st==="관심") return unsave(id); toast("지원 상태("+st+")가 있습니다. 공고 화면에서 바꿔 주세요"); }
+function navInfo(){ const ids=S.listIds||[], i=ids.indexOf(S.param); return i<0?null:{i,n:ids.length,prev:ids[i-1]||null,next:ids[i+1]||null}; }
+function goJob(dir){ const nv=navInfo(); if(!nv) return; const id=dir<0?nv.prev:nv.next; if(!id) return toast(dir<0?"첫 공고입니다":"마지막 공고입니다");
+  const h="#job-"+id; try{ location.replace(h); }catch(_){} if(location.hash!==h) location.hash=h; }
+function pnHtml(){ const nv=navInfo(); if(!nv) return ""; return `<span class="pn"><button data-nav="-1" ${nv.prev?"":"disabled"} aria-label="이전 공고 (↑ 또는 k)" title="이전 (↑ / k)">‹</button><small>${nv.i+1}/${nv.n}</small><button data-nav="1" ${nv.next?"":"disabled"} aria-label="다음 공고 (↓ 또는 j)" title="다음 (↓ / j)">›</button></span>`; }
+function sugList(){ const q=(S.q||"").trim().toLowerCase(); if(!q||!S.sugOpen) return [];
+  const m=new Map(), add=(name,kind)=>{ if(!name) return; const k=String(name).toLowerCase(); if(!k.includes(q)||k===q||m.has(k)) return; m.set(k,{name:String(name),kind,r:k.startsWith(q)?0:1}); };
+  S.jobs.forEach(j=>{ add(j.company,"회사"); add(j.game,"게임"); }); S.watch.forEach(w=>add(w.name,"회사")); S.companies.forEach(c=>add(c.name,"회사"));
+  return [...m.values()].sort((a,b)=>a.r-b.r||a.name.length-b.name.length).slice(0,8); }
+function sugHtml(){ const l=sugList(); return l.length?`<div class="sug" id="sug" role="listbox">${l.map(x=>`<button role="option" data-sug="${esc(x.name)}" onmousedown="event.preventDefault()"><span>${esc(x.name)}</span><small>${x.kind}</small></button>`).join("")}</div>`:""; }
+function homeAlerts(){ let h="";
+  const n=LASTV?S.jobs.filter(j=>!j.closed&&isSince(j)).length:0;
+  if(n) h+=`<button class="ban" data-newsince><b>새 공고 ${n}건</b><span>지난 방문 이후 추가됨 · 눌러서 보기</span><i>›</i></button>`;
+  const done=new Set(["지원함","결과 대기","결과대기","종료"]);
+  const cl=(S.allJobs||[]).map(j=>({j,d:daysLeft(j.deadline_date)})).filter(({j,d})=>{ const s=S.status[j.id]?.status; return s&&!done.has(s)&&!j.closed&&d!==null&&d>=0&&d<=3; }).sort((a,b)=>a.d-b.d);
+  if(cl.length) h+=`<section class="ban due-b" aria-label="관심 공고 마감 임박"><b>관심 공고 ${cl.length}건 · 3일 안 마감</b>${cl.map(({j,d})=>`<a href="#job-${esc(j.id)}"><span class="dd">${d===0?"오늘":"D-"+d}</span><span class="t">${esc(j.company)} · ${esc(j.title)}</span><i>›</i></a>`).join("")}</section>`;
+  return h; }
+let _tx=null;
+document.addEventListener("touchstart",e=>{ if(S.route!=="job"||isDk()||e.touches.length!==1){ _tx=null; return; } const t=e.touches[0]; if(t.clientX<24){ _tx=null; return; }
+  for(let el=e.target; el&&el!==document.body; el=el.parentElement){ if(/INPUT|TEXTAREA|SELECT/.test(el.tagName)){ _tx=null; return; } if(el.scrollWidth>el.clientWidth+2&&/auto|scroll/.test(getComputedStyle(el).overflowX)){ _tx=null; return; } }
+  _tx={x:t.clientX,y:t.clientY}; },{passive:true});
+document.addEventListener("touchend",e=>{ if(!_tx) return; const t=e.changedTouches[0], dx=t.clientX-_tx.x, dy=t.clientY-_tx.y; _tx=null; if(Math.abs(dx)>=60&&Math.abs(dx)>Math.abs(dy)*1.5) goJob(dx<0?1:-1); },{passive:true});
+document.addEventListener("keydown",e=>{ if(S.route!=="job"||!isDk()||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey) return;
+  const t=e.target; if(t&&(/INPUT|TEXTAREA|SELECT/.test(t.tagName)||t.isContentEditable)) return;
+  const x=document.getElementById("xsheet"); if(x&&!x.hidden) return;
+  const k=e.key; if(k==="ArrowDown"||k==="j"){ e.preventDefault(); goJob(1); } else if(k==="ArrowUp"||k==="k"){ e.preventDefault(); goJob(-1); } });
+document.addEventListener("focusout",e=>{ if(e.target.id!=="qInput") return; setTimeout(()=>{ if(document.activeElement?.id==="qInput") return; S.sugOpen=false; document.getElementById("sug")?.remove(); },180); });
 
 /* Scope guard: roles the user never wants (shown nowhere), interns (hidden unless toggled), and cross-board duplicates. */
 const OUT_RE=/(UA|퍼포먼스)\s*\/?\s*(퍼포먼스\s*)?(마케터|매니저|마케팅)|UA\s*크리에이티브|User Acquisition|performance marketing|UA Manager|(컨셉|배경|시네마틱|캐릭터|이펙트|애니메이션)\s*아티스트|캐릭터\s*컨셉|배경\s*컨셉|원화가|모델러|애니메이터|VFX|디자이너|\bdesigner\b|엔지니어|\bengineer\b|개발자|\bdeveloper\b|프로그래머|\bQA\b|테스터|payroll|급여|시스템\s*[&·]?\s*(컨텐츠|콘텐츠)?\s*기획|전투\s*기획|레벨\s*디자/i;
@@ -1764,6 +1878,7 @@ function viewHome(){
   ${secHead("Today","00","DAILY",`${t.replaceAll("-",".")} (${wd}) · 새 공고 ${nNew}건 · 전체 ${open.length}건`)}
   <main class="pad hm">
     ${stateNote()}
+    ${homeAlerts()}
     ${rec.length?rail("PICKS","RECOMMEND","오늘의 추천 공고",`<div class="pk" id="pk">${rec.map(x=>`<div class="pk-i">${newsCard(x.j,x.sc,true)}</div>`).join("")}</div>
       <div class="pg"><button class="rb" data-pk="-1" aria-label="이전">‹</button><span class="pc" id="pkc"><b>1</b> / ${rec.length}</span><button class="rb" data-pk="1" aria-label="다음">›</button><a class="mbtn" href="#jobs" onclick="S.sort='fit'">추천 공고 더 보기</a></div>`):""}
     ${rail("NEW","NOTICE",newest.length?"오늘의 새 공고":"최근 새 공고",`<p class="rs-sub">${newPool.length}건 · 적합도 높은 순</p>
@@ -1801,35 +1916,40 @@ function viewJobs(){
   if(S.jtype&&!savedMode) list = list.filter(x=>(TYPES[x.j.job_type]?x.j.job_type:"service")===S.jtype);
   if(savedMode){} else if(S.country==="etc") list = list.filter(x=>!MAIN_C.includes(x.j.country));
   else if(S.country!=="all") list = list.filter(x=>x.j.country===S.country);
+  const nKo = list.filter(x=>x.sc.koWanted).length, nSince = LASTV ? list.filter(x=>!x.j.closed&&isSince(x.j)).length : 0;
+  if(!savedMode){ if(S.ko) list = list.filter(x=>x.sc.koWanted); if(S.newOnly) list = list.filter(x=>!x.j.closed&&isSince(x.j)); }
   const reachOf = x => (!x.j.closed && x.sc.mustNo===0 && x.sc.career.status==="ok") ? "now" : "goal";
   const nNow = list.filter(x=>reachOf(x)==="now").length, nGoal = list.length-nNow, nSaved = savedAll.length;
   if(S.reach==="saved") list = list.filter(x=>S.status[x.j.id]);
   else if(S.reach!=="all") list = list.filter(x=>reachOf(x)===S.reach);
   list.sort(S.sort==="fit" ? (a,b)=>(!!a.j.closed-!!b.j.closed)||(b.sc.total-a.sc.total) : (a,b)=>(!!a.j.closed-!!b.j.closed)||(a.j.deadline_date||"9999").localeCompare(b.j.deadline_date||"9999"));
-  const weekAgo = new Date(Date.now()-7*864e5).toISOString().slice(0,10);
+  S.listIds = list.map(x=>x.j.id);
+  const fch = filterChips(), pss = presets();
   const nNew = S.jobs.filter(j=>(j.added||"")>=today()).length;
   const nSoon = S.jobs.filter(j=>{const d=daysLeft(j.deadline_date);return d!==null&&d>=0&&d<=7}).length;
   const nSavedH = S.jobs.filter(j=>S.status[j.id]).length;
   return `${topbar(`<button class="gbtn" id="exportBtn" aria-label="시트용 파일 내보내기">${ICON.dl}CSV</button>`)}
   <div class="jh"><div class="jh-t"><b class="w">Jobs:</b><span>오늘 새 공고 ${nNew} · 7일 안 마감 ${nSoon} · 관심 ${nSavedH}</span></div>
-    <label class="srch"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2"/></svg><input id="qInput" type="search" placeholder="회사·게임·제목 검색" value="${esc(S.q||"")}" autocomplete="off">${S.q?`<button id="qClear" aria-label="검색어 지우기">✕</button>`:""}</label></div>
+    <div class="srw"><label class="srch"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2"/></svg><input id="qInput" type="search" placeholder="회사·게임·제목 검색" value="${esc(S.q||"")}" autocomplete="off" role="combobox" aria-expanded="${sugList().length>0}" aria-controls="sug">${S.q?`<button id="qClear" aria-label="검색어 지우기">✕</button>`:""}</label>${sugHtml()}</div></div>
   <main class="pad">
     ${stateNote()}
-    <div class="tchips">${S.nonSubCount?`<button data-nonsub aria-pressed="${!!S.showNonSub}">서브컬처 외 포함 ${S.nonSubCount}</button>`:""}${S.internCount?`<button data-intern aria-pressed="${!!S.showIntern}">인턴 포함 ${S.internCount}</button>`:""}${S.minorCount?`<button data-minor aria-pressed="${!!S.showMinor}">소규모 회사 포함 ${S.minorCount}</button>`:""}${[["","전체 직군"],...Object.entries(TYPES).filter(([k])=>k!=="design").map(([k,v])=>[k,v.label])].map(([k,l])=>`<button data-gotype="${k}" aria-pressed="${(S.jtype||"")===k}">${l}</button>`).join("")}</div>
+    <div class="tchips"><button data-ko aria-pressed="${!!S.ko}">한국어 ${nKo}</button>${LASTV?`<button data-newsince aria-pressed="${!!S.newOnly}">방문 후 새 공고 ${nSince}</button>`:""}${S.nonSubCount?`<button data-nonsub aria-pressed="${!!S.showNonSub}">서브컬처 외 포함 ${S.nonSubCount}</button>`:""}${S.internCount?`<button data-intern aria-pressed="${!!S.showIntern}">인턴 포함 ${S.internCount}</button>`:""}${S.minorCount?`<button data-minor aria-pressed="${!!S.showMinor}">소규모 회사 포함 ${S.minorCount}</button>`:""}${[["","전체 직군"],...Object.entries(TYPES).filter(([k])=>k!=="design").map(([k,v])=>[k,v.label])].map(([k,l])=>`<button data-gotype="${k}" aria-pressed="${(S.jtype||"")===k}">${l}</button>`).join("")}</div>
     <div class="ttabs fx2" role="group" aria-label="국가">${COUNTRIES.map(([c,l])=>`<button data-country="${c}" aria-pressed="${S.country===c}">${l}</button>`).join("")}</div>
-    ${S.cof||S.jtype?`<div class="chips">${S.cof?`<button data-cof="" aria-pressed="true">회사: ${esc((S.watch.find(w=>w.id===S.cof)||S.jobs.find(j=>j.company_id===S.cof)&&{name:S.jobs.find(j=>j.company_id===S.cof).company}||{}).name||S.cof)} ✕</button>`:""}${S.jtype?`<button data-gotype="" aria-pressed="true">직군: ${TYPES[S.jtype].label} ✕</button>`:""}</div>`:""}
     <div class="chips" role="group" aria-label="지원 가능 여부">${[["all","전체"],["saved",`★ 저장 ${nSaved}`],["now",`지금 지원 가능 ${nNow}`],["goal",`목표 ${nGoal}`]].map(([k,l])=>`<button data-reach="${k}" aria-pressed="${S.reach===k}">${l}</button>`).join("")}</div>
+    <div class="tchips pset" aria-label="저장한 필터">${pss.map((p,i)=>`<span class="pc"><button data-pset="${i}" aria-pressed="${presetOn(p)}">${esc(p.name)}</button><button class="px" data-psdel="${i}" aria-label="${esc(p.name)} 삭제">✕</button></span>`).join("")}<button class="ps-add" data-psadd>＋ 현재 필터 저장</button></div>
+    ${S.psAdd?`<div class="pform"><input id="psName" maxlength="20" placeholder="필터 이름 (예: 일본 서브컬처)" value="${esc(S.psName||"")}" autocomplete="off"><button class="go" data-pssave>저장</button><button data-pscancel>취소</button></div>`:""}
+    ${fch.length?`<div class="fsum" aria-label="적용 중인 필터">${fch.map(([k,l])=>`<button class="fc" data-fsx="${k}" aria-label="${esc(l)} 해제">${esc(l)} ✕</button>`).join("")}<button class="fr" data-fsreset>전체 초기화</button></div>`:""}
     ${savedMode?`<div class="svhead"><b>★ 관심 공고 ${savedAll.length}</b><span>다른 필터와 상관없이 저장한 공고를 모두 보여줍니다</span></div>`:""}
     <div class="row-sort"><span>${String(list.length).padStart(3,"0")} / ${String(S.jobs.length).padStart(3,"0")}</span><button id="sortBtn">${S.sort==="fit"?"적합도 높은 순":"마감 빠른 순"}</button></div>
     <div class="jrows fx3">
     ${list.slice(0,S.limit||40).map(({j,sc})=>{ const t=typeOf(j), st=S.status[j.id]?.status;
       return `<a class="row ${j.closed?"closed":""} ${st?"saved":""}" href="#job-${esc(j.id)}">
         <span class="row-th">${artBg(j)}${logoOf(j.company_id)?`<img src="${logoOf(j.company_id)}" alt="">`:`<b>${esc(shortName(j.company)).slice(0,6)}</b>`}<i></i></span>
-        <span class="row-b"><span class="row-co">${esc(j.company)}<em>${esc(CNAME[j.country]||j.country)}</em>${st?`<em class="sv">★ ${esc(st)}</em>`:""}${isNew(j)?`<em class="nw">NEW</em>`:""}${j.closed?`<em class="cl">${j.expired?"마감됨":"내려감"}</em>`:""}</span>
+        <span class="row-b"><span class="row-co">${esc(j.company)}<em>${esc(CNAME[j.country]||j.country)}</em>${st?`<em class="sv">★ ${esc(st)}</em>`:""}${!j.closed&&isSince(j)?`<em class="nv">신규</em>`:isNew(j)?`<em class="nw">NEW</em>`:""}${j.closed?`<em class="cl">${j.expired?"마감됨":"내려감"}</em>`:""}</span>
           <span class="row-t">${esc(j.title)}</span>
           <span class="row-rq">${reqTags(j,3)}</span><span class="row-m"><span class="lab">${esc(t.label)}</span><span class="dl">${esc(deadlineText(j))}</span></span></span>
         <span class="row-s"><b class="w">${sc.total}</b><small>FIT</small></span>
-        <button class="xbtn" data-x="${esc(j.id)}" aria-label="이 공고 제외">✕</button></a>`; }).join("")}
+        <button class="xbtn" data-x="${esc(j.id)}" aria-label="이 공고 제외">✕</button><button class="stbtn ${st?"on":""}" data-star="${esc(j.id)}" aria-pressed="${!!st}" aria-label="${st?"관심 해제":"관심 저장"}">${st?"★":"☆"}</button></a>`; }).join("")}
     ${list.length>(S.limit||40)?`<button class="btn" id="moreBtn">더 보기 (${list.length-(S.limit||40)}개 남음)</button>`:""}
     ${S.ready && !list.length ? `<div class="empty"><h3>${S.reach==="saved"?"저장한 공고가 없습니다. 공고 화면의 SAVE를 눌러 저장하세요":S.reach==="now"?"이 조건에서 지금 지원 가능한 공고가 없습니다":S.country==="all"?"아직 저장된 공고가 없습니다":"이 국가의 공고가 없습니다"}</h3><p>Claude에게 "공고 채워줘"라고 요청하면 게임잡·회사 채용 페이지·링크드인 알림에서 찾아 여기에 추가합니다.</p></div>`:""}
     </div>
@@ -1848,7 +1968,7 @@ function viewJob(){
   const reqRow = r=>{const [cl,lb]=chip(r.status);return `<div class="req"><span class="chip ${cl}">${lb}</span><div style="flex:1"><div class="k">${esc(r.text)}<em>${r.kind==="must"?"MUST":r.kind==="plus"?"PLUS":"CAREER"} ${r.pts}/${r.max}</em></div>${r.status==="ask"?`<div class="v">${esc(r.reason)}</div>${ansBtns(r)}`:""}</div></div>`};
   const list = a=>`<ul>${(a||[]).map(x=>String(x).replace(/^[\s·ㆍ•∙\-\*\u2022\u30fb■□◆◇○●▪]+/,"")).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
   return `<div style="${kvars(t)}">
-  <header class="top"><a class="back" href="#jobs"><span class="arr">‹</span>공고 목록</a><button class="gbtn xg" data-x="${esc(j.id)}" aria-label="이 공고나 회사 제외">✕ 제외</button><button class="gbtn" id="saveBtn" aria-label="관심 공고로 저장">${ICON.save}${st?"SAVED":"SAVE"}</button></header>
+  <header class="top"><a class="back" href="#jobs" aria-label="공고 목록으로"><span class="arr">‹</span>공고 목록</a>${pnHtml()}<button class="gbtn xg" data-x="${esc(j.id)}" aria-label="이 공고나 회사 제외">✕ 제외</button><button class="gbtn" id="saveBtn" aria-label="관심 공고로 저장">${ICON.save}${st?"SAVED":"SAVE"}</button></header>
   <section class="dt-top hatch fx">${artBg(j)}<div class="strip"><span>${t.en} // ${esc(j.country)}</span></div><div class="body">
     <div class="co-row">${logoTile(j.company_id,j.company)}<div class="co">${esc(j.company)}</div></div>
     <div class="gm">${esc(j.game||"")}</div>
@@ -2086,10 +2206,23 @@ function openMenu(){ const m=$("#menu"); m.innerHTML=menuHtml(); m.hidden=false;
 function closeMenu(){ const m=$("#menu"); if(!m||m.hidden) return; m.classList.remove("open"); setTimeout(()=>{ m.hidden=true; },300); }
 
 /* ---------- events ---------- */
-document.addEventListener("input", e=>{ if(e.target.id==="wqInput"){ S.wq=e.target.value; S.wlimit=60; clearTimeout(window._wt); window._wt=setTimeout(()=>{ render(); const el=document.getElementById("wqInput"); if(el){ el.focus(); const n=el.value.length; try{el.setSelectionRange(n,n);}catch(_){} } },250); return; } if(e.target.id==="qInput"){ S.q=e.target.value; S.limit=40; clearTimeout(window._qt); window._qt=setTimeout(()=>{ const pos=e.target.selectionStart; render(); const el=document.getElementById("qInput"); if(el){ el.focus(); try{el.setSelectionRange(pos,pos);}catch(_){} } },250); } });
+document.addEventListener("input", e=>{ if(e.target.id==="wqInput"){ S.wq=e.target.value; S.wlimit=60; clearTimeout(window._wt); window._wt=setTimeout(()=>{ render(); const el=document.getElementById("wqInput"); if(el){ el.focus(); const n=el.value.length; try{el.setSelectionRange(n,n);}catch(_){} } },250); return; } if(e.target.id==="psName"){ S.psName=e.target.value; return; } if(e.target.id==="qInput"){ S.q=e.target.value; S.limit=40; S.sugOpen=true; clearTimeout(window._qt); window._qt=setTimeout(()=>{ const pos=e.target.selectionStart; render(); const el=document.getElementById("qInput"); if(el){ el.focus(); try{el.setSelectionRange(pos,pos);}catch(_){} } },250); } });
 document.addEventListener("scroll", e=>{ const el=e.target; if(el&&el.id==="pk"){ const i=Math.round(el.scrollLeft/((el.children[0]?.offsetWidth||el.clientWidth)+(parseFloat(getComputedStyle(el).columnGap)||0)))+1, c=document.getElementById("pkc"); if(c) c.innerHTML=`<b>${i}</b> / ${el.children.length}`; } }, true);
 document.addEventListener("click", async e=>{
   const b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.star!==undefined){ e.preventDefault(); e.stopPropagation(); toggleStar(b.dataset.star); return; }
+  if(b.dataset.nav){ goJob(+b.dataset.nav); return; }
+  if(b.dataset.sug!==undefined){ S.q=b.dataset.sug; S.sugOpen=false; S.limit=40; render(); return; }
+  if(b.dataset.ko!==undefined){ S.ko=!S.ko; S.limit=40; render(); return; }
+  if(b.dataset.newsince!==undefined){ if(S.route==="jobs"){ S.newOnly=!S.newOnly; S.limit=40; render(); return; }
+    Object.assign(S,{newOnly:true,ko:false,reach:"all",country:"all",jtype:null,cof:null,q:"",limit:40,sugOpen:false}); delete ROUTE_UI["#jobs"]; delete SCROLL["#jobs"]; location.hash="jobs"; return; }
+  if(b.dataset.fsx){ clearFilter(b.dataset.fsx); return; }
+  if(b.dataset.fsreset!==undefined){ resetFilters(); return; }
+  if(b.dataset.pset!==undefined){ applyPreset(+b.dataset.pset); return; }
+  if(b.dataset.psdel!==undefined){ delPreset(+b.dataset.psdel); return; }
+  if(b.dataset.psadd!==undefined){ S.psAdd=true; render(); setTimeout(()=>document.getElementById("psName")?.focus(),0); return; }
+  if(b.dataset.pscancel!==undefined){ S.psAdd=false; S.psName=""; render(); return; }
+  if(b.dataset.pssave!==undefined){ savePreset(); return; }
   if(b.id==="collectBtn"||b.id==="collectBtnS"){ runCollect(b); return; }
   if(b.id==="fsBtn"){ document.documentElement.requestFullscreen?.().then(()=>render()).catch(()=>toast("이 화면에서는 전체 화면을 쓸 수 없습니다")); return; }
   if(b.id==="trBtn"){ translateJob(b.dataset.id); return; }
