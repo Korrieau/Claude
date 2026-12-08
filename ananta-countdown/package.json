@@ -1,0 +1,16 @@
+{
+  "name": "ananta-countdown",
+  "productName": "ANANTA Countdown",
+  "version": "1.0.0",
+  "description": "ANANTA release countdown desktop widget",
+  "main": "src/main.js",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "pack:win": "electron-packager . ananta-countdown --platform=win32 --arch=x64 --icon=assets/img/icon.ico --out=dist --overwrite --ignore=\"^/dist\" --ignore=\"^/tools\" --ignore=\"^/screenshots\" --ignore=\"^/release\" --ignore=\"^/docs\" --ignore=\"^/out\""
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.2.1"
+  }
+}

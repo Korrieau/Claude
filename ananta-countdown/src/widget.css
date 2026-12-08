@@ -1,0 +1,112 @@
+@font-face { font-family: 'ANANTA'; src: url(../assets/fonts/ANANTA.woff) format('woff'); }
+@font-face { font-family: 'Bebas Neue'; src: url(../assets/fonts/BebasNeue-Regular.woff2) format('woff2'); }
+@font-face { font-family: 'MiSans'; font-weight: 600; src: url(../assets/fonts/MiSans-Semibold.woff2) format('woff2'); }
+@font-face { font-family: 'Noto Sans KR'; font-weight: 500; src: url(../assets/fonts/noto-sans-kr-500.woff2) format('woff2'); }
+@font-face { font-family: 'Noto Sans KR'; font-weight: 700; src: url(../assets/fonts/noto-sans-kr-700.woff2) format('woff2'); }
+
+:root { --s: 1; --op: 1; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; user-select: none; }
+body { font-family: 'MiSans', 'Noto Sans KR', sans-serif; color: #fff; cursor: default; }
+i, b { font-style: normal; font-weight: inherit; }
+
+#root { position: fixed; inset: 0; opacity: var(--op); }
+#stage { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform: scale(var(--s)); }
+#stage > * { position: absolute; }
+.hover .hit { cursor: grab; }
+
+.out { display: none !important; }
+.released .out { display: flex !important; }
+.released .cd { display: none !important; }
+
+/* readable on any wallpaper: soft navy shadow like the site's text-shadow */
+.tc, .num, .title, .out-scene { filter: drop-shadow(0 1px 1.2px rgba(6,16,48,.85)) drop-shadow(0 0 5px rgba(6,22,70,.45)); }
+.char { background: no-repeat center / 100% 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
+.fade { -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%); }
+
+/* digit change: official blur-to-sharp */
+.fx .tick { animation: tickIn .32s ease-out; }
+@keyframes tickIn { from { opacity: .35; filter: blur(2.5px); } to { opacity: 1; filter: blur(0); } }
+
+/* ---------- layout C timer block (overlaps the art) ---------- */
+.tc { display: flex; flex-direction: column; align-items: flex-start; }
+.kicker { white-space: nowrap; font: 400 11.5px/1 'Bebas Neue', sans-serif; letter-spacing: 3.4px; color: transparent;
+  background: linear-gradient(91deg, #00a2ff 6.53%, #00a2ff 83.18%, #00e9f5 100.92%); -webkit-background-clip: text; background-clip: text; }
+.tc .kicker { padding: 2px 0; }
+html[lang=ko] .kicker { font: 700 10.5px/1 'Noto Sans KR', sans-serif; letter-spacing: 1.2px; }
+.fx .kicker { animation: slideIn .9s cubic-bezier(.2,.7,.2,1) both .2s; }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+.dd { white-space: nowrap; font: 400 74px/.8 'Bebas Neue', sans-serif; letter-spacing: -1.5px; margin: 5px 0 1px -2px; color: transparent;
+  background: linear-gradient(180deg, #fff 30%, #cfe3f5); -webkit-background-clip: text; background-clip: text; }
+.dd.out { font-size: 50px; line-height: .9; margin-top: 6px; }
+html[lang=ko] .dd.out { font: 700 34px/1.15 'Noto Sans KR', sans-serif; letter-spacing: -1px; }
+.hl { display: flex; align-items: center; gap: 6px; }
+.bar { width: 22px; height: 3px; background: linear-gradient(90deg, #00a2ff, #00e9f5); }
+.hms { display: flex; align-items: center; white-space: nowrap; font: 400 28px/1 'Bebas Neue', sans-serif; letter-spacing: .4px; color: #fff; }
+.hms .d2 { display: inline-flex; }
+.hms b { color: #00e9f5; margin: 0 1px; }
+.date { font: 600 7.4px/1 'MiSans', sans-serif; color: rgba(255,255,255,.88); letter-spacing: .5px; white-space: nowrap; margin: 5px 0 0 28px; }
+.released .date { margin-left: 0; }
+.char.fade { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
+
+/* ---------- 1. SCENE: official reserve-section composition without background ---------- */
+.th-scene .title { left: 0; top: 7.8px; width: 100%; height: 11px; font: 600 10.5px/10.5px 'MiSans', sans-serif; letter-spacing: -.6px; white-space: nowrap; }
+html[lang=ko] .th-scene .title { font-family: 'Noto Sans KR', sans-serif; font-weight: 700; letter-spacing: -.3px; }
+.th-scene .title span { position: absolute; top: 0; }
+.th-scene .tl { right: calc(50% + 22px); text-align: right; }
+.th-scene .tr { left: calc(50% + 34px); }
+.th-scene .num { display: flex; align-items: center; height: 58.6px; font: 400 64px/60px 'ANANTA', sans-serif; white-space: nowrap; }
+.th-scene .num-l { top: 21.15px; left: 22px; width: 145.65px; justify-content: flex-start; --g: 14.962%; }
+.th-scene .num-r { top: 21px; left: 224px; width: 141.6px; justify-content: flex-end; --g: 13.683%; }
+.th-scene .num .d2 { display: inline-flex; }
+.th-scene .num i { display: inline-flex; justify-content: center; width: .49em; flex: 0 0 .49em; color: transparent;
+  background: linear-gradient(to bottom, #fff 0%, #fff var(--g), rgba(255,255,255,.72) 100%); -webkit-background-clip: text; background-clip: text; }
+.th-scene .num i.cm { width: .18em; flex-basis: .18em; }
+.th-scene .num i.acc { background: linear-gradient(to bottom, #fff 0%, #e0ecf5 100%); -webkit-background-clip: text; background-clip: text; }
+.th-scene .c-shiye { -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 75%); }
+.th-scene .leaves { top: 3.15px; left: .3px; width: 385.35px; height: 155.55px; background: url(../assets/img/scene-leaves.png) center / cover no-repeat; pointer-events: none; }
+.fx .th-scene .leaves { animation: leaves 9s ease-in-out infinite alternate; }
+@keyframes leaves { from { transform: translate(0, -2px); } to { transform: translate(-4px, 3px); } }
+.th-scene .out-scene { top: 21px; left: 0; width: 100%; height: 58.6px; justify-content: center; align-items: center; font: 400 46px/1 'ANANTA', sans-serif; word-spacing: 84px; color: #fff; }
+html[lang=ko] .th-scene .out-scene { font: 700 38px/1 'Noto Sans KR', sans-serif; word-spacing: 76px; }
+
+/* ---------- comic cut: official story panels in a slanted sticker ---------- */
+.th-comic .panel { left: 4px; top: 6px; width: 150px; height: 170px; background: #fff; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
+.th-comic .pimg { position: absolute; inset: 3px 4px; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); background: center / cover no-repeat; opacity: 0; transition: opacity 1.2s; }
+.th-comic .pimg.on { opacity: 1; }
+.th-comic .panel::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 3px; height: 34%; clip-path: polygon(3.5% 0, 100% 0, 96.5% 100%, 0 100%);
+  background: linear-gradient(to bottom, transparent, rgba(4,14,40,.55)); }
+
+/* ---------- hero duo + main logo ---------- */
+.th-herologo .hlogo { top: 16px; background: url(../assets/img/logo-ko.png) left center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(6,16,48,.8)) drop-shadow(0 0 6px rgba(6,22,70,.4)); }
+.th-herologo .hlogo.ko { left: 156px; width: 140px; height: 50px; }
+.th-herologo .hlogo.en { left: 152px; top: 36px; width: 160px; height: 36.4px; background-image: url(../assets/img/logo.png); }
+.th-herologo .tc .kicker { display: none; }
+.fx .th-herologo .hlogo { animation: fadeUp .8s ease-out both; }
+
+/* ---------- logo (official ANANTA outline-draw sprite / Korean logo) ---------- */
+.th-logo .logo-wrap { left: 50%; top: 4px; }
+.th-logo .logo-wrap.en { width: 200px; height: 45.5px; margin-left: -100px; }
+.th-logo .logo-wrap.ko { width: 142px; height: 51px; margin-left: -71px; }
+.th-logo .logo-fill { position: absolute; inset: 0; background: url(../assets/img/logo.png) center / 100% 100% no-repeat; filter: drop-shadow(0 1px 2px rgba(6,16,48,.8)) drop-shadow(0 0 6px rgba(6,22,70,.4)); }
+.th-logo .ko .logo-fill { background-image: url(../assets/img/logo-ko.png); }
+.th-logo .logo-outline { position: absolute; left: -1.283%; top: -8.35%; width: 102.875%; height: 116.48%; background: url(../assets/img/logo-outline-sprite.png) no-repeat 0 0 / 200% 700%; opacity: 0; }
+.th-logo .drawing .logo-outline { opacity: 1; filter: drop-shadow(0 0 2px rgba(0,0,0,.8)); }
+.th-logo .drawing .logo-fill { clip-path: inset(0 100% 0 0); }
+.th-logo .filled .logo-fill { clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.6,0,.2,1); }
+.th-logo .filled .logo-outline { opacity: 0; transition: opacity .7s; }
+.fx .th-logo .ko.filled .logo-fill { animation: fadeUp .8s ease-out both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.th-logo .row { left: 0; right: 0; top: 58px; display: flex; justify-content: center; align-items: baseline; gap: 8px; filter: drop-shadow(0 1px 1.2px rgba(6,16,48,.85)) drop-shadow(0 0 5px rgba(6,22,70,.45)); }
+.th-logo .row .dd { font-size: 48px; margin: 0; }
+.th-logo .row .hms { font-size: 30px; }
+.th-logo .ldate { left: 0; right: 0; top: 104px; display: flex; justify-content: center; align-items: center; gap: 8px; filter: drop-shadow(0 1px 1.2px rgba(6,16,48,.85)); }
+.th-logo .ldate .date { margin: 0; }
+
+/* ---------- controls (shown while hovering the widget) ---------- */
+#controls { position: absolute; top: 2px; right: 2px; display: flex; gap: 4px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }
+.hover #controls { opacity: 1; pointer-events: auto; }
+#controls button { width: 20px; height: 20px; border: 1px solid rgba(255,255,255,.35); background: rgba(17,17,17,.75); color: #eee; display: grid; place-items: center; cursor: pointer; border-radius: 2px; }
+#controls button:hover { background: #00a2ff; border-color: #00a2ff; }
+#controls svg { width: 12px; height: 12px; fill: currentColor; }
