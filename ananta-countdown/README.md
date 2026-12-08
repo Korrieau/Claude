@@ -3,7 +3,7 @@
 무한대(ANANTA) 글로벌 출시 카운트다운 데스크톱 위젯 (Windows x64, 개인용)
 
 - 출시 시각: 2027-01-15 11:00 KST (기기 시계로 계산, 시간대는 +09:00 고정)
-- 다운로드: [ananta-countdown-win.zip](https://media.githubusercontent.com/media/Korrieau/Claude/claude/eloquent-einstein-56jcg3/ananta-countdown/release/ananta-countdown-win.zip) → 압축 해제 후 `ananta-countdown.exe` 실행
+- 다운로드: [ananta-countdown-win.zip](https://media.githubusercontent.com/media/Korrieau/Claude/main/ananta-countdown/release/ananta-countdown-win.zip) → 압축 해제 후 `ananta-countdown.exe` 실행
 - 제작 방식: [docs/how-it-was-made.md](docs/how-it-was-made.md)
 
 ![디자인 시안](docs/screenshots/design-themes.png)
