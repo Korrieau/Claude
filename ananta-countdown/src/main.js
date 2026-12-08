@@ -4,15 +4,11 @@ const fs = require('fs');
 
 // Base widget size per theme (width x height at scale 1). Keep in sync with widget.css.
 const THEMES = {
-  scene: [384, 166],
-  hero: [300, 186],
-  taffy: [236, 150],
-  lead: [236, 156],
-  shiye: [256, 150],
-  logo: [260, 112]
+  scene: [384, 166], hero: [300, 200], taffy: [250, 178], lead: [240, 180], shiye: [252, 178],
+  comic: [272, 182], herologo: [320, 200], logo: [240, 124]
 };
 const SCALES = { S: 0.8, M: 1, L: 1.35, XL: 1.8 };
-const DEFAULTS = { theme: 'scene', lang: 'ko', size: 'M', opacity: 100, alwaysOnTop: true, effects: true, pos: null, scale: null };
+const DEFAULTS = { theme: 'herologo', lang: 'ko', size: 'M', opacity: 100, alwaysOnTop: true, effects: true, pos: null, scale: null };
 
 const IMG = path.join(__dirname, '..', 'assets', 'img');
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');

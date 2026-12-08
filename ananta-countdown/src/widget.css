@@ -20,7 +20,7 @@ i, b { font-style: normal; font-weight: inherit; }
 .released .cd { display: none !important; }
 
 /* readable on any wallpaper: soft navy shadow like the site's text-shadow */
-.tm, .num, .title, .row, .date, .out-scene { filter: drop-shadow(0 1px 1.2px rgba(6,16,48,.85)) drop-shadow(0 0 5px rgba(6,22,70,.45)); }
+.tc, .num, .title, .out-scene { filter: drop-shadow(0 1px 1.2px rgba(6,16,48,.85)) drop-shadow(0 0 5px rgba(6,22,70,.45)); }
 .char { background: no-repeat center / 100% 100%; filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
 .fade { -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%); }
 
@@ -28,23 +28,26 @@ i, b { font-style: normal; font-weight: inherit; }
 .fx .tick { animation: tickIn .32s ease-out; }
 @keyframes tickIn { from { opacity: .35; filter: blur(2.5px); } to { opacity: 1; filter: blur(0); } }
 
-/* ---------- shared timer block (home hero typography) ---------- */
-.tm { top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; }
-.kicker { white-space: nowrap; font: 400 11.5px/1 'Bebas Neue', sans-serif; letter-spacing: 5.4px; margin-right: -5.4px; color: transparent;
+/* ---------- layout C timer block (overlaps the art) ---------- */
+.tc { display: flex; flex-direction: column; align-items: flex-start; }
+.kicker { white-space: nowrap; font: 400 11.5px/1 'Bebas Neue', sans-serif; letter-spacing: 3.4px; color: transparent;
   background: linear-gradient(91deg, #00a2ff 6.53%, #00a2ff 83.18%, #00e9f5 100.92%); -webkit-background-clip: text; background-clip: text; }
-html[lang=ko] .kicker { font: 700 10.5px/1 'Noto Sans KR', sans-serif; letter-spacing: 1.2px; margin-right: -1.2px; }
+.tc .kicker { padding: 2px 0; }
+html[lang=ko] .kicker { font: 700 10.5px/1 'Noto Sans KR', sans-serif; letter-spacing: 1.2px; }
 .fx .kicker { animation: slideIn .9s cubic-bezier(.2,.7,.2,1) both .2s; }
 @keyframes slideIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
-.big.out { white-space: nowrap; font-size: 40px; margin: 6px 0 2px; }
-.tm .cd { display: flex; flex-direction: column; align-items: center; }
-.big { font: 400 52px/.95 'Bebas Neue', sans-serif; letter-spacing: -1px; color: #fff; margin-top: 4px; }
-html[lang=ko] .big.out, html[lang=ko] .row.out .big { font: 700 28px/1.2 'Noto Sans KR', sans-serif; letter-spacing: -1px; }
-.hms { display: flex; align-items: center; font: 400 25px/1 'Bebas Neue', sans-serif; letter-spacing: .2px; color: #fff; }
+.dd { white-space: nowrap; font: 400 74px/.8 'Bebas Neue', sans-serif; letter-spacing: -1.5px; margin: 5px 0 1px -2px; color: transparent;
+  background: linear-gradient(180deg, #fff 30%, #cfe3f5); -webkit-background-clip: text; background-clip: text; }
+.dd.out { font-size: 50px; line-height: .9; margin-top: 6px; }
+html[lang=ko] .dd.out { font: 700 34px/1.15 'Noto Sans KR', sans-serif; letter-spacing: -1px; }
+.hl { display: flex; align-items: center; gap: 6px; }
+.bar { width: 22px; height: 3px; background: linear-gradient(90deg, #00a2ff, #00e9f5); }
+.hms { display: flex; align-items: center; white-space: nowrap; font: 400 28px/1 'Bebas Neue', sans-serif; letter-spacing: .4px; color: #fff; }
 .hms .d2 { display: inline-flex; }
-.hms i { display: inline-block; color: transparent; background: linear-gradient(90deg, #d3d3d3, #fff 50.962%, #d3d3d3); -webkit-background-clip: text; background-clip: text; }
-.hms b { color: rgba(255,255,255,.6); margin: 0 1.5px; }
-.date { display: flex; align-items: center; gap: 5px; margin-top: 7px; font: 600 7.4px/1 'MiSans', sans-serif; color: rgba(255,255,255,.88); letter-spacing: .4px; white-space: nowrap; }
-.date::before { content: ''; width: 14px; height: 1.5px; background: linear-gradient(90deg, #00a2ff, #00e9f5); }
+.hms b { color: #00e9f5; margin: 0 1px; }
+.date { font: 600 7.4px/1 'MiSans', sans-serif; color: rgba(255,255,255,.88); letter-spacing: .5px; white-space: nowrap; margin: 5px 0 0 28px; }
+.released .date { margin-left: 0; }
+.char.fade { -webkit-mask-image: linear-gradient(to bottom, #000 72%, transparent 100%); }
 
 /* ---------- 1. SCENE: official reserve-section composition without background ---------- */
 .th-scene .title { left: 0; top: 7.8px; width: 100%; height: 11px; font: 600 10.5px/10.5px 'MiSans', sans-serif; letter-spacing: -.6px; white-space: nowrap; }
@@ -60,39 +63,46 @@ html[lang=ko] .th-scene .title { font-family: 'Noto Sans KR', sans-serif; font-w
   background: linear-gradient(to bottom, #fff 0%, #fff var(--g), rgba(255,255,255,.72) 100%); -webkit-background-clip: text; background-clip: text; }
 .th-scene .num i.cm { width: .18em; flex-basis: .18em; }
 .th-scene .num i.acc { background: linear-gradient(to bottom, #fff 0%, #e0ecf5 100%); -webkit-background-clip: text; background-clip: text; }
-.th-scene .c-taffy { top: 39.75px; left: 234.3px; width: 44.25px; height: 60.15px; }
-.th-scene .c-lead { top: 8.1px; left: 153.75px; width: 71.85px; height: 113.85px; }
-.th-scene .c-shiye { top: 64.5px; left: 21.45px; width: 103.2px; height: 134.85px; -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 75%); }
+.th-scene .c-shiye { -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent 75%); }
 .th-scene .leaves { top: 3.15px; left: .3px; width: 385.35px; height: 155.55px; background: url(../assets/img/scene-leaves.png) center / cover no-repeat; pointer-events: none; }
 .fx .th-scene .leaves { animation: leaves 9s ease-in-out infinite alternate; }
 @keyframes leaves { from { transform: translate(0, -2px); } to { transform: translate(-4px, 3px); } }
 .th-scene .out-scene { top: 21px; left: 0; width: 100%; height: 58.6px; justify-content: center; align-items: center; font: 400 46px/1 'ANANTA', sans-serif; word-spacing: 84px; color: #fff; }
 html[lang=ko] .th-scene .out-scene { font: 700 38px/1 'Noto Sans KR', sans-serif; word-spacing: 76px; }
 
-/* ---------- 2. HERO duo ---------- */
-.th-hero .c-duo { left: -6px; bottom: 0; width: 186px; height: 186px; }
-.th-hero .tm { left: 166px; right: 0; }
+/* ---------- comic cut: official story panels in a slanted sticker ---------- */
+.th-comic .panel { left: 4px; top: 6px; width: 150px; height: 170px; background: #fff; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,.3)); }
+.th-comic .pimg { position: absolute; inset: 3px 4px; clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%); background: center / cover no-repeat; opacity: 0; transition: opacity 1.2s; }
+.th-comic .pimg.on { opacity: 1; }
+.th-comic .panel::after { content: ''; position: absolute; left: 4px; right: 4px; bottom: 3px; height: 34%; clip-path: polygon(3.5% 0, 100% 0, 96.5% 100%, 0 100%);
+  background: linear-gradient(to bottom, transparent, rgba(4,14,40,.55)); }
 
-/* ---------- 3-5. single character + timer ---------- */
-.th-taffy .c-solo { left: 0; top: 0; width: 110.3px; height: 150px; }
-.th-taffy .tm { left: 108px; right: 0; }
-.th-lead .c-solo { left: 4px; top: 0; width: 98.5px; height: 156px; }
-.th-lead .tm { left: 104px; right: 0; }
-.th-shiye .c-solo { left: 0; top: 0; width: 114.8px; height: 150px; }
-.th-shiye .tm { left: 114px; right: 0; }
+/* ---------- hero duo + main logo ---------- */
+.th-herologo .hlogo { top: 16px; background: url(../assets/img/logo-ko.png) left center / contain no-repeat; filter: drop-shadow(0 1px 2px rgba(6,16,48,.8)) drop-shadow(0 0 6px rgba(6,22,70,.4)); }
+.th-herologo .hlogo.ko { left: 156px; width: 140px; height: 50px; }
+.th-herologo .hlogo.en { left: 152px; top: 36px; width: 160px; height: 36.4px; background-image: url(../assets/img/logo.png); }
+.th-herologo .tc .kicker { display: none; }
+.fx .th-herologo .hlogo { animation: fadeUp .8s ease-out both; }
 
-/* ---------- 6. LOGO only (official outline-draw sprite, then fill) ---------- */
-.th-logo .logo-wrap { left: 50%; top: 6px; width: 200px; height: 45.5px; margin-left: -100px; }
+/* ---------- logo (official ANANTA outline-draw sprite / Korean logo) ---------- */
+.th-logo .logo-wrap { left: 50%; top: 4px; }
+.th-logo .logo-wrap.en { width: 200px; height: 45.5px; margin-left: -100px; }
+.th-logo .logo-wrap.ko { width: 142px; height: 51px; margin-left: -71px; }
 .th-logo .logo-fill { position: absolute; inset: 0; background: url(../assets/img/logo.png) center / 100% 100% no-repeat; filter: drop-shadow(0 1px 2px rgba(6,16,48,.8)) drop-shadow(0 0 6px rgba(6,22,70,.4)); }
+.th-logo .ko .logo-fill { background-image: url(../assets/img/logo-ko.png); }
 .th-logo .logo-outline { position: absolute; left: -1.283%; top: -8.35%; width: 102.875%; height: 116.48%; background: url(../assets/img/logo-outline-sprite.png) no-repeat 0 0 / 200% 700%; opacity: 0; }
 .th-logo .drawing .logo-outline { opacity: 1; filter: drop-shadow(0 0 2px rgba(0,0,0,.8)); }
 .th-logo .drawing .logo-fill { clip-path: inset(0 100% 0 0); }
 .th-logo .filled .logo-fill { clip-path: inset(0 0 0 0); transition: clip-path .7s cubic-bezier(.6,0,.2,1); }
 .th-logo .filled .logo-outline { opacity: 0; transition: opacity .7s; }
-.th-logo .row { left: 0; right: 0; top: 56px; display: flex; justify-content: center; align-items: baseline; gap: 9px; }
-.th-logo .row .big { font-size: 42px; margin: 0; }
+.fx .th-logo .ko.filled .logo-fill { animation: fadeUp .8s ease-out both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.th-logo .row { left: 0; right: 0; top: 58px; display: flex; justify-content: center; align-items: baseline; gap: 8px; filter: drop-shadow(0 1px 1.2px rgba(6,16,48,.85)) drop-shadow(0 0 5px rgba(6,22,70,.45)); }
+.th-logo .row .dd { font-size: 48px; margin: 0; }
 .th-logo .row .hms { font-size: 30px; }
-.th-logo > .date { left: 0; right: 0; top: 98px; margin: 0; justify-content: center; }
+.th-logo .ldate { left: 0; right: 0; top: 104px; display: flex; justify-content: center; align-items: center; gap: 8px; filter: drop-shadow(0 1px 1.2px rgba(6,16,48,.85)); }
+.th-logo .ldate .date { margin: 0; }
 
 /* ---------- controls (shown while hovering the widget) ---------- */
 #controls { position: absolute; top: 2px; right: 2px; display: flex; gap: 4px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 10; }

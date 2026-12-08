@@ -12,13 +12,17 @@
 사각형 창이 없습니다. 바탕화면 위에 **공식 캐릭터(또는 로고) + 남은 시간**만 떠 있습니다.
 빈 곳(투명 부분)은 클릭이 뒤 창으로 그대로 통과합니다.
 
-## 디자인 시안 6종 (옵션 창에서 선택)
+## 디자인 시안 8종 (옵션 창에서 선택)
+모든 시안은 시간이 캐릭터·로고 위에 겹쳐 한 덩어리로 보이게 배치했습니다.
+
 | 시안 | 구성 |
 |---|---|
-| 사전예약 씬 | 공식 사이트 사전예약 화면의 시예·주인공·타피 + 큰 숫자 (일:시 / 분:초) |
-| 메인 듀오 | 공식 홈 첫 화면 두 캐릭터 + D-day, 시:분:초 |
-| 타피 / 주인공 / 시예 | 캐릭터 1명 + D-day, 시:분:초 |
-| 로고 | 공식 로고 그리기 연출 + D-day, 시:분:초 |
+| 듀오 + 로고 (기본) | 메인 두 캐릭터 + 공식 로고(한국어: 무한대 / 영어: ANANTA) + 타이머 |
+| 메인 듀오 | 메인 두 캐릭터 + 타이머 |
+| 타피 / 주인공 / 시예 | 캐릭터 1명 + 타이머 |
+| 코믹 컷 | 공식 캐릭터 컷 6종(타피·시예·리시·사이모·캡틴·잉룽)이 7초마다 바뀜 (이 시안만 그림에 배경 포함) |
+| 사전예약 씬 | 공식 사전예약 화면의 시예·주인공·타피 + 큰 숫자 |
+| 로고 | 공식 로고 + 타이머 |
 
 ## 사용법
 - 캐릭터나 글자를 끌기: 이동
@@ -33,7 +37,9 @@
 | 파일 | 출처 |
 |---|---|
 | assets/img/char-taffy.png, char-lead.png, char-shiye.png, scene-leaves.png | anantagame.com 사전예약 화면 |
-| assets/img/hero-chars.png | PlayStation Store 공식 HERO_CHARACTER 이미지 |
+| assets/img/hero-chars.png | PlayStation Store 공식 HERO_CHARACTER 이미지 (2160px 원본에서 축소) |
+| assets/img/logo-ko.png | anantagame.com 한국어 사이트 공식 로고 |
+| assets/img/panels/*.jpg | anantagame.com 캐릭터 소개 컷 (정사각형으로 자르고 축소만 함) |
 | assets/img/logo.png | PlayStation Store 공식 LOGO 이미지 |
 | assets/img/logo-outline-sprite.png, icon.ico | anantagame.com 로딩 화면 sprite, favicon |
 | assets/fonts | 공식 사이트가 쓰는 ANANTA 전용 숫자 폰트, Bebas Neue, MiSans, Noto Sans KR |

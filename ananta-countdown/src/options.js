@@ -1,10 +1,12 @@
 const THEMES = [
-  { id: 'scene', ko: ['사전예약 씬', '공식 사전예약 화면의 세 캐릭터 + 숫자'], en: ['Scene', 'Official pre-reg scene: trio + numbers'] },
-  { id: 'hero', ko: ['메인 듀오', '공식 홈 첫 화면 캐릭터 + 타이머'], en: ['Hero Duo', 'Official home hero characters + timer'] },
+  { id: 'herologo', ko: ['듀오 + 로고', '메인 두 캐릭터 + 공식 로고 + 타이머'], en: ['Duo + Logo', 'Main duo + official logo + timer'] },
+  { id: 'hero', ko: ['메인 듀오', '메인 두 캐릭터 + 타이머'], en: ['Hero Duo', 'Main duo + timer'] },
   { id: 'taffy', ko: ['타피', '타피 + 타이머'], en: ['Taffy', 'Taffy + timer'] },
   { id: 'lead', ko: ['주인공', '출시일 슬레이트 든 주인공 + 타이머'], en: ['Lead', 'Lead with release slate + timer'] },
   { id: 'shiye', ko: ['시예', '시예 + 타이머'], en: ['Shi Ye', 'Shi Ye + timer'] },
-  { id: 'logo', ko: ['로고', '공식 로고 그리기 연출 + 타이머'], en: ['Logo', 'Official logo draw-in + timer'] }
+  { id: 'comic', ko: ['코믹 컷', '6인 공식 캐릭터 컷이 7초마다 바뀜'], en: ['Comic Cut', '6 official character cuts, rotating'] },
+  { id: 'scene', ko: ['사전예약 씬', '공식 사전예약 화면의 세 캐릭터 + 숫자'], en: ['Scene', 'Official pre-reg scene: trio + numbers'] },
+  { id: 'logo', ko: ['로고', '공식 로고 + 타이머'], en: ['Logo', 'Official logo + timer'] }
 ];
 const L = {
   ko: { title: '옵션', design: '디자인 시안', settings: '설정', lang: '언어', size: '크기', opacity: '전체 불투명도', 
