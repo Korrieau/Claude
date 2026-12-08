@@ -5,7 +5,7 @@ const fs = require('fs');
 const SIZES = { S: [380, 212], M: [520, 290], L: [720, 402], XL: [960, 536] };
 const DEFAULTS = {
   lang: 'ko', size: 'M', opacity: 100, background: 'keyart', bgMode: 'solid', bgAlpha: 50,
-  alwaysOnTop: true, effects: true, showSeconds: true, char: 'taffy', charSide: 'left', bounds: null
+  alwaysOnTop: true, effects: true, showSeconds: true, char: 'off', charSide: 'left', bounds: null
 };
 
 const settingsFile = () => path.join(app.getPath('userData'), 'settings.json');

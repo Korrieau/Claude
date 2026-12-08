@@ -13,15 +13,16 @@
 - 설정은 자동 저장 (`%APPDATA%/ananta-countdown/settings.json`)
 
 ## 설정 항목
-언어(한/영), 크기 S/M/L/XL, 불투명도, 배경(끔/키아트/출시 트레일러/하이라이트 영상),
-배경 투명도(불투명/반투명+진하기/투명), 항상 위, 효과, 초 표시, 타피 위치(왼쪽/오른쪽/끔)
+언어(한/영), 크기 S/M/L/XL, 불투명도, 배경(끔/키아트/TGS 키비주얼/출시 트레일러/하이라이트 영상),
+배경 투명도(불투명/반투명+진하기/투명), 항상 위, 효과, 초 표시, 캐릭터(기본 끔: 타피/주인공/흑발 소녀/듀오) + 위치
 
 ## 에셋 출처 (모두 공식)
 | 파일 | 출처 |
 |---|---|
 | assets/img/logo.png | PlayStation Store 공식 상품 페이지 LOGO 이미지 |
 | assets/img/keyart-bg.jpg, keyart-chars.png | PlayStation Store 공식 배경/캐릭터 이미지 (공식 사이트 메인 화면과 같은 구성) |
-| assets/img/taffy.png, logo-outline-sprite.png, icon.ico | anantagame.com 공식 사이트 |
+| assets/img/taffy.png, char-lead.png, char-shiye.png, logo-outline-sprite.png, icon.ico | anantagame.com 공식 사이트 |
+| assets/img/keyart-tgs.jpg | anantagame.com 일본 공식 뉴스 (TGS2025 출전 키비주얼 2560×1440, 글자 없는 부분만 잘라냄) |
 | assets/video/launch-trailer.mp4 | Steam 공식 "Launch Date Trailer" (720p, 소리 제거) |
 | assets/video/highlight-1~5.mp4 | Steam 공식 상점 페이지 하이라이트 영상 (각 약 11초) |
 | assets/fonts | 공식 사이트에서 쓰는 Bebas Neue, MiSans, Noto Sans KR |

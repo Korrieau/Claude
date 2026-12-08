@@ -26,7 +26,7 @@ button, input, .toggle, .seg-btns, #panel, .rz { -webkit-app-region: no-drag; }
 .semi #bg { background: transparent; }
 .semi #frame::after { border-color: rgba(255,255,255,.08); }
 #bg > * { position: absolute; inset: 0; opacity: 0; transition: opacity .6s; }
-.bg-none #bg .bg-dark, .bg-keyart #bg .bg-keyart, .bg-video #bg video, .bg-video #bg .bg-video-shade { opacity: 1; }
+.bg-none #bg .bg-dark, .bg-keyart #bg .bg-keyart, .bg-tgs #bg .bg-tgs, .bg-video #bg video, .bg-video #bg .bg-video-shade { opacity: 1; }
 
 .bg-dark { background: radial-gradient(120% 90% at 50% 0%, #1b2233 0%, #111 55%, #000 100%); }
 .bg-outline {
@@ -36,6 +36,9 @@ button, input, .toggle, .seg-btns, #panel, .rz { -webkit-app-region: no-drag; }
 .bg-lines { background: repeating-linear-gradient(90deg, rgba(217,217,217,.035) 0 1px, transparent 1px 14px); }
 
 .bg-keyart { background: url(../assets/img/keyart-bg.jpg) center / cover no-repeat; }
+.bg-tgs { background: url(../assets/img/keyart-tgs.jpg) left 35% / cover no-repeat; }
+.tgs-shade { position: absolute; inset: 0; background: linear-gradient(270deg, rgba(6,14,50,.85) 0%, rgba(6,14,50,.6) 28%, rgba(6,14,50,0) 50%), linear-gradient(0deg, rgba(6,14,50,.35), rgba(6,14,50,0) 40%); }
+.fx.bg-tgs #bg .bg-tgs { animation: kenburns 30s ease-in-out infinite alternate; transform-origin: 30% 70%; }
 .kv-chars { position: absolute; bottom: -4%; height: 108%; aspect-ratio: 1 / 1; background: url(../assets/img/keyart-chars.png) center bottom / contain no-repeat; right: -6%; display: none; }
 .taffy-off .kv-chars { display: block; }
 .kv-glow { position: absolute; inset: 0; background: radial-gradient(38% 60% at 20% 50%, rgba(0,162,255,.3), transparent 70%); }
@@ -98,6 +101,19 @@ video { width: 100%; height: 100%; object-fit: cover; }
 .taffy-off .content { left: 50%; transform: translateX(-50%); align-items: center; text-align: center; }
 .taffy-off.bg-keyart .content { left: 28px; transform: none; align-items: flex-start; text-align: left; }
 .taffy-off.bg-keyart #hud { left: 28px; transform: none; }
+.taffy-off.bg-tgs .content { left: auto; right: 22px; width: 190px; transform: none; align-items: flex-end; text-align: right; }
+.bg-tgs .logo-box { width: 104px; }
+.bg-tgs .dday { font-size: 80px; }
+.bg-tgs .num, .bg-tgs .colon { font-size: 38px; }
+.bg-tgs .kicker span { letter-spacing: 5px; margin-right: -5px; }
+html[lang=ko] .bg-tgs .kicker span { letter-spacing: 2px; margin-right: -2px; }
+.bg-tgs .foot { font-size: 8.5px; letter-spacing: .5px; }
+.bg-tgs .outnow-text { font-size: 70px; }
+html[lang=ko] .bg-tgs .outnow-text { font-size: 44px; }
+.bg-tgs .logo-box.big { width: 150px; }
+.bg-tgs .outnow-bar { font-size: 13px; padding: 7px 14px; letter-spacing: 2px; }
+.taffy-off.bg-tgs #hud { left: auto; right: 28px; transform: none; }
+.taffy-off.bg-tgs .foot { flex-direction: row-reverse; }
 
 #outnow { display: none; }
 .released #countdown { display: none; }

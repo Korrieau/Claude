@@ -5,14 +5,14 @@ const I18N = {
   ko: {
     kicker: '글로벌 출시까지', dday: '일', hrs: '시간', min: '분', sec: '초', ddayZero: 'D-DAY',
     foot: '2027.01.15 (금) 오전 11:00 KST', outKicker: '글로벌 출시', out: '지금 출시!', outBar: '2027.01.15 11:00 KST',
-    settings: '설정', lang: '언어', size: '크기', opacity: '불투명도', background: '배경', bgNone: '끔', bgKeyart: '키아트',
+    settings: '설정', lang: '언어', size: '크기', opacity: '불투명도', background: '배경', bgNone: '끔', bgKeyart: '키아트', bgTgs: 'TGS 키비주얼',
     bgTrailer: '출시 트레일러', bgHighlights: '하이라이트 영상', bgMode: '배경 투명도', solid: '불투명', semi: '반투명', clear: '투명', bgAlpha: '배경 진하기', alwaysOnTop: '항상 위', effects: '효과',
     showSeconds: '초 표시', char: '캐릭터', charSide: '캐릭터 위치', cTaffy: '타피', cLead: '주인공', cShiye: '흑발 소녀', cDuo: '듀오', left: '왼쪽', right: '오른쪽', off: '끔', hint: 'Ctrl+Shift+A : 보이기/숨기기', quit: '종료'
   },
   en: {
     kicker: 'GLOBAL RELEASE IN', dday: 'DAYS', hrs: 'HRS', min: 'MIN', sec: 'SEC', ddayZero: 'D-DAY',
     foot: 'JAN 15, 2027 · 11:00 AM KST', outKicker: 'GLOBAL RELEASE', out: 'OUT NOW!', outBar: '2027.01.15 11:00 KST',
-    settings: 'SETTINGS', lang: 'Language', size: 'Size', opacity: 'Opacity', background: 'Background', bgNone: 'Off', bgKeyart: 'Key Art',
+    settings: 'SETTINGS', lang: 'Language', size: 'Size', opacity: 'Opacity', background: 'Background', bgNone: 'Off', bgKeyart: 'Key Art', bgTgs: 'TGS Visual',
     bgTrailer: 'Launch Trailer', bgHighlights: 'Highlights', bgMode: 'Background', solid: 'Solid', semi: 'Semi', clear: 'Clear', bgAlpha: 'BG Strength', alwaysOnTop: 'Always on Top', effects: 'Effects',
     showSeconds: 'Show Seconds', char: 'Character', charSide: 'Position', cTaffy: 'Taffy', cLead: 'Lead', cShiye: 'Black-haired', cDuo: 'Duo', left: 'Left', right: 'Right', off: 'Off', hint: 'Ctrl+Shift+A : Show / Hide', quit: 'Quit'
   }
