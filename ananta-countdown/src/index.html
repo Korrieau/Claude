@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>ANANTA Countdown</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="frame">
+  <!-- background layers -->
+  <div id="bg">
+    <div class="bg-dark">
+      <div class="bg-outline"></div>
+      <div class="bg-lines"></div>
+    </div>
+    <div class="bg-keyart"><div class="kv-glow"></div><div class="kv-chars"></div><div class="kv-shade"></div></div>
+    <video id="bgVideo" muted playsinline preload="auto"></video>
+    <div class="bg-video-shade"></div>
+  </div>
+
+  <!-- scaled stage (design size 520 x 290) -->
+  <div id="stage">
+    <div id="taffyWrap"><div class="t-glow"></div><div class="t-ring"></div><div id="taffy"></div><div class="t-waves"><i></i><i></i><i></i></div></div>
+
+    <div id="hud">
+      <span class="rec-dot"></span><span class="rec">REC</span><span id="timecode">00:00:00:00</span>
+    </div>
+
+    <section id="countdown" class="content">
+      <div class="logo-box">
+        <div class="logo-outline"></div>
+        <img class="logo-fill" src="../assets/img/logo.png" alt="ANANTA">
+      </div>
+      <div class="kicker"><span id="kicker">GLOBAL RELEASE IN</span></div>
+      <div class="dday-row">
+        <span class="dday" id="dday">D-00</span>
+        <span class="dday-unit" id="ddayUnit">DAYS</span>
+      </div>
+      <div class="hms" id="hms">
+        <div class="seg"><span class="num" id="hh">00</span><span class="lbl" data-k="hrs">HRS</span></div>
+        <span class="colon">:</span>
+        <div class="seg"><span class="num" id="mm">00</span><span class="lbl" data-k="min">MIN</span></div>
+        <span class="colon sec-part">:</span>
+        <div class="seg sec-part"><span class="num" id="ss">00</span><span class="lbl" data-k="sec">SEC</span></div>
+      </div>
+      <div class="foot"><span class="foot-line"></span><span id="footText">2027.01.15 11:00 KST</span></div>
+    </section>
+
+    <section id="outnow" class="content">
+      <div class="logo-box big">
+        <div class="logo-outline"></div>
+        <img class="logo-fill" src="../assets/img/logo.png" alt="ANANTA">
+      </div>
+      <div class="kicker"><span id="outKicker">GLOBAL RELEASE</span></div>
+      <div class="outnow-text" id="outText">OUT NOW!</div>
+      <div class="outnow-bar" id="outBar">2027.01.15</div>
+    </section>
+  </div>
+
+  <!-- controls -->
+  <div id="controls">
+    <button id="btnSettings" title="Settings">
+      <svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+    </button>
+    <button id="btnHide" title="Hide">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14" stroke-width="2.4" stroke="currentColor" fill="none"/></svg>
+    </button>
+  </div>
+
+  <div id="panel">
+    <div class="panel-head"><span data-t="settings">설정</span><button id="btnClose">✕</button></div>
+    <div class="panel-body">
+      <div class="row"><label data-t="lang">언어</label><div class="seg-btns" data-key="lang"><button data-v="ko">한국어</button><button data-v="en">EN</button></div></div>
+      <div class="row"><label data-t="size">크기</label><div class="seg-btns" data-key="size"><button data-v="S">S</button><button data-v="M">M</button><button data-v="L">L</button><button data-v="XL">XL</button></div></div>
+      <div class="row"><label data-t="opacity">불투명도</label><div class="slider"><input type="range" id="opacity" min="20" max="100" step="5"><span id="opacityVal">100%</span></div></div>
+      <div class="row"><label data-t="background">배경</label>
+        <div class="seg-btns wrap" data-key="background">
+          <button data-v="none" data-t="bgNone">끔</button><button data-v="keyart" data-t="bgKeyart">키아트</button><button data-v="trailer" data-t="bgTrailer">출시 트레일러</button><button data-v="highlights" data-t="bgHighlights">하이라이트 영상</button>
+        </div>
+      </div>
+      <div class="row"><label data-t="bgMode">배경 투명도</label><div class="seg-btns" data-key="bgMode"><button data-v="solid" data-t="solid">불투명</button><button data-v="semi" data-t="semi">반투명</button><button data-v="clear" data-t="clear">투명</button></div></div>
+      <div class="row" id="bgAlphaRow"><label data-t="bgAlpha">배경 진하기</label><div class="slider"><input type="range" id="bgAlpha" min="10" max="90" step="5"><span id="bgAlphaVal">50%</span></div></div>
+      <div class="row"><label data-t="alwaysOnTop">항상 위</label><div class="toggle" data-key="alwaysOnTop"></div></div>
+      <div class="row"><label data-t="effects">효과</label><div class="toggle" data-key="effects"></div></div>
+      <div class="row"><label data-t="showSeconds">초 표시</label><div class="toggle" data-key="showSeconds"></div></div>
+      <div class="row"><label data-t="char">캐릭터</label><div class="seg-btns wrap" data-key="char"><button data-v="taffy" data-t="cTaffy">타피</button><button data-v="lead" data-t="cLead">주인공</button><button data-v="shiye" data-t="cShiye">흑발 소녀</button><button data-v="duo" data-t="cDuo">듀오</button><button data-v="off" data-t="off">끔</button></div></div>
+      <div class="row"><label data-t="charSide">캐릭터 위치</label><div class="seg-btns" data-key="charSide"><button data-v="left" data-t="left">왼쪽</button><button data-v="right" data-t="right">오른쪽</button></div></div>
+      <div class="row hint"><span data-t="hint">Ctrl+Shift+A : 보이기/숨기기</span></div>
+      <div class="row"><button class="quit" id="btnQuit" data-t="quit">종료</button></div>
+    </div>
+  </div>
+
+  <!-- edge resize handles -->
+  <div class="rz n" data-e="n"></div><div class="rz s" data-e="s"></div><div class="rz e" data-e="e"></div><div class="rz w" data-e="w"></div>
+  <div class="rz ne" data-e="ne"></div><div class="rz nw" data-e="nw"></div><div class="rz se" data-e="se"></div><div class="rz sw" data-e="sw"></div>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>

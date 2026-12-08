@@ -1,0 +1,4 @@
+node_modules/
+dist/
+*.zip
+assets/video/*.mp4
