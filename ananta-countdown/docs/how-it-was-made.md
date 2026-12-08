@@ -5,7 +5,7 @@
 - **투명 배경 위에 공식 캐릭터(또는 로고)와 남은 시간만** 표시. 사각형 창 없음
 - 일·시·분·초까지 표시하고, 출시 시각(2027-01-15 11:00 KST)이 지나면 "지금 출시! / OUT NOW!"로 자동 전환
 - 디자인 시안 8종을 옵션 창에서 미리보기를 보고 선택. 시간은 캐릭터·로고 위에 겹쳐 배치
-- 다운로드: [ananta-countdown-win.zip](https://media.githubusercontent.com/media/Korrieau/Claude/claude/eloquent-einstein-56jcg3/ananta-countdown/release/ananta-countdown-win.zip) (약 125MB, 압축 해제 후 `ananta-countdown.exe` 실행)
+- 다운로드: [ananta-countdown-win.zip](https://media.githubusercontent.com/media/Korrieau/Claude/main/ananta-countdown/release/ananta-countdown-win.zip) (약 125MB, 압축 해제 후 `ananta-countdown.exe` 실행)
 
 ![디자인 시안](screenshots/design-themes.png)
 ![옵션 창](screenshots/options-window.png)
