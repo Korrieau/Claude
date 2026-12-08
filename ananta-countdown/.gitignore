@@ -3,3 +3,4 @@ dist/
 *.zip
 assets/video/*.mp4
 out/
+!release/*.zip
