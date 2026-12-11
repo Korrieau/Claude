@@ -1,6 +1,6 @@
 {
-  "name": "Job Radar",
-  "short_name": "Job Radar",
+  "name": "RECRUIT",
+  "short_name": "RECRUIT",
   "description": "서브컬처 게임 PM 채용 공고 레이더",
   "start_url": "./",
   "scope": "./",
