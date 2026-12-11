@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Export a Job Radar DB dump (ArtifactData list out_dir layout) to static JSON for the PWA.
+
+usage: python3 export_pwa.py EXPORT_DIR [OUT_DIR]
+  EXPORT_DIR has jobs/ jobpacks/ watch/ watchpacks/ news/ meta/ (companies/ optional)
+  OUT_DIR defaults to ../pwa/data
+Never reads profile/status. Drops closed postings older than 30 days and keeps
+only a 600-char excerpt of each posting's raw text.
+"""
+import json, sys, datetime
+from pathlib import Path
+
+RAW_MAX = 600
+CLOSED_DAYS = 30
+BIG_DROP = ("body", "bodies", "html")
+
+
+def docs(root, name):
+    d = Path(root) / name
+    out = []
+    if d.is_dir():
+        for f in sorted(d.glob("*.json")):
+            try:
+                out.append((f.stem, json.loads(f.read_text("utf-8"))))
+            except Exception as e:
+                print("skip", f, e, file=sys.stderr)
+    return out
+
+
+def merge(root, single, packs):
+    m = {}
+    for _, p in docs(root, packs):
+        for k, v in (p.get("items") or {}).items():
+            m[k] = {"id": k, **v}
+    for k, v in docs(root, single):
+        m[k] = {"id": k, **v}
+    return list(m.values())
+
+
+def main():
+    root = sys.argv[1]
+    out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "pwa" / "data"
+    out.mkdir(parents=True, exist_ok=True)
+    today = datetime.date.today()
+    cutoff = (today - datetime.timedelta(days=CLOSED_DAYS)).isoformat()
+
+    jobs = []
+    for j in merge(root, "jobs", "jobpacks"):
+        if j.get("closed") and str(j.get("checked") or j.get("deadline_date") or "0000") < cutoff:
+            continue
+        for k in BIG_DROP:
+            j.pop(k, None)
+        if isinstance(j.get("raw"), str):
+            j["raw"] = j["raw"][:RAW_MAX]
+        jobs.append(j)
+
+    watch = merge(root, "watch", "watchpacks")
+    news = [{"id": k, **v} for k, v in docs(root, "news")]
+    companies = [{"id": k, **v} for k, v in docs(root, "companies")]
+    meta = dict(next((v for k, v in docs(root, "meta") if k == "collect"), {}))
+    for k in ("queued_at", "stage", "pct"):
+        meta.pop(k, None)
+    meta["exported_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+    for name, val in (("jobs", jobs), ("watch", watch), ("news", news), ("companies", companies), ("meta", meta)):
+        (out / f"{name}.json").write_text(json.dumps(val, ensure_ascii=False, separators=(",", ":")), "utf-8")
+        print(name, len(val) if isinstance(val, list) else 1, (out / f"{name}.json").stat().st_size // 1024, "KB")
+
+
+if __name__ == "__main__":
+    main()

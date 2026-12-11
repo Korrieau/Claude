@@ -1706,6 +1706,7 @@ setInterval(()=>{ const t=collectRunAt(); if(!t) return; const g=collectProg(t);
 // Button = request. A small hourly watcher run (08–23 KST) picks up meta/collect_request and starts the collection.
 function collectQueued(){ const m=COLLECT.meta||{}; const q=Date.parse(m.queued_at||"")||0, st=Date.parse(m.started_at||"")||0; return q&&q>st&&Date.now()-q<12*3600e3?q:0; }
 async function runCollect(b){
+  if(window.__JR_PWA){ toast("수집은 claude.ai 앱에서만 요청할 수 있습니다. 매일 자동 갱신됩니다"); return; }
   const t=collectRunAt(), m=COLLECT.meta||{};
   if(t){ toast(`수집 중입니다${m.stage?` · ${m.stage}`:""}. 끝나면 휴대폰 알림이 옵니다`); return; }
   if(collectQueued()){ toast("요청이 접수돼 있습니다. 1시간 안에 시작됩니다 (오전 8시~밤 11시)"); return; }
@@ -2156,6 +2157,12 @@ function viewSpec(){
       <textarea id="notes" placeholder="예: TOP20 매주 매출 순위 조사 6개월, GTF 발표 2회, 엑셀 피벗·VLOOKUP 가능">${esc(p.notes||"")}</textarea>
       <button class="btn" id="saveNotes">메모 저장</button>
     </section>
+    <section class="grp"><div class="gh"><b class="w">PWA</b><span>// 폰 앱(홈 화면)</span></div>
+      ${window.__JR_PWA?`<label class="note" for="specIn">claude.ai 앱의 "내 스펙 · 설정"에서 <b>PWA로 스펙 내보내기</b>를 누른 뒤, 복사된 내용을 여기에 붙여넣으세요.</label>
+      <textarea id="specIn" placeholder='{"v":1,"profile":{...}}'></textarea>
+      <button class="btn" id="specImport">스펙 가져오기</button>`:`<label class="note">폰 홈 화면 앱(PWA)에서 같은 스펙을 쓰려면 아래 버튼으로 복사해, 폰 앱의 "스펙 가져오기"에 붙여넣으세요. 공고 데이터는 포함되지 않습니다.</label>
+      <button class="btn" id="specExport">PWA로 스펙 내보내기</button>`}
+    </section>
   </main>${tabbar("spec")}`;
 }
 function viewTests(){
@@ -2285,6 +2292,8 @@ document.addEventListener("click", async e=>{
   if(b.id==="iconSave"){ let dl=null; try{ dl=await window.claude?.use?.("downloads"); }catch(_){}
     if(!dl) return toast("이 화면에서는 저장할 수 없습니다. 아이콘을 길게 눌러 저장하세요");
     try{ const blob=await (await fetch(APP_ICON)).blob(); await dl.save({filename:"job-radar-icon.png",data:blob}); toast("아이콘을 저장했습니다"); }catch(err){ if(err?.code!=="declined") toast("저장하지 못했습니다. 아이콘을 길게 눌러 저장하세요"); } return; }
+  if(b.id==="specExport"){ const txt=JSON.stringify({v:1,profile:prof()}); try{ await navigator.clipboard.writeText(txt); toast("스펙을 복사했습니다. 폰 앱에서 붙여넣으세요"); }catch(_){ window.prompt("아래 내용을 복사하세요",txt); } return; }
+  if(b.id==="specImport"){ try{ const o=JSON.parse(($("#specIn")?.value||"").trim()); if(!o||o.v!==1||typeof o.profile!=="object") throw 0; localStorage.setItem("jr_pwa_profile",JSON.stringify(o.profile)); toast("스펙을 가져왔습니다"); setTimeout(()=>location.reload(),600); }catch(_){ toast("형식이 맞지 않습니다. 내보내기로 복사한 내용을 그대로 붙여넣어 주세요"); } return; }
   if(b.id==="urlCopy"){ try{ await navigator.clipboard.writeText(APP_URL); toast("주소를 복사했습니다"); }catch(_){ const r=document.createRange(); r.selectNodeContents($("#appUrl")); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); toast("주소를 길게 눌러 복사하세요"); } return; }
   if(b.id==="menuBtn"){ openMenu(); return; }
   if(b.id==="menuSaved"){ delete ROUTE_UI["#jobs"]; delete SCROLL["#jobs"]; S.reach="saved"; S.limit=40; S.country="all"; S.cof=null; S.jtype=null; S.q=""; closeMenu(); if(S.route==="jobs"){ render(); window.scrollTo(0,0); } else location.hash="jobs"; return; }
