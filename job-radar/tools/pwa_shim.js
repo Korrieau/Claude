@@ -42,14 +42,103 @@
         f(); return function(){ live=false; };
       },
       set:function(data){ return w(function(){
-        if(col==="profile") lsSet("profile", data);
-        else if(LOCAL[col]){ var m=lsGet("c_"+col)||{}; m[id]=data; lsSet("c_"+col, m); }
+        if(col==="profile"){ lsSet("profile", data); lsSet("profile_at", Date.now()); }
+        else if(LOCAL[col]){ var m=lsGet("c_"+col)||{}; m[id]=Object.assign({}, data, {at:Date.now()}); lsSet("c_"+col, m); var tb=lsGet("tomb_"+col)||{}; delete tb[id]; lsSet("tomb_"+col, tb); }
+        JR.later();
       }); },
-      delete:function(){ return w(function(){ if(LOCAL[col]){ var m=lsGet("c_"+col)||{}; delete m[id]; lsSet("c_"+col, m); } }); }
+      delete:function(){ return w(function(){ if(LOCAL[col]){ var m=lsGet("c_"+col)||{}; delete m[id]; lsSet("c_"+col, m); var tb=lsGet("tomb_"+col)||{}; tb[id]=Date.now(); lsSet("tomb_"+col, tb); JR.later(); } }); }
     };
   }
   function w(fn){ try{ fn(); return Promise.resolve(); }catch(e){ return Promise.reject(e); } }
   var db = { collection:collection, doc:doc };
   // the profile ("스펙 가져오기") is stored under localStorage jr_pwa_profile
+
+  /* ---------- GitHub: sync (private repo job-radar-sync) + "지금 수집" ---------- */
+  var OWNER="Korrieau", SYNC_REPO="job-radar-sync", APP_REPO="Claude";
+  function tok(){ try{ return localStorage.getItem("jr_gh_token")||""; }catch(e){ return ""; } }
+  function gh(path, opt){ opt=opt||{}; return fetch("https://api.github.com/"+path, {method:opt.method||"GET", cache:"no-store",
+    headers:Object.assign({"Authorization":"Bearer "+tok(), "Accept":"application/vnd.github+json"}, opt.body?{"Content-Type":"application/json"}:{}),
+    body:opt.body?JSON.stringify(opt.body):undefined}); }
+  function b64e(str){ return btoa(unescape(encodeURIComponent(str))); }
+  function b64d(b){ return decodeURIComponent(escape(atob(b.replace(/\n/g,"")))); }
+  function tsOf(v){ return (v&&v.at) || (v&&v.updated?Date.parse(v.updated)||0:0); }
+  function localState(){
+    var st=lsGet("c_status")||{}, tb=lsGet("tomb_status")||{}, status={};
+    Object.keys(st).forEach(function(k){ status[k]={status:st[k].status, updated:st[k].updated, at:tsOf(st[k])}; });
+    Object.keys(tb).forEach(function(k){ if(!status[k]||tb[k]>status[k].at) status[k]={deleted:true, at:tb[k]}; });
+    var read={}; try{ JSON.parse(localStorage.getItem("jr_read")||"[]").forEach(function(k){ read[k]=1; }); }catch(e){}
+    var p=lsGet("profile");
+    return {v:1, status:status, read:read, profile:p?{data:p, at:lsGet("profile_at")||0}:null};
+  }
+  function merge(a,b){
+    var out={v:1, status:{}, read:{}, profile:null};
+    [a,b].forEach(function(s){ s=s||{};
+      Object.keys(s.status||{}).forEach(function(k){ var v=s.status[k]; if(!out.status[k]||tsOf(v)>tsOf(out.status[k])) out.status[k]=v; });
+      Object.keys(s.read||{}).forEach(function(k){ out.read[k]=1; });
+      if(s.profile&&(!out.profile||(s.profile.at||0)>(out.profile.at||0))) out.profile=s.profile;
+    });
+    return out;
+  }
+  function applyLocal(m){
+    var st={}, tb={};
+    Object.keys(m.status).forEach(function(k){ var v=m.status[k]; if(v.deleted) tb[k]=v.at; else st[k]={status:v.status, updated:v.updated, at:tsOf(v)}; });
+    lsSet("c_status", st); lsSet("tomb_status", tb);
+    try{ localStorage.setItem("jr_read", JSON.stringify(Object.keys(m.read).slice(-4000))); }catch(e){}
+    if(m.profile){ lsSet("profile", m.profile.data); lsSet("profile_at", m.profile.at||0); }
+  }
+  var busy=false, timer=null;
+  var JR = window.JRPWA = {
+    msg: lsGet("sync_msg")||"",
+    later: function(){ if(!tok()) return; clearTimeout(timer); timer=setTimeout(function(){ JR.sync(false); }, 4000); },
+    note: function(t){ JR.msg=t; lsSet("sync_msg", t); var el=document.getElementById("jrSyncMsg"); if(el) el.textContent=t; },
+    sync: function(manual){
+      if(!tok()){ if(manual) JR.note("GitHub 토큰을 먼저 저장하세요"); return Promise.resolve(); }
+      if(busy) return Promise.resolve(); busy=true;
+      var before=JSON.stringify(localState()), sha=null, remote=null;
+      return gh("repos/"+OWNER+"/"+SYNC_REPO+"/contents/state.json").then(function(r){
+        if(r.status===404) return gh("repos/"+OWNER+"/"+SYNC_REPO).then(function(r2){ if(r2.status===404) throw new Error("norepo"); return null; });
+        if(r.status===401||r.status===403) throw new Error("auth");
+        if(!r.ok) throw new Error("http "+r.status);
+        return r.json().then(function(j){ sha=j.sha; remote=JSON.parse(b64d(j.content)); });
+      }).then(function(){
+        var m=merge(remote, JSON.parse(before)), txt=JSON.stringify(m);
+        applyLocal(m);
+        var put = (remote&&JSON.stringify(merge(remote,null))===txt) ? Promise.resolve() :
+          gh("repos/"+OWNER+"/"+SYNC_REPO+"/contents/state.json", {method:"PUT", body:Object.assign({message:"sync from phone", content:b64e(JSON.stringify(m,null,0))}, sha?{sha:sha}:{})})
+            .then(function(r){ if(!r.ok) throw new Error(r.status===409||r.status===422?"conflict":"http "+r.status); });
+        return put.then(function(){
+          var d=new Date(); JR.note("마지막 동기화 "+(d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"));
+          if(JSON.stringify(localState())!==before){ try{ sessionStorage.setItem("jr_synced","1"); }catch(e){} location.reload(); }
+        });
+      }).catch(function(e){
+        var m=String(e&&e.message||e);
+        JR.note(m==="norepo"?"동기화 저장소가 없습니다. GitHub에 비공개 저장소 job-radar-sync를 만드세요 (지금은 이 폰에만 저장됨)":
+                m==="auth"?"토큰 권한이 없습니다. job-radar-sync의 Contents 읽기·쓰기 권한을 확인하세요":
+                m==="conflict"?"다른 기기와 동시에 저장됐습니다. 다시 동기화를 눌러 주세요":"동기화 실패 ("+m+"). 인터넷 연결을 확인하세요");
+      }).then(function(){ busy=false; });
+    },
+    collect: function(){
+      if(!tok()) return Promise.resolve("GitHub 토큰을 먼저 저장하세요 (내 스펙 화면 맨 아래)");
+      return gh("repos/"+OWNER+"/"+APP_REPO+"/actions/workflows/job-radar-collect.yml/dispatches", {method:"POST", body:{ref:"main"}})
+        .then(function(r){ return r.status===204?"수집을 시작했습니다. 10~20분 뒤 새로고침하세요":r.status===401||r.status===403||r.status===404?"토큰에 Claude 저장소 Actions 쓰기 권한이 없습니다":"요청 실패 ("+r.status+")"; },
+              function(){ return "요청 실패. 인터넷 연결을 확인하세요"; });
+    },
+    settingsHtml: function(){
+      var has=!!tok();
+      return '<div class="gh"><b class="w">SYNC</b><span>// 동기화 · 지금 수집</span></div>'+
+        '<label class="note" for="jrTok">GitHub 토큰 (이 폰에만 저장). 권한: job-radar-sync는 Contents 읽기·쓰기, Claude는 Actions 읽기·쓰기.</label>'+
+        '<input id="jrTok" type="password" autocomplete="off" placeholder="'+(has?"저장됨 · 바꾸려면 새로 붙여넣기":"github_pat_...")+'" style="width:100%;height:40px;margin-top:8px;padding:0 10px;border:1px solid var(--line);border-radius:2px;background:var(--paper);color:var(--ink);font:500 13px/1 var(--mono)">'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="jrTokSave">토큰 저장</button><button class="btn" id="jrSyncNow">지금 동기화</button>'+(has?'<button class="btn ghost" id="jrTokDel">토큰 지우기</button>':'')+'</div>'+
+        '<p class="note" id="jrSyncMsg">'+(JR.msg||(has?"아직 동기화하지 않았습니다":"토큰이 없으면 이 폰에만 저장됩니다"))+'</p>';
+    }
+  };
+  document.addEventListener("click", function(e){
+    var b=e.target.closest&&e.target.closest("button"); if(!b) return;
+    if(b.id==="jrTokSave"){ var v=(document.getElementById("jrTok").value||"").trim(); if(!v){ JR.note("토큰을 붙여넣어 주세요"); return; } try{ localStorage.setItem("jr_gh_token", v); }catch(_){} document.getElementById("jrTok").value=""; JR.note("토큰을 저장했습니다. 동기화 중…"); JR.sync(true); }
+    if(b.id==="jrTokDel"){ try{ localStorage.removeItem("jr_gh_token"); }catch(_){} JR.note("토큰을 지웠습니다"); }
+    if(b.id==="jrSyncNow"){ JR.note("동기화 중…"); JR.sync(true); }
+  });
+  document.addEventListener("visibilitychange", function(){ if(document.visibilityState==="hidden") JR.sync(false); });
+  addEventListener("load", function(){ var again=false; try{ again=sessionStorage.getItem("jr_synced"); sessionStorage.removeItem("jr_synced"); }catch(e){} if(!again) setTimeout(function(){ JR.sync(false); }, 1500); });
   window.claude = { use:function(name){ return Promise.resolve(name==="db" ? db : null); } };
 })();

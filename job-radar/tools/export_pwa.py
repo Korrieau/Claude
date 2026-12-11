@@ -59,6 +59,15 @@ def main():
             j["raw"] = j["raw"][:RAW_MAX]
         jobs.append(j)
 
+    # keep postings found by the GitHub Actions collector that the DB does not have yet (same id or url -> DB wins)
+    prev = out / "jobs.json"
+    if prev.exists():
+        ids = {j["id"] for j in jobs}
+        urls = {(j.get("url") or "").rstrip("/") for j in jobs}
+        for j in json.loads(prev.read_text("utf-8")):
+            if j.get("via") == "actions" and j["id"] not in ids and (j.get("url") or "").rstrip("/") not in urls:
+                jobs.append(j)
+
     watch = merge(root, "watch", "watchpacks")
     news = [{"id": k, **v} for k, v in docs(root, "news")]
     companies = [{"id": k, **v} for k, v in docs(root, "companies")]
