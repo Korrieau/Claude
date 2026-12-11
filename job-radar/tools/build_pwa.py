@@ -18,6 +18,6 @@ reg = '<script>if("serviceWorker" in navigator)addEventListener("load",function(
 app = app.replace("</body>", reg + "</body>") if "</body>" in app else app + reg
 (R / "pwa").mkdir(exist_ok=True)
 (R / "pwa" / "index.html").write_text(app, "utf-8")
-for d in ("art", "fonts"):
+for d in ("art", "fonts", "ba"):
     shutil.copytree(R / d, R / "pwa" / d, dirs_exist_ok=True)
 print("ok", len(app) // 1024, "KB")
