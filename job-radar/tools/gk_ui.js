@@ -39,12 +39,11 @@ function gDateW(s){ if(!s) return ""; const d=new Date(s+"T00:00:00"); return is
 /* ---------- shell ---------- */
 function gCur(){ return S.route==="jobs"&&S.btab==="saved"?"saved":S.route==="job"?"jobs":S.route; }
 function gTop(icon,t){ return `<header class="g-top"><h1 class="g-pill">${gIco(icon)}<span>${esc(t)}</span></h1><div class="g-top-r">${collectBtn()}</div></header>`; }
-function gArc(left){ const cur=gCur();
-  const it=[["companies","co","회사",21],["jobs","rec","공고",10.5],["home","home","홈",0],["saved","saved","관심",-10.5],["spec","spec","스펙",-21]];
-  return `<nav class="g-arc" aria-label="화면"><span class="g-arc-b" aria-hidden="true"></span>${it.map(([id,ic,l,a])=>{
-    const at=`class="g-arc-i ${cur===id?"on":""}" style="--a:${a}deg" ${cur===id?'aria-current="page"':""}`, inner=`${gIco(ic)}<span>${l}</span>`;
-    return id==="saved"?`<button data-btabgo="saved" ${at}>${inner}</button>`:id==="jobs"?`<a href="#jobs" data-btabgo="rec" ${at}>${inner}</a>`:`<a href="#${id}" ${at}>${inner}</a>`; }).join("")}</nav>
-  ${left||""}${gMenuBtn()}`; }
+function gArc(){ const cur=gCur();
+  const it=[["home","home","홈"],["jobs","rec","공고"],["saved","saved","관심"],["companies","co","회사"],["spec","spec","스펙"]];
+  return `<nav class="g-nav" aria-label="화면">${it.map(([id,ic,l])=>{
+    const at=`class="g-nav-i ${cur===id?"on":""}" ${cur===id?'aria-current="page"':""}`, inner=`${gIco(ic)}<span>${l}</span>`;
+    return id==="saved"?`<button data-btabgo="saved" ${at}>${inner}</button>`:id==="jobs"?`<a href="#jobs" data-btabgo="rec" ${at}>${inner}</a>`:`<a href="#${id}" ${at}>${inner}</a>`; }).join("")}</nav>${gMenuBtn()}`; }
 function gMenuBtn(){ const dot=openQuestions().length>0; return `<button class="g-rb r" id="menuBtn" aria-label="메뉴">${gIco("menu")}${dot?'<i class="g-dot"></i>':""}</button>`; }
 function gCap(back){ return `<nav class="g-cap" aria-label="이동"><a href="#home" aria-label="홈">${gIco("home")}</a><i></i><a href="#install" aria-label="도움말">${gIco("help")}</a><i></i><a href="${esc(back||"#jobs")}" aria-label="뒤로">${gIco("back")}</a></nav>${gMenuBtn()}`; }
 /* base views (spec, install, hidden) still call these */
@@ -104,7 +103,7 @@ function gHome(){
     ${hero?`<a class="g-hero-c" href="#job-${esc(hero.j.id)}"><span>${esc(shortName(hero.j.company))}</span><b>${esc(hero.j.title)}</b></a>`:""}
     <div class="g-main-b">${nToday?`<em class="g-tag">오늘 +${nToday}</em>`:""}<button class="g-big" data-btabgo="rec"><span>공고 보기</span><i aria-hidden="true"></i></button></div>
     ${stateNote()?`<div class="g-home-n">${stateNote()}</div>`:""}
-    ${gArc(`<a class="g-rb l" href="#install" aria-label="앱 설치 안내">${gIco("info")}</a>`)}</div>`;
+    ${gArc()}</div>`;
 }
 
 /* ---------- RECRUIT list ---------- */
@@ -134,12 +133,12 @@ function gJobs(){
   const lim=S.blimit||20, saved=tab==="saved", label=saved?"관심 공고":bTabs().find(x=>x[0]===tab)[1];
   const nf=[S.q,S.country&&S.country!=="all",S.jtype,S.ko].filter(Boolean).length, cof=S.cof&&S.watch.find(w=>w.id===S.cof);
   return `<div class="g-root">${gTop(saved?"saved":"rec",saved?"관심":"공고")}
-  ${saved?"":`<nav class="g-tabs" aria-label="분류">${bTabs().map(([k,l],i)=>`${i?'<i aria-hidden="true">✦</i>':""}<button data-btab="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</nav>`}
+  <nav class="g-tabs ft" aria-label="분류">${saved?`<span class="g-tabs-t">관심 공고</span>`:bTabs().map(([k,l],i)=>`${i?'<i aria-hidden="true">✦</i>':""}<button data-btab="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}<button class="g-fb ${nf?"on":""}" data-bfilter aria-label="조건">${gIco("filter")}${nf?`<b>${nf}</b>`:""}</button></nav>
   <main class="g-main">${stateNote()}
     ${gBand(esc(label),pool.length,(nf||cof)?`<button class="g-band-f" ${cof?'data-cofx':'data-bfilter'}>${cof?esc(shortName(cof.name))+" ✕":"조건 "+nf}</button>`:"")}
     ${pool.length?`<ul class="g-list">${pool.slice(0,lim).map(gRow).join("")}</ul>${pool.length>lim?`<div class="g-more" data-more aria-hidden="true"></div>`:""}`
       :`<p class="g-empty">${saved?"관심 공고가 없습니다.<br>공고의 ☆를 누르면 여기에 모입니다.":"조건에 맞는 공고가 없습니다."}</p>`}
-  </main>${S.bfilter?gFilter(tab):""}${gArc(`<button class="g-rb l" data-bfilter aria-label="조건">${gIco("filter")}${nf?'<i class="g-dot"></i>':""}</button>`)}</div>`;
+  </main>${S.bfilter?gFilter(tab):""}${gArc()}</div>`;
 }
 
 /* ---------- job detail ---------- */
