@@ -1216,6 +1216,10 @@ button.ban i{position:absolute;right:14px;top:50%;transform:translateY(-50%);fon
 .kinfo .wide{grid-column:1/-1}
 .kinfo a.kl{display:inline-flex;align-items:center;gap:6px;margin-top:12px;height:38px;padding:0 14px;background:var(--acg);color:#fff;font:800 13px/1 var(--ko);text-decoration:none;border-radius:2px}
 @media (min-width:1280px){.kinfo dl{grid-template-columns:repeat(4,1fr)}}
+/* ===== Light theme (default; dark selectable in 내 스펙 → THEME). The dark design is inverted, images are flipped back. ===== */
+html[data-theme="light"]{filter:invert(1) hue-rotate(180deg);background:#fff}
+html[data-theme="light"] img,html[data-theme="light"] video,html[data-theme="light"] picture,html[data-theme="light"] [style*="url("]{filter:invert(1) hue-rotate(180deg)}
+html[data-theme="light"] [style*="url("] img{filter:none}
 </style>
 
 
@@ -1377,6 +1381,9 @@ button.ban i{position:absolute;right:14px;top:50%;transform:translateY(-50%);fon
 </script>
 <script>
 /* ---------- constants ---------- */
+function themeOf(){ try{ return localStorage.getItem("jr_theme")||"light"; }catch(_){ return "light"; } }
+function applyTheme(t){ document.documentElement.dataset.theme=t; const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t==="light"?"#F7F7F7":"#111111"; }
+applyTheme(themeOf());
 const TYPES = {
   bizpm:   {label:"사업PM",   en:"BIZ PM",      k:"#F6F6F6", kd:"#080808"},
   publish: {label:"퍼블리싱", en:"PUBLISHING",  k:"#F6F6F6", kd:"#080808"},
@@ -2305,6 +2312,9 @@ function viewSpec(){
       <textarea id="notes" placeholder="예: 자격증, 프로젝트 경험, 희망 연봉, 사용 가능한 도구">${esc(p.notes||"")}</textarea>
       <button class="btn" id="saveNotes">메모 저장</button>
     </section>
+    <section class="grp"><div class="gh"><b class="w">THEME</b><span>// 화면 테마 (이 기기)</span></div>
+      <div class="prio-w"><span>화면</span>${[["light","라이트"],["dark","다크"]].map(([v,l])=>`<button data-themeset="${v}" aria-pressed="${themeOf()===v}">${l}</button>`).join("")}</div>
+    </section>
     <section class="grp"><div class="gh"><b class="w">PWA</b><span>// 폰 앱(홈 화면)</span></div>
       ${window.__JR_PWA?`<label class="note" for="specIn">claude.ai 앱의 "내 스펙 · 설정"에서 <b>PWA로 스펙 내보내기</b>를 누른 뒤, 복사된 내용을 여기에 붙여넣으세요.</label>
       <textarea id="specIn" placeholder='{"v":1,"profile":{...}}'></textarea>
@@ -2458,6 +2468,7 @@ document.addEventListener("click", async e=>{
   if(b.dataset.gotype!==undefined){ S.jtype=b.dataset.gotype||null; S.limit=40; if(S.jtype&&S.route!=="jobs"){ S.cof=null; S.country="all"; location.hash="jobs"; } else render(); return; }
   if(b.dataset.prio){ const P={...PREF_DEFAULT,...(prof().pref||{})}, o=[...P.order], i=o.indexOf(b.dataset.prio), k=i+(+b.dataset.dir); if(k<0||k>=o.length) return; [o[i],o[k]]=[o[k],o[i]]; saveProfile({pref:{...P,order:o}}); return; }
   if(b.dataset.prb){ const P={...PREF_DEFAULT,...(prof().pref||{})}, k=b.dataset.prb; saveProfile({pref:{...P,[k]:P[k]===false}}); return; }
+  if(b.dataset.themeset){ try{ localStorage.setItem("jr_theme",b.dataset.themeset); }catch(_){} applyTheme(b.dataset.themeset); render(); return; }
   if(b.dataset.prw!==undefined){ const P={...PREF_DEFAULT,...(prof().pref||{})}; saveProfile({pref:{...P,w:+b.dataset.prw}}); return; }
   if(b.id==="moreBtn"){ S.limit=(S.limit||40)+40; render(); return; }
   if(b.dataset.country){ S.country=b.dataset.country; S.limit=40; render(); return; }
