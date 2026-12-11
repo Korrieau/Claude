@@ -4,8 +4,8 @@
 usage (repo root): python3 job-radar/tools/collect/actions_collect.py
   1. builds an export-like dir from job-radar/pwa/data/jobs.json
   2. runs run.py (candidates) and close.py (closures)
-  3. new candidates -> Claude Haiku (ANTHROPIC_API_KEY) review + Korean title/summary,
-     or the free fallback (rule filter already applied by run.py + free Google MT)
+  3. new candidates -> rule-based scope filter (run.py + NOT_RE) and free machine translation
+     of the titles (the same no-key Google MT the otaku-news collector uses). No API key.
   4. writes job-radar/pwa/data/{jobs,news,meta}.json
 Never touches personal data (no profile, no per-user fields).
 """
@@ -15,7 +15,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "job-radar" / "pwa" / "data"
 HERE = Path(__file__).resolve().parent
-MODEL = "claude-haiku-5-5"
 MAX_NEW = int(os.environ.get("JR_MAX_NEW", "80"))
 KST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(datetime.timezone.utc)
@@ -34,7 +33,7 @@ CNAME = {"KR": "한국", "JP": "일본", "CN": "중국", "US": "미국", "SG": "
 LANG_OF = {"JP": "ja", "CN": "zh", "TW": "zh", "US": "en", "SG": "en", "UK": "en"}
 
 
-# extra rule filter for the free mode (Haiku judges this itself when a key is set)
+# rule-based scope filter: drop non-business roles that run.py lets through
 NOT_RE = re.compile(r"Account|FP&A|Financ|Tax|Payroll|Treasury|Audit|People|Talent Acq|Recruit|\bHR\b|Legal|Counsel|Compliance|Technical|Technology|"
                     r"Enterprise|Engineer|Software|Data Scien|Security|IT\b|Corporate Develop|T&E|Facilit|Office|Administrat|Executive Assist|"
                     r"회계|재무|세무|인사|채용|법무|총무|경리|기술|엔지니어|会計|経理|財務|人事|法務|総務|技術|财务|会计|人力|法务|行政|技术", re.I)
@@ -67,36 +66,6 @@ def mt(texts):
         except Exception:
             out += chunk
     return out
-
-
-SYS = ("You review job postings for a Korean game-business PM job seeker (subculture/anime games focus). "
-       "Keep: business/publishing/service PM, live ops, ops, community/CS, marketing, PR, localization, IP/licensing, goods/MD, collabs, events, BD, "
-       "UX/data analysis, dev PM, producer, interns. Reject: art/design, engineering, QA, game/level/system/scenario planners, voice/sound, "
-       "HR/finance/legal/admin, UA/performance ads, webtoon, K-pop, sports/casual/casino games, non-game companies. "
-       "Return ONLY a JSON array, one object per input in order: "
-       '{"keep":bool,"title":"natural Korean title","summary":"1-2 Korean sentences","job_type":"bizpm|publish|service|mkt|local|ip|devpm",'
-       '"career_req":"Korean e.g. 경력 3년 이상 / 경력무관 / 신입","min_years_months":int,"langs":[{"lang":"en|ja|zh|ko","min":"원어민|비즈니스|회화|기초","kind":"must|plus"}],'
-       '"duties":["Korean, max 4"],"quals":["Korean, max 4"],"prefs":["Korean, max 3"]}')
-
-
-def haiku(cands):
-    import anthropic
-    client = anthropic.Anthropic()
-    res = []
-    for i in range(0, len(cands), 12):
-        chunk = cands[i:i + 12]
-        body = [{"n": k, "company": c.get("company"), "title": c.get("title_original"), "country": c.get("country"),
-                 "text": (c.get("raw") or "")[:1500]} for k, c in enumerate(chunk)]
-        try:
-            r = client.messages.create(model=MODEL, max_tokens=6000, system=SYS,
-                                       messages=[{"role": "user", "content": json.dumps(body, ensure_ascii=False)}])
-            txt = r.content[0].text
-            arr = json.loads(txt[txt.index("["): txt.rindex("]") + 1])
-            res += arr if len(arr) == len(chunk) else [None] * len(chunk)
-        except Exception as e:
-            print("haiku failed:", e, file=sys.stderr)
-            res += [None] * len(chunk)
-    return res
 
 
 def make_job(c, ai):
@@ -151,17 +120,12 @@ def main():
         byid[f.stem].update(closed=True, deadline=d.get("deadline"), checked=TODAY); closed += 1
 
     cands = sorted(cands, key=lambda c: not c.get("ko"))[:MAX_NEW]
-    ais = haiku(cands) if os.environ.get("ANTHROPIC_API_KEY") and cands else [None] * len(cands)
-    need_mt = [c for c, a in zip(cands, ais) if not a]
-    for c, t in zip(need_mt, mt([c.get("title_original") or "" for c in need_mt])):
+    cands = [c for c in cands if not NOT_RE.search(c.get("title_original") or "")]
+    for c, t in zip(cands, mt([c.get("title_original") or "" for c in cands])):
         c["_mt"] = t
     added = []
-    for c, a in zip(cands, ais):
-        if a is not None and a.get("keep") is False:
-            continue
-        if a is None and NOT_RE.search(c.get("title_original") or ""):
-            continue
-        jid, j = make_job(c, a)
+    for c in cands:
+        jid, j = make_job(c, None)
         if jid in byid:
             continue
         byid[jid] = {"id": jid, **j}; added.append(byid[jid])
@@ -169,8 +133,8 @@ def main():
     out = list(byid.values())
     (DATA / "jobs.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), "utf-8")
     meta = json.loads((DATA / "meta.json").read_text()) if (DATA / "meta.json").exists() else {}
-    meta.update(finished_at=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), status="완료", last_status="완료", by="actions",
-                ai="haiku" if os.environ.get("ANTHROPIC_API_KEY") else "free")
+    meta.update(finished_at=NOW.strftime("%Y-%m-%dT%H:%M:%SZ"), status="완료", last_status="완료", by="actions", ai="free",
+                added=len(added), closed=closed)
     (DATA / "meta.json").write_text(json.dumps(meta, ensure_ascii=False), "utf-8")
     if added or closed:
         news = json.loads((DATA / "news.json").read_text("utf-8"))

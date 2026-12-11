@@ -1687,7 +1687,7 @@ body::before,body::after{display:none!important}
           if(col==="profile"){ var p=lsGet("profile"); ok(p?Object.assign(mkDoc(id,p),{metadata:{fromCache:false}}):{id:id,exists:false,data:function(){return undefined;},metadata:{fromCache:false}}); }
           else ok({id:id,exists:false,data:function(){return undefined;},metadata:{fromCache:false}});
         };
-        f(); return function(){ live=false; };
+        f(); if(col==="profile") subs.push(f); return function(){ live=false; var i=subs.indexOf(f); if(i>=0) subs.splice(i,1); };
       },
       set:function(data){ return w(function(){
         if(col==="profile"){ lsSet("profile", data); lsSet("profile_at", Date.now()); }
@@ -1699,7 +1699,27 @@ body::before,body::after{display:none!important}
   }
   function w(fn){ try{ fn(); return Promise.resolve(); }catch(e){ return Promise.reject(e); } }
   var db = { collection:collection, doc:doc };
-  // the profile ("스펙 가져오기") is stored under localStorage jr_pwa_profile
+  // the profile is stored under localStorage jr_pwa_profile. It arrives automatically from data/profile.enc
+  // (AES-GCM, written daily by the Claude job); the key comes once via the link #k=<base64url> and stays on this phone.
+  // "스펙 가져오기" in 내 스펙 remains as a manual fallback.
+  (function(){ var h=location.hash||"", m=h.match(/(?:^#|&)k=([A-Za-z0-9_-]{40,})/);
+    if(m){ try{ localStorage.setItem("jr_spec_key", m[1]); }catch(e){}
+      var rest=h.replace(/(^#|&)k=[A-Za-z0-9_-]+/,"$1").replace(/^#&/,"#").replace(/&$/,"");
+      try{ history.replaceState(null,"",location.pathname+location.search+(rest&&rest!=="#"?rest:"#home")); }catch(e){} } })();
+  function b64u(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
+  function specKey(){ try{ return localStorage.getItem("jr_spec_key")||""; }catch(e){ return ""; } }
+  function loadSpec(){
+    var k=specKey(); if(!k||!(window.crypto&&crypto.subtle)) return Promise.resolve(false);
+    return fetch("data/profile.enc",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("profile.enc "+r.status); return r.json(); }).then(function(e){
+      var at=e.at||0, cur=lsGet("profile_at")||0;
+      if(lsGet("profile")&&cur>=at) return false;
+      return crypto.subtle.importKey("raw", b64u(k), {name:"AES-GCM"}, false, ["decrypt"]).then(function(key){
+        return crypto.subtle.decrypt({name:"AES-GCM", iv:b64u(e.iv)}, key, b64u(e.ct)); }).then(function(buf){
+        var p=JSON.parse(new TextDecoder().decode(buf)); lsSet("profile", p); lsSet("profile_at", at); notify(); return true; });
+    }).catch(function(err){ try{ console.warn("spec:", String(err)); }catch(_){} return false; });
+  }
+  window.JRSPEC={load:loadSpec, has:function(){ return !!specKey(); }};
+  loadSpec();
 
   /* ---------- GitHub: sync (private repo job-radar-sync) + "지금 수집" ---------- */
   var OWNER="Korrieau", SYNC_REPO="job-radar-sync", APP_REPO="Claude";
