@@ -1505,7 +1505,7 @@ function delPreset(i){ saveProfile({filter_presets:presets().filter((_,k)=>k!==i
 function toggleStar(id){ const st=S.status[id]?.status; if(!st) return setStatus(id,"관심"); if(st==="관심") return unsave(id); toast("지원 상태("+st+")가 있습니다. 공고 화면에서 바꿔 주세요"); }
 function navInfo(){ const ids=S.listIds||[], i=ids.indexOf(S.param); return i<0?null:{i,n:ids.length,prev:ids[i-1]||null,next:ids[i+1]||null}; }
 function goJob(dir){ const nv=navInfo(); if(!nv) return; const id=dir<0?nv.prev:nv.next; if(!id) return toast(dir<0?"첫 공고입니다":"마지막 공고입니다");
-  _navScroll=true; const h="#job-"+id; try{ location.replace(h); }catch(_){} if(location.hash!==h) location.hash=h; }
+  _navScroll=true; const h="#job-"+id; let rep=false; try{ location.replace(h); rep=true; }catch(_){} if(rep) _navDepth--; if(location.hash!==h){ location.hash=h; _navDepth++; } }
 let _navScroll=false;
 function pnHtml(){ const nv=navInfo(); if(!nv) return ""; return `<span class="pn"><button data-nav="-1" ${nv.prev?"":"disabled"} aria-label="이전 공고 (↑ 또는 k)" title="이전 (↑ / k)">‹</button><small>${nv.i+1}/${nv.n}</small><button data-nav="1" ${nv.next?"":"disabled"} aria-label="다음 공고 (↓ 또는 j)" title="다음 (↓ / j)">›</button></span>`; }
 function sugList(){ const q=(S.q||"").trim().toLowerCase(); if(!q||!S.sugOpen) return [];
@@ -1649,7 +1649,8 @@ let _baseHash=_curHash.startsWith("#job-")?"#jobs":_curHash;
 window.addEventListener("scroll",()=>{ if(S.route!=="job") SCROLL[_curHash]=window.scrollY; else if(document.body.classList.contains("split")) SCROLL[_baseHash]=window.scrollY; },{passive:true});
 const ROUTE_UI={};
 function focusListItem(h){ const a=[...document.querySelectorAll('#app a[href^="#job-"]')].find(x=>x.getAttribute("href")===h); if(a) a.focus({preventScroll:true}); }
-window.addEventListener("hashchange",()=>{ const to=location.hash||"#home", from=_curHash;
+let _navDepth=0;
+window.addEventListener("hashchange",()=>{ const to=location.hash||"#home", from=_curHash; _navDepth++;
   const fromJob=from.startsWith("#job-"), toJob=to.startsWith("#job-");
   if(isDk() && (toJob || (fromJob && to===_baseHash))){
     // Desktop: the list stays put; only the pane changes. Keep the page scroll unless the list was reset.
@@ -1806,7 +1807,12 @@ function viewInstall(){
   <main class="pad inst">
     <div class="ib"><img src="${APP_ICON}" alt="Job Radar 아이콘" width="120" height="120"><div><b>Job Radar 아이콘</b><small>아래 버튼으로 저장한 뒤, 바로가기 아이콘으로 지정하세요.</small><button class="btn" id="iconSave">아이콘 저장 (PNG)</button></div></div>
     <div class="iu"><small>앱 주소</small><code id="appUrl">${APP_URL}</code><button class="gbtn" id="urlCopy">복사</button></div>
-    <section class="hm-sec"><h2>아이폰</h2><ol class="is">
+    <section class="hm-sec"><h2>아이폰 · 바 없이 (추천)</h2><ol class="is">
+      <li><b>사파리</b>에서 위 <b>앱 주소</b>를 열기 (claude.ai 로그인 상태).</li>
+      <li>아래 <b>공유</b> 버튼 → <b>홈 화면에 추가</b>.</li>
+      <li><b>웹 앱으로 열기</b>를 켜고 이름을 <b>Job Radar</b>로 → <b>추가</b>. 이 아이콘으로 열면 사파리 주소창·하단 바가 없습니다.</li>
+      <li>아이콘 그림은 claude.ai 기본 모양으로 나옵니다.</li></ol></section>
+    <section class="hm-sec"><h2>아이폰 · 내 아이콘 (단축어, 사파리 바 보임)</h2><ol class="is">
       <li><b>아이콘 저장</b> 위 버튼 → 공유 화면에서 <b>이미지 저장</b>(사진 앱에 저장).</li>
       <li><b>단축어</b> 앱 열기 → 오른쪽 위 <b>+</b> → <b>동작 추가</b> → <b>URL 열기</b> 검색해서 추가.</li>
       <li>URL 칸에 위 <b>앱 주소</b>를 붙여넣기.</li>
@@ -2332,6 +2338,9 @@ document.addEventListener("keydown", e=>{ if(e.key!=="Escape") return;
   const x=document.getElementById("xsheet"); if(x&&!x.hidden){ closeX(); return; }
   if(isDk()&&S.route==="job"){ e.preventDefault(); location.hash=_baseHash; } });
 document.addEventListener("click", e=>{
+  const bk=e.target.closest("header.top a.back"); if(bk&&!isDk()&&S.route==="job"&&!e.defaultPrevented){
+    if(_navDepth>0&&history.length>1){ e.preventDefault(); history.back(); return; }
+    bk.setAttribute("href",_baseHash&&_baseHash!=="#home"?_baseHash:"#jobs"); }
   if(e.target.id==="paneBg"){ location.hash=_baseHash; return; }
   const a=e.target.closest("a[data-alljobs]"); if(a&&S.reach==="saved"){ S.reach="all"; S.limit=40; delete SCROLL["#jobs"]; if(S.route==="jobs"){ e.preventDefault(); render(); window.scrollTo(0,0); } } });
 DK_MQ.addEventListener?.("change",()=>{ S.lastRoute=""; _paneKey=""; render(); });
