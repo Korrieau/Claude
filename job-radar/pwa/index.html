@@ -1348,18 +1348,19 @@ button.ban i{position:absolute;right:14px;top:50%;transform:translateY(-50%);fon
       }).then(function(){ busy=false; });
     },
     collect: function(){
-      if(!tok()) return Promise.resolve("GitHub 토큰을 먼저 저장하세요 (내 스펙 화면 맨 아래)");
+      if(!tok()){ window.open("https://github.com/"+OWNER+"/"+APP_REPO+"/actions/workflows/job-radar-collect.yml", "_blank"); return Promise.resolve("GitHub에서 Run workflow를 누르면 수집이 시작됩니다"); }
       return gh("repos/"+OWNER+"/"+APP_REPO+"/actions/workflows/job-radar-collect.yml/dispatches", {method:"POST", body:{ref:"main"}})
         .then(function(r){ return r.status===204?"수집을 시작했습니다. 10~20분 뒤 새로고침하세요":r.status===401||r.status===403||r.status===404?"토큰에 Claude 저장소 Actions 쓰기 권한이 없습니다":"요청 실패 ("+r.status+")"; },
               function(){ return "요청 실패. 인터넷 연결을 확인하세요"; });
     },
     settingsHtml: function(){
       var has=!!tok();
-      return '<div class="gh"><b class="w">SYNC</b><span>// 동기화 · 지금 수집</span></div>'+
+      return '<details'+(has?' open':'')+'><summary class="gh" style="cursor:pointer;list-style:none"><b class="w">SYNC</b><span>// 선택 · 폰↔Claude 동기화</span></summary>'+
+        '<p class="note">토큰 없이도 앱은 그대로 쓸 수 있습니다 (저장은 이 폰에만). 폰과 Claude 버전을 맞추고 싶을 때만 설정하세요.</p>'+
         '<label class="note" for="jrTok">GitHub 토큰 (이 폰에만 저장). 권한: job-radar-sync는 Contents 읽기·쓰기, Claude는 Actions 읽기·쓰기.</label>'+
         '<input id="jrTok" type="password" autocomplete="off" placeholder="'+(has?"저장됨 · 바꾸려면 새로 붙여넣기":"github_pat_...")+'" style="width:100%;height:40px;margin-top:8px;padding:0 10px;border:1px solid var(--line);border-radius:2px;background:var(--paper);color:var(--ink);font:500 13px/1 var(--mono)">'+
         '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="jrTokSave">토큰 저장</button><button class="btn" id="jrSyncNow">지금 동기화</button>'+(has?'<button class="btn ghost" id="jrTokDel">토큰 지우기</button>':'')+'</div>'+
-        '<p class="note" id="jrSyncMsg">'+(JR.msg||(has?"아직 동기화하지 않았습니다":"토큰이 없으면 이 폰에만 저장됩니다"))+'</p>';
+        '<p class="note" id="jrSyncMsg">'+(JR.msg||(has?"아직 동기화하지 않았습니다":"토큰이 없으면 이 폰에만 저장됩니다"))+'</p>'+'</details>';
     }
   };
   document.addEventListener("click", function(e){
