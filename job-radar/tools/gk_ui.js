@@ -107,10 +107,11 @@ function gHome(){
 }
 
 /* ---------- RECRUIT list ---------- */
-function gRow(x){ const j=x.j, sc=x.sc, st=S.status[j.id]?.status, lang=langTexts(j)[0], [g,gc]=gGrade(sc.total);
+function gRow(x){ const j=x.j, sc=x.sc, st=S.status[j.id]?.status, lang=langTexts(j)[0], [g,gc]=gGrade(sc.total), a=artInfo(j).src;
   return `<li class="g-row ${j.closed?"closed":""} ${READ.has(j.id)?"read":""}"><a href="#job-${esc(j.id)}">
-    <span class="g-gr ${gc}" aria-label="적합도 ${sc.total}점"><b>${g}</b><small>${sc.total}</small></span>
-    ${gThumb(j)}
+    <span class="g-ri ${a?"":"no"}">${a?`<img src="${a}" alt="" loading="lazy">`:""}<span class="g-ri-s"></span>
+      <span class="g-gr ${gc}" aria-label="적합도 ${sc.total}점"><b>${g}</b><small>${sc.total}</small></span>
+      ${gLogo(j.company_id,j.company)}${isNew(j)?`<em class="g-tag">NEW</em>`:""}</span>
     <span class="g-bd"><span class="g-co">${esc(shortName(j.company))}<i>${esc(locText(j))}</i></span>
       <span class="g-tt">${esc(j.title)}</span>
       <span class="g-mt"><span class="g-chip">${esc(typeOf(j).label)}</span>${gDD(j)}${lang?`<span class="g-lg">${esc(lang)}</span>`:""}</span></span></a>
