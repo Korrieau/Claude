@@ -1,0 +1,990 @@
+{
+  "items": {
+    "gj-287365": {
+      "duties": [
+        "게임 빌드 마일스톤 기준 다국어 현지화 일정 수립 및 관리",
+        "다국어 TEP/LQA 워크플로우 운영 및 번역 데이터(TM, TB, 스타일가이드) 관리",
+        "번역·검수·LQA 이슈 관리 및 결과물 품질 관리",
+        "사내 유관부서, 국내외 벤더 및 링귀스트와의 커뮤니케이션 및 협업",
+        "현지화 리스크(일정, 품질) 사전 파악 및 대응"
+      ],
+      "raw": "[모바일 MMORPG ] L10N PM 담당\n담당업무\n- 게임 빌드 마일스톤 기준 다국어 현지화 일정 수립 및 관리 \n- 다국어 TEP/LQA 워크플로우 운영 및 번역 데이터(TM, TB, 스타일가이드) 관리 \n- 번역·검수·LQA 이슈 관리 및 결과물 품질 관리 \n- 사내 유관부서, 국내외 벤더 및 링귀스트와의 커뮤니케이션 및 협업 \n- 현지화 리스크(일정, 품질) 사전 파악 및 대응"
+    },
+    "gj-287366": {
+      "duties": [
+        "PC·모바일 MMORPG의 론칭 및 단계별 마케팅 전략 수립·실행",
+        "마케팅 집행 성과 분석 및 개선안 도출·제안",
+        "모바일 퍼포먼스 마케팅(UA) 캠페인 운영 및 최적화",
+        "국내외 게임 시장 및 유저 트렌드 분석, 인사이트 도출",
+        "온·오프라인 브랜드 캠페인 및 유저 초청 행사 기획·실행",
+        "광고 크리에이티브 및 온드 미디어 콘텐츠 기획, 제작 관리"
+      ],
+      "raw": "[브랜드/마케팅] 게임 마케팅 담당\n담당업무\n- PC·모바일 MMORPG의 론칭 및 단계별 마케팅 전략 수립·실행 \n- 마케팅 집행 성과 분석 및 개선안 도출·제안\n- 모바일 퍼포먼스 마케팅(UA) 캠페인 운영 및 최적화\n- 국내외 게임 시장 및 유저 트렌드 분석, 인사이트 도출\n- 온·오프라인 브랜드 캠페인 및 유저 초청 행사 기획·실행\n- 광고 크리에이티브 및 온드 미디어 콘텐츠 기획, 제작 관리"
+    },
+    "gj-287379": {
+      "duties": [
+        "1. 사업 전략 및 P&L 관리",
+        "담당 타이틀의 연간/분기 사업계획 수립. 일/주/월 단위 매출 및 핵심 지표",
+        "(DAU, ARPPU, PUR, 리텐션, ROAS 등) 분석 및 후속 조치",
+        "2. 런칭 및 업데이트 사업 관리",
+        "신규 타이틀 및 대규모 업데이트의 국내 런칭 로드맵 수립",
+        "(CBT or FGT/사전예약/정식 출시) 및 유저 데이터 기반 업데이트 일정 및 내용 관리",
+        "3. BM 및 라이브 운영 기획",
+        "Data 기반 게임 현황 분석 후, 상품·패키지·패스 등 BM 기획 및 가격 정책 수립.",
+        "이후 이벤트/프로모션 효과 분석 및 개선",
+        "4. 규제 대응",
+        "게임위 등급분류, 확률형 아이템 정보 공개 등 국내 규제 대응 관리",
+        "5. 플랫폼 파트너십 및 마켓 관리",
+        "마켓 셋팅 및 관리, 정책 팔로업 (Google Play, App Store, ONE store),",
+        "각종 프로모션 협의"
+      ],
+      "prefs": [
+        "필수는 아니지만 해당 경험이 있다면 더욱 좋습니다.",
+        "1. MMORPG 장르 사업 경험 및 장르에 높은 이해도 보유자",
+        "2. 확률형 BM, 시즌패스, 구독형 상품 등 BM 설계 경험 보유자",
+        "3. SQL, Tableau, Looker 등 데이터 툴 활용능력 보유자",
+        "4. 플랫폼사(Google, Apple, ONE store) 피처링·제휴 경험 보유wk",
+        "5. AI 활용, 데이터 분석 경험 보유자",
+        "6. 해외(대만·동남아 등) 서비스 연계 경험 또는 비즈니스 영어 가능자"
+      ],
+      "quals": [
+        "해당 포지션에는 다음과 같은 역량을 갖춘 분을 찾고 있습니다.",
+        "1.  학력 : 무관",
+        "2. 게임 업계 사업PM/사업기획 경력 10년 이상자",
+        "3. 모바일 또는 PC 온라인 게임의 국내 런칭 및 라이브 서비스 사업 경험 보유자",
+        "(최소 MMORPG 1개 타이틀 이상 런칭 리딩 필수)",
+        "4. 매출·KPI 데이터를 직접 분석하고, 이를 근거로 의사결정을 이끌어 본 경험 보유자",
+        "5. 개발·마케팅·운영 등 다수 이해관계자를 조율하며 프로젝트를 완수한 경험 보유자",
+        "6. 경영진 보고 수준의 문서 작성 및 커뮤니케이션 역량 보유자",
+        "7.사업PM 또는 사업 조직의 파트장·팀장급 리딩 경험 10년 이상",
+        "(구성원 성과 관리 및 육성 경험 포함)",
+        "8. 숫자로 문제를 정의하고, 실행으로 결과를 만드는 분",
+        "9. 개발사와 유저 사이에서 균형 있게 판단하고 목소리를 낼 수 있는 분",
+        "10. 오너십을 갖고 타이틀의 성공과 실패를 끝까지 책임지는 분",
+        "11. 빠르게 변하는 라이브 환경에서 우선순위를 명확히 세우는 분"
+      ],
+      "raw": "상세페이지\n        PLAYWITHKOREA\n        게임 국내 사업PM (리드급) 경력사원 모집\n        플레이위드(PLAYWITH)는 씰(SEAL), 로한(R.O.H.A.N.) 등 자체 IP 기반의 PC·모바일 \n        MMORPG를 개발·서비스하는 게임 퍼블리셔입니다. \n        사업PM(시니어)은 서비스 타이틀의 사업 성과(매출·이익)를 책임지는 Product Owner로서, \n        런칭 준비부터 라이브 운영, 사업 전략 수립까지 개발·마케팅·운영·플랫폼 파트너를 연결하고 \n        의사결정을 주도하며, 사업PM 조직을 이끄는 리더 역할을 함께 맡습니다.\n.   \n        모집부분\n        국내사업 / 사업PM 리드\n        담당업무\n        1. 사업 전략 및 P&L 관리\n        - 담당 타이틀의 연간/분기 사업계획 수립. 일/주/월 단위 매출 및 핵심 지표\n         (DAU, ARPPU, PUR, 리텐션, ROAS 등) 분석 및 후속 조치\n          2. 런칭 및 업데이트 사업 관리\n          - 신규 타이틀 및 대규모 업데이트의 국내 런칭 로드맵 수립 \n             (CBT or FGT/사전예약/정식 출시) 및 유저 데이터 기반 업데이트 일정 및 내용 관리\n           3. BM 및 라이브 운영 기획\n          - Data 기반 게임 현황 분석 후, 상품·패키지·패스 등 BM 기획 및 가격 정책 수립. \n            이후 이벤트/프로모션 효과 분석 및 개선\n           4. 규제 대응\n          - 게임위 등급분류, 확률형 아이템 정보 공개 등 국내 규제 대응 관리\n           5. 플랫폼 파트너십 및 마켓 관리\n          - 마켓 셋팅 및 관리, 정책 팔로업 (Google Play, App Store, ONE store), \n          각종 프로모션 협의\n           6. 사업PM 조직 리딩\n           - 사업PM 조직의 목표 설정, 타이틀별 담당 배분 및 업무 우선순위 관리, 조직원 성과 관리\n        필수요건\n          해당 포지션에는 다음과 같은 역량을 갖춘 분을 찾고 있습니다.\n          1.  학력 : 무관\n          2. 게임 업계 사업PM/사업기획 경력 10년 이상자\n          3. 모바일 또는 PC 온라인 게임의 국내 런칭 및 라이브 서비스 사업 경험 보유자\n             (최소 MMORPG 1개 타이틀 이상 런칭 리딩 필수)\n          4. 매출·KPI 데이터를 직접 분석하고, 이를 근거로 의사결정을 이끌어 본 경험 보유자\n          5. 개발·마케팅·운영 등 다수 이해관계자를 조율하며 프로젝트를 완수한 경험 보유자\n          6. 경영진 보고 수준의 문서 작성 및 커뮤니케이션 역량 보유자\n          7.사업PM 또는 사업 조직의 파트장·팀장급 리딩 경험 10년 이상 \n             (구성원 성과 관리 및 육성 경험 포함)\n          8. 숫자로 문제를 정의하고, 실행으로 결과를 만드는 분\n          9. 개발사와 유저 사이에서 균형 있게 판단하고 목소리를 낼 수 있는 분\n          10. 오너십을 갖고 타이틀의 성공과 실패를 끝까지 책임지는 분\n          11. 빠르게 변하는 라이브 환경에서 우선순위를 명확히 세우는 분\n          ※ 제출서류 : 이력서, 경력기술서 (런칭·운영 타이틀별 역할과 성과 수치 중심), 포트폴리오\n          ※ 1차 면접과정에서 과제평가를 시행 할 수 있습니다. \n          (과제 예시 : 국내 MMORPG 1종을 선정해 데이터분석 및 지표·BM개선안 포트폴리오 제출)\n        우대사항\n          필수는 아니지만 해당 경험이 있다면 더욱 좋습니다.\n          1. MMORPG 장르 사업 경험 및 장르에 높은 이해도 보유자\n          2. 확률형 BM, 시즌패스, 구독형 상품 등 BM 설계 경험 보유자\n          3. SQL, Tableau, Looker 등 데이터 툴 활용능력 보유자\n          4. 플랫폼사(Google, Apple, ONE store) 피처링·제휴 경험 보유wk\n          5. AI 활용, 데이터 분석 경험 보유자\n          6. 해외(대만·동남아 등) 서비스 연계 경험 또는 비즈니스 영어 가능자\n      복리후생\n          경조사 휴가 및 경조금\n          가족기념일(생일) 선물 지급\n          연 최대 170만원 복지포인트 지급\n          가정의달 선물 지급\n          장기근속자 포상\n          제휴 콘도\n          도서구매지원"
+    },
+    "gj-287394": {
+      "duties": [
+        "공식 소셜 미디어 채널 전략 수립 및 운영, 성과 개선",
+        "공식 소셜 미디어와 WEMADE STORIES 등 채널별 브랜드 콘텐츠 기획·제작",
+        "크리에이터 마케팅 캠페인 기획·운영 및 성과 분석"
+      ],
+      "prefs": [
+        "게임·콘텐츠·엔터테인먼트 산업에서 브랜드 커뮤니케이션 또는 마케팅 경험이 있으신 분",
+        "글로벌 마케팅 경험이 있으신 분",
+        "크리에이터 마케팅 캠페인 기획·운영 경험이 있으신 분",
+        "생성형 AI를 활용한 리서치, 아이디어 발굴, 콘텐츠 기획·제작에 능숙하며, Figma를 사용하실 수 있는 분",
+        "팀원, 유관 부서 및 외부 파트너와 원활하게 소통하실 수 있는 분",
+        "책임감 있게 업무를 수행하고, 변화에 유연하게 대응하며 새 아이디어를 적극 제안하시는 분"
+      ],
+      "quals": [
+        "브랜드 커뮤니케이션, 소셜미디어 마케팅 또는 콘텐츠 마케팅 경력 5년 이상이신 분",
+        "기업 또는 브랜드의 공식 소셜미디어 전략을 수립하고, 채널을 직접 운영하며 성과를 개선한 경험이 있으신 분",
+        "타깃과 채널에 맞는 브랜드 콘텐츠의 기획·제작·발행을 주도한 경험이 있으신 분",
+        "유관부서 및 외부 파트너와 콘텐츠 프로젝트나 마케팅 캠페인을 기획·실행한 경험이 있으신 분"
+      ],
+      "raw": "브랜드 커뮤니케이션 매니저\n    위메이드\n커뮤니케이션\n경력 5년 이상\n정규직\n대한민국\n위메이드는 게임업계에서 다양한 시도를 통해 새로운 트렌드를 이끌어 왔습니다.\n미르 시리즈, 나이트크로우의 성공을 바탕으로 게임과 블록체인의 융합이라는 새로운 패러다임을 이끄는 선두주자로서, WEMIX3.0 자체 메인넷을 기반으로 블록체인 게이밍이 활성화될 수 있도록 다양한 플랫폼을 제공하고 있습니다.\n누군가의 꿈이 현실로 이루어지면서 세상은 더 좋은 곳으로 발전하고 있습니다.\n위메이드의 비전인 게임에서 시작하여 다양한 문화의 영역에서 무한한 상상을 현실로 만드는 창조집단으로 거듭나기 위해 게임을 사랑하고 혁신과 발전을 이끌어나갈 여러분의 합류를 기다리고 있겠습니다.\n조직 소개\n브랜드전략팀은 위메이드의 기업 브랜드 전략을 수립하고, 계열사·스튜디오·게임 IP 간의 브랜드 체계와 기업의 핵심 메시지·아이덴티티를 정립합니다.\n기업 홈페이지와 공식 블로그 WEMADE STORIES를 운영하며, 위메이드 소식과 게임 산업 콘텐츠를 발행합니다. 주요 대외 행사를 콘셉트 수립부터 현장 운영까지 이끕니다.\n주요업무\n공식 소셜 미디어 채널 전략 수립 및 운영, 성과 개선\n공식 소셜 미디어와 WEMADE STORIES 등 채널별 브랜드 콘텐츠 기획·제작\n크리에이터 마케팅 캠페인 기획·운영 및 성과 분석\n자격요건\n브랜드 커뮤니케이션, 소셜미디어 마케팅 또는 콘텐츠 마케팅 경력 5년 이상이신 분\n기업 또는 브랜드의 공식 소셜미디어 전략을 수립하고, 채널을 직접 운영하며 성과를 개선한 경험이 있으신 분\n타깃과 채널에 맞는 브랜드 콘텐츠의 기획·제작·발행을 주도한 경험이 있으신 분\n유관부서 및 외부 파트너와 콘텐츠 프로젝트나 마케팅 캠페인을 기획·실행한 경험이 있으신 분\n우대사항\n게임·콘텐츠·엔터테인먼트 산업에서 브랜드 커뮤니케이션 또는 마케팅 경험이 있으신 분\n글로벌 마케팅 경험이 있으신 분\n크리에이터 마케팅 캠페인 기획·운영 경험이 있으신 분\n생성형 AI를 활용한 리서치, 아이디어 발굴, 콘텐츠 기획·제작에 능숙하며, Figma를 사용하실 수 있는 분\n팀원, 유관 부서 및 외부 파트너와 원활하게 소통하실 수 있는 분\n책임감 있게 업무를 수행하고, 변화에 유연하게 대응하며 새 아이디어를 적극 제안하시는 분\n전형절차\n직무에 따라 면접 전형 전후로 과제 전형이 추가될 수 있습니다.\n본 공고는 적격자 채용 시 마감될 수 있음을 알려드립니다.\n장애인, 국가보훈대상자는 관계 법령에 의거하여 우대합니다.\n지원서 내용이 사실과 다를 경우 합격 및 입사가 취소될 수 있습니다.\n비포괄 임금제이며, 연장 근무 수당이 지급됩니다.\n인재상\nProfessionalism\n태도로 실력을 증명하는 주도적 프로페셔널 인재\n변화와 불확실성 속에서도 주도적으로 판단하고, 집요한 실행으로 비즈니스 성과를 만들어냅니다.\nCollaboration\n회사의 성공을 목표로 부서와 역할의 경계를 넘나들며 협력하는 인재\n개인이나 부서의 경계를 넘어 회사의 성장을 기준으로 협력하며, 문제를 구조적으로 해결합니다.\nCommunication\n맥락과 속도를 중시하는 명확·신속 커뮤니케이션형 인재\n목적과 배경을 분명히 공유하고, 빠르고 정확한 소통으로 조직의 실행력을 높입니다.\n복리후생"
+    },
+    "jk-50242546": {
+      "duties": [
+        "ㆍ일본 애니메이션 제작 관리, 스케쥴관리, 직원관리등",
+        "ㆍClip Studio Paint, Excel",
+        "핵심역량",
+        "계획성,",
+        "성실성,",
+        "꼼꼼함, 협동심"
+      ],
+      "prefs": [
+        "ㆍ외국어 : JLPT 2급 이상(일본어로 실제 대화까진 아니어도 메신저로 대화가 가능한 수준만 지원해주세요)"
+      ],
+      "quals": [
+        "제작 진행",
+        "제작 데스크",
+        "( ○명 )",
+        "ㆍ학력 : 학력무관",
+        "ㆍ경력 : 제작진행 지원자는 경력무관",
+        "              제작데스크 지원자는 최소 경력2년↑(일본일 경력)",
+        "ㆍ능력 : 일본어, 클립스튜디오(신입은 포토샵도 가능), 엑셀(스프레드시트)"
+      ],
+      "raw": "스튜디오재미\n                    [스튜디오 재미] 일본 애니메이션 제작진행, PD 신입, 경력자 구인(일본어가능자)\n            스튜디오재미는 2015년에 설립된 회사로 자본금 1억원, 매출액 24억 9,735만원, 사원수 36명 규모의 중소기업입니다. 서울 금천구 가산디지털1로 84 (가산동, 에이스하이엔드타워8차)에 위치하고 있으며, 애니메이션/웹툰 제작 및 출판사업을 하고 있습니다.\n현재 일본 애니메이션 제작사인 키네마 시트러스와 카드파이트 뱅가드를 공동제작하고 있으며, 나의행복한결혼, 방패용사성공담,메이드인 어비스등도 바라로 같이 작업하고있습니다.\n이번에 제작부 확장을 위해 제작부 인력과 제작 데스크의 업무가 가능한 인력을 구인하고있습니다.\n다만, 일본 회사와 메인으로 일해야하기 때문에 일하는데 지장이없으실지 3개월정도 수습기간을 가질 예정입니다.\n*클립스튜디오에 대한 지식 필수입니다. 최소 포토샵 사용경험있는분만 지원해주세요. 그리고 컴퓨터를 많이사용해야하는일입니다. 컴퓨터를 사용하는일에 능숙하지않은분은 지원하지말아주세요.\n*일본어 능력은 회사 내에 통번역가가 있기때문에 일본어 회화 능력이 많이 필요하다기 보다는 메신저를 사용하여 일본측과 소통하는데 문제없는 수준의 일본어 능력이 필요합니다.\n지원시에 참고 부탁드립니다.\n                        포지션 및 자격요건\n                            제작 진행\n제작 데스크\n( ○명 ) \n                                                        담당업무\n                                                        ㆍ일본 애니메이션 제작 관리, 스케쥴관리, 직원관리등\n                                                            스킬\n    ㆍClip Studio Paint, Excel\n                                                            핵심역량\n                                                                ㆍ\n                                                                        계획성,\n                                                                         성실성,\n꼼꼼함, 협동심\n                                                        자격요건\n                                                            ㆍ학력 : 학력무관\n                                                            ㆍ경력 : 제작진행 지원자는 경력무관\n              제작데스크 지원자는 최소 경력2년↑(일본일 경력)\nㆍ능력 : 일본어, 클립스튜디오(신입은 포토샵도 가능), 엑셀(스프레드시트)\n                                                        우대사항\n                                                            ㆍ외국어 : JLPT 2급 이상(일본어로 실제 대화까진 아니어도 메신저로 대화가 가능한 수준만 지원해주세요)\n                                전형절차\n                                ㆍ서류전형 > 1차면접 >  최종합격\n                                ㆍ면접일정은 추후 통보됩니다.\n                                유의사항\n                                ㆍ허위사실이 발견될 경우 채용이 취소될 수 있습니다."
+    },
+    "jk-50391206": {
+      "duties": [
+        "애니메이션 프로젝트 제작 일정 및 공정 관리└ 프리프로덕션부터 메인프로덕션, 포스트프로덕션 등 각 파트별 스케줄 수립 및 진행 상황 점검└ 컷별 진행 데이터 관리 및 납품 기한(마감) 준수를 위한 스케줄 조율",
+        "크리에이터 및 외주 스튜디오 커뮤니케이션└ 사내 작화팀 및 국내 애니메이터 소통 및 작업 발주└ 작업물 검수 전달 및 수정(리테이크) 확인 및 일정 조율",
+        "일본 본사(100스튜디오) 협업 및 제작 지원└ 일본 본사와 서울 지사 간의 제작 진행 상황 공유 및 업무 조율└ 제작 관련 설정 자료, 콘티, 지시사항 통, 번역 지원",
+        "애니메이션 프로듀서(PD) 지원 및 제작 행정 업무 보조└ 기타 애니메이션 제작 진행에 수반되는 현장 지원 및 제반 부수 업무"
+      ],
+      "prefs": [
+        "ㆍ애니메이션 분야 제작진행 경험자 ",
+        "ㆍ디지털 작화 툴(Clip Studio, 포토샵 등) 및 제작 관리 툴 사용 경험자",
+        "ㆍ도전 정신, 커뮤니케이션 능력이 우수한 자",
+        "ㆍ스케줄 및 데이터 관리가 꼼꼼하고 책임감이 있는 자",
+        "ㆍ애니메이션 등을 통해 세상을 즐겁게 하고 싶은 자"
+      ],
+      "quals": [
+        "포지션 ( 0명 )",
+        "ㆍ학력 및 경력 무관 ",
+        "ㆍ일본어능력시험 (JLPT)2급 이상, JPT800점 이상",
+        "ㆍ일본어 회화 및 비즈니스 레벨",
+        "ㆍ목표나 과제해결에 대해 주체적으로 행동 가능한 자",
+        "ㆍ기본적인 문서 작성(Excel, Google Workspace 등) 및 일정 관리가 가능하신 분",
+        "ㆍ원활한 대인관계 및 커뮤니케이션 능력을 보유하신 분",
+        "ㆍ애니메이션 제작 과정에 대한 기본적인 이해와 책임감을 갖추신 분"
+      ],
+      "raw": "㈜하이크코리아\n                    100스튜디오 서울 \n애니메이션 제작진행 신입/경력 채용\n            We are HIKE!\n다양한 사업 전개로 글로벌 기업으로 도약하고 있는 콘텐츠 회사 HIKE입니다.\n일본에 본사를 둔 HIKE KOREA는 본사와 협업하여 함께 발전하며 나아갈 수 있는 인재를 모집하고 있습니다.\n하이크 내 애니메이션 제작 스튜디오인 100스튜디오의 서울 지사에서 \n애니메이션을 좋아하고 책임감 있는 제작진행을 모집하고 있사오니 많은 응모 바랍니다. \n                        포지션 및 자격요건\n                            포지션 ( 0명 ) \n                                                        담당업무\n                                                        애니메이션 프로젝트 제작 일정 및 공정 관리└ 프리프로덕션부터 메인프로덕션, 포스트프로덕션 등 각 파트별 스케줄 수립 및 진행 상황 점검└ 컷별 진행 데이터 관리 및 납품 기한(마감) 준수를 위한 스케줄 조율\n크리에이터 및 외주 스튜디오 커뮤니케이션└ 사내 작화팀 및 국내 애니메이터 소통 및 작업 발주└ 작업물 검수 전달 및 수정(리테이크) 확인 및 일정 조율\n일본 본사(100스튜디오) 협업 및 제작 지원└ 일본 본사와 서울 지사 간의 제작 진행 상황 공유 및 업무 조율└ 제작 관련 설정 자료, 콘티, 지시사항 통, 번역 지원\n애니메이션 프로듀서(PD) 지원 및 제작 행정 업무 보조└ 기타 애니메이션 제작 진행에 수반되는 현장 지원 및 제반 부수 업무\n                                                        자격요건\n                                                            ㆍ학력 및 경력 무관 \nㆍ일본어능력시험 (JLPT)2급 이상, JPT800점 이상\nㆍ일본어 회화 및 비즈니스 레벨\nㆍ목표나 과제해결에 대해 주체적으로 행동 가능한 자\nㆍ기본적인 문서 작성(Excel, Google Workspace 등) 및 일정 관리가 가능하신 분\nㆍ원활한 대인관계 및 커뮤니케이션 능력을 보유하신 분\nㆍ애니메이션 제작 과정에 대한 기본적인 이해와 책임감을 갖추신 분\n                                                        우대사항\n                                                        ㆍ애니메이션 분야 제작진행 경험자 \nㆍ디지털 작화 툴(Clip Studio, 포토샵 등) 및 제작 관리 툴 사용 경험자\nㆍ도전 정신, 커뮤니케이션 능력이 우수한 자\nㆍ스케줄 및 데이터 관리가 꼼꼼하고 책임감이 있는 자\nㆍ애니메이션 등을 통해 세상을 즐겁게 하고 싶은 자\n                                전형절차\n                                ㆍ서류전형 > 1차면접 > 2차면접(일본 본사 대표와 온라인 면접) > 최종합격\nㆍ면접일정은 추후 통보됩니다.\n                                유의사항\n                                ㆍ허위사실이 발견될 경우 채용이 취소될 수 있습니다."
+    },
+    "jk-50420292": {
+      "duties": [
+        "대형 게임사 계열 스튜디오의 게임 개발 일정·이슈 관리 (개발 PM)"
+      ],
+      "quals": [
+        "중국어 가능자",
+        "게임 개발 PM 경력 4년 이상 (잡코리아 기준)"
+      ],
+      "raw": "1군 게임사 계열 스튜디오 개발PM 채용(중국어 가능자) — 잡코리아 헤드헌팅 공고. 상세 본문은 원문 링크에서 확인."
+    },
+    "jk-50446616": {
+      "duties": [
+        "게임 현지화 프로젝트의 기획, 일정 수립 및 전체 진행 관리",
+        "프로젝트 범위, 요구사항 및 고객사의 기대사항 파악",
+        "고객사, 글로벌 팀 및 외부 협력업체와의 커뮤니케이션 및 협업",
+        "프로젝트 인력 및 리소스 배정, 업무 일정 및 진행 상황 관리",
+        "번역, 오디오 제작 및 품질 검수(QA) 프로세스 관리",
+        "프로젝트 리스크 파악 및 이슈 대응, 문제 해결 방안 수립",
+        "프로젝트 비용, 예산, 견적, 청구 및 수익성 관리",
+        "프로젝트 성과 및 재무 데이터 관리와 정기 보고",
+        "업무 프로세스 및 프로젝트 운영 효율성 개선",
+        "팀원 및 신규 입사자 업무 지원과 역량 개발 협력"
+      ],
+      "prefs": [
+        "경영학, 번역, 오디오, 컴퓨터공학 또는 게임 개발 관련 전공자",
+        "게임 개발사 또는 게임 현지화 서비스 업체 근무 경험자",
+        "프로젝트 관리 및 제작 관련 툴(Production Tools) 사용 경험자",
+        "CAT Tool(컴퓨터 보조 번역 도구) 사용 경험자",
+        "MS Office 및 관련 업무 도구 활용 능력이 우수한 분",
+        "프로젝트 예산 및 수익성 관리 경험이 있는 분",
+        "글로벌 프로젝트 또는 다국적 팀과의 협업 경험이 있는 분"
+      ],
+      "quals": [
+        "포지션 ( 2명 )",
+        "한국어와 영어 모두 유창하며, 원활한 구두 및 서면 커뮤니케이션이 가능한 분",
+        "게임 또는 현지화(Localization) 업계 경력을 보유하신 분",
+        "서울 및 수도권 거주자 (고객사 및 녹음 스튜디오 방문 가능자)",
+        "뛰어난 일정 및 업무 관리 능력과 문제 해결 능력을 갖추신 분",
+        "다양한 이해관계자와 원활하게 협업할 수 있는 분",
+        "우선순위 설정 및 멀티태스킹에 능숙하신 분",
+        "빠르게 변화하는 글로벌 업무 환경에 유연하게 대응할 수 있는 분",
+        "책임감과 주도적인 업무 태도, 팀워크를 갖추신 분",
+        "기밀 정보를 책임감 있게 관리할 수 있는 분"
+      ],
+      "raw": "㈜키워즈스튜디오스코리아\n                    Localization Project Manager\n            Keywords Studios는 선도적인 게임 현지화 전문 기업으로, 전 세계 모든 지역, 언어 및 플랫폼을 대상으로 텍스트 및 오디오 현지화, 현지화 품질 검수(Localization QA) 서비스를 통합적으로 제공하여 전 세계 게이머들에게 완성도 높은 게임 경험을 선사합니다.\n아시아, 오세아니아, 유럽 및 미주 지역에 걸친 글로벌 네트워크를 기반으로 24시간 연속 운영되는 Follow-the-Sun 업무 체계를 구축하고 있으며, 전문 번역가와 게임 개발 전문가들이 전 세계 각지에서 프로젝트를 이어받아 진행함으로써 촉박하고 까다로운 일정에도 효과적으로 대응하고 있습니다.\nKeywords Studios는 인디 게임부터 AAA급 게임까지 프로젝트 규모와 관계없이 다양한 미디어 현지화 및 번역 서비스를 제공합니다. 각 게임의 목표 시장에 적합한 언어와 방언으로 콘텐츠를 번역하여 글로벌 이용자와의 소통을 지원하며, 기술 기반 솔루션과 전문 인력의 검수를 결합하여 게임 개발 및 번역 전 과정에서 높은 수준의 품질 관리를 제공합니다.\n                        포지션 및 자격요건\n                            포지션 ( 2명 ) \n                                                        담당업무\n                                                        -게임 현지화 프로젝트의 기획, 일정 수립 및 전체 진행 관리\n-프로젝트 범위, 요구사항 및 고객사의 기대사항 파악\n-고객사, 글로벌 팀 및 외부 협력업체와의 커뮤니케이션 및 협업\n-프로젝트 인력 및 리소스 배정, 업무 일정 및 진행 상황 관리\n-번역, 오디오 제작 및 품질 검수(QA) 프로세스 관리\n-프로젝트 리스크 파악 및 이슈 대응, 문제 해결 방안 수립\n-프로젝트 비용, 예산, 견적, 청구 및 수익성 관리\n-프로젝트 성과 및 재무 데이터 관리와 정기 보고\n-업무 프로세스 및 프로젝트 운영 효율성 개선\n-팀원 및 신규 입사자 업무 지원과 역량 개발 협력\n                                                        자격요건\n                                                            -한국어와 영어 모두 유창하며, 원활한 구두 및 서면 커뮤니케이션이 가능한 분\n-게임 또는 현지화(Localization) 업계 경력을 보유하신 분\n-서울 및 수도권 거주자 (고객사 및 녹음 스튜디오 방문 가능자)\n-뛰어난 일정 및 업무 관리 능력과 문제 해결 능력을 갖추신 분\n-다양한 이해관계자와 원활하게 협업할 수 있는 분\n-우선순위 설정 및 멀티태스킹에 능숙하신 분\n-빠르게 변화하는 글로벌 업무 환경에 유연하게 대응할 수 있는 분\n-책임감과 주도적인 업무 태도, 팀워크를 갖추신 분\n-기밀 정보를 책임감 있게 관리할 수 있는 분\n                                                        우대사항\n                                                        -경영학, 번역, 오디오, 컴퓨터공학 또는 게임 개발 관련 전공자\n-게임 개발사 또는 게임 현지화 서비스 업체 근무 경험자\n-프로젝트 관리 및 제작 관련 툴(Production Tools) 사용 경험자\n-CAT Tool(컴퓨터 보조 번역 도구) 사용 경험자\n-MS Office 및 관련 업무 도구 활용 능력이 우수한 분\n-프로젝트 예산 및 수익성 관리 경험이 있는 분\n-글로벌 프로젝트 또는 다국적 팀과의 협업 경험이 있는 분\n                                전형절차\n                                ㆍ서류전형 > 1차면접 > 2차면접 > 임원면접 > 최종합격\n                                ㆍ면접일정은 추후 통보됩니다.\n                                유의사항\n                                ㆍ허위사실이 발견될 경우 채용이 취소될 수 있습니다."
+    },
+    "jp-aiming-67285514014720": {
+      "duties": [
+        "・スケジュール管理",
+        "・工数管理",
+        "・品質管理",
+        "オンラインゲーム制作、オンラインゲームプロデュース",
+        "【所在地】",
+        "〒151-0051 東京都渋谷区千駄ヶ谷五丁目31-11 住友不動産新宿南口ビル5F"
+      ],
+      "quals": [
+        "・エンジニアとしてゲーム開発経験がある方",
+        "優遇条件 / 経験",
+        "・ソシャゲ含めたゲームの進捗管理経験が3年以上ある方",
+        "・redmine、JIRA、Backlog等の管理システム利用経験がある方",
+        "応募書類",
+        "・顔写真付き履歴書",
+        "・職務経歴書",
+        "【職種 / 募集ポジション】",
+        "〈第二事業部〉制作進行(エンジニア)",
+        "【雇用形態】",
+        "契約社員",
+        "【給与】",
+        "応相談  〜",
+        "月給280,000円〜500,000円"
+      ],
+      "raw": "仕事内容 \n・スケジュール管理\n・工数管理\n・品質管理\n応募資格 \n■必須条件 / 経験\n・エンジニアとしてゲーム開発経験がある方\n■優遇条件 / 経験\n・ソシャゲ含めたゲームの進捗管理経験が3年以上ある方\n・redmine、JIRA、Backlog等の管理システム利用経験がある方\n応募書類 \n・顔写真付き履歴書\n・職務経歴書\n【職種 / 募集ポジション】\n 〈第二事業部〉制作進行(エンジニア)\n【雇用形態】\n 契約社員\n【給与】\n応相談  〜 \n月給280,000円〜500,000円 \n※経験やスキルに応じて変動する \n▽内訳 \n基本給：213,333円〜380,952円 \n見込み時間外手当：66,667円〜119,048円 \n・人事考課による給与改定：年2回 \n・業績に応じて決算賞与あり\n【勤務地】\n151-0051 東京都渋谷区千駄ヶ谷5-31‐11 住友不動産新宿南口ビル5F\n新宿駅：新南口 徒歩4分\n新宿三丁目駅 (丸ノ内線, 副都心線, 都営新宿線)：E8出口 徒歩2分\n【その他】\n・服装自由\n・髪型自由\n・ピアス/ネイル可\n会社情報\n【会社名】\n 株式会社Aiming\n【代表取締役】\n椎葉 忠志\n【設立】\n2011年5月12日\n【従業員数】\n648名（2026年6月30日現在　日本　484名　/　台湾　164名）\n【主な業務内容】\nオンラインゲーム制作、オンラインゲームプロデュース\n【所在地】\n〒151-0051 東京都渋谷区千駄ヶ谷五丁目31-11 住友不動産新宿南口ビル5F"
+    },
+    "jp-aiming-67286478704640": {
+      "duties": [
+        "・ スケジュール管理",
+        "・ 工数管理",
+        "・ 品質管理",
+        "オンラインゲーム制作、オンラインゲームプロデュース",
+        "【所在地】",
+        "〒151-0051 東京都渋谷区千駄ヶ谷五丁目31-11 住友不動産新宿南口ビル5F"
+      ],
+      "quals": [
+        "・ゲーム業界、デザイナー経験が２年以上ある方",
+        "優遇条件 / 経験",
+        "・ソシャゲ含めたゲームの進捗管理経験がある方",
+        "・redmine、JIRA、Backlog等の管理システム利用経験がある方",
+        "・アートの外注管理の経験",
+        "応募書類",
+        "・顔写真付き履歴書",
+        "・職務経歴書",
+        "・ポートフォリオ",
+        "【職種 / 募集ポジション】",
+        "〈第二事業部〉制作進行（アート）",
+        "【雇用形態】",
+        "契約社員",
+        "【給与】"
+      ],
+      "raw": "仕事内容 \n・ スケジュール管理\n・ 工数管理\n・ 品質管理\n応募資格 \n■必須条件 / 経験　\n・ゲーム業界、デザイナー経験が２年以上ある方\n■優遇条件 / 経験\n・ソシャゲ含めたゲームの進捗管理経験がある方\n・redmine、JIRA、Backlog等の管理システム利用経験がある方\n・アートの外注管理の経験\n応募書類 \n・顔写真付き履歴書\n・職務経歴書\n・ポートフォリオ\n【職種 / 募集ポジション】\n 〈第二事業部〉制作進行（アート）\n【雇用形態】\n 契約社員\n【給与】\n応相談  〜 \n月給280,000円〜500,000円 \n※経験やスキルに応じて変動する \n▽内訳 \n基本給：213,333円〜380,952円 \n見込み時間外手当：66,667円〜119,048円 \n・人事考課による給与改定：年2回 \n・業績に応じて決算賞与あり\n【勤務地】\n151-0051 東京都渋谷区千駄ヶ谷5-31‐11 住友不動産新宿南口ビル5F\n新宿駅：新南口 徒歩4分\n新宿三丁目駅 (丸ノ内線, 副都心線, 都営新宿線)：E8出口 徒歩2分\n【その他】\n・服装自由\n・髪型自由\n・ピアス/ネイル可\n会社情報\n【会社名】\n 株式会社Aiming\n【代表取締役】\n椎葉 忠志\n【設立】\n2011年5月12日\n【従業員数】\n648名（2026年6月30日現在　日本　484名　/　台湾　164名）\n【主な業務内容】\nオンラインゲーム制作、オンラインゲームプロデュース\n【所在地】\n〒151-0051 東京都渋谷区千駄ヶ谷五丁目31-11 住友不動産新宿南口ビル5F"
+    },
+    "jp-bravegroup-000600010014": {
+      "duties": [
+        "・SNSプロモーション企画の立案・実行",
+        "・クリエイティブ制作・ディレクション",
+        "・タレント・制作チームとの連携",
+        "・施策の振り返りと改善",
+        " 必要となるスキル・経験"
+      ],
+      "prefs": [
+        "・Photoshop / Illustrator / Premiere Pro / CapCut などを用いたデザイン・動画編集の実務スキル（手を動かせる方大歓迎）",
+        "・VTuber文化やネットミーム、推し活カルチャーに対する深い理解と熱量",
+        "・切り抜き動画の運用や、ファンコミュニティ活性化施策の経験",
+        "❐求める人物像",
+        "・Brave groupのパーパス『世界に、日本の冒険心を』・ミッション『80億の、心をうちぬけ』を一緒に体現できる方",
+        "・自発的な貢献意欲を発揮し、新しい事への挑戦を楽しめる方",
+        "・試行錯誤をしながら自己成長を実感したい方",
+        "・自身の仕事に責任を持ち圧倒的スピードで実行できる方",
+        "・妥協せず細かい部分まで品質にこだわれる方",
+        "・互いにリスペクトしチームで業務を遂行できる方",
+        "❐配属部署について",
+        "ご入社いただいた後は、株式会社ENILISへの配属となり、適正に応じて各部門への配属を決定させていただきます。",
+        "ENILISについて",
+        "株式会社ENILISは株式会社Brave groupのグループ会社として「もっと自由なエンタメを」をコンセプトにVTuberやVLiverの運営・プロデュース・マネジメントを行っています。"
+      ],
+      "quals": [
+        "・エンタメ、IP、ゲーム、アニメ、YouTuber/VTuberなどの領域におけるSNSの運用・プロモーション経験",
+        "・バズやトレンドを意識した企画立案から、画像・動画などのクリエイティブ制作（または制作ディレクション）を行った経験",
+        "・SNSアカウントのグロース（フォロワー増加、エンゲージメント向上など）を主体的に牽引した実績"
+      ],
+      "raw": "業務内容\n・SNSプロモーション企画の立案・実行\n・クリエイティブ制作・ディレクション\n・タレント・制作チームとの連携\n・施策の振り返りと改善\n 必要となるスキル・経験\n❐必須要件\n・エンタメ、IP、ゲーム、アニメ、YouTuber/VTuberなどの領域におけるSNSの運用・プロモーション経験\n・バズやトレンドを意識した企画立案から、画像・動画などのクリエイティブ制作（または制作ディレクション）を行った経験\n・SNSアカウントのグロース（フォロワー増加、エンゲージメント向上など）を主体的に牽引した実績\n❐歓迎要件\n・Photoshop / Illustrator / Premiere Pro / CapCut などを用いたデザイン・動画編集の実務スキル（手を動かせる方大歓迎）\n・VTuber文化やネットミーム、推し活カルチャーに対する深い理解と熱量\n・切り抜き動画の運用や、ファンコミュニティ活性化施策の経験\n❐求める人物像\n・Brave groupのパーパス『世界に、日本の冒険心を』・ミッション『80億の、心をうちぬけ』を一緒に体現できる方\n・自発的な貢献意欲を発揮し、新しい事への挑戦を楽しめる方\n・試行錯誤をしながら自己成長を実感したい方\n・自身の仕事に責任を持ち圧倒的スピードで実行できる方\n・妥協せず細かい部分まで品質にこだわれる方\n・互いにリスペクトしチームで業務を遂行できる方\n参考\n❐配属部署について\nご入社いただいた後は、株式会社ENILISへの配属となり、適正に応じて各部門への配属を決定させていただきます。\n■ENILISについて\n株式会社ENILISは株式会社Brave groupのグループ会社として「もっと自由なエンタメを」をコンセプトにVTuberやVLiverの運営・プロデュース・マネジメントを行っています。\n■対談インタビュー\nBrave group 代表取締役CEO 野口とENILIS 取締役 菅野の対談記事はこちら\n⇒『 起業家から、Brave groupへ。CEO野口×ENILIS取締役菅野が語る、組織の中で成長し続ける経営者のキャリアとは(https://media.bravegroup.co.jp/ip-production/7148/) 』\nENILIS 取締役 菅野 と 部長 大石 対談記事はこちら\n⇒『  設立2年で所属タレント数200名超え！VTuberとVLiverの両輪で事業拡大中のENILISとは (https://media.bravegroup.co.jp/ip-production/5235/) 』\n【職種 / 募集ポジション】\n SNSプロモーション・企画ディレクター【ENILIS】\n【雇用形態】\n 正社員\n【給与】\n年収 3,600,000円 〜 4,500,000円\n月給：300,000円～375,000円\n└内）みなし残業代：56,729円～88,120円\n※月給には、等級に応じて30時間～40時間分/月のみなし残業代を含みます。\n※みなし時間を超えた分を全額支給いたします。\n※経験、能力を考慮の上、当社規定にて決定致します。\n【勤務地】\n108-0014 東京都港区芝4-1-28 PMO田町Ⅲ8階\n■交通アクセス\n　└JR山手線・京浜東北線 田町駅/都営三田線 三田駅より徒歩5分\n■職種や配属部署によっては、本社近隣の別オフィス（港区芝エリア内）での勤務となる場合があります\n【選考フロー】\n① 『"
+    },
+    "jp-bravegroup-001500010001": {
+      "duties": [
+        "以下の業務の中から、適性・経験に応じてご担当いただく業務を想定しております。",
+        "権元（IPホルダー）への監修依頼・調整",
+        "施工会社との売場設備・内装に関する調整、開催までの全体スケジュール管理",
+        "タイ以外の東南アジア各国での開催企画・実行",
+        "現地パートナー企業との連携・折衝",
+        "店舗・ポップアップストアの売上集計",
+        "経営会議や日本本社向けの週次・月次報告資料の作成",
+        "日本の仕入先への発注・数量調整、納期管理・在庫計画",
+        "日本本社と連携した輸入手続き（通関・関税対応、物流会社との調整、必要書類の管理）"
+      ],
+      "prefs": [
+        "貿易実務・輸入オペレーションの実務経験：通関、物流会社とのやり取りを含む",
+        "オフラインイベント運営の実務経験： 企画から実行まで一気通貫で携わった経験",
+        "エンタメ業界への知見： アニメ、ゲーム、キャラクターグッズに対する強い興味と市場理解。",
+        "デジタルツールの活用経験：",
+        "Google Workspace（Sheets, Docs, Drive）",
+        "コミュニケーション/管理ツール（Slack, Discord, Notion）",
+        "AIツール（Gemini等）を用いた業務効率化",
+        "柔軟な対応力： イベント特有の急な仕様変更やトラブルに対し、冷静かつ柔軟に判断できる方。",
+        "求める人物像",
+        "日本のポップカルチャーをタイに広めることに情熱を持っている方。",
+        "細部への注意力があり、スケジュールと進捗管理を主体的に行える方",
+        "複数の関係者（本社・サプライヤー・版元・施工会社・現地パートナー）との調整を丁寧に進められる方",
+        "状況に応じて自ら課題を発見し、能動的に報告・提案ができる方",
+        "配属部署について"
+      ],
+      "quals": [
+        "日本語ネイティブまたはビジネスでの実務経験",
+        "日常会話レベル以上の英語",
+        "複数プロジェクトの進行管理経験",
+        "取引先や外部パートナーとの折衝経験",
+        "ExcelやGoogleスプレッドシートなどを用いた数値管理、および報告資料の作成経験",
+        "タイを拠点に勤務・生活できる方"
+      ],
+      "raw": "業務内容\n以下の業務の中から、適性・経験に応じてご担当いただく業務を想定しております。\n  権元（IPホルダー）への監修依頼・調整\n  施工会社との売場設備・内装に関する調整、開催までの全体スケジュール管理\n  タイ以外の東南アジア各国での開催企画・実行\n  現地パートナー企業との連携・折衝\n  店舗・ポップアップストアの売上集計\n  経営会議や日本本社向けの週次・月次報告資料の作成\n  日本の仕入先への発注・数量調整、納期管理・在庫計画\n  日本本社と連携した輸入手続き（通関・関税対応、物流会社との調整、必要書類の管理）\n必須スキル\n  日本語ネイティブまたはビジネスでの実務経験\n  日常会話レベル以上の英語\n  複数プロジェクトの進行管理経験\n  取引先や外部パートナーとの折衝経験\n  ExcelやGoogleスプレッドシートなどを用いた数値管理、および報告資料の作成経験\n  タイを拠点に勤務・生活できる方\n歓迎スキル\n  貿易実務・輸入オペレーションの実務経験：通関、物流会社とのやり取りを含む\n  オフラインイベント運営の実務経験： 企画から実行まで一気通貫で携わった経験\n  エンタメ業界への知見： アニメ、ゲーム、キャラクターグッズに対する強い興味と市場理解。\n  デジタルツールの活用経験：\n    Google Workspace（Sheets, Docs, Drive）\n    コミュニケーション/管理ツール（Slack, Discord, Notion）\n    AIツール（Gemini等）を用いた業務効率化\n  柔軟な対応力： イベント特有の急な仕様変更やトラブルに対し、冷静かつ柔軟に判断できる方。\n求める人物像\n  日本のポップカルチャーをタイに広めることに情熱を持っている方。\n  細部への注意力があり、スケジュールと進捗管理を主体的に行える方\n  複数の関係者（本社・サプライヤー・版元・施工会社・現地パートナー）との調整を丁寧に進められる方\n  状況に応じて自ら課題を発見し、能動的に報告・提案ができる方\n配属部署について\nBrave group APAC(Thailand)について：こちら(https://bravegroupapac.co.th/)\ncolleize Thailandについて：\nWeb Site：こちら(https://th.colleize.com/)\nX：こちら(https://x.com/colleize_th)\nInstagram：こちら(https://www.instagram.com/colleize_th/)\n【職種 / 募集ポジション】\n イベント企画担当（POPUPストア、外部イベント出展）【Brave group】\n【雇用形態】\n 正社員\n【給与】\n応相談  〜 \nTHB75,000～/Month\n【勤務地】\nNo.65, 42 Tower, 5th Floor, Room 501, Soi Sukhumvit 42 (Kluaynamthai), Sukhumvit Rd., Prakanong, Klongtoey, Bangkok\n会社情報\n【会社名】\n 株式会社Brave group\n【グループについて】\nBrave groupは『世界に、日本の冒険心を』というパーパスを掲げ、『80億の、心をうちぬけ』というミッションのもと、VTuber事業を行うIP Productionをはじめ、同領域と親和性の高いIP PlatformやIP Solutionの領域において複数事業を国内外で展開しています。\n事業内容：IP Production、IP Platform、IP Solution\n▼各社事業内容について\nhttps://recruit.bravegroup.co.jp/business\n【株式会社Brave group】\n・設立：2017年10月11日\n・代表取締役CEO：野口 圭登\n・所在地：東京都港区芝4-1-28 PMO田町Ⅲ8階\n・事業内容：IP Production、IP Platform、IP Solution\n【株式会社バーチャルエンターテイメント】\n・設立：2018年3月15日\n・代表取締役：星 崇祥\n・取締役：山本 瑶司\n・所在地：東京都港区\n・事業内容：IP Production（VTuber事業）\n【株式会社LaRa】\n・設立年月日：2022年3月8日\n・代表取締役：河村 花野\n・取締役：舩橋　純\n・所在地：東京都港区\n・事業内容：IP Production（HIMEHINA Project企画運営）\n【株式会社Neo-Porte】\n・設立：2021年10月23日\n・代表取締役：星 崇祥\n・取締役：菅野 一成、山本 瑶司\n・所在地：東京都港区芝4-1-28 PMO田町Ⅲ8階\n・事業内容：IP Production\n【株式会社RIOT MUSIC】\n・設立：2022年7月1日\n・代表取締役：舩橋 純\n・取締役：久保 元気\n・所在地：東京都港区芝4-1-28 PMO田町Ⅲ8階​​\n・事業内容：IP Production（VTuber事業・アーティストプロデュース事業）\n【株式会社ENILIS】\n・設立：2023年4月6日\n・代表取締役：星 崇祥\n・取締役：大石 裕紀、菅野 一成\n・所在地：東京都港区\n・事業内容：IP Production（VTuber事業・VLiver事業）\n【株式会社Smarprise】\n・設立：2015年4月\n・代表取締役：五十嵐 健\n・所在地：東京都港区芝4-1-28 PMO田町Ⅲ8階\n・事業内容：IP Platform（ECプラットフォーム事業・MD事業）\n【株式会社Game&Co.】\n・設立：2022年12月1日\n・代表取締役：星 崇祥\n・取締役：久保 敦俊\n・所在地：東京都港区\n・事業内容：IP Platform（MD事業・TCG事業）、Incubation（esports事業）\n【株式会社D1-Lab】\n・設立：2001年8月\n・代表取締役：北 祐一\n・取締役：古賀 祐次、田久保 健太\n・所在地：東京都港区芝4-1-28 PMO田町Ⅲ8階\n・事業内容：IP Solution（CG制作事業・システム開発事業・XR事業）、IP Platform（FanTechプラットフォーム事業）\n【株式会社Brave pictures】\n・設立：2024年2月\n・代表取締役：星 崇祥\n・取締役：小川 優樹、栗原 堅一\n・本社所在地：東京都港区芝4-1-28 PMO田町Ⅲ8階\n・スタジオ所在地：東京都中野区中央4-3-4 JESCO新中野ビル2階\n・事業内容：IP Solution（アニメーション制作事業）\n【Geek Hive株式会社】\n・設立：2019年11月27日\n・代表取締役：鈴木 浩章\n・取締役：堀井 建\n・所在地：東京都港区芝4-1-28 PMO田町Ⅲ8階\n・事業内容：IP Solution（システム開発事業・DX事業）、IP Platform（ファンクラブ開発事業）\n【STELLIVE INC.】\n・設立：2023年4月\n・代表理事：ジョン・ドヒョン\n・理事：イ・ボンジュン、イ・ギョンフン\n・所在地：韓国\n・事業内容：IP Production（VTuber事業）\n【Brave group US Inc.】\n・設立：2023年3月\n・CEO：Kotaro Sone\n・所在地：95 3rd St 2nd Floor, San Francisco, CA 94103\n・事業内容：IP Production（VTuber事業）\n【Brave group APAC(Thailand)Co.,Ltd.】\n・設立：2023年11月30日\n・CEO：舩橋 純\n・COO：堀口 康浩\n・　　　 宮川 隼輔\n・所在地：No.65, 42 Tower, 6th Floor, Room 601, Soi Sukhumvit 42 (Kluaynamthai), Sukhumvit Rd., Prakanong, Klongtoey, Bangkok\n・事業内容：IP Solution（XR事業・3DCG事業等）、IP Production（VTuber事業）、IP Platform（ストア事業）\n【布雷福（深圳）贸易有限公司（Brave group China）】\n・設立：2023年12月6日\n・董事長　舩橋 純\n・董事　五十嵐 健\n・所在地：深セン市南山区\n・事業内容：IP Production（VTuber事業）、IP Platform（ECプラットフォーム事業・MD事業）\n【Brave group Korea Inc.】\n・設立：2025年3月\n・代表理事：舩橋 純\n・所在地：韓国・ソウル特別市瑞草区江南大路53ギル8、8-148号(瑞草洞、スターク江南ビルディング)"
+    },
+    "jp-capcom-01_09_030": {
+      "duties": [
+        "ゲーム開発におけるサウンド（音楽・効果音・ボイス）やローカライズなどポストプロダクション領域のマネジメント業務",
+        "　・制作進行管理及び、外部委託に付随する契約、折衝業務",
+        "　・開発予算作成及び、管理業務",
+        "　・人員計画策定、ワークフロー改善、提案など "
+      ],
+      "prefs": [
+        "　・ゲーム、音楽、アニメ、テレビ等、エンタメ分野での業務知識・経験",
+        "　・案件全体の収支責任をもって、利害関係者をまとめ、業務遂行した経験（規模、ジャンル問わず）",
+        "　・英語によるビジネス経験（資料翻訳や、海外との電話・メールやり取りあり）",
+        "　・プロジェクト管理ツールの使用経験",
+        "求める人物像",
+        "　・ゲームやエンターテインメントが大好きな方",
+        "　・音楽・音響に興味のある方",
+        "　・お互いにリスペクトしながら、みんなでモノづくりを楽しめる方",
+        "　・人当たり良く、建設的な会話ができる方",
+        "　・コダワリと探究心を持って、困難にチャレンジするマインドを持っている方",
+        "応募書類",
+        "　・履歴書",
+        "　・職務経歴書",
+        "【職種 / 募集ポジション】"
+      ],
+      "quals": [
+        "　・上記実務経験、または他分野における、プロジェクト進行管理業務の経験",
+        "　・オフィス系ソフトの使用経験",
+        "　・常に明るく前向きで、クリエイター、関係各社と制作を",
+        "　　スムーズに進行させるためのコミュニケーション能力のある方"
+      ],
+      "raw": "仕事内容\nゲーム開発におけるサウンド（音楽・効果音・ボイス）やローカライズなどポストプロダクション領域のマネジメント業務\n　・制作進行管理及び、外部委託に付随する契約、折衝業務\n　・開発予算作成及び、管理業務\n　・人員計画策定、ワークフロー改善、提案など \n必須条件\n　・上記実務経験、または他分野における、プロジェクト進行管理業務の経験\n　・オフィス系ソフトの使用経験\n　・常に明るく前向きで、クリエイター、関係各社と制作を\n　　スムーズに進行させるためのコミュニケーション能力のある方\n歓迎条件\n　・ゲーム、音楽、アニメ、テレビ等、エンタメ分野での業務知識・経験\n　・案件全体の収支責任をもって、利害関係者をまとめ、業務遂行した経験（規模、ジャンル問わず）\n　・英語によるビジネス経験（資料翻訳や、海外との電話・メールやり取りあり）\n　・プロジェクト管理ツールの使用経験\n求める人物像\n　・ゲームやエンターテインメントが大好きな方\n　・音楽・音響に興味のある方\n　・お互いにリスペクトしながら、みんなでモノづくりを楽しめる方\n　・人当たり良く、建設的な会話ができる方\n　・コダワリと探究心を持って、困難にチャレンジするマインドを持っている方\n応募書類\n　・履歴書\n　・職務経歴書\n【職種 / 募集ポジション】\n ポストプロダクションマネージャー（サウンド、ローカライズ等）\n【雇用形態】\n 正社員\n【給与】\n応相談  〜 \n【勤務地】\n5400037 大阪市中央区内平野町三丁目1番3号　\n163-0448 東京都新宿区西新宿二丁目1番1号\n会社情報\n【会社名】\n 株式会社カプコン\n【設立年月日】\n1979年(昭和54年) 5月30日\n【創業年月日】\n1983年(昭和58年) 6月11日\n【代表者】\n代表取締役社長 最高執行責任者 (COO)\n辻本春弘\n【資本金】\n332億39百万円\n(2026年3月31日現在)\n【主要な事業内容】\n家庭用テレビゲームソフト、モバイルコンテンツおよびアミューズメント機器等の企画、開発、製造、販売、配信ならびにアミューズメント施設の運営\n【連結経営成績】\n売上高 1,935億65百万円\n営業利益 752億95百万円\n経常利益 741億34百万円\n親会社株主に帰属する当期純利益 545億87百万円\n(2026年3月期実績)\n【社員数】\n連結 3,976名\n単体 3,593名\n(2026年3月31日現在)"
+    },
+    "jp-capcom-01_10_011": {
+      "duties": [
+        "・Oversee and manage localization projects in both a project management and creative capacity",
+        "・Collaborate with both internal and external teams to ensure a top-quality localization across multiple languages",
+        "・Develop and implement workflows for translation, voice recording, and linguistic quality assurance",
+        "・Provide guidance to ensure the creative vision, quality, accuracy, and cultural relevance of all localized content "
+      ],
+      "quals": [
+        "・Over 2 years of project management experience in game localization",
+        "・Exceptional verbal and written communication skills in both English and Japanese",
+        "・Proven leadership experience with strong project management capabilities",
+        "・Excellent organizational skills and experience in leading projects",
+        "・Native-level English speaker with a deep understanding of cultural nuances in target markets",
+        "・Bachelor’s degree",
+        "・Experience working in all phases of game localization, from pre- to post-production",
+        "・Proven track record in managing multilingual projects",
+        "・Extensive knowledge of the game industry and gaming culture",
+        "・Strong and adaptable problem-solving abilities",
+        "・Proven experience collaborating within diverse, multicultural teams",
+        "【職種 / 募集ポジション】",
+        "Localization Director",
+        "【雇用形態】"
+      ],
+      "raw": "Job duties\nAs a Localization Director, you will work directly with development teams on projects from beginning to end. You will be responsible for producing top-quality localizations for CAPCOM games, and will be expected to report to the head of Localization Production.\nResponsibilities:\n・Oversee and manage localization projects in both a project management and creative capacity\n・Collaborate with both internal and external teams to ensure a top-quality localization across multiple languages\n・Develop and implement workflows for translation, voice recording, and linguistic quality assurance\n・Provide guidance to ensure the creative vision, quality, accuracy, and cultural relevance of all localized content \nRequirements:\n・Over 2 years of project management experience in game localization\n・Exceptional verbal and written communication skills in both English and Japanese\n・Proven leadership experience with strong project management capabilities\n・Excellent organizational skills and experience in leading projects\n・Native-level English speaker with a deep understanding of cultural nuances in target markets\n・Bachelor’s degree\nPreferred Qualifications:\n・Experience working in all phases of game localization, from pre- to post-production\n・Proven track record in managing multilingual projects\n・Extensive knowledge of the game industry and gaming culture\n・Strong and adaptable problem-solving abilities\n・Proven experience collaborating within diverse, multicultural teams\n【職種 / 募集ポジション】\n Localization Director\n【雇用形態】\n 正社員\n【給与】\n応相談  〜 \nCompensation to be determined based on experience\n【勤務地】\n5400037 3-1-3 Uchihirano-machi, Chuo-ku, Osaka, 540-0037, Japan\n会社情報\n【会社名】\n 株式会社カプコン\n【設立年月日】\n1979年(昭和54年) 5月30日\n【創業年月日】\n1983年(昭和58年) 6月11日\n【代表者】\n代表取締役社長 最高執行責任者 (COO)\n辻本春弘\n【資本金】\n332億39百万円\n(2026年3月31日現在)\n【主要な事業内容】\n家庭用テレビゲームソフト、モバイルコンテンツおよびアミューズメント機器等の企画、開発、製造、販売、配信ならびにアミューズメント施設の運営\n【連結経営成績】\n売上高 1,935億65百万円\n営業利益 752億95百万円\n経常利益 741億34百万円\n親会社株主に帰属する当期純利益 545億87百万円\n(2026年3月期実績)\n【社員数】\n連結 3,976名\n単体 3,593名\n(2026年3月31日現在)"
+    },
+    "jp-capcom-01_10_051": {
+      "duties": [
+        "・Translate from both English and Japanese to produce top-quality localizations",
+        "・Proofread/Edit Simplified Chinese translations to ensure localization quality",
+        "・Provide feedback to Localization Directors on culturally sensitive issues",
+        "・Manage Chinese language assets",
+        "・Assist with Chinese voice recording preparation and recording sessions (Mainland Mandarin)",
+        "・Test Chinese assets in-game and fix issues"
+      ],
+      "quals": [
+        "・Be a native speaker of Chinese",
+        "・Knowledge of Simplified Chinese is a must",
+        "・Have a broad knowledge of Chinese game industry in general, as well as Chinese gaming culture in mainland China",
+        "・Business-level of Japanese proficiency is a must (N1 level)",
+        "・Be able to communicate in an English-speaking environment is a must",
+        "・Good verbal and written communication skills in English is preferred",
+        "・Experience in game localization and script translation is preferred",
+        "・Be competent in self-management",
+        "・Be able to follow deadlines",
+        "・Be able to work simultaneously on multiple projects when necessary",
+        "【職種 / 募集ポジション】",
+        "Chinese Localization Expert (Simplified Chinese)",
+        "【雇用形態】",
+        "【給与】"
+      ],
+      "raw": "Job duties\nResponsibilities:\n・Translate from both English and Japanese to produce top-quality localizations\n・Proofread/Edit Simplified Chinese translations to ensure localization quality\n・Provide feedback to Localization Directors on culturally sensitive issues\n・Manage Chinese language assets\n・Assist with Chinese voice recording preparation and recording sessions (Mainland Mandarin)\n・Test Chinese assets in-game and fix issues\nQualifications:\n・Be a native speaker of Chinese\n・Knowledge of Simplified Chinese is a must\n・Have a broad knowledge of Chinese game industry in general, as well as Chinese gaming culture in mainland China\n・Business-level of Japanese proficiency is a must (N1 level)\n・Be able to communicate in an English-speaking environment is a must\n・Good verbal and written communication skills in English is preferred\n・Experience in game localization and script translation is preferred\n・Be competent in self-management\n・Be able to follow deadlines\n・Be able to work simultaneously on multiple projects when necessary\n【職種 / 募集ポジション】\n Chinese Localization Expert (Simplified Chinese)\n【雇用形態】\n 正社員\n【給与】\n応相談  〜 \nCompensation to be determined based on experience\n【勤務地】\n5400037 3-1-3 Uchihirano-machi, Chuo-ku, Osaka, 540-0037, Japan\n会社情報\n【会社名】\n 株式会社カプコン\n【設立年月日】\n1979年(昭和54年) 5月30日\n【創業年月日】\n1983年(昭和58年) 6月11日\n【代表者】\n代表取締役社長 最高執行責任者 (COO)\n辻本春弘\n【資本金】\n332億39百万円\n(2026年3月31日現在)\n【主要な事業内容】\n家庭用テレビゲームソフト、モバイルコンテンツおよびアミューズメント機器等の企画、開発、製造、販売、配信ならびにアミューズメント施設の運営\n【連結経営成績】\n売上高 1,935億65百万円\n営業利益 752億95百万円\n経常利益 741億34百万円\n親会社株主に帰属する当期純利益 545億87百万円\n(2026年3月期実績)\n【社員数】\n連結 3,976名\n単体 3,593名\n(2026年3月31日現在)"
+    },
+    "jp-capcom-01_10_134": {
+      "duties": [
+        "Translate text from English into Polish or check translated text to produce top-quality localizations",
+        "Create and manage Polish language assets, such as glossaries, translation memory and style guides",
+        "Track, evaluate, and fix linguistic bugs as required",
+        "Provide feedback to Localization Directors on culturally sensitive issues",
+        "Propose improvements to workflow process for optimal translation quality",
+        "Work with other localization members on team objectives "
+      ],
+      "quals": [
+        "Native speaker of Polish",
+        "Have excellent verbal and written communication skills in both Polish and English",
+        "Have experience in localization (preferably in the gaming industry)",
+        "Ability to review, create and adapt processes to focus on efficiency",
+        "Be able to work with a team",
+        "Be competent in self-management",
+        "Be able to follow deadlines",
+        "Be able to work simultaneously on multiple projects when necessary",
+        "Broad knowledge of current cultural sensitivities in Polish-speaking regions",
+        "An interest and passion for video games and the game industry",
+        "Japanese language ability is a benefit but not required",
+        "【職種 / 募集ポジション】",
+        "Polish Localization Expert",
+        "【雇用形態】"
+      ],
+      "raw": "Job duties\nAs a Polish Localization Expert, you'll be responsible for ensuring that all assets localized from English to Polish meet Capcom’s quality standards.\nResponsibilities:\n- Translate text from English into Polish or check translated text to produce top-quality localizations\n- Create and manage Polish language assets, such as glossaries, translation memory and style guides\n- Track, evaluate, and fix linguistic bugs as required\n- Provide feedback to Localization Directors on culturally sensitive issues\n- Propose improvements to workflow process for optimal translation quality\n- Work with other localization members on team objectives \nRequirements:\n  Native speaker of Polish\n  Have excellent verbal and written communication skills in both Polish and English\n  Have experience in localization (preferably in the gaming industry)\n  Ability to review, create and adapt processes to focus on efficiency\n  Be able to work with a team\n  Be competent in self-management\n  Be able to follow deadlines\n  Be able to work simultaneously on multiple projects when necessary\n  Broad knowledge of current cultural sensitivities in Polish-speaking regions\n  An interest and passion for video games and the game industry\n  Japanese language ability is a benefit but not required\n【職種 / 募集ポジション】\n Polish Localization Expert\n【雇用形態】\n 正社員\n【給与】\n応相談  〜 \nCompensation to be determined based on experience\n【勤務地】\n5400037 3-1-3 Uchihirano-machi, Chuo-ku, Osaka, 540-0037, Japan\n会社情報\n【会社名】\n 株式会社カプコン\n【設立年月日】\n1979年(昭和54年) 5月30日\n【創業年月日】\n1983年(昭和58年) 6月11日\n【代表者】\n代表取締役社長 最高執行責任者 (COO)\n辻本春弘\n【資本金】\n332億39百万円\n(2026年3月31日現在)\n【主要な事業内容】\n家庭用テレビゲームソフト、モバイルコンテンツおよびアミューズメント機器等の企画、開発、製造、販売、配信ならびにアミューズメント施設の運営\n【連結経営成績】\n売上高 1,935億65百万円\n営業利益 752億95百万円\n経常利益 741億34百万円\n親会社株主に帰属する当期純利益 545億87百万円\n(2026年3月期実績)\n【社員数】\n連結 3,976名\n単体 3,593名\n(2026年3月31日現在)"
+    },
+    "jp-capcom-02_02_011_01": {
+      "duties": [
+        "アジア地域を中心に、ゲームタイトルのプロモーション戦略立案、実行に携わっていただきます。",
+        "タイトルプロモーション戦略の立案、実行",
+        "ストリーミング、イベント、その他の施策立案、実行",
+        "海外販社、取引先との折衝、商談"
+      ],
+      "prefs": [
+        "・デジタルマーケティングの知見をお持ちの方",
+        "・ゲームが好きで普段からゲームをプレイしている方",
+        "・ビジネスレベルの英語力",
+        "応募書類",
+        "・履歴書",
+        "・職務経歴書",
+        "　※過去に関わった作品URL等ございましたら職務経歴書内に記載ください。",
+        "【職種 / 募集ポジション】",
+        "プロモーション担当（アジア地域）",
+        "【雇用形態】",
+        "【給与】",
+        "応相談  〜",
+        "経験、能力等を考慮のうえ当社規定により決定",
+        "時間外勤務手当、休日勤務手当、深夜勤務手当、通勤見合　等は"
+      ],
+      "quals": [
+        "・エンタメ業界におけるプロモーション経験をお持ちの方（3年以上）",
+        "・社外、社内における調整業務の経験"
+      ],
+      "raw": "仕事内容\nアジア地域を中心に、ゲームタイトルのプロモーション戦略立案、実行に携わっていただきます。\n～具体的な業務内容～\n●タイトルプロモーション戦略の立案、実行\n●ストリーミング、イベント、その他の施策立案、実行\n●海外販社、取引先との折衝、商談\n応募資格\n【必須】\n・エンタメ業界におけるプロモーション経験をお持ちの方（3年以上）\n・社外、社内における調整業務の経験\n【歓迎】\n・デジタルマーケティングの知見をお持ちの方\n・ゲームが好きで普段からゲームをプレイしている方\n・ビジネスレベルの英語力\n応募書類\n・履歴書\n・職務経歴書\n　※過去に関わった作品URL等ございましたら職務経歴書内に記載ください。\n【職種 / 募集ポジション】\n プロモーション担当（アジア地域）\n【雇用形態】\n 正社員\n【給与】\n応相談  〜 \n経験、能力等を考慮のうえ当社規定により決定\n※時間外勤務手当、休日勤務手当、深夜勤務手当、通勤見合　等は\n　当社規定に基づき別途支給\n【勤務地】\n163-0448 東京都新宿区西新宿二丁目1番1号\n会社情報\n【会社名】\n 株式会社カプコン\n【設立年月日】\n1979年(昭和54年) 5月30日\n【創業年月日】\n1983年(昭和58年) 6月11日\n【代表者】\n代表取締役社長 最高執行責任者 (COO)\n辻本春弘\n【資本金】\n332億39百万円\n(2026年3月31日現在)\n【主要な事業内容】\n家庭用テレビゲームソフト、モバイルコンテンツおよびアミューズメント機器等の企画、開発、製造、販売、配信ならびにアミューズメント施設の運営\n【連結経営成績】\n売上高 1,935億65百万円\n営業利益 752億95百万円\n経常利益 741億34百万円\n親会社株主に帰属する当期純利益 545億87百万円\n(2026年3月期実績)\n【社員数】\n連結 3,976名\n単体 3,593名\n(2026年3月31日現在)"
+    },
+    "jp-colopl-0601004": {
+      "duties": [
+        "・プロモーション方針及び手段の立案、遂行",
+        "・実行にあたって必要な社内外とのリレーション構築",
+        "コロプラのプロモーションプランナーの魅力",
+        "・タイトルプロモーションの責任者として裁量を持って業務を推進していただけます。",
+        "・ゲーム開発部門と連携しながら業務を推進できる環境です。",
+        "・スピーディーな意思決定の環境で業務を推進いただけます。",
+        "・タイトルごとに必要な予算を提案し、計画を推進していただけます。",
+        "・グローバルなプロモーション展開に携わる機会があります。",
+        "AIツール",
+        "・Gemini",
+        "・ChatGPT",
+        "・Claude",
+        "・Cursor",
+        "参考記事"
+      ],
+      "prefs": [
+        "・ゲーム開発及び運営におけるゲームプランナー経験",
+        "・マスプロモーションやWEBプロモーションの実務経験",
+        "・各ゲームメディア媒体とのリレーション業務やパブリシティ業務など、プロダクト広報もしくはPR経験",
+        "・新作ゲームリリース時の事前期及び直後のプロモーション実務経験",
+        "・AIを用いた業務改善やパフォーマンスを向上させた経験・実績",
+        "【求める人物像】",
+        "・日常からスマートフォンゲームやSNS、オンラインサービスに触れている方",
+        "・売上に直結する業務に強い関心やこだわりがある方",
+        "・オーナーシップをもって業務を推進できる方",
+        "・チームとコミュニケーションをとりながら前向きに業務を進められる方",
+        "・忖度なく率直に発言をできる方",
+        "・全体の中で自身の役割を認識し行動できる方",
+        "・結果や数字に対して素直に向き合い改善に動ける方",
+        "・論理的思考力をお持ちの方"
+      ],
+      "quals": [
+        "・プラットフォーム問わずゲームのプロモーション実務経験",
+        "　その他提案資料（自己紹介資料や実績資料、ポートフォリオなど）歓迎",
+        "【職種 / 募集ポジション】",
+        "プロモーションプランナー",
+        "【雇用形態】",
+        "【給与】",
+        "応相談  〜",
+        "想定年収：511万円 〜 800万円_年俸制（固定残業代含む）",
+        "・月額：425,834円 〜 666,667円",
+        "　　　    - 基本給：315,021円 〜 493,248円",
+        "　　　    - 固定残業手当（45時間相当分）：110,813円 〜 173,419円",
+        "・賞与：会社業績により決算インセンティブを支給することがある",
+        "固定残業手当を超える時間外労働分についての割増賃金は追加で支給",
+        "【勤務地】"
+      ],
+      "raw": "業務内容\n・プロモーション方針及び手段の立案、遂行\n・実行にあたって必要な社内外とのリレーション構築\n■コロプラのプロモーションプランナーの魅力\n・タイトルプロモーションの責任者として裁量を持って業務を推進していただけます。\n・ゲーム開発部門と連携しながら業務を推進できる環境です。\n・スピーディーな意思決定の環境で業務を推進いただけます。\n・タイトルごとに必要な予算を提案し、計画を推進していただけます。\n・グローバルなプロモーション展開に携わる機会があります。\n■AIツール\n・Gemini\n・ChatGPT\n・Claude\n・Cursor\n■ 参考記事\n・取締役インタビュー：市場創造型マーケティングでコロプラの未来を切り開く(https://pinmark.colopl.co.jp/entries/35928577?utm_source=hermos&utm_medium=recruit_service&utm_campaign=recruit)\n・部長陣インタビュー：新たな体験を創造し、世界へ届ける。マーケティング戦略を支える3部門トップが語る未来図(https://pinmark.colopl.co.jp/entries/14323873?utm_source=hermos&utm_medium=recruit_service&utm_campaign=recruit)\n・副部長インタビュー：広告代理店からゲーム業界へ転身。コロプラマーケターが語る新たな挑戦とやりがい(https://pinmark.colopl.co.jp/entries/80984270?utm_source=hermos&utm_medium=recruit_service&utm_campaign=recruit)\n・ディレクターインタビュー：人気タイトルを支えるコロプラマーケターの戦略と想い(https://pinmark.colopl.co.jp/entries/99923012?utm_source=hermos&utm_medium=recruit_service&utm_campaign=recruit)\n・マネージャーインタビュー：広告代理店からコロプラへ。経験を活かし、ユーザーの心を掴むマーケティングに挑戦する(https://pinmark.colopl.co.jp/entries/13000076?utm_source=hermos&utm_medium=recruit_service&utm_campaign=recruit)\n・その他：マーケティング関連記事まとめ(https://pinmark.colopl.co.jp/tags/marketing?utm_source=hermos&utm_medium=recruit_service&utm_campaign=recruit)\n■ 応募資格\n【必須の経験・スキル】\n・プラットフォーム問わずゲームのプロモーション実務経験\n【歓迎する経験・スキル】\n・ゲーム開発及び運営におけるゲームプランナー経験\n・マスプロモーションやWEBプロモーションの実務経験\n・各ゲームメディア媒体とのリレーション業務やパブリシティ業務など、プロダクト広報もしくはPR経験\n・新作ゲームリリース時の事前期及び直後のプロモーション実務経験\n・AIを用いた業務改善やパフォーマンスを向上させた経験・実績\n【求める人物像】\n・日常からスマートフォンゲームやSNS、オンラインサービスに触れている方\n・売上に直結する業務に強い関心やこだわりがある方\n・オーナーシップをもって業務を推進できる方\n・チームとコミュニケーションをとりながら前向きに業務を進められる方\n・忖度なく率直に発言をできる方\n・全体の中で自身の役割を認識し行動できる方\n・結果や数字に対して素直に向き合い改善に動ける方\n・論理的思考力をお持ちの方\n・AIを活用した新たなプロモーション手法の創出に意欲的な方\n※応募書類（履歴書/職務経歴書）必須、\n　その他提案資料（自己紹介資料や実績資料、ポートフォリオなど）歓迎\n【職種 / 募集ポジション】\n プロモーションプランナー\n【雇用形態】\n 正社員\n【給与】\n応相談  〜 \n想定年収：511万円 〜 800万円_年俸制（固定残業代含む）\n・月額：425,834円 〜 666,667円\n　　　    - 基本給：315,021円 〜 493,248円\n　　　    - 固定残業手当（45時間相当分）：110,813円 〜 173,419円\n・賞与：会社業績により決算インセンティブを支給することがある\n※固定残業手当を超える時間外労働分についての割増賃金は追加で支給\n【勤務地】\n107-0052 東京都港区赤坂9-7-2　ミッドタウン・イースト6F\n【待遇】\n■募集者　：株式会社コロプラ\n■契約期間：期間の定めなし\n■試用期間：試用期間あり（3ヶ月〜6ヶ月）\n■就業時間：標準労働時間 始業10時00分〜終業19時00分（実働8時間）\n■勤務形態：フレックスタイム制（コアタイム：10時30分〜15時30分）\n■時間外労働：あり/全社平均15時間未満（2025年9月末時）\n　　　　　　　※繁忙閑散により前後します\n　　　　　　　※休日出勤及び22時00分以降の深夜残業は原則禁止\n■休憩時間：11時30分〜14時30分の間で1時間\n■休日休暇：完全週休2日制（土・日）、祝日、有給休暇（入社初日から付与・1時間単位有給取得可）、年末年始休暇、慶弔休暇、夏季休暇、ストック休暇\n■加入保険：雇用保険、労災保険、厚生年金、健康保険\n■福利厚生\n・カフェテリアプラン（選択型福利厚生制度）\n・マッサージルーム（国家資格を有するヘルスキーパー常駐）\n・健康診断・婦人科オプション無料＆インフルエンザ予防接種補助制度\n・感染症対策が充実したオフィス\n・産業医によるメンタルヘルスケアの実施\n・無料自販機、ウォーターサーバー\n・無限バナナ\n・部活動支援\n・企業主導型保育園数園と提携\n・ベビーシッター割引券の配布\n・特許取得報奨金制度\n・確定拠出年金\n・従業員持株会（奨励金10%）\n会社情報\n【会社名】\n 株式会社コロプラ\n【代表取締役】\n宮本 貴志\n【設立】\n2008年10月1日\n【所在地】\n〒107-0052\n東京都港区赤坂9-7-2　ミッドタウン・イースト6F\n【資本金】\n6,656百万円（2025年9月末時点）\n【従業員数】\nコロプラ本体：676名（グループ全体：1,148名）（2025年9月末時点）\n※グループ全体とは、当社が発行済株式数の50％超を保有する会社の従業員数を含んだ合計となります\n※役員および臨時従業員（アルバイトなど）は含めておりません\n【事業内容】\n■スマートフォンゲーム、コンシューマーゲームの開発・提供\n■XR、メタバース、ブロックチェーンゲームの開発・提供\n■ライブ・エンターテインメント周辺事業およびサービスの提供\n■国内外の未上場企業への投資およびファンド運用\n【加盟団体】\n一般社団法人コンピュータエンターテインメント協会（CESA）\n一般社団法人モバイル・コンテンツ・フォーラム（MCF）\n一般社団法人日本オンラインゲーム協会（JOGA）\n【グループ会社】\n株式会社コロプラネクスト\n株式会社ピラミッド\n株式会社360Channel\n株式会社エイティング\n株式会社MAGES.\n株式会社Brilliantcrypto"
+    },
+    "jp-cover-0000419": {
+      "duties": [
+        "・所属アーティスト、自社管理楽曲のPR戦略・計画の立案と実施",
+        "・SNSや動画プラットフォームを活用したPR戦略の立案とコンテンツ制作",
+        "・音楽配信プラットフォームやSNSのデータ分析",
+        "・雑誌や放送など、メディア媒体を通じた音楽の宣伝業務",
+        "・音楽CD・BDの販促施策の立案と実施",
+        "・メディアやPR会社への新規開拓およびリレーションの構築、および情報収集レポートの作成",
+        "例えば・・・",
+        "楽曲プロモーションのためのショート動画のディレクション、ライブ配信の企画ディレクションやアリーナクラスの有観客ライブに帯同し、楽曲をさらに盛り上げる施策の提案などアーティストと楽曲の成長を促進するために、",
+        "通常のプロモーション業務の枠を超えて、広範囲の業務に携わっていただきます。"
+      ],
+      "prefs": [
+        "・音楽業界でのマーケティング担当者としてプロジェクトリードの経験",
+        "・インフルエンサー業界でのマーケティングもしくはタレントマネジメント経験",
+        "・広告代理店で様々な業界のマーケティングを担当し実績をだした経験",
+        "・Adobe Premier ProやCapCutを用いた動画編集スキル",
+        "・チームマネジメント経験",
+        "・語学力（英語）",
+        "・海外でのプロモーション経験",
+        "求める人物像",
+        "・当社のMISSION/VALUEに共感いただける方",
+        "・エンタメが好きで、どのような企画を実現すればユーザーが喜ぶかをビジネス視点で考えられる方",
+        "・チームワークを大切にできる方",
+        "・主体的にものごとを考え、自ら行動できる方",
+        "・雑務や細かい仕事にもしっかり取り組める、素直で誠実な方",
+        "・音楽、エンターテイメントに対する情熱と深い愛情をお持ちの方"
+      ],
+      "quals": [
+        "・プロジェクトマネジメント経験",
+        "・デジタル・マーケティング/SNS運用などの実務経験",
+        "・VTuberや音楽に強い興味があり、担当した楽曲を広げることに最後までコミットのできる方"
+      ],
+      "raw": "仕事内容\n■概要\n世界規模の認知度を誇るVTuber事務所「ホロライブプロダクション」及び自社レーベル「hololive RECORDS」の、音楽マーケティングプロモーション全般を担当していただきます。世界のオーディエンスに届け、楽曲としてもアーティストとしてもブレイクさせていくために、メディア戦略、ソーシャル戦略を含めた多角的な音楽PR戦略の立案から実行までを推進いただきます。\n■業務内容\n・所属アーティスト、自社管理楽曲のPR戦略・計画の立案と実施\n・SNSや動画プラットフォームを活用したPR戦略の立案とコンテンツ制作\n・音楽配信プラットフォームやSNSのデータ分析\n・雑誌や放送など、メディア媒体を通じた音楽の宣伝業務\n・音楽CD・BDの販促施策の立案と実施\n・メディアやPR会社への新規開拓およびリレーションの構築、および情報収集レポートの作成\n例えば・・・\n楽曲プロモーションのためのショート動画のディレクション、ライブ配信の企画ディレクションやアリーナクラスの有観客ライブに帯同し、楽曲をさらに盛り上げる施策の提案などアーティストと楽曲の成長を促進するために、\n通常のプロモーション業務の枠を超えて、広範囲の業務に携わっていただきます。\n必須スキル\n・プロジェクトマネジメント経験\n・デジタル・マーケティング/SNS運用などの実務経験\n・VTuberや音楽に強い興味があり、担当した楽曲を広げることに最後までコミットのできる方\n歓迎スキル\n・音楽業界でのマーケティング担当者としてプロジェクトリードの経験\n・インフルエンサー業界でのマーケティングもしくはタレントマネジメント経験\n・広告代理店で様々な業界のマーケティングを担当し実績をだした経験\n・Adobe Premier ProやCapCutを用いた動画編集スキル\n・チームマネジメント経験\n・語学力（英語）\n・海外でのプロモーション経験\n求める人物像\n・当社のMISSION/VALUEに共感いただける方\n・エンタメが好きで、どのような企画を実現すればユーザーが喜ぶかをビジネス視点で考えられる方\n・チームワークを大切にできる方\n・主体的にものごとを考え、自ら行動できる方\n・雑務や細かい仕事にもしっかり取り組める、素直で誠実な方\n・音楽、エンターテイメントに対する情熱と深い愛情をお持ちの方\n・ポジティブ思考で、困難な状況でも前向きに取り組める方\n【職種 / 募集ポジション】\n 音楽マーケティングプロモーション\n【雇用形態】\n 正社員\n【給与】\n年収 5,000,000円 〜 8,000,000円\n※スキル・経験・能力を考慮の上、当社規定により優遇致します\n※賞与年2回（業績連動）\n【勤務地】\n108-0073 東京都港区三田3丁目5番19号 住友不動産東京三田ガーデンタワー\n【勤務体系】\n■勤務時間\nフレックスタイム制(コアタイム：有　12:00〜16:00)\n所定労働時間：8時間(休憩60分)\n残業手当：有(45時間分の固定残業代を支給、超過分別途支給)\n■休日\n土日祝日、夏季休暇、年末年始休暇\n年間休日数 125日\n※休日勤務：有(振替休日の取得可能)\n■休暇\n年次有給休暇\n【福利厚生】\n・各種社会保険完備\n・交通費支給（1か月あたり上限5万円）\n・オフィスコンビニ /ウォーターサーバー設置\n・PC / 付属機器等の貸与\n・雇入 / 定期健康診断等の費用負担勤務体系\n・インフルエンザ予防接種等の費用負担\n・副業可\n・メンタルヘルスケア\n・イベント支援制度（社内規定あり）\n・リモートワーク制度\n・帰省リモートワーク制度\n・配信ライブイベントチケット配布\n・語学学習支援\n※各種制度・福利厚生の詳細はこちら\nhttps://cover-corp.com/recruit/workstyle\n【選考フロー】\n「応募ページ」より"
+    },
+    "jp-cover-0000593": {
+      "duties": [
+        "VTuberコンテンツにおけるファンコミュニティの形成と活性化を担い、新規ファンの獲得から既存ファンのエンゲージメント向上まで、一連のプロモーション施策を企画・実行・効果測定します。",
+        "新規ファンの獲得および認知向上施策の企画・実行",
+        "ファンベース拡大のための戦略立案",
+        "メディアリレーション構築およびプレスリリース作成、メディアへの企画提案",
+        "各種プロモーションイベント（オンライン・オフライン）の企画・運営",
+        "既存ファンの再加熱およびエンゲージメント獲得",
+        "コミュニティ活性化のための企画立案と実行（キャンペーン、企画等）",
+        "SNS等オウンドメディアの運用と情報発信、コンテンツ企画",
+        "ファンの声の収集と分析、プロダクト・企画へのフィードバック",
+        "効果測定と改善",
+        "各施策の効果測定およびデータ分析",
+        "分析結果に基づいたコミュニティ戦略・プロモーション戦略の改善提案"
+      ],
+      "prefs": [
+        "プロジェクトマネジメント経験",
+        "コンテンツ業界（特にゲーム、アニメ、VTuberなど）でのプロモーションまたは",
+        "コミュニティマネジメント経験",
+        "広報・PRの実務経験",
+        "広告代理店やメディアとの折衝経験",
+        "画像/動画制作スキル",
+        "求める人物像",
+        "チームワークを重視し、社内外の関係者と円滑にコミュニケーションが取れる方",
+        "細部の表記や表現について正確な確認が得意な方",
+        "前例のないことにも積極的にチャレンジできる柔軟性のある方",
+        "責任感を持って業務を遂行できる方",
+        "VTuberやエンターテインメントに情熱を持ち、ファンコミュニティ形成に貢献したい方",
+        "ユーザー視点での企画立案ができる方",
+        "自ら考え、行動できる方"
+      ],
+      "quals": [
+        "応募時に志望動機・ポートフォリオのご提出をお願いいたします。",
+        "マーケティングまたはプロモーションの実務経験",
+        "└特にコミュニティマネジメント、PR関連のご経験",
+        "デジタルマーケティングやSNSに関する知識・実務経験",
+        "エンターテインメントコンテンツへの強い興味と理解",
+        "基本的なPCスキル（Excel, PowerPoint等）"
+      ],
+      "raw": "仕事内容\n■概要\nVTuberコンテンツにおけるファンコミュニティの形成と活性化を担い、新規ファンの獲得から既存ファンのエンゲージメント向上まで、一連のプロモーション施策を企画・実行・効果測定します。\n■業務内容\n  新規ファンの獲得および認知向上施策の企画・実行\n    ファンベース拡大のための戦略立案\n    メディアリレーション構築およびプレスリリース作成、メディアへの企画提案\n    各種プロモーションイベント（オンライン・オフライン）の企画・運営\n  既存ファンの再加熱およびエンゲージメント獲得\n    コミュニティ活性化のための企画立案と実行（キャンペーン、企画等）\n    SNS等オウンドメディアの運用と情報発信、コンテンツ企画\n    ファンの声の収集と分析、プロダクト・企画へのフィードバック\n  効果測定と改善\n    各施策の効果測定およびデータ分析\n    分析結果に基づいたコミュニティ戦略・プロモーション戦略の改善提案\n必須スキル\n※応募時に志望動機・ポートフォリオのご提出をお願いいたします。\n  マーケティングまたはプロモーションの実務経験\n└特にコミュニティマネジメント、PR関連のご経験\n  デジタルマーケティングやSNSに関する知識・実務経験\n  エンターテインメントコンテンツへの強い興味と理解\n  基本的なPCスキル（Excel, PowerPoint等）\n歓迎スキル\n  プロジェクトマネジメント経験\n  コンテンツ業界（特にゲーム、アニメ、VTuberなど）でのプロモーションまたは\nコミュニティマネジメント経験\n  広報・PRの実務経験\n  広告代理店やメディアとの折衝経験\n  画像/動画制作スキル\n求める人物像\n  チームワークを重視し、社内外の関係者と円滑にコミュニケーションが取れる方\n  細部の表記や表現について正確な確認が得意な方\n  前例のないことにも積極的にチャレンジできる柔軟性のある方\n  責任感を持って業務を遂行できる方\n  VTuberやエンターテインメントに情熱を持ち、ファンコミュニティ形成に貢献したい方\n  ユーザー視点での企画立案ができる方\n  自ら考え、行動できる方\n組織について\nプロモーション企画部のコミュニティマネジメントチームに所属し、リーダーの指示のもと、デザイナー、タレントマネージャー、コンテンツクリエイターなど、関連部署と連携しながら業務を進めます。\nファン、そしてVTuberに最も近いポジションで、熱量の高いチームメンバーと共に、VTuber文化を盛り上げていくことができます。\n【職種 / 募集ポジション】\n プロモーション担当（コミュニティマネジメント）\n【雇用形態】\n 正社員\n【給与】\n年収 5,000,000円 〜 7,000,000円\n※スキル・経験・能力を考慮の上、当社規定により優遇致します\n※賞与年2回（業績連動）\n【勤務地】\n108-0073 東京都港区三田3丁目5番19号 住友不動産東京三田ガーデンタワー\n【勤務体系】\n■勤務時間\nフレックスタイム制(コアタイム：有　12:00〜16:00)\n所定労働時間：8時間(休憩60分)\n■休日\n土日祝日、夏季休暇、年末年始休暇\n年間休日数 125日\n※休日勤務：有(振替休日の取得可能)\n■休暇\n年次有給休暇\n産前産後休暇\n育児休暇\n慶弔休暇\nその他休暇\n【福利厚生】\n・各種社会保険完備\n・交通費支給（1か月あたり上限5万円）\n・オフィスコンビニ /ウォーターサーバー設置\n・PC / 付属機器等の貸与\n・雇入 / 定期健康診断等の費用負担勤務体系\n・インフルエンザ予防接種等の費用負担\n・副業可\n・メンタルヘルスケア\n・イベント支援制度（社内規定あり）\n・リモートワーク制度\n・帰省リモートワーク制度\n・配信ライブイベントチケット配布\n・語学学習支援\n※各種制度・福利厚生の詳細はこちら\nhttps://cover-corp.com/recruit/workstyle\n【選考フロー】\n「応募ページ」より"
+    },
+    "jp-cover-25118036811788": {
+      "duties": [
+        "2028年に迎える「ホロライブ10周年」に向け、全社横断の大型プロジェクトが本格始動しています。",
+        "本ポジションは、「hololiveNext」をはじめとする10周年記念施策の企画・推進を中心に、既存ファンの熱量を高めるだけでなく、新規ファンの開拓を担う重要な役割です。",
+        "前例のないスケールのエンタメプロジェクトを自ら動かし、世界中のファンへ届ける手応えを感じられるポジションです。",
+        "10周年終了後は中長期的にホロライブの成長戦略を担う中核メンバーになっていただきたいと考えています。",
+        "・ホロライブ10周年プロジェクトの企画・推進 　",
+        "　└2028年の10周年に向けた大型マーケティング施策の企画・実行",
+        "　└社内各部署や外部企業と連携したプロジェクトマネジメント",
+        "　└「hololiveNext」を中心とした全社横断プロモーションの推進 ",
+        "・新規ファン獲得に向けたマーケティング戦略・施策の立案",
+        "　└SNS、デジタル広告、PR、IPコラボ、外部プラットフォーム等を活用したプロモーション",
+        "　└新規ユーザーとの接点創出からファン化までの導線設計",
+        "・マーケティング施策の効果検証・改善 　",
+        "　└Reach、指名検索、YouTube UU等を活用したKPI設計",
+        "　└データ分析に基づく施策改善"
+      ],
+      "prefs": [
+        "・エンタメ・ゲーム・アニメ・音楽・IP業界での経験",
+        "・新規ユーザー獲得を目的としたマーケティング経験",
+        "・デジタル広告、SNS、PR等の複数チャネルを活用した施策経験",
+        "・KPI設計、データ分析、効果検証の経験",
+        "・大型プロジェクトのPM経験、外部企業とのアライアンス経験",
+        "求める人物像",
+        "・当社のMISSION/VALUEに共感いただける方",
+        "・エンタメが好きで、どのような企画を実現すればユーザーが喜ぶかをビジネス視点で考えられる方",
+        "・課題設定から企画・実行・効果検証まで主体的に推進できる方",
+        "・複数のプロジェクトを並行して推進できる方",
+        "・前例のないプロジェクトにも前向きに取り組める方",
+        "【職種 / 募集ポジション】",
+        "マーケティングプロモーション",
+        "【雇用形態】"
+      ],
+      "quals": [
+        "・マーケティング、プロモーション、事業企画、広告、PR、アライアンス等のいずれかの実務経験",
+        "・プロジェクトの企画・推進経験",
+        "・社内外のステークホルダーとの折衝・調整経験"
+      ],
+      "raw": "仕事内容\n■概要\n2028年に迎える「ホロライブ10周年」に向け、全社横断の大型プロジェクトが本格始動しています。\n本ポジションは、「hololiveNext」をはじめとする10周年記念施策の企画・推進を中心に、既存ファンの熱量を高めるだけでなく、新規ファンの開拓を担う重要な役割です。\n前例のないスケールのエンタメプロジェクトを自ら動かし、世界中のファンへ届ける手応えを感じられるポジションです。\n10周年終了後は中長期的にホロライブの成長戦略を担う中核メンバーになっていただきたいと考えています。\n■業務内容\n ・ホロライブ10周年プロジェクトの企画・推進 　\n　└2028年の10周年に向けた大型マーケティング施策の企画・実行\n　└社内各部署や外部企業と連携したプロジェクトマネジメント\n　└「hololiveNext」を中心とした全社横断プロモーションの推進 \n・新規ファン獲得に向けたマーケティング戦略・施策の立案\n　└SNS、デジタル広告、PR、IPコラボ、外部プラットフォーム等を活用したプロモーション\n　└新規ユーザーとの接点創出からファン化までの導線設計\n・マーケティング施策の効果検証・改善 　\n　└Reach、指名検索、YouTube UU等を活用したKPI設計\n　└データ分析に基づく施策改善\n　└成功施策の横展開・仕組み化\n必須スキル\n・マーケティング、プロモーション、事業企画、広告、PR、アライアンス等のいずれかの実務経験\n・プロジェクトの企画・推進経験\n・社内外のステークホルダーとの折衝・調整経験\n歓迎スキル\n・エンタメ・ゲーム・アニメ・音楽・IP業界での経験\n・新規ユーザー獲得を目的としたマーケティング経験\n・デジタル広告、SNS、PR等の複数チャネルを活用した施策経験\n・KPI設計、データ分析、効果検証の経験\n・大型プロジェクトのPM経験、外部企業とのアライアンス経験\n求める人物像\n・当社のMISSION/VALUEに共感いただける方\n・エンタメが好きで、どのような企画を実現すればユーザーが喜ぶかをビジネス視点で考えられる方\n・課題設定から企画・実行・効果検証まで主体的に推進できる方\n・複数のプロジェクトを並行して推進できる方\n・前例のないプロジェクトにも前向きに取り組める方\n【職種 / 募集ポジション】\n マーケティングプロモーション\n【雇用形態】\n 正社員\n【給与】\n年収 5,000,000円 〜 8,000,000円\n※スキル・経験・能力を考慮の上、当社規定により優遇致します\n※賞与年2回（業績連動）\n【勤務地】\n108-0073 東京都港区三田3丁目5番19号 住友不動産東京三田ガーデンタワー\n【勤務体系】\n■勤務時間\nフレックスタイム制(コアタイム：有　12:00〜16:00)\n所定労働時間：8時間(休憩60分)\n残業手当：有(45時間分の固定残業代を支給、超過分別途支給)\n■休日\n土日祝日、夏季休暇、年末年始休暇\n年間休日数 125日\n※休日勤務：有(振替休日の取得可能)\n■休暇\n年次有給休暇\n【福利厚生】\n・各種社会保険完備\n・交通費支給（1か月あたり上限5万円）\n・オフィスコンビニ /ウォーターサーバー設置\n・PC / 付属機器等の貸与\n・雇入 / 定期健康診断等の費用負担勤務体系\n・インフルエンザ予防接種等の費用負担\n・副業可\n・メンタルヘルスケア\n・イベント支援制度（社内規定あり）\n・リモートワーク制度\n・帰省リモートワーク制度\n・配信ライブイベントチケット配布\n・語学学習支援\n※各種制度・福利厚生の詳細はこちら\nhttps://cover-corp.com/recruit/workstyle\n【選考フロー】\n「応募ページ」より"
+    },
+    "jp-cover-25118036811796": {
+      "duties": [
+        "ホロライブプロダクションのタレントと共創するゲームのプロモーションにおいて、戦略立案から、外部パートナーと連携したクリエイティブ表現の統括、実行・効果測定までをトータルにリードするポジションです。",
+        "外部のゲーム開発会社様のマーケティングチームと深く連携し、タレントの持つ圧倒的な発信力や配信カルチャーを最大限に活かした「ファンに熱狂的に受け入れられる仕掛け」を共創します。",
+        "戦略や方針を示すだけでなく、自ら主要施策の企画・進行・社内外との調整を担い、施策を実行まで推進していただきます。メンバーと連携しながら、ゲームの魅力をユーザーに届けるための取り組みを牽引します。",
+        "・ゲームの特性や事業目標に基づくプロモーション戦略・施策の立案",
+        "・ターゲット、訴求内容、実施時期、チャネル、KPIの設計",
+        "・広告、SNS、配信、イベント、タイアップ等をマルチチャネルで組み合わせた施策の企画・全体統括",
+        "・プロモーションに関わる制作物や配信コンテンツのクオリティ管理（クリエイティブディレクション）、制作パートナーとの調整",
+        "・ゲーム開発会社様のマーケティングチーム、社内関係部署（タレントマネジメント側等）、広告会社等との戦略的・実務的な折衝および進行管理",
+        "◾️事例参考リンク",
+        "JR東海×hololive Dreams",
+        "https://recommend.jr-central.co.jp/oshi-tabi/hololive-dreams/(https://recommend.jr-central.co.jp/oshi-tabi/hololive-dreams/)",
+        "hololive Dreams ホロライブドリームス　配信制作",
+        "https://www.youtube.com/@hololivedreams(https://www.youtube.com/@hololivedreams)",
+        "Turtle Beach×hololive Dreams　ライセンスタイアップ"
+      ],
+      "prefs": [
+        "・ゲームタイトルのプロモーション経験",
+        "・SNS運用、広告、配信・イベント、タイアップ等の複数チャネルを組み合わせた施策の企画・実行経験",
+        "・前例や十分な体制がない状況でも、自ら課題を捉えて企画・実行に移し、成果につなげた経験",
+        "・広告予算の管理・分析、またはメンバー育成の経験",
+        "・ライブ配信に関する知識、または英語を用いた業務経験",
+        "求める人物像",
+        "・当社のMISSION/VALUEに共感いただける方",
+        "・ゲームやエンターテインメントへの熱意を持ち、ユーザー・ファンの視点で企画を考えられる方",
+        "・チームワークを大切にし、周囲と協力して仕事を進められる方",
+        "・新しいことに積極的にチャレンジできる方",
+        "・論理的思考力があり、課題解決能力の高い方",
+        "・関係者との信頼関係を築き、品質と進行の両面で課題解決できる方",
+        "【職種 / 募集ポジション】",
+        "【ゲーム事業】リードプロモーションプランナー"
+      ],
+      "quals": [
+        "・エンターテインメント領域におけるマーケティング・プロモーションの実務経験、およびIPを活用した施策の企画・実行経験（3年以上）",
+        "・複数の関係者や所定の承認・進行プロセスを踏まえ、論点を整理し、合意形成しながら施策を推進した経験",
+        "・社内外の関係者と継続的に対話し、相手の意図や懸念を把握したうえで、周囲を巻き込んで前進させるコミュニケーション力"
+      ],
+      "raw": "仕事内容\n■概要\nホロライブプロダクションのタレントと共創するゲームのプロモーションにおいて、戦略立案から、外部パートナーと連携したクリエイティブ表現の統括、実行・効果測定までをトータルにリードするポジションです。\n外部のゲーム開発会社様のマーケティングチームと深く連携し、タレントの持つ圧倒的な発信力や配信カルチャーを最大限に活かした「ファンに熱狂的に受け入れられる仕掛け」を共創します。\n戦略や方針を示すだけでなく、自ら主要施策の企画・進行・社内外との調整を担い、施策を実行まで推進していただきます。メンバーと連携しながら、ゲームの魅力をユーザーに届けるための取り組みを牽引します。\n■業務内容\n・ゲームの特性や事業目標に基づくプロモーション戦略・施策の立案\n・ターゲット、訴求内容、実施時期、チャネル、KPIの設計\n・広告、SNS、配信、イベント、タイアップ等をマルチチャネルで組み合わせた施策の企画・全体統括\n・プロモーションに関わる制作物や配信コンテンツのクオリティ管理（クリエイティブディレクション）、制作パートナーとの調整\n・ゲーム開発会社様のマーケティングチーム、社内関係部署（タレントマネジメント側等）、広告会社等との戦略的・実務的な折衝および進行管理\n◾️事例参考リンク\nJR東海×hololive Dreams\nhttps://recommend.jr-central.co.jp/oshi-tabi/hololive-dreams/(https://recommend.jr-central.co.jp/oshi-tabi/hololive-dreams/)\nhololive Dreams ホロライブドリームス　配信制作\nhttps://www.youtube.com/@hololivedreams(https://www.youtube.com/@hololivedreams)\nTurtle Beach×hololive Dreams　ライセンスタイアップ\nhttps://www.sofmap.com/contents/?id=nw_ga_turtlebeach&sid=hololive(https://www.sofmap.com/contents/?id=nw_ga_turtlebeach&sid=hololive)\nアカウント運用：hololive Dreams\nhttps://x.com/hololive_dreams(https://x.com/hololive_dreams)\nhttps://x.com/holo_dreams_en(https://x.com/holo_dreams_en)\nhttps://www.youtube.com/@hololivedreams(https://www.youtube.com/@hololivedreams)\n必須スキル\n・エンターテインメント領域におけるマーケティング・プロモーションの実務経験、およびIPを活用した施策の企画・実行経験（3年以上）\n・複数の関係者や所定の承認・進行プロセスを踏まえ、論点を整理し、合意形成しながら施策を推進した経験\n・社内外の関係者と継続的に対話し、相手の意図や懸念を把握したうえで、周囲を巻き込んで前進させるコミュニケーション力\n歓迎スキル\n・ゲームタイトルのプロモーション経験\n・SNS運用、広告、配信・イベント、タイアップ等の複数チャネルを組み合わせた施策の企画・実行経験\n・前例や十分な体制がない状況でも、自ら課題を捉えて企画・実行に移し、成果につなげた経験\n・広告予算の管理・分析、またはメンバー育成の経験\n・ライブ配信に関する知識、または英語を用いた業務経験\n求める人物像\n・当社のMISSION/VALUEに共感いただける方\n・ゲームやエンターテインメントへの熱意を持ち、ユーザー・ファンの視点で企画を考えられる方\n・チームワークを大切にし、周囲と協力して仕事を進められる方\n・新しいことに積極的にチャレンジできる方\n・論理的思考力があり、課題解決能力の高い方\n・関係者との信頼関係を築き、品質と進行の両面で課題解決できる方\n【職種 / 募集ポジション】\n 【ゲーム事業】リードプロモーションプランナー\n【雇用形態】\n 正社員\n【給与】\n年収 7,000,000円 〜 9,500,000円\n※スキル・経験・能力を考慮の上、当社規定により優遇致します\n※賞与年2回（業績連動）\n【勤務地】\n108-0073 東京都港区三田3丁目5番19号 住友不動産東京三田ガーデンタワー\n【勤務体系】\n■勤務時間\nフレックスタイム制(コアタイム：有　12:00〜16:00)\n所定労働時間：8時間(休憩60分)\n残業手当：有(45時間分の固定残業代を支給、超過分別途支給)\n■休日\n土日祝日、夏季休暇、年末年始休暇\n年間休日数 125日\n※休日勤務：有(振替休日の取得可能)\n■休暇\n年次有給休暇\n産前産後休暇\n育児休暇\n慶弔休暇\nその他休暇\n【福利厚生】\n・各種社会保険完備\n・交通費支給（1か月あたり上限5万円）\n・オフィスコンビニ /ウォーターサーバー設置\n・PC / 付属機器等の貸与\n・雇入 / 定期健康診断等の費用負担勤務体系\n・インフルエンザ予防接種等の費用負担\n・副業可\n・メンタルヘルスケア\n・イベント支援制度（社内規定あり）\n・リモートワーク制度\n・帰省リモートワーク制度\n・配信ライブイベントチケット配布\n・能力開発支援制度\n※各種制度・福利厚生の詳細はこちら\nhttps://cover-corp.com/recruit/workstyle\n【選考フロー】\n「応募ページ」より"
+    },
+    "jp-cover-88460482383873": {
+      "duties": [
+        "ホロライブプロダクションのタレントと共創するゲームの魅力を、より多くのユーザーに届けるポジションです。",
+        "チームリーダーや関係部署と連携し、担当施策の企画から実行、効果測定・改善まで一貫して取り組んでいただきます。",
+        "・IPを活用したゲームのプロモーション施策の企画・実行",
+        "・SNSアカウントの運用、投稿企画・制作進行",
+        "・広告出稿の進行、効果測定・分析、改善提案",
+        "・配信・イベント等のプロモーションコンテンツの制作進行",
+        "・市場調査・競合分析、社内関係部署や制作パートナー等との調整",
+        "◾️事例参考リンク",
+        "JR東海×hololive Dreams",
+        "https://recommend.jr-central.co.jp/oshi-tabi/hololive-dreams/(https://recommend.jr-central.co.jp/oshi-tabi/hololive-dreams/)",
+        "hololive Dreams ホロライブドリームス　配信制作",
+        "https://www.youtube.com/@hololivedreams(https://www.youtube.com/@hololivedreams)",
+        "Turtle Beach×hololive Dreams　ライセンスタイアップ",
+        "https://www.sofmap.com/contents/?id=nw_ga_turtlebeach&sid=hololive(https://www.sofmap.com/contents/?id=nw_ga_turtlebeach&sid=hololive)"
+      ],
+      "prefs": [
+        "・エンターテイメント業界でのマーケティング・プロモーション実務経験２年以上",
+        "・SNSの運用経験",
+        "・社内外との円滑なコミュニケーション能力",
+        "・ライブ配信に関する知識",
+        "・クリエイティブディレクションのご経験",
+        "・データ分析スキル",
+        "・英語スキル",
+        "求める人物像",
+        "・当社のMISSION/VALUEに共感いただける方",
+        "・ゲームやエンターテインメントへの熱意を持ち、ユーザー・ファンの視点で企画を考えられる方",
+        "・チームワークを大切にし、周囲と協力して仕事を進められる方",
+        "・新しいことに積極的にチャレンジできる方",
+        "・論理的思考力があり、課題解決能力の高い方",
+        "【職種 / 募集ポジション】"
+      ],
+      "quals": [
+        "・IPを活用したプロモーション企画経験（1年以上）"
+      ],
+      "raw": "仕事内容\n■概要\nホロライブプロダクションのタレントと共創するゲームの魅力を、より多くのユーザーに届けるポジションです。\nチームリーダーや関係部署と連携し、担当施策の企画から実行、効果測定・改善まで一貫して取り組んでいただきます。 \n■業務内容\n・IPを活用したゲームのプロモーション施策の企画・実行\n・SNSアカウントの運用、投稿企画・制作進行\n・広告出稿の進行、効果測定・分析、改善提案\n・配信・イベント等のプロモーションコンテンツの制作進行\n・市場調査・競合分析、社内関係部署や制作パートナー等との調整\n◾️事例参考リンク\nJR東海×hololive Dreams\nhttps://recommend.jr-central.co.jp/oshi-tabi/hololive-dreams/(https://recommend.jr-central.co.jp/oshi-tabi/hololive-dreams/)\nhololive Dreams ホロライブドリームス　配信制作\nhttps://www.youtube.com/@hololivedreams(https://www.youtube.com/@hololivedreams)\nTurtle Beach×hololive Dreams　ライセンスタイアップ\nhttps://www.sofmap.com/contents/?id=nw_ga_turtlebeach&sid=hololive(https://www.sofmap.com/contents/?id=nw_ga_turtlebeach&sid=hololive)\nアカウント運用：hololive Dreams\nhttps://x.com/hololive_dreams(https://x.com/hololive_dreams)\nhttps://x.com/holo_dreams_en(https://x.com/holo_dreams_en)\nhttps://www.youtube.com/@hololivedreams(https://www.youtube.com/@hololivedreams)\n必須スキル\n・IPを活用したプロモーション企画経験（1年以上）\n歓迎スキル\n・エンターテイメント業界でのマーケティング・プロモーション実務経験２年以上\n・SNSの運用経験\n・社内外との円滑なコミュニケーション能力\n・ライブ配信に関する知識\n・クリエイティブディレクションのご経験\n・データ分析スキル\n・英語スキル\n求める人物像\n・当社のMISSION/VALUEに共感いただける方\n・ゲームやエンターテインメントへの熱意を持ち、ユーザー・ファンの視点で企画を考えられる方\n・チームワークを大切にし、周囲と協力して仕事を進められる方\n・新しいことに積極的にチャレンジできる方\n・論理的思考力があり、課題解決能力の高い方\n【職種 / 募集ポジション】\n 【ゲーム事業】プロモーションディレクター\n【雇用形態】\n 正社員\n【給与】\n年収 5,200,000円 〜 7,000,000円\n※スキル・経験・能力を考慮の上、当社規定により優遇致します\n※賞与年2回（業績連動）\n【勤務地】\n108-0073 東京都港区三田3丁目5番19号 住友不動産東京三田ガーデンタワー\n【勤務体系】\n■勤務時間\nフレックスタイム制(コアタイム：有　12:00〜16:00)\n所定労働時間：8時間(休憩60分)\n残業手当：有(45時間分の固定残業代を支給、超過分別途支給)\n■休日\n土日祝日、夏季休暇、年末年始休暇\n年間休日数 125日\n※休日勤務：有(振替休日の取得可能)\n■休暇\n年次有給休暇\n産前産後休暇\n育児休暇\n慶弔休暇\nその他休暇\n【福利厚生】\n・各種社会保険完備\n・交通費支給（1か月あたり上限5万円）\n・オフィスコンビニ /ウォーターサーバー設置\n・PC / 付属機器等の貸与\n・雇入 / 定期健康診断等の費用負担勤務体系\n・インフルエンザ予防接種等の費用負担\n・副業可\n・メンタルヘルスケア\n・イベント支援制度（社内規定あり）\n・リモートワーク制度\n・帰省リモートワーク制度\n・配信ライブイベントチケット配布\n・能力開発支援制度\n※各種制度・福利厚生の詳細はこちら\nhttps://cover-corp.com/recruit/workstyle\n【選考フロー】\n「応募ページ」より"
+    },
+    "jp-cygames-0000414": {
+      "duties": [
+        "プロジェクト予算やスケジュール管理、外部協力会社との渉外等のマネジメントを中心とし、CG映像チームでご活躍いただきます。",
+        "関連記事",
+        "Cygames Magazine ：シネマティクス室の仕事とは？　ハイエンドCG映像を制作し世界を目指す新組織【サイゲームス仕事百科】(https://magazine.cygames.co.jp/archives/25732)",
+        "サイマガTV：「10 Questions」プロジェクトマネージャー編(https://magazine.cygames.co.jp/archives/20231)",
+        "【職種 / 募集ポジション】",
+        "CG映像／プロジェクトマネージャー／東京",
+        "【雇用形態】",
+        "【給与】",
+        "年収 4,500,000円 〜 12,000,000円",
+        "経験・能力を考慮の上、当社規定により決定します。",
+        "契約社員の場合もございます。",
+        "年俸外の半期業績インセンティブ制度あり",
+        "年俸には、所定の時間外勤務手当・深夜勤務手当を含む。時間外勤務の有無に関わらず支給する",
+        "600万円／28歳"
+      ],
+      "prefs": [
+        "・映像、ゲーム業界での大規模チーム構成におけるプロジェクトマネージャー業務の経験",
+        "・映像、ゲーム、CM等での企画立案、企画運用経験",
+        "・業界問わず、大規模なコンテンツの制作進行と営業の実務経験",
+        "・CG映像制作における各工程、ワークフローに関する実務レベルの知識を有している方",
+        "・DCCツールおよびゲームエンジンに関する知見をお持ちの方",
+        "・制作管理ツール（Flow Production Tracking、Jira等）の使用経験",
+        "・日常会話からビジネスレベルまでの英語力をお持ちの方",
+        "・国内外の外部協力会社とのスケジュール調整、品質管理、折衝の経験",
+        "【求める人物像】",
+        "・課題発見から解決策の立案／実行までを推進できる方",
+        "・起こりうる問題や未来の状況を見据え先回りして行動ができる方",
+        "・優先度を判断し臨機応変な状況判断のできる方",
+        "・映像作品やゲームが好きな方",
+        "・柔軟なコミュニケーション対応能力をお持ちの方"
+      ],
+      "quals": [
+        "・業界を問わずプロジェクトマネージャーの経験 2年以上",
+        "・関係各部署と円滑にやり取りができるコミュニケーション能力",
+        "・Officeソフト（Excel、PowerPoint、Word）の基本的なスキル",
+        "・基本的なビジネススキル"
+      ],
+      "raw": "仕事内容\nプロジェクト予算やスケジュール管理、外部協力会社との渉外等のマネジメントを中心とし、CG映像チームでご活躍いただきます。\n関連記事\nCygames Magazine ：シネマティクス室の仕事とは？　ハイエンドCG映像を制作し世界を目指す新組織【サイゲームス仕事百科】(https://magazine.cygames.co.jp/archives/25732)\nサイマガTV：「10 Questions」プロジェクトマネージャー編(https://magazine.cygames.co.jp/archives/20231)\n【職種 / 募集ポジション】\n CG映像／プロジェクトマネージャー／東京\n【雇用形態】\n 正社員\n【給与】\n年収 4,500,000円 〜 12,000,000円\n◆経験・能力を考慮の上、当社規定により決定します。\n※契約社員の場合もございます。\n◆年俸外の半期業績インセンティブ制度あり\n◆年俸には、所定の時間外勤務手当・深夜勤務手当を含む。時間外勤務の有無に関わらず支給する\n◆年収例\n600万円／28歳\n650万円／31歳\n800万円／39歳\n【勤務地】\n150-0036 東京都渋谷区南平台町16番17号　住友不動産渋谷ガーデンタワー\n153-0042 東京都目黒区青葉台3丁目6番28号　住友不動産青葉台タワー\n住友不動産渋谷ガーデンタワー：屋内原則禁煙（加熱式たばこ専用喫煙室あり）\n住友不動産青葉台タワー：屋内原則禁煙（加熱式たばこ専用喫煙室あり）\n【就業時間】\n10:00~19:00（所定労働時間8時間）\n休憩時間　60分（13:00~14:00）\n◆月平均時間外\n18.5時間程度（2025年実績）\n【必須条件】\n・業界を問わずプロジェクトマネージャーの経験 2年以上\n・関係各部署と円滑にやり取りができるコミュニケーション能力\n・Officeソフト（Excel、PowerPoint、Word）の基本的なスキル\n・基本的なビジネススキル\n【歓迎条件】\n・映像、ゲーム業界での大規模チーム構成におけるプロジェクトマネージャー業務の経験\n・映像、ゲーム、CM等での企画立案、企画運用経験\n・業界問わず、大規模なコンテンツの制作進行と営業の実務経験\n・CG映像制作における各工程、ワークフローに関する実務レベルの知識を有している方\n・DCCツールおよびゲームエンジンに関する知見をお持ちの方\n・制作管理ツール（Flow Production Tracking、Jira等）の使用経験\n・日常会話からビジネスレベルまでの英語力をお持ちの方\n・国内外の外部協力会社とのスケジュール調整、品質管理、折衝の経験\n【求める人物像】\n・課題発見から解決策の立案／実行までを推進できる方\n・起こりうる問題や未来の状況を見据え先回りして行動ができる方\n・優先度を判断し臨機応変な状況判断のできる方\n・映像作品やゲームが好きな方\n・柔軟なコミュニケーション対応能力をお持ちの方\n・スピード感を持って業務に取り組める方\n【休日休暇】\n完全週休2日制（土曜・日曜）、祝日\n夏期休暇（7月1日~11月30日までの期間に3日間）\n年末年始休暇（12月29日~1月3日）\n年次有給休暇（初年度は入社日に10日間付与）\n慶弔休暇\n【各種保険】\n健康保険、雇用保険、労災保険、厚生年金保険\n【福利厚生・サポート制度】\n■コミュニケーション活性化制度\n総会\nオフィシャルクラブ制度\n懇親会費用補助\nゲームプレイルーム\n■スキルアップサポート\n入社研修プログラム\nCyStudy\nスキルサーズデー\nメンタートレーナー制度　（新卒及び第二新卒向け）\n■健康サポート・補助制度\nインフルエンザワクチン接種\n社内常設の整体\nソフトドリンク無料\nランチ補助\nベビーシッター利用割引制度\n脳ドック\n■手当/その他（正社員向け）\n家賃補助制度（2駅ルール・どこでもルール）\n引越手当\n子ども手当\n企業型確定拠出年金制度\n■その他\n※詳細につきましては、下記URLからご覧ください。\nhttps://recruit.cygames.co.jp/benefits/\n【その他】\n副業禁止となります\n会社情報\n【会社名】\n Cygamesグループ\n【関係会社】\n株式会社サイバーエージェント\n株式会社CyDesignation\n株式会社BlazeGames\n株式会社草薙\n株式会社LogicLinks\n株式会社Cysharp\n株式会社スコップ・ミュージック\n株式会社CyFoods\n株式会社CySphere\n株式会社Cygames Capital\n株式会社COMPLEXOR\n株式会社Cygames AI Studio\n株式会社グリオグルーヴ"
+    },
+    "jp-klab-109G001": {
+      "duties": [
+        " 事業戦略・収益設計",
+        "AIアーティスト事業の戦略立案・事業計画策定",
+        "収益モデル構築（音楽リリース、ライブ・グッズ、スポンサー、IP展開など）",
+        "予算／収支管理、PL責任、KPIモニタリング",
+        "経営陣との協議・レポート、投資対効果分析",
+        " プロダクション運営・タレントマネジメント",
+        "AIキャラクターのブランディング・方向性監修",
+        "タレント（声優・AIボイスなど）育成方針の策定",
+        "コンテンツ出演・コラボ・メディア露出の企画・調整",
+        "音楽制作／映像制作／イベントチームとの連携・品質管理",
+        "音楽・ライブ・イベント事業の推進",
+        "AIアーティストとしての楽曲リリース・MV制作・配信施策立案",
+        "音楽プロデューサー・レーベル・外部制作パートナーとの交渉・契約管理",
+        "オンラインライブ・リアルイベント・ファンミーティングの実施統括"
+      ],
+      "prefs": [
+        "Vtuber／AIキャラクター／バーチャルアーティスト事業の運営経験",
+        "音楽制作（A&R、楽曲制作、配信リリース等）の経験",
+        "イベント・ライブ・グッズ販売などの収益施策立案経験",
+        "IP／ブランド開発・ライセンス展開経験",
+        "AI技術（音声合成・画像生成・リアルタイム配信等）の活用知見",
+        "スタートアップ・新規事業立ち上げ経験",
+        "【職種 / 募集ポジション】",
+        "【業務委託】AIエンターテインメント事業責任者",
+        "【雇用形態】",
+        "業務委託",
+        "【給与】",
+        "応相談  〜",
+        "120万円～/月　",
+        "月給・給与と記載がありますが、実際は業務委託料となります。"
+      ],
+      "quals": [
+        "芸能／音楽／Vtuber／エンタメ業界におけるプロデュースまたはマネジメント経験（3年以上）",
+        "プロダクション事業（タレント・アーティスト管理、リリース運営、興行運営）の実務経験",
+        "収支管理・契約交渉・プロジェクト統括の経験",
+        "ステークホルダーを巻き込むリーダーシップ・調整力",
+        "コンテンツ制作から配信・プロモーションまでの流れの理解"
+      ],
+      "raw": "業務内容\n   事業戦略・収益設計\n    AIアーティスト事業の戦略立案・事業計画策定\n    収益モデル構築（音楽リリース、ライブ・グッズ、スポンサー、IP展開など）\n    予算／収支管理、PL責任、KPIモニタリング\n    経営陣との協議・レポート、投資対効果分析\n   プロダクション運営・タレントマネジメント\n    AIキャラクターのブランディング・方向性監修\n    タレント（声優・AIボイスなど）育成方針の策定\n    コンテンツ出演・コラボ・メディア露出の企画・調整\n    音楽制作／映像制作／イベントチームとの連携・品質管理\n  音楽・ライブ・イベント事業の推進\n    AIアーティストとしての楽曲リリース・MV制作・配信施策立案\n    音楽プロデューサー・レーベル・外部制作パートナーとの交渉・契約管理\n    オンラインライブ・リアルイベント・ファンミーティングの実施統括\n    興行・マーチャンダイズ・ファンクラブ運営の推進\n   チーム・組織マネジメント\n    企画／制作／技術／マーケティングなど複数領域のチーム統括\n    採用・育成・評価体制の構築\n    外部パートナー（制作会社・タレント事務所・広告代理店）との折衝\n    チームの生産性向上、ワークフロー整備\n応募資格\n必須要件\n  芸能／音楽／Vtuber／エンタメ業界におけるプロデュースまたはマネジメント経験（3年以上）\n  プロダクション事業（タレント・アーティスト管理、リリース運営、興行運営）の実務経験\n  収支管理・契約交渉・プロジェクト統括の経験\n  ステークホルダーを巻き込むリーダーシップ・調整力\n  コンテンツ制作から配信・プロモーションまでの流れの理解\n 歓迎要件\n  Vtuber／AIキャラクター／バーチャルアーティスト事業の運営経験\n  音楽制作（A&R、楽曲制作、配信リリース等）の経験\n  イベント・ライブ・グッズ販売などの収益施策立案経験\n  IP／ブランド開発・ライセンス展開経験\n  AI技術（音声合成・画像生成・リアルタイム配信等）の活用知見\n  スタートアップ・新規事業立ち上げ経験\n【職種 / 募集ポジション】\n 【業務委託】AIエンターテインメント事業責任者\n【雇用形態】\n 業務委託\n【給与】\n応相談  〜 \n120万円～/月　\n※月給・給与と記載がありますが、実際は業務委託料となります。\n※業務委託料は委託内容によって異なるため、要相談となります。\n【勤務地】\n東京本社（六本木ヒルズ28F）及び自宅\n【契約開始希望時期】\n2025年12月頃　～\n【応募からの流れ（一例）】\n①"
+    },
+    "jp-nexon-000107": {
+      "duties": [
+        "ゲームのプロモーションおよびマーケティング業務をご担当いただきます。",
+        "・モバイルアプリおよびPCゲームのマーケティング業務全般",
+        "・タイトルごとのマーケティングプラン設計および実行管理",
+        "・UA（ユーザー獲得）施策の企画・運用（デジタル広告中心）",
+        "・Web広告（Google / Meta / X / YouTube 等）の運用および改善",
+        "・CPI / ROAS / LTV 等のKPI設計および効果測定・分析",
+        "・日次/週次でのパフォーマンスモニタリングおよび改善施策実行",
+        "・広告クリエイティブの企画・ディレクションおよびABテスト運用",
+        "・SNS、インフルエンサー、コミュニティ施策の企画・実行",
+        "・オフラインイベント・PR施策の企画および運営",
+        "・社内外（開発チーム/代理店/制作会社）との調整・進行管理",
+        "・市場分析・競合分析に基づく施策立案および改善提案",
+        "デジタル広告・SNS・コンテンツ施策を横断した実行力を重視しています。"
+      ],
+      "prefs": [
+        "・ゲームタイトルのライブ運用におけるマーケティング経験",
+        "・AppsFlyer、Adjust、Google Analytics等の計測ツールの利用経験",
+        "・SNS運用、インフルエンサーマーケティングの実務経験",
+        "・ABテスト・クリエイティブ改善の実務経験",
+        "・サブカルチャー領域（アニメ・ゲーム等）への深い興味関心",
+        "・RPG・オンラインゲームのマーケティング経験",
+        "求める人物像",
+        "・KPI達成に向けて自走できる実行力をお持ちの方",
+        "・データをもとに改善を繰り返すPDCA志向の方",
+        "・チームと連携しながら主体的に問題解決ができる方",
+        "・ゲーム・エンタメへの高い関心と理解をお持ちの方",
+        "【職種 / 募集ポジション】",
+        "【新規タイトル】 マーケター（マーケティングプランニング・実行担当）",
+        "【雇用形態】"
+      ],
+      "quals": [
+        "下記いずれかのご経験がある方",
+        "・モバイルゲームまたはデジタルサービスにおけるマーケティング経験（目安：3年以上）",
+        "・デジタル広告運用またはUA（ユーザー獲得）に関する実務経験",
+        "・KPI（CPI / ROAS等）に基づく改善運用経験"
+      ],
+      "raw": "仕事内容\nゲームのプロモーションおよびマーケティング業務をご担当いただきます。\n新規タイトルの市場導入や既存タイトルの成長を目的として、日本市場におけるマーケティングプランの設計および実行・改善を主担当として推進していただきます。 本ポジションはプランニングおよび実行推進を担う実務ポジションとなります。 タイトルの状況やユーザー動向、KPIを踏まえて施策を設計し、運用・改善を繰り返しながら、ユーザー獲得およびロイヤリティ向上に貢献していただきます。\n■ 具体的な業務内容\n・モバイルアプリおよびPCゲームのマーケティング業務全般\n・タイトルごとのマーケティングプラン設計および実行管理\n・UA（ユーザー獲得）施策の企画・運用（デジタル広告中心）\n・Web広告（Google / Meta / X / YouTube 等）の運用および改善\n・CPI / ROAS / LTV 等のKPI設計および効果測定・分析\n・日次/週次でのパフォーマンスモニタリングおよび改善施策実行\n・広告クリエイティブの企画・ディレクションおよびABテスト運用\n・SNS、インフルエンサー、コミュニティ施策の企画・実行\n・オフラインイベント・PR施策の企画および運営\n・社内外（開発チーム/代理店/制作会社）との調整・進行管理\n・市場分析・競合分析に基づく施策立案および改善提案\n※デジタル広告・SNS・コンテンツ施策を横断した実行力を重視しています。\n必須経験・スキル \n下記いずれかのご経験がある方\n・モバイルゲームまたはデジタルサービスにおけるマーケティング経験（目安：3年以上）\n・デジタル広告運用またはUA（ユーザー獲得）に関する実務経験\n・KPI（CPI / ROAS等）に基づく改善運用経験\n歓迎経験・スキル\n・ゲームタイトルのライブ運用におけるマーケティング経験\n・AppsFlyer、Adjust、Google Analytics等の計測ツールの利用経験\n・SNS運用、インフルエンサーマーケティングの実務経験\n・ABテスト・クリエイティブ改善の実務経験\n・サブカルチャー領域（アニメ・ゲーム等）への深い興味関心\n・RPG・オンラインゲームのマーケティング経験\n求める人物像\n・KPI達成に向けて自走できる実行力をお持ちの方\n・データをもとに改善を繰り返すPDCA志向の方\n・チームと連携しながら主体的に問題解決ができる方\n・ゲーム・エンタメへの高い関心と理解をお持ちの方\n【職種 / 募集ポジション】\n 【新規タイトル】 マーケター（マーケティングプランニング・実行担当）\n【雇用形態】\n 正社員\n【給与】\n年収 6,000,000円 〜 9,000,000円\n年俸制：　600万～900万 \n基本給：　43万　～　65万 \n業務手当（みなし残業20ｈ）：　7万　～　10.5万 \n※スタート年俸は、経験や能力を考慮し決定いたします。 \n※12分割して1/12を月々支給いたします。 \n※給与改定年1回 毎年4月（評価によって変動） \n交通費（上限5万円/月） \n業務手当（残業20時間分相当） \n※残業が20時間を超えた場合は、別途残業手当が支給されます。\n【勤務地】\n106-0032 東京都港区六本木１－４－５　アークヒルズサウスタワー６階\n【選考スケジュール】\n◆書類選考 \n　　　↓ \n　性格診断 \n　　　↓ \n　1次面接（メンバ*2＋人事）  \n 　　　↓ \n 2次面接（本部長＋室長＋リーダー＋人事）　 \n◆持参書類 \n　写真添付履歴書・職務経歴書\n会社情報\n【会社名】\n 株式会社ネクソン\n【社名（英文名）】\n株式会社ネクソン（NEXON Co., Ltd.）\n【設立】\n2002年12月18日\n【登記上本社所在地】\n〒106-0032　東京都港区六本木1丁目4番5号\n【資本金】\n57,759百万円（単体）\n【従業員数】\n連結9,834名／単体233名\n【平均年齢】\n40.1歳\n【関係会社】\n連結子会社36社／関連会社及び共同支配会社13社\n【事業内容】\nPCオンラインゲームの開発及びサービスの提供\nモバイルゲームの開発及びサービスの提供\n【役員（2025年03月27日時点）】\n取締役 会長／パトリック・ソダーランド\n代表取締役社長／イ・ジョンホン（李 政憲）\n代表取締役CFO／植村 士朗\n取締役／カン・デヒョン（姜 大賢）\n　　　　アレクサンダー・イオシロビッチ\n社外取締役／服部 薫\n社外取締役（監査等委員）／国谷 史朗\n　　　　　　　　　　　　　鶴見 尚也\n　　　　　　　　　　　　　チョ・ハンミン（曺 韓慜）"
+    },
+    "jp-sega-27769": {
+      "duties": [
+        "新規コンシューマタイトルのプロデューサーとして、プロジェクト統括業務全般を担っていただきます。",
+        "・新企画立案",
+        "・プロモーション戦略立案",
+        "・担当プロジェクトの情報集約",
+        "・進行管理",
+        "・費用管理",
+        "・渉外業務",
+        "採用要件",
+        "・コンシューマタイトルのプロデューサー経験（5年以上、かつ1本以上のリリース）",
+        "・外注管理経験",
+        "・高いマルチタスク能力",
+        "・コミュニケーションスキル"
+      ],
+      "prefs": [
+        "・英語ビジネスレベル以上",
+        "・マーケティング経験",
+        "雇用形態",
+        "スキルやご経験により、契約社員でのご提示となる場合がございます。",
+        "【職種 / 募集ポジション】",
+        "【株式会社セガ】【第2事業部】【新規コンシューマ】プロデューサー_求人No.27769",
+        "【雇用形態】",
+        "【給与】",
+        "年収 5,000,000円 〜 13,000,000円",
+        "【勤務地】",
+        "1410033 東京都品川区西品川一丁目1番1号　住友不動産大崎ガーデンタワー",
+        "会社情報",
+        "【会社名】",
+        "【株式会社セガ】"
+      ],
+      "raw": "仕事内容\n新規コンシューマタイトルのプロデューサーとして、プロジェクト統括業務全般を担っていただきます。\n・新企画立案\n・プロモーション戦略立案\n・担当プロジェクトの情報集約\n・進行管理\n・費用管理\n・渉外業務\n採用要件\n・コンシューマタイトルのプロデューサー経験（5年以上、かつ1本以上のリリース）\n・外注管理経験\n・高いマルチタスク能力\n・コミュニケーションスキル\n歓迎スキル\n・英語ビジネスレベル以上\n・マーケティング経験\n雇用形態\n正社員\n※スキルやご経験により、契約社員でのご提示となる場合がございます。\n【職種 / 募集ポジション】\n 【株式会社セガ】【第2事業部】【新規コンシューマ】プロデューサー_求人No.27769\n【雇用形態】\n 正社員\n【給与】\n年収 5,000,000円 〜 13,000,000円\n【勤務地】\n1410033 東京都品川区西品川一丁目1番1号　住友不動産大崎ガーデンタワー\n会社情報\n【会社名】\n セガ\n【株式会社セガ】\n所 在 地：東京都品川区西品川一丁目1－1 住友不動産大崎ガーデンタワー\n代 表 者：代表取締役社長 内海 州史\n設 立 日：1960 年 6 月3日\n資 本 金：1 億円\n事業内容：家庭用ゲーム機、PC、スマートデバイスに向けたゲーム、アーケードゲーム、プライズやデジタルサービスの企画・開発・販売・運営\nU R L：https://www.sega.co.jp/index.html\n【株式会社セガ札幌スタジオ】\n所 在 地：北海道札幌市北区北 10 条西三丁目 9 番地 2\n代 表 者：代表取締役社長 瀬川隆哉\n設 立 日：2021 年 12 月 1 日\n資 本 金：1 億円\n事業内容：ゲームコンテンツの開発、デバッグ\nU R L：https://sega-sapporo-studio.co.jp/\n【株式会社セガ フェイブ】\n所在地：東京都品川区西品川一丁目1番1号  住友不動産大崎ガーデンタワー\n代表者：代表取締役社長　杉野 行雄\n設立日：2024年4月1日\n資本金：1億円\n事業内容：玩具の開発・製造・販売およびアミューズメントゲーム機器の開発・販売等\nU R L：https://www.segafave.co.jp/service/\n【株式会社セガ プレイハート】\n所在地：東京都品川区西品川一丁目1番1号  住友不動産大崎ガーデンタワー\n代表者：代表取締役社長　長瀬　健裕\n設立日：2011年7月14日\n資本金：9120万円\n事業内容：オンラインゲームの開発・運営、携帯電話向けゲームコンテンツの開発・配信、インターネットサービスの開発・運営\nU R L：https://sega-playheart.co.jp/\n【株式会社セガ・ミュージック】\n所在地：東京都品川区西品川一丁目1番1号  住友不動産大崎ガーデンタワー\n代表者：代表取締役社長　清水 信彦\n設立日：1980年7月29日\n資本金：1000万円\n事業内容：レーベル事業、音楽出版、音楽制作、ライブ・イベントの主催・制作、映像制作、配信製作、俳優・声優のコーディネート\nU R L：https://music.sega.co.jp/"
+    },
+    "jp-sega-27795": {
+      "duties": [
+        "ソニックシリーズの開発ライン増強のため、開発プロデューサー業務を行って頂ける方を募集いたします。",
+        "・プロデューサーとしてプロジェクト統括業務全般",
+        "・新企画立案",
+        "・プロモーション戦略立案",
+        "・担当プロジェクトの情報集約",
+        "・進行管理",
+        "・費用管理",
+        "・渉外業務",
+        "採用要件　",
+        "・コンシューマゲームの開発プロデューサー経験",
+        "・アクションゲームやプラットフォームゲームに携わった経験",
+        "・日本語ビジネスレベル　※外国籍の方"
+      ],
+      "prefs": [
+        "・ソニックシリーズが好きな方　",
+        "雇用形態",
+        "スキルやご経験により、契約社員でのご提示となる場合がございます。",
+        "【職種 / 募集ポジション】",
+        "【株式会社セガ】【第2事業部】【ソニックシリーズ】プロデューサー _求人No.27795",
+        "【雇用形態】",
+        "【給与】",
+        "年収 9,500,000円 〜 13,000,000円",
+        "【勤務地】",
+        "1410033 東京都品川区西品川一丁目１番1号 住友不動産大崎ガーデンタワー",
+        "会社情報",
+        "【会社名】",
+        "【株式会社セガ】",
+        "所 在 地：東京都品川区西品川一丁目1－1 住友不動産大崎ガーデンタワー"
+      ],
+      "raw": "仕事内容\nソニックシリーズの開発ライン増強のため、開発プロデューサー業務を行って頂ける方を募集いたします。\n＜業務内容＞\n・プロデューサーとしてプロジェクト統括業務全般\n・新企画立案\n・プロモーション戦略立案\n・担当プロジェクトの情報集約\n・進行管理\n・費用管理\n・渉外業務\nなど\n採用要件　\n・コンシューマゲームの開発プロデューサー経験\n・アクションゲームやプラットフォームゲームに携わった経験\n・日本語ビジネスレベル　※外国籍の方\n歓迎スキル　\n・ソニックシリーズが好きな方　\n雇用形態\n正社員\n※スキルやご経験により、契約社員でのご提示となる場合がございます。\n【職種 / 募集ポジション】\n 【株式会社セガ】【第2事業部】【ソニックシリーズ】プロデューサー _求人No.27795\n【雇用形態】\n 正社員\n【給与】\n年収 9,500,000円 〜 13,000,000円\n【勤務地】\n1410033 東京都品川区西品川一丁目１番1号 住友不動産大崎ガーデンタワー\n会社情報\n【会社名】\n セガ\n【株式会社セガ】\n所 在 地：東京都品川区西品川一丁目1－1 住友不動産大崎ガーデンタワー\n代 表 者：代表取締役社長 内海 州史\n設 立 日：1960 年 6 月3日\n資 本 金：1 億円\n事業内容：家庭用ゲーム機、PC、スマートデバイスに向けたゲーム、アーケードゲーム、プライズやデジタルサービスの企画・開発・販売・運営\nU R L：https://www.sega.co.jp/index.html\n【株式会社セガ札幌スタジオ】\n所 在 地：北海道札幌市北区北 10 条西三丁目 9 番地 2\n代 表 者：代表取締役社長 瀬川隆哉\n設 立 日：2021 年 12 月 1 日\n資 本 金：1 億円\n事業内容：ゲームコンテンツの開発、デバッグ\nU R L：https://sega-sapporo-studio.co.jp/\n【株式会社セガ フェイブ】\n所在地：東京都品川区西品川一丁目1番1号  住友不動産大崎ガーデンタワー\n代表者：代表取締役社長　杉野 行雄\n設立日：2024年4月1日\n資本金：1億円\n事業内容：玩具の開発・製造・販売およびアミューズメントゲーム機器の開発・販売等\nU R L：https://www.segafave.co.jp/service/\n【株式会社セガ プレイハート】\n所在地：東京都品川区西品川一丁目1番1号  住友不動産大崎ガーデンタワー\n代表者：代表取締役社長　長瀬　健裕\n設立日：2011年7月14日\n資本金：9120万円\n事業内容：オンラインゲームの開発・運営、携帯電話向けゲームコンテンツの開発・配信、インターネットサービスの開発・運営\nU R L：https://sega-playheart.co.jp/\n【株式会社セガ・ミュージック】\n所在地：東京都品川区西品川一丁目1番1号  住友不動産大崎ガーデンタワー\n代表者：代表取締役社長　清水 信彦\n設立日：1980年7月29日\n資本金：1000万円\n事業内容：レーベル事業、音楽出版、音楽制作、ライブ・イベントの主催・制作、映像制作、配信製作、俳優・声優のコーディネート\nU R L：https://music.sega.co.jp/"
+    },
+    "sr-55592862": {
+      "duties": [
+        "국내 상위 모바일게임 개발 진행 전반 일정 관리",
+        "각 부서간 원활한 커뮤니케이션 및 협업 지원",
+        "해외 협업 회사와의 업무 진행 관리"
+      ],
+      "prefs": [
+        "개발 프로세스 구축 경험 & MMORPG 프로젝트 경험자",
+        "50명 이상 규모의 프로젝트 참여 경험",
+        "원활하게 영어 커뮤니케이션이 가능하신 분",
+        "[제출서류]",
+        "경력기술서 제출이 필요합니다.",
+        "포트폴리오 제출이 필요합니다."
+      ],
+      "quals": [
+        "게임 개발 PM 4년 이상"
+      ],
+      "raw": "[유명게임사] 모바일 개발PM (PM 4년이상)\n[담당업무]\n- 국내 상위 모바일게임 개발 진행 전반 일정 관리\n- 각 부서간 원활한 커뮤니케이션 및 협업 지원\n- 해외 협업 회사와의 업무 진행 관리\n[자격요건]\n- 게임 개발 PM 4년 이상\n[우대사항]\n- 개발 프로세스 구축 경험 & MMORPG 프로젝트 경험자\n- 50명 이상 규모의 프로젝트 참여 경험\n- 원활하게 영어 커뮤니케이션이 가능하신 분\n[제출서류]\n- 경력기술서 제출이 필요합니다.\n- 포트폴리오 제출이 필요합니다.\n[근무지역]             분당\n판교"
+    },
+    "sr-55698733": {
+      "duties": [
+        "세계적 게임사",
+        "[마케팅] 팬덤마케팅 담당 (팀장급)",
+        " 팬덤 기반 마케팅 전략 수립 및 실행",
+        " 팬덤 참여 확대 콘텐츠 기획 및 제작, 확산",
+        " 내/외부 협업 체계 구축 및 운영(유스 서포터즈, 크리에이터, 인플루언서)",
+        " 인게임 바이럴 요소 발굴",
+        " 시장 동향 분석 및 인사이트 발굴"
+      ],
+      "prefs": [
+        " SNS 채널 (유튜브, 인스타그램, 틱톡 등) 콘텐츠 전략 수립 및 운영 총괄 경험",
+        " 크리에이터 파트너 프로그램 (발굴, 섭외, 실무 협업) 경험 보유",
+        " 게임 소셜 채널 직접 운영 경험",
+        " 게임 팬덤의 부정 여론 대응 경험 보유",
+        "제출서류",
+        "포트폴리오 제출이 필요합니다.",
+        "판교근무",
+        "[회사개요] 그룹매출",
+        "매출액 : 약 1.5조, 영업이익 5,200억, 종업원수 : 약 3,500명",
+        "게임 개발, 퍼블리싱, 소셜플렛폼, 투자, 자산운용 등 30여개 계열사를 보유",
+        "헤드헌터 이사 16년 재직 중",
+        "recruit@hrbiz.co.kr / 010-2330-8214"
+      ],
+      "quals": [
+        " 게임 업계 또는 게임 IP 기반 소셜/콘텐츠/마케팅 경력 5~8년",
+        " 내·외부 파트너(스튜디오, 크리에이터, 인플루언서, 커뮤니티 등)와의 협업 및 파트너 프로그램 운영 경험",
+        " 콘텐츠 자체 기획-제작-실행까지 프로젝트 전 과정 주도 경험",
+        " 화제성 높은 소셜 채널 운영 및 육성 경험",
+        "필요역량",
+        " 자체 콘텐츠 기획∙제작 디렉팅",
+        " 팬덤과 소통 가능한 유연한 커뮤니케이션 능력",
+        " 크리에이터 네트워크 보유, 크리에이터/커뮤니티 대상 커뮤니케이션 및 협업 조율 역량",
+        " SNS 인사이트 도출 및 전략화",
+        " SNS 마케팅 실행",
+        "경력 10년 이상 ~ 17년 이하",
+        "대학교졸업(4년)이상"
+      ],
+      "raw": "[마케팅] 팬덤마케팅 담당 (팀장급)/세계적 게임사\n모집분야\n게임 또는 게임 IP 기반 소셜/콘텐츠/마케팅 경력자(0명)\n📋 주요업무\n세계적 게임사\n[마케팅] 팬덤마케팅 담당 (팀장급)\n담당업무\n- 팬덤 기반 마케팅 전략 수립 및 실행\n- 팬덤 참여 확대 콘텐츠 기획 및 제작, 확산\n- 내/외부 협업 체계 구축 및 운영(유스 서포터즈, 크리에이터, 인플루언서)\n- 인게임 바이럴 요소 발굴\n- 시장 동향 분석 및 인사이트 발굴\n자격요건\n- 게임 업계 또는 게임 IP 기반 소셜/콘텐츠/마케팅 경력 5~8년\n- 내·외부 파트너(스튜디오, 크리에이터, 인플루언서, 커뮤니티 등)와의 협업 및 파트너 프로그램 운영 경험\n- 콘텐츠 자체 기획-제작-실행까지 프로젝트 전 과정 주도 경험\n- 화제성 높은 소셜 채널 운영 및 육성 경험\n필요역량\n- 자체 콘텐츠 기획∙제작 디렉팅\n- 팬덤과 소통 가능한 유연한 커뮤니케이션 능력\n- 크리에이터 네트워크 보유, 크리에이터/커뮤니티 대상 커뮤니케이션 및 협업 조율 역량\n- SNS 인사이트 도출 및 전략화\n- SNS 마케팅 실행\n우대사항\n- SNS 채널 (유튜브, 인스타그램, 틱톡 등) 콘텐츠 전략 수립 및 운영 총괄 경험\n- 크리에이터 파트너 프로그램 (발굴, 섭외, 실무 협업) 경험 보유\n- 게임 소셜 채널 직접 운영 경험\n- 게임 팬덤의 부정 여론 대응 경험 보유\n제출서류\n포트폴리오 제출이 필요합니다.\n판교근무\n[회사개요] 그룹매출\n매출액 : 약 1.5조, 영업이익 5,200억, 종업원수 : 약 3,500명\n게임 개발, 퍼블리싱, 소셜플렛폼, 투자, 자산운용 등 30여개 계열사를 보유\n헤드헌터 이사 16년 재직 중\nrecruit@hrbiz.co.kr / 010-2330-8214\n📋 자격요건\n• 경력 10년 이상 ~ 17년 이하\n• 대학교졸업(4년)이상\n🏠 근무조건\n• 고용형태 : 정규직  \n• 급여 : 면접 후 결정 \n• 근무지 : 경기 성남시 분당구 판교역로 221 \n• 근무요일/시간 : 주 5일(월~금)  \n🎁 복지 및 혜택\n• 급여제도 : 4대 보험\n🚀 채용절차\n접수기간 : 2026-11-28 21시 ~ 2026-12-13 24시\n제출서류 : 사람인 온라인 이력서\n접수방법 : 사람인 입사지원\n전형절차 : 서류전형 → 1차면접 → 2차면접 → 최종합격\n🛎️ 유의사항\n• 입사지원 서류에 허위사실이 발견될 경우, 채용확정 이후라도 채용이 취소될 수 있습니다.\n• 모집분야별로 마감일이 상이할 수 있으니 유의하시길 바랍니다."
+    },
+    "sr-55698813": {
+      "duties": [
+        "세계적인 게임 개발사 ",
+        "글로벌 최고의 MMORPG 게임 개발사  ",
+        "매출액 절반에 가까운 영업이익 / 훌륭한 직원복지  ",
+        "국내 게임사 중 영업이익이 가장 높은 수준이라고 해요 ",
+        "그룹매출 1.5조  ",
+        "[브랜드관리] 그룹사 브랜드 기획/관리 운영 담당",
+        "그룹과 IP, 사업에 대한 신뢰와 긍정적 평판을 쌓아가는 다양한 커뮤니케이션 과제를 기획하고 실행합니다.",
+        "한 가지로 정의하기 어려운 과제를 다루며, 정형화된 업무보다 새롭게 시작하는 과제가 많아 구조를 잡고 방향을 제시하는 역할이 중요합니다.",
+        "커뮤니케이션 전반에서 폭넓은 경험을 쌓아온 분이 그 경험을 바탕으로 그룹의 새로운 시도를 함께 만들어가기를 기대합니다.",
+        " 그룹사 브랜드 커뮤니케이션 전략 및 메시지 기획, 그룹 전반에서 발생하는 비정형·신규 커뮤니케이션 과제의 방향성 수립 및 실행",
+        " 사사 기록과 이를 활용한 다양한 영상 콘텐츠 기획·제작 (촬영 전략 수립 및 영상 제작 기획 협업)",
+        " 그룹 소셜 채널의 운영 체계와 리스크/평판 관리 전략 수립, 긍정적 평판 형성을 위한 메시지·전략 기획",
+        " 데이터·AI를 활용한 새로운 업무 방식과 서비스 기획 (유관 개발 조직과 협업)"
+      ],
+      "prefs": [
+        " 브랜드 필름·다큐멘터리·메이킹 등 영상 콘텐츠 기획·제작 경험",
+        " 게임·엔터테인먼트·IP 사업 이해도, 팬덤·커뮤니티 문화에 대한 이해",
+        " 소셜 채널 운영, 소셜 리스닝, 평판·위기 관리 경험",
+        " 데이터 분석 결과를 기획 근거로 활용한 경험",
+        " 개발·데이터 조직과 협업해 대시보드, 웹서비스, AI 활용 프로젝트를 진행한 경험, 또는 새로운 기획에 아이디어를 낼 수 있는 열린 사고와 문제 해결력",
+        " 외국어(영어) 비즈니스 커뮤니케이션 능력",
+        "제출서류",
+        "포트폴리오 제출이 필요합니다.",
+        "[회사개요] 그룹매출매출액 : 약 1.5조, 영업이익 5,200억, 종업원수 : 약 3,500명게임 개발, 퍼블리싱, 소셜플렛폼, 투자, 자산운용 등 30여개 계열사를 보유",
+        "판교근무",
+        "헤드헌터 이사 16년 재직 중",
+        "recruit@hrbiz.co.kr / 010-2330-8214"
+      ],
+      "quals": [
+        " 마케팅·브랜드 관리·커뮤니케이션 분야 경력 8년 이상",
+        " 그룹사·지주사·대기업 등 다수의 조직·이해관계자가 얽힌 환경에서 프로젝트를 수행한 경험",
+        " 마케팅·브랜드 캠페인 등 콘텐츠·제작물이 수반되는 프로젝트를 PM으로서 리드하거나, 기획부터 제작·운영까지 프로젝트 단위로 주도한 경험",
+        " 신규 과제를 맡아 직접 구조를 만들고 실행한 경험",
+        " 경영진·임원 보고 경험 및 기획서·보고서 작성 능력",
+        " 외부 제작사 및 대행사·유관 부서와 협업하며 일정·품질을 관리한 경험",
+        "필요역량",
+        " 구조화와 설득력: 모호한 요청을 목표와 실행안으로 정리하고, 논리와 근거로 의사결정자와 유관 부서를 설득하는 역량",
+        " 도전 정신과 개척력: 정해진 답이 없는 새로운 과제에 흥미를 갖고 방향을 만들어 끝까지 완수하는 자세",
+        " 적응력: 업무 범위와 우선순위가 바뀌어도 유연하게 대응하는 태도",
+        " 조직 이해도: 조직 안에서 일이 진행되는 방식을 빠르게 파악하고 이해관계자를 조율하는 감각",
+        " 콘텐츠 감각: 매체와 타깃에 맞는 메시지와 톤을 판단하는 안목",
+        " 사회·문화적 민감도: 시의성과 커뮤니티 맥락을 읽고 평판에 영향을 줄 요소를 사전에 포착하는 감각",
+        "경력 7년 이상 ~ 15년 이하"
+      ],
+      "raw": "[브랜드관리] 그룹사 브랜드 기획/관리 운영 담당/세계적 게임사\n모집분야\n마케팅·브랜드 관리·커뮤니케이션 분야 경력 8년 이상(0명)\n📋 주요업무\n세계적인 게임 개발사 \n글로벌 최고의 MMORPG 게임 개발사  \n매출액 절반에 가까운 영업이익 / 훌륭한 직원복지  \n국내 게임사 중 영업이익이 가장 높은 수준이라고 해요 \n그룹매출 1.5조  \n[브랜드관리] 그룹사 브랜드 기획/관리 운영 담당\n담당업무\n그룹과 IP, 사업에 대한 신뢰와 긍정적 평판을 쌓아가는 다양한 커뮤니케이션 과제를 기획하고 실행합니다.\n한 가지로 정의하기 어려운 과제를 다루며, 정형화된 업무보다 새롭게 시작하는 과제가 많아 구조를 잡고 방향을 제시하는 역할이 중요합니다.\n커뮤니케이션 전반에서 폭넓은 경험을 쌓아온 분이 그 경험을 바탕으로 그룹의 새로운 시도를 함께 만들어가기를 기대합니다.\n- 그룹사 브랜드 커뮤니케이션 전략 및 메시지 기획, 그룹 전반에서 발생하는 비정형·신규 커뮤니케이션 과제의 방향성 수립 및 실행\n- 사사 기록과 이를 활용한 다양한 영상 콘텐츠 기획·제작 (촬영 전략 수립 및 영상 제작 기획 협업)\n- 그룹 소셜 채널의 운영 체계와 리스크/평판 관리 전략 수립, 긍정적 평판 형성을 위한 메시지·전략 기획\n- 데이터·AI를 활용한 새로운 업무 방식과 서비스 기획 (유관 개발 조직과 협업)\n자격요건\n- 마케팅·브랜드 관리·커뮤니케이션 분야 경력 8년 이상\n- 그룹사·지주사·대기업 등 다수의 조직·이해관계자가 얽힌 환경에서 프로젝트를 수행한 경험\n- 마케팅·브랜드 캠페인 등 콘텐츠·제작물이 수반되는 프로젝트를 PM으로서 리드하거나, 기획부터 제작·운영까지 프로젝트 단위로 주도한 경험\n- 신규 과제를 맡아 직접 구조를 만들고 실행한 경험\n- 경영진·임원 보고 경험 및 기획서·보고서 작성 능력\n- 외부 제작사 및 대행사·유관 부서와 협업하며 일정·품질을 관리한 경험\n필요역량\n- 구조화와 설득력: 모호한 요청을 목표와 실행안으로 정리하고, 논리와 근거로 의사결정자와 유관 부서를 설득하는 역량\n- 도전 정신과 개척력: 정해진 답이 없는 새로운 과제에 흥미를 갖고 방향을 만들어 끝까지 완수하는 자세\n- 적응력: 업무 범위와 우선순위가 바뀌어도 유연하게 대응하는 태도\n- 조직 이해도: 조직 안에서 일이 진행되는 방식을 빠르게 파악하고 이해관계자를 조율하는 감각\n- 콘텐츠 감각: 매체와 타깃에 맞는 메시지와 톤을 판단하는 안목\n- 사회·문화적 민감도: 시의성과 커뮤니티 맥락을 읽고 평판에 영향을 줄 요소를 사전에 포착하는 감각\n우대사항\n- 브랜드 필름·다큐멘터리·메이킹 등 영상 콘텐츠 기획·제작 경험\n- 게임·엔터테인먼트·IP 사업 이해도, 팬덤·커뮤니티 문화에 대한 이해\n- 소셜 채널 운영, 소셜 리스닝, 평판·위기 관리 경험\n- 데이터 분석 결과를 기획 근거로 활용한 경험\n- 개발·데이터 조직과 협업해 대시보드, 웹서비스, AI 활용 프로젝트를 진행한 경험, 또는 새로운 기획에 아이디어를 낼 수 있는 열린 사고와 문제 해결력\n- 외국어(영어) 비즈니스 커뮤니케이션 능력\n제출서류\n포트폴리오 제출이 필요합니다.\n[회사개요] 그룹매출매출액 : 약 1.5조, 영업이익 5,200억, 종업원수 : 약 3,500명게임 개발, 퍼블리싱, 소셜플렛폼, 투자, 자산운용 등 30여개 계열사를 보유\n판교근무\n헤드헌터 이사 16년 재직 중\nrecruit@hrbiz.co.kr / 010-2330-8214\n📋 자격요건\n• 경력 7년 이상 ~ 15년 이하\n• 대학교졸업(4년)이상\n🏠 근무조건\n• 고용형태 : 정규직  \n• 급여 : 면접 후 결정 \n• 근무지 : 경기 성남시 분당구 삼평동 673 안랩, 쏠리드 \n• 근무요일/시간 : 주 5일(월~금)  \n🎁 복지 및 혜택\n• 급여제도 : 4대 보험\n🚀 채용절차\n접수기간 : 2026-11-28 21시 ~ 2026-12-13 24시\n제출서류 : 사람인 온라인 이력서\n접수방법 : 사람인 입사지원\n전형절차 : 서류전형 → 1차면접 → 2차면접 → 최종합격\n🛎️ 유의사항\n• 입사지원 서류에 허위사실이 발견될 경우, 채용확정 이후라도 채용이 취소될 수 있습니다.\n• 모집분야별로 마감일이 상이할 수 있으니 유의하시길 바랍니다."
+    }
+  },
+  "updated": "2026-11-29"
+}

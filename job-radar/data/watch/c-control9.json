@@ -1,0 +1,57 @@
+{
+ "added": "2026-11-26",
+ "candidate_urls": [],
+ "careers_url": "https://gamejob.co.kr/Company/Detail?M=41909341",
+ "category": "game",
+ "category_label": "게임",
+ "closed_count": 0,
+ "country": "KR",
+ "history": [
+  {
+   "closed": 0,
+   "date": "2026-11-26",
+   "new": 0,
+   "open": 0
+  }
+ ],
+ "info": {
+  "business": "서브컬처 수집형 RPG 미래시 개발 (스마일게이트 퍼블리싱)",
+  "hq": {
+   "city": "경기 성남 (판교)",
+   "address": "성남시 분당구 대왕판교로644번길 21 메디포스트 4층"
+  },
+  "info_checked": "2026-11-29"
+ },
+ "ip_focus": false,
+ "last_checked": "2026-11-26",
+ "method": "gamejob",
+ "method_note": "신생 서브컬처 스튜디오. 현재 사업직 공고 없음 (개발직만)",
+ "minor": false,
+ "name": "컨트롤나인 (CONTROL9)",
+ "new_count": 0,
+ "open_count": 0,
+ "verified": "2026-11-26",
+ "photos": [
+  {
+   "file": "/_blob/ac128f2269be2088861d017d2576cc65",
+   "src_page": "https://www.gamejob.co.kr/Company/Detail?M=41909341",
+   "kind": "office",
+   "cap": "오피스 입구",
+   "asset": "ac128f2269be2088861d017d2576cc65"
+  },
+  {
+   "file": "/_blob/5dd76da9b0df12d75005344e6826cf43",
+   "src_page": "https://www.gamejob.co.kr/Company/Detail?M=41909341",
+   "kind": "office",
+   "cap": "라운지",
+   "asset": "5dd76da9b0df12d75005344e6826cf43"
+  },
+  {
+   "file": "/_blob/72425508416ac7b77ebbbe660ae4682c",
+   "src_page": "https://www.gamejob.co.kr/Company/Detail?M=41909341",
+   "kind": "office",
+   "cap": "사내 식당",
+   "asset": "72425508416ac7b77ebbbe660ae4682c"
+  }
+ ]
+}

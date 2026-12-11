@@ -1,0 +1,48 @@
+{
+  "added": "2026-11-23",
+  "career_req": "경력2년↑",
+  "checked": "2026-11-25",
+  "closed": true,
+  "company": "라이온브리지테크놀로지스코리아",
+  "company_id": "c-c1abce0b",
+  "conditions": [
+    "프리랜서",
+    "마감: 채용시",
+    "분야: 통/번역 , 소프트웨어개발 등록일 26/11/11"
+  ],
+  "country": "KR",
+  "deadline": "공고 내려감 (확인 2026-11-25)",
+  "deadline_date": null,
+  "duties": [],
+  "game": "",
+  "job_type": "local",
+  "lang_original_label": "한국어",
+  "lite": true,
+  "location": "서울 마포구",
+  "min_years_months": 24,
+  "needs": [
+    {
+      "detail": "현재 8개월. 16개월 더 필요",
+      "title": "게임 경력 2년 이상"
+    }
+  ],
+  "posted": "",
+  "prefs": [],
+  "quals": [],
+  "raw": "",
+  "reqs": [
+    {
+      "kind": "plus",
+      "reason": "넷마블 게임사업PM (SQC) 8개월",
+      "status": "part",
+      "text": "게임 업계 실무 경력"
+    }
+  ],
+  "source": "사람인",
+  "summary": "경력2년↑ · 프리랜서 · 서울 마포구. 통/번역 , 소프트웨어개발 등록일 26/11/11",
+  "tags": [
+    "프리랜서"
+  ],
+  "title": "트레이딩 카드게임 영한 현지화",
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55547864"
+}

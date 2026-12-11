@@ -1,0 +1,68 @@
+{
+  "added": "2026-11-23",
+  "career_req": "무관 (명시 없음)",
+  "checked": "2026-11-23",
+  "company": "HoYoverse",
+  "company_id": "hoyoverse",
+  "conditions": [
+    "근무지: 싱가포르"
+  ],
+  "country": "SG",
+  "deadline": "채용시 마감",
+  "deadline_date": null,
+  "duties": [],
+  "game": "",
+  "job_type": "service",
+  "lang_original_label": "영어 원문",
+  "lite": true,
+  "location": "싱가포르",
+  "min_years_months": 0,
+  "needs": [
+    {
+      "detail": "싱가포르 근무. 비자·이주 가능 여부를 내 스펙에서 선택",
+      "title": "현지 근무 결정"
+    }
+  ],
+  "posted": "2026-10-06",
+  "prefs": [],
+  "quals": [],
+  "raw": "",
+  "reqs": [
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "any": [
+          "en"
+        ],
+        "min": "비즈니스",
+        "type": "lang"
+      },
+      "status": "no",
+      "text": "영어 비즈니스 (업무 언어)"
+    },
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "type": "overseas"
+      },
+      "status": "ask",
+      "text": "현지 근무 가능 (이주·근무 자격)"
+    },
+    {
+      "kind": "plus",
+      "reason": "넷마블 게임사업PM (SQC) 8개월",
+      "status": "ok",
+      "text": "게임 업계 실무 경력"
+    }
+  ],
+  "source": "HoYoverse 채용 (Ashby)",
+  "summary": "무관 (명시 없음) · 싱가포르 · 영어 원문. 언어: 영어 비즈니스 (업무 언어).",
+  "tags": [
+    "서브컬처"
+  ],
+  "title": "플레이어 지원 담당",
+  "title_original": "Player Support Specialist",
+  "url": "https://jobs.ashbyhq.com/hoyoverse/ce35e6d3-ed6d-4fb9-b39f-074dd8479452"
+}

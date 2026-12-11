@@ -1,0 +1,46 @@
+{
+  "added": "2026-11-23",
+  "career_req": "경력 10년 이상",
+  "checked": "2026-11-23",
+  "company": "하이어플레이스 (헤드헌팅)",
+  "company_id": "higherplace",
+  "conditions": [
+    "정규직",
+    "마감: 채용시 마감"
+  ],
+  "country": "KR",
+  "deadline": "채용시 마감",
+  "deadline_date": null,
+  "duties": [],
+  "game": "",
+  "job_type": "publish",
+  "lang_original_label": "한국어",
+  "lite": true,
+  "location": "서울 강남구",
+  "min_years_months": 120,
+  "needs": [
+    {
+      "detail": "현재 8개월. 112개월 더 필요",
+      "title": "게임 경력 10년 이상"
+    }
+  ],
+  "posted": "2026-11-10",
+  "prefs": [],
+  "quals": [],
+  "raw": "",
+  "reqs": [
+    {
+      "kind": "plus",
+      "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+      "status": "part",
+      "text": "IP·콘텐츠 사업 이해"
+    }
+  ],
+  "source": "게임잡",
+  "summary": "경력 10년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+  "tags": [
+    "정규직"
+  ],
+  "title": "[헤드헌팅] 퍼블리싱 사업부장 (MMORPG 및 캐주얼)",
+  "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286814"
+}

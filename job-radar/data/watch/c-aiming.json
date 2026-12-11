@@ -1,0 +1,48 @@
+{
+ "added": "2026-11-25",
+ "candidate_urls": [],
+ "careers_url": "https://hrmos.co/pages/aiming/jobs",
+ "category": "game",
+ "category_label": "게임",
+ "closed_count": 0,
+ "country": "JP",
+ "history": [
+  {
+   "closed": 0,
+   "date": "2026-11-25",
+   "new": 3,
+   "open": 3
+  }
+ ],
+ "info": {
+  "business": "모바일·온라인 게임 개발·운영 (陰の実力者になりたくて! 등)",
+  "founded": "2011",
+  "homepage": "https://aiming-inc.com",
+  "hq": {
+   "address": "東京都渋谷区千駄ヶ谷五丁目31-11 住友不動産新宿南口ビル5F",
+   "city": "일본 도쿄"
+  },
+  "info_checked": "2026-11-29",
+  "size": "660명",
+  "benefits": [
+   "게임 수당 월 5천엔",
+   "집세 보조 최대 월 4만엔",
+   "이사 수당 (정사원)",
+   "점심 보조·회식 보조",
+   "확정기여 연금 (선택)",
+   "복장·헤어 자유",
+   "리프레시 휴가 최대 3일·입사 특별휴가 3일",
+   "자녀 간호·간병 휴가 (유급)"
+  ],
+  "benefits_src": "https://career.famitsu.com/job-detail/JN00385196"
+ },
+ "ip_focus": false,
+ "last_checked": "2026-11-25",
+ "method": "hrmos",
+ "method_note": "HRMOS 전체 페이지 확인",
+ "minor": false,
+ "name": "Aiming",
+ "new_count": 3,
+ "open_count": 3,
+ "verified": "2026-11-25"
+}

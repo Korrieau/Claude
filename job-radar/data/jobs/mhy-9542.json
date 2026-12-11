@@ -1,0 +1,89 @@
+{
+  "added": "2026-11-23",
+  "career_req": "경력 5년 이상",
+  "checked": "2026-11-25",
+  "closed": true,
+  "company": "miHoYo (米哈游)",
+  "company_id": "mihoyo",
+  "conditions": [
+    "근무지: 상하이"
+  ],
+  "country": "CN",
+  "deadline": "공고 내려감 (확인 2026-11-25)",
+  "deadline_date": null,
+  "duties": [],
+  "game": "",
+  "job_type": "mkt",
+  "lang_original_label": "중국어 원문",
+  "lite": true,
+  "location": "상하이",
+  "min_years_months": 60,
+  "needs": [
+    {
+      "detail": "필수 조건. 기준 예시: HSK 5~6급",
+      "title": "중국어 비즈니스"
+    },
+    {
+      "detail": "현재 8개월. 52개월 더 필요",
+      "title": "게임 경력 5년 이상"
+    },
+    {
+      "detail": "상하이 근무. 비자·이주 가능 여부를 내 스펙에서 선택",
+      "title": "현지 근무 결정"
+    }
+  ],
+  "posted": "",
+  "prefs": [],
+  "quals": [],
+  "raw": "[담당 업무]\n1. 负责制定米哈游戏在海外市场的渠道投放策略，持续监控并优化投放效果；\n2. 从Top Down的视角制定投放整体业务策略，如流量策略、人群策略、调控策略等，推进规划落地、提升广告投放效率；\n3. 探索新兴渠道与增量市场，设计从0到1的测试框架并推动规模化复制；\n4. 与素材、数据分析、产品研发团队紧密合作，确保投放策略与游戏版本节奏、内容更新同步。\n\n[지원 자격]\n1. 5年以上游戏出海投放或用户增长经验，熟悉Facebook、Google、TikTok、DSP/网盟等主流渠道特性与优化逻辑；\n2. 深度理解广告竞价机制、出价策略、预算调整等核心策略，具备独立设计复杂投放策略体系的能力；\n3. 数据敏感，能独立完成数据分析、洞察提炼与策略落地，熟练使用SQL等数据分析工具；\n4. 对游戏内容有深刻理解，熟悉二次元品类及米哈游产品者优先。",
+  "reqs": [
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "any": [
+          "zh"
+        ],
+        "min": "비즈니스",
+        "type": "lang"
+      },
+      "status": "no",
+      "text": "중국어 비즈니스 (업무 언어)"
+    },
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "type": "overseas"
+      },
+      "status": "ask",
+      "text": "현지 근무 가능 (이주·근무 자격)"
+    },
+    {
+      "kind": "plus",
+      "reason": "넷마블 게임사업PM (SQC) 8개월",
+      "status": "part",
+      "text": "게임 업계 실무 경력"
+    },
+    {
+      "kind": "plus",
+      "reason": "서브컬처 게임·IP 직무 지향 (목표 분야)",
+      "status": "ok",
+      "text": "서브컬처·애니 이해"
+    },
+    {
+      "kind": "plus",
+      "reason": "아이데이션 엑셀·구글 시트 정리 경험. SQL·BI 툴 경험은 미기재",
+      "status": "part",
+      "text": "데이터·엑셀 활용"
+    }
+  ],
+  "source": "miHoYo 채용 사이트",
+  "summary": "경력 5년 이상 · 상하이 · 중국어 원문. 언어: 중국어 비즈니스 (업무 언어). 서브컬처 우대.",
+  "tags": [
+    "서브컬처"
+  ],
+  "title": "시니어 해외 광고 집행(UA) 운영",
+  "title_original": "资深境外投放运营",
+  "url": "https://jobs.mihoyo.com/#/position/9542"
+}

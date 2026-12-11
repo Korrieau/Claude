@@ -1,0 +1,16 @@
+{
+  "name": "Job Radar",
+  "short_name": "Job Radar",
+  "description": "서브컬처 게임 PM 채용 공고 레이더",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "lang": "ko",
+  "icons": [
+    {"src": "icons/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

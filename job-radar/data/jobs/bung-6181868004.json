@@ -1,0 +1,75 @@
+{
+  "added": "2026-11-23",
+  "career_req": "무관 (명시 없음)",
+  "checked": "2026-11-25",
+  "closed": true,
+  "company": "번지 (Bungie)",
+  "company_id": "bungie",
+  "conditions": [
+    "근무지: United States, Remote"
+  ],
+  "country": "US",
+  "deadline": "공고 내려감 (확인 2026-11-25)",
+  "deadline_date": null,
+  "duties": [],
+  "game": "",
+  "job_type": "mkt",
+  "lang_original_label": "영어 원문",
+  "lite": true,
+  "location": "United States, Remote",
+  "min_years_months": 0,
+  "needs": [
+    {
+      "detail": "United States, Remote 근무. 비자·이주 가능 여부를 내 스펙에서 선택",
+      "title": "현지 근무 결정"
+    }
+  ],
+  "posted": "2026-11-20",
+  "prefs": [],
+  "quals": [],
+  "raw": "<p>The Bungie Publishing team is seeking a Principal Marketing Manager (Contract) to lead integrated global go-to-market strategy and planning for Marathon. Reporting to the Director, Marathon Franchise Marketing, this role will translate franchise strategy, product roadmaps, audience insights, and business objectives into cohesive marketing plans that acquire new players, reengage existing owners, and deepen the commitment of Marathon’s active community.</p>\n<p>&nbsp;</p>\n<p>You will serve as a senior cross-functional leader across Brand, Product Marketing, Growth, Community, Communications, Creative, Analytics, Finance, regional teams, and Development. The ideal candidate combines strategic judgment with operational leadership: someone who can create clarity from complexity, align senior stakeholders around difficult decisions, and continually improve our plans through player insight and performance data.</p>\n<p>&nbsp;</p>\n<h1>Responsibilities</h1>\n<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Own the development of integrated global GTM strategies for major Marathon releases, seasons, and franchise moments, ensuring plans support franchise priorities, player needs, and business goals.</p>\n<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Translate franchise strategy, product roadmaps, audience priorities, and business objectives into clear marketing strategies, launch architectures, milestones, and investment recommendations.</p>\n<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Develop audience-led plans spanning acquisition, reactivation, retention, engagement, and long-term player value across paid, owned, earned, community, platform, and regional channels.</p>\n<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Establish and lead the cross-functional GTM operating rhythm, including planning milestones, readiness reviews, decision points, dependency management, risk tracking, and post-launch learning.</p>\n<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Align senior stakeholders and executional partners around priorities, roles, tradeoffs, and success measures, ensuring critical information and decisions are communicated clearly and consistently.</p>\n<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Identify GTM risks and opportunities early, develop actionable recommendations, and drive timely resolution across Publishing, Development, and regional teams.</p>\n<p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Partner with Bran",
+  "reqs": [
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "any": [
+          "en"
+        ],
+        "min": "비즈니스",
+        "type": "lang"
+      },
+      "status": "no",
+      "text": "영어 비즈니스 (업무 언어)"
+    },
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "type": "overseas"
+      },
+      "status": "ask",
+      "text": "현지 근무 가능 (이주·근무 자격)"
+    },
+    {
+      "kind": "plus",
+      "reason": "넷마블 게임사업PM (SQC) 8개월",
+      "status": "ok",
+      "text": "게임 업계 실무 경력"
+    },
+    {
+      "kind": "plus",
+      "reason": "아이데이션 엑셀·구글 시트 정리 경험. SQL·BI 툴 경험은 미기재",
+      "status": "part",
+      "text": "데이터·엑셀 활용"
+    }
+  ],
+  "source": "번지 (Bungie) 채용",
+  "summary": "무관 (명시 없음) · United States, Remote · 영어 원문.",
+  "tags": [
+    "정규직"
+  ],
+  "title": "Principal Marketing Manager, Marathon (Contract)",
+  "title_original": "Principal Marketing Manager, Marathon (Contract)",
+  "url": "https://job-boards.greenhouse.io/bungie/jobs/6181868004"
+}

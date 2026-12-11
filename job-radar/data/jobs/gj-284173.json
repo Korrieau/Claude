@@ -1,0 +1,77 @@
+{
+  "added": "2026-11-23",
+  "career_req": "경력 2년 이상",
+  "checked": "2026-11-25",
+  "closed": true,
+  "company": "요스타홍콩리미티드(YOSTAR HON",
+  "company_id": "yostarcn",
+  "conditions": [
+    "정규직  계약직 (협의 후 결정)",
+    "마감: 채용시 마감"
+  ],
+  "country": "CN",
+  "deadline": "공고 내려감 (확인 2026-11-25)",
+  "deadline_date": null,
+  "duties": [],
+  "game": "",
+  "job_type": "service",
+  "lang_original_label": "한국어",
+  "lite": true,
+  "location": "상하이",
+  "min_years_months": 24,
+  "needs": [
+    {
+      "detail": "필수 조건. 기준 예시: HSK 5~6급",
+      "title": "중국어 비즈니스"
+    },
+    {
+      "detail": "현재 8개월. 16개월 더 필요",
+      "title": "게임 경력 2년 이상"
+    },
+    {
+      "detail": "상하이 근무. 비자·이주 가능 여부를 내 스펙에서 선택",
+      "title": "현지 근무 결정"
+    }
+  ],
+  "posted": "2026-08-25",
+  "prefs": [],
+  "quals": [],
+  "raw": "",
+  "reqs": [
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "any": [
+          "zh"
+        ],
+        "min": "비즈니스",
+        "type": "lang"
+      },
+      "status": "no",
+      "text": "중국어 비즈니스"
+    },
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "type": "overseas"
+      },
+      "status": "ask",
+      "text": "현지 근무 가능 (이주·근무 자격)"
+    },
+    {
+      "kind": "plus",
+      "reason": "넷마블 게임사업PM (SQC) 8개월",
+      "status": "part",
+      "text": "게임 업계 실무 경력"
+    }
+  ],
+  "source": "게임잡",
+  "summary": "경력 2년 이상 · 정규직  계약직 (협의 후 결정) · 서울. 상세 업무는 원문에서 확인.",
+  "tags": [
+    "정규직"
+  ],
+  "title": "소셜미디어 운영 직군 모집(중국 상하이 근무)",
+  "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284173"
+}

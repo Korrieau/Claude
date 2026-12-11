@@ -1,0 +1,5699 @@
+{
+  "items": {
+    "gj-279381": {
+      "added": "2026-11-23",
+      "career_req": "경력 10년 이상",
+      "checked": "2026-11-23",
+      "company": "크래프톤",
+      "company_id": "krafton",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "Corporate Brand Div.",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 120,
+      "needs": [
+        {
+          "detail": "현재 8개월. 112개월 더 필요",
+          "title": "게임 경력 10년 이상"
+        }
+      ],
+      "posted": "2026-04-22",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 10년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[Corporate Brand Div.] PR Manager (10년 이상)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=279381"
+    },
+    "gj-281694": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "EA코리아 (Electronic Arts Korea)",
+      "company_id": "c-0f14b053",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "FC Online",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-06-19",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[FC Online] 게임플레이 프로듀서 (Gameplay Producer)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=281694"
+    },
+    "gj-282301": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "웹젠",
+      "company_id": "webzen",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 구로구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-07-03",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 구로구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[웹젠케이/미드코어&캐주얼] 글로벌UA 마케터(경력)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=282301"
+    },
+    "gj-282872": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "플랫폼본부",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-07-20",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[플랫폼본부] UA실 UA 매니저",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=282872"
+    },
+    "gj-282883": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "베이글코드",
+      "company_id": "c-5755f857",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "신작팀",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-07-20",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[신작팀] Product Owner",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=282883"
+    },
+    "gj-284173": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "요스타홍콩리미티드(YOSTAR HON",
+      "company_id": "yostarcn",
+      "conditions": [
+        "정규직  계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "CN",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "상하이",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        },
+        {
+          "detail": "상하이 근무. 비자·이주 가능 여부를 내 스펙에서 선택",
+          "title": "현지 근무 결정"
+        }
+      ],
+      "posted": "2026-08-25",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "type": "overseas"
+          },
+          "status": "ask",
+          "text": "현지 근무 가능 (이주·근무 자격)"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직  계약직 (협의 후 결정) · 서울. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "소셜미디어 운영 직군 모집(중국 상하이 근무)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284173"
+    },
+    "gj-284411": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "111퍼센트",
+      "company_id": "111percent",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-08-31",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[111퍼센트] UA 크리에이티브",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284411"
+    },
+    "gj-284490": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "룬샷게임즈(크래프톤 계열회사)",
+      "company_id": "c-1b9637c2",
+      "conditions": [
+        "계약직 (1년)",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "Loonshot Games",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-09-02",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 계약직 (1년) · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[Loonshot Games] 마케팅 콘텐츠 크리에이터 (3년이상, 계약직)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284490"
+    },
+    "gj-284550": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "요스타홍콩리미티드(YOSTAR HON",
+      "company_id": "yostarcn",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "CN",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "상하이",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        },
+        {
+          "detail": "상하이 근무. 비자·이주 가능 여부를 내 스펙에서 선택",
+          "title": "현지 근무 결정"
+        }
+      ],
+      "posted": "2026-09-02",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "type": "overseas"
+          },
+          "status": "ask",
+          "text": "현지 근무 가능 (이주·근무 자격)"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 계약직 (협의 후 결정) · 서울. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "모바일 게임 마케팅 직군 모집(중국 상하이 근무)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284550"
+    },
+    "gj-284687": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "블로믹스",
+      "company_id": "c-8fae2e64",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-09-07",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[경력]테일즈런너 사업PM 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284687"
+    },
+    "gj-284699": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "팀스파르타",
+      "company_id": "c-dcc5fc4e",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "스파르타게임즈",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-09-07",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[스파르타게임즈] 퍼포먼스 마케터",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284699"
+    },
+    "gj-284715": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "트리노드",
+      "company_id": "c-3b6e4566",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "부산/경력 2년 이상",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "부산 해운대구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-09-07",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 부산 해운대구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[부산/경력 2년 이상] 그로스전략셀 - 마케팅/UA 담당",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284715"
+    },
+    "gj-284725": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "맥시마이저",
+      "company_id": "c-62c21f3d",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 전지역",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-09-08",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 전지역. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[맥시마이저] 글로벌 UA 마케터 (주니어)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284725"
+    },
+    "gj-284726": {
+      "added": "2026-11-23",
+      "career_req": "경력 4년 이상",
+      "checked": "2026-11-23",
+      "company": "맥시마이저",
+      "company_id": "c-62c21f3d",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 전지역",
+      "min_years_months": 48,
+      "needs": [
+        {
+          "detail": "현재 8개월. 40개월 더 필요",
+          "title": "게임 경력 4년 이상"
+        }
+      ],
+      "posted": "2026-09-08",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 4년 이상 · 정규직 · 서울 전지역. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[맥시마이저] 글로벌 UA 마케터 (시니어)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284726"
+    },
+    "gj-284807": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "펄어비스",
+      "company_id": "c-4aaac943",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 과천시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-09-10",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 경기 과천시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[펄어비스] [신입/경력] 검은사막 PC 러시아 운영 담당자 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284807"
+    },
+    "gj-284853": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "시프트업",
+      "company_id": "shiftup",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구,",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-09-11",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 강남구,. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[시프트업] 스텔라 블레이드 차기작 / 개발 PM",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284853"
+    },
+    "gj-284873": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "블로믹스",
+      "company_id": "c-8fae2e64",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-09-14",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[경력] MMORPG 사업PM 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284873"
+    },
+    "gj-284975": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "컴투스",
+      "company_id": "com2us",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-09-16",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 정규직 · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[컴투스]글로벌 IP게임 마케터 (1년 이상)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284975"
+    },
+    "gj-284986": {
+      "added": "2026-11-23",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-11-23",
+      "company": "코드캣",
+      "company_id": "c-25200c40",
+      "conditions": [
+        "정규직  계약직 후 정규직 전환 검토 (3개월)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강서구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "2026-09-16",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 5년 이상 · 정규직  계약직 후 정규직 전환 검토 (3개월) · 서울 강서구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[코드캣] 개발 PM 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284986"
+    },
+    "gj-284998": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "투핸즈게임즈",
+      "company_id": "c-d6807fce",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-09-16",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "글로벌 UA/퍼포먼스 마케터",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=284998"
+    },
+    "gj-285008": {
+      "added": "2026-11-23",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-11-23",
+      "company": "스마일게이트",
+      "company_id": "smilegate",
+      "conditions": [
+        "정규직",
+        "마감: 11-30"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "샌드박스",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "2026-09-17",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 5년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[샌드박스] 개발 PM 담당 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285008"
+    },
+    "gj-285018": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "원유니버스",
+      "company_id": "c-b8885132",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        }
+      ],
+      "posted": "2026-09-17",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[원유니버스] 모바일 게임 일본 서비스 운영(CS/CM) 담당자",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285018"
+    },
+    "gj-285153": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "컴투스",
+      "company_id": "com2us",
+      "conditions": [
+        "계약직 (1년)",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-09-21",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (1년) · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[컴투스] 포르투갈어 현지화/CS 매니저 (육아휴직 대체/계약직)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285153"
+    },
+    "gj-285187": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "픽셀리티",
+      "company_id": "c-a7ecd594",
+      "conditions": [
+        "인턴직 후 정규직 전환 검토 (3개월~6개월 미만)",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-09-22",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 인턴직 후 정규직 전환 검토 (3개월~6개월 미만) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "글로벌 사업/운영 PM 정규직 전환형 인턴 채용 (영어 필수)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285187"
+    },
+    "gj-285188": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "슈퍼캣",
+      "company_id": "c-561f77ee",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-09-22",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[슈퍼캣 / 도깨비의세계] PM 모집 (경력)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285188"
+    },
+    "gj-285220": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "111퍼센트",
+      "company_id": "111percent",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-09-22",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 성동구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[111퍼센트] 글로벌 퍼포먼스 마케터",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285220"
+    },
+    "gj-285232": {
+      "added": "2026-11-23",
+      "career_req": "경력 7년 이상",
+      "checked": "2026-11-23",
+      "company": "파이드픽셀즈",
+      "company_id": "c-ddfe9398",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "2026-09-23",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 7년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[파이드픽셀즈] 라이브 운영 매니저 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285232"
+    },
+    "gj-285275": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "해외전략본부",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-09-28",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        },
+        {
+          "kind": "plus",
+          "reason": "서브컬처 게임·IP 직무 지향 (목표 분야)",
+          "status": "ok",
+          "text": "서브컬처·애니 이해"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[해외전략본부] 해외라이브OPS실 서브컬쳐 게임 로컬라이제이션(영어)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285275"
+    },
+    "gj-285276": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "해외전략본부",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-09-28",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[해외전략본부] 해외라이브OPS실 로컬라이제이션 코디네이터(영어)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285276"
+    },
+    "gj-285280": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "블로믹스",
+      "company_id": "c-8fae2e64",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-09-28",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[경력]테일즈런너 서비스PM 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285280"
+    },
+    "gj-285294": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "세븐티세븐스트리트게임즈",
+      "company_id": "c-a39de758",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "NC 77ST",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-09-28",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "신입 · 계약직 (협의 후 결정) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[NC 77ST] [MDR] [단기계약직] 캐릭터 컨셉 아티스트 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285294"
+    },
+    "gj-285347": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "기어세컨드",
+      "company_id": "gearsecond",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-09-29",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 성동구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[기어세컨드] 퍼포먼스 마케터",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285347"
+    },
+    "gj-285369": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "세븐티세븐스트리트게임즈",
+      "company_id": "c-a39de758",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "NC 77ST",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-09-29",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[NC 77ST] [MDR] 캐릭터 컨셉 아티스트 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285369"
+    },
+    "gj-285372": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "컴투스",
+      "company_id": "com2us",
+      "conditions": [
+        "계약직 (1년)",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-09-29",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (1년) · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[컴투스] 러시아어 현지화/CM/CS 매니저 (육아휴직대체/계약직)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285372"
+    },
+    "gj-285389": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "하이브로",
+      "company_id": "hybe",
+      "conditions": [
+        "계약직 후 정규직 전환 검토 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-09-29",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 계약직 후 정규직 전환 검토 (협의 후 결정) · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[하이브로] 운영팀 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285389"
+    },
+    "gj-285444": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "코그",
+      "company_id": "c-8c3156ff",
+      "conditions": [
+        "정규직  계약직 후 정규직 전환 검토 (1년)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "엘소드",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "대구 중구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-09-30",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직  계약직 후 정규직 전환 검토 (1년) · 대구 중구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[엘소드] 로컬라이제이션(영어)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285444"
+    },
+    "gj-285472": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "게임덱스",
+      "company_id": "c-f6941caa",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-01",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "신입 · 계약직 (협의 후 결정) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "게임 운영 담당자 모집 (신입)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285472"
+    },
+    "gj-285473": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "게임덱스",
+      "company_id": "c-f6941caa",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-01",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (협의 후 결정) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "게임 운영 담당자 모집 (경력)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285473"
+    },
+    "gj-285593": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "빅픽처인터렉티브",
+      "company_id": "c-38b99374",
+      "conditions": [
+        "정규직",
+        "마감: 12-07"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-07 마감",
+      "deadline_date": "2026-12-07",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-07",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[빅픽처인터렉티브] 국내외 E스포츠 사업/BTL 기획 및 운영 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285593"
+    },
+    "gj-285601": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "엘엔케이로직코리아",
+      "company_id": "c-e9130504",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "붉은보석",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-07",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[붉은보석] 온라인 MMORPG 사업 PM 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285601"
+    },
+    "gj-285613": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "스프링컴즈",
+      "company_id": "c-6448fe6b",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 구로구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-07",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 구로구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[스프링컴즈] 모바일게임 퍼포먼스 마케팅(UA)채용(신입/경력)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285613"
+    },
+    "gj-285617": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (잡앤피플코리아)",
+      "company_id": "headhunt",
+      "conditions": [
+        "파견직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "판교/경력별 협의/단기",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-07",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 파견직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "파견직"
+      ],
+      "title": "[판교/경력별 협의/단기] 글로벌 게임사 UA 마케팅 캠페인 운영",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285617"
+    },
+    "gj-285658": {
+      "added": "2026-11-23",
+      "career_req": "경력 4년 이상",
+      "checked": "2026-11-23",
+      "company": "위메이드커넥트",
+      "company_id": "wemadeconnect",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 48,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 40개월 더 필요",
+          "title": "게임 경력 4년 이상"
+        }
+      ],
+      "posted": "2026-10-08",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 4년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[위메이드커넥트] 글로벌(일본어) 운영·커뮤니티 담당자 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285658"
+    },
+    "gj-285659": {
+      "added": "2026-11-23",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-11-23",
+      "company": "위메이드커넥트",
+      "company_id": "wemadeconnect",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "2026-10-08",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 5년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[위메이드커넥트] Steam(스팀) 플랫폼 게임사업 담당자 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285659"
+    },
+    "gj-285688": {
+      "added": "2026-11-23",
+      "career_req": "경력 10년 이상",
+      "checked": "2026-11-23",
+      "company": "컴투스",
+      "company_id": "com2us",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "publish",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 120,
+      "needs": [
+        {
+          "detail": "현재 8개월. 112개월 더 필요",
+          "title": "게임 경력 10년 이상"
+        }
+      ],
+      "posted": "2026-10-08",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 10년 이상 · 정규직 · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[컴투스] 게임 소싱/퍼블리싱 담당자 (10년 이상)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285688"
+    },
+    "gj-285706": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "에이블게임즈",
+      "company_id": "c-b9c4c269",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "메이플키우기",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-08",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[메이플키우기] 개발PM(서브) 모집 (경력 5년 이하)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285706"
+    },
+    "gj-285707": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "엔세이피아도쿄",
+      "company_id": "c-4525b7ad",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "포켓트윈",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-08",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[포켓트윈] 아바타 모바일 앱 서비스 EN 운영",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285707"
+    },
+    "gj-285733": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "엔세이피아도쿄",
+      "company_id": "c-4525b7ad",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "HSD",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-10-08",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[HSD] 글로벌 CX (EN/KR)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285733"
+    },
+    "gj-285752": {
+      "added": "2026-11-23",
+      "career_req": "경력 4년 이상",
+      "checked": "2026-11-23",
+      "company": "스마일게이트",
+      "company_id": "smilegate",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "LOST ARK Mobile",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 48,
+      "needs": [
+        {
+          "detail": "현재 8개월. 40개월 더 필요",
+          "title": "게임 경력 4년 이상"
+        }
+      ],
+      "posted": "2026-10-12",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 4년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[LOST ARK Mobile] 개발PM 담당 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285752"
+    },
+    "gj-285814": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "스마일게이트",
+      "company_id": "smilegate",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "LOST ARK",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-10-12",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[LOST ARK] 홍보 영상제작 담당 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285814"
+    },
+    "gj-285854": {
+      "added": "2026-11-23",
+      "career_req": "경력 10년 이상",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (헬로서치)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: 12-29"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-29 마감",
+      "deadline_date": "2026-12-29",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 전지역",
+      "min_years_months": 120,
+      "needs": [
+        {
+          "detail": "현재 8개월. 112개월 더 필요",
+          "title": "게임 경력 10년 이상"
+        }
+      ],
+      "posted": "2026-10-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 10년 이상 · 정규직 · 경기 전지역. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "(유명 중견 게임사) 운영기획 팀장 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285854"
+    },
+    "gj-285877": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "티쓰리엔터테인먼트",
+      "company_id": "c-03cb2e0e",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "오디션팀",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-14",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[오디션팀] 글로벌 개발 PM 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=285877"
+    },
+    "gj-286001": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "시프트업",
+      "company_id": "shiftup",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구,",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-16",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 강남구,. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[시프트업] 승리의 여신 니케 / 개발 PM",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286001"
+    },
+    "gj-286035": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "넥슨",
+      "company_id": "nexon",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "해외전략본부",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-19",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[해외전략본부] 글로벌 라이브 서비스 담당자",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286035"
+    },
+    "gj-286039": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "픽셀리티",
+      "company_id": "c-a7ecd594",
+      "conditions": [
+        "인턴직 후 정규직 전환 검토 (3개월~6개월 미만)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        }
+      ],
+      "posted": "2026-10-19",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 인턴직 후 정규직 전환 검토 (3개월~6개월 미만) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "일본 PM 정규직 전환형 인턴 채용 (일본어 필수)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286039"
+    },
+    "gj-286082": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "님블뉴런",
+      "company_id": "nimble",
+      "conditions": [
+        "계약직 (1년)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "이터널 리턴",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-19",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (1년) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[이터널 리턴] 운영/CS 담당자 모집 (계약직)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286082"
+    },
+    "gj-286084": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "드림에이지(구 HYBE IM)",
+      "company_id": "c-3977bd80",
+      "conditions": [
+        "정규직",
+        "마감: 12-19"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-19 마감",
+      "deadline_date": "2026-12-19",
+      "duties": [],
+      "game": "DRIMAGE-K스튜디오",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-19",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[DRIMAGE-K스튜디오] 게임 개발 PM(MMORPG)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286084"
+    },
+    "gj-286108": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "엑스엔트",
+      "company_id": "c-40b00afb",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "인천 부평구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-10-20",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 정규직 · 인천 부평구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "다양한 캐주얼 게임 개발 PM 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286108"
+    },
+    "gj-286265": {
+      "added": "2026-11-23",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-11-23",
+      "company": "NC",
+      "company_id": "ncsoft",
+      "conditions": [
+        "정규직",
+        "마감: 12-20"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-20 마감",
+      "deadline_date": "2026-12-20",
+      "duties": [],
+      "game": "Project JSY",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "2026-10-23",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 5년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[NC][Project JSY] AAA콘솔 액션RPG 프로젝트 캐릭터 컨셉 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286265"
+    },
+    "gj-286267": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "네오플",
+      "company_id": "neople",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "Overkill",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "제주 제주시",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-22",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 제주 제주시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[Overkill] 개발PM (근무지 제주본사)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286267"
+    },
+    "gj-286280": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "레드브릭하우스",
+      "company_id": "c-417195cb",
+      "conditions": [
+        "정규직  인턴직 후 정규직 전환 검토 (3개월~6개월 미만)",
+        "마감: 12-22"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-22 마감",
+      "deadline_date": "2026-12-22",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-22",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직  인턴직 후 정규직 전환 검토 (3개월~6개월 미만) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[레드브릭하우스] PC/콘솔 인디게임 브랜드 매니저 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286280"
+    },
+    "gj-286296": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "스마일게이트",
+      "company_id": "smilegate",
+      "conditions": [
+        "계약직 (1년)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "LOST ARK",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-23",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (1년) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[LOST ARK] 게임운영(CS) 담당 (계약직) 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286296"
+    },
+    "gj-286385": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "기어세컨드",
+      "company_id": "gearsecond",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-27",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 성동구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[기어세컨드] 게임 커뮤니티 매니저(CM)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286385"
+    },
+    "gj-286406": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "에피드게임즈",
+      "company_id": "epid",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "트릭컬 리바이브",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-27",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[트릭컬 리바이브] 운영 및 CS 담당자 추가 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286406"
+    },
+    "gj-286407": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "컴투스",
+      "company_id": "com2us",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "서머너즈워 IP",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-27",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[컴투스][서머너즈워 IP] 글로벌 게임 마케터 (4년 이상)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286407"
+    },
+    "gj-286413": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "뤼튼테크놀로지스",
+      "company_id": "c-3419d48f",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서초구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-10-27",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 서초구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "Content Provider (캬라푸)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286413"
+    },
+    "gj-286426": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "프래빗 (PRABBIT In",
+      "company_id": "c-6e75e1f6",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "PRABBIT",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-27",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[PRABBIT] 게임 마케팅 (경력 3년 이상 우대)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286426"
+    },
+    "gj-286434": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "빅파이어게임즈",
+      "company_id": "c-a6b7bb9e",
+      "conditions": [
+        "계약직 (3개월)",
+        "마감: 12-31"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-31 마감",
+      "deadline_date": "2026-12-31",
+      "duties": [],
+      "game": "신더시티",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-28",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "신입 · 계약직 (3개월) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[NC-빅파이어게임즈][단기계약직][신더시티] 개발 PM 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286434"
+    },
+    "gj-286437": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "슈퍼캣",
+      "company_id": "c-561f77ee",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-28",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[슈퍼캣 / 도깨비의세계] 글로벌 PM 모집 (경력)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286437"
+    },
+    "gj-286439": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "에이블게임즈",
+      "company_id": "c-b9c4c269",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "크레센트",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-10-28",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[크레센트] 개발PM 모집 (경력 3년 이상)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286439"
+    },
+    "gj-286482": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "드림플레이게임즈",
+      "company_id": "c-c5b4377b",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-10-29",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "모바일게임 중국어 사업PM",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286482"
+    },
+    "gj-286526": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "게임듀오",
+      "company_id": "c-3f6ec653",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-10-30",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[게임듀오] 퍼포먼스/UA 마케터 (신입/경력)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286526"
+    },
+    "gj-286572": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "게임덱스",
+      "company_id": "c-f6941caa",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        }
+      ],
+      "posted": "2026-11-02",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "신입 · 계약직 (협의 후 결정) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "모바일 게임 중국어 커뮤니케이터 (한중) 담당자 채용(신입/경력)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286572"
+    },
+    "gj-286604": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "NC",
+      "company_id": "ncsoft",
+      "conditions": [
+        "정규직",
+        "마감: 12-06"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-06 마감",
+      "deadline_date": "2026-12-06",
+      "duties": [],
+      "game": "Horizon Steel Frontiers",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-11-03",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[NC][Horizon Steel Frontiers] 마케팅 크리에이티브 담당자 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286604"
+    },
+    "gj-286607": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "NC",
+      "company_id": "ncsoft",
+      "conditions": [
+        "정규직",
+        "마감: 12-06"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-06 마감",
+      "deadline_date": "2026-12-06",
+      "duties": [],
+      "game": "Horizon Steel Frontiers",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-11-03",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[NC][Horizon Steel Frontiers] 글로벌 마케팅 커뮤니케이션 담당자 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286607"
+    },
+    "gj-286619": {
+      "added": "2026-11-23",
+      "career_req": "경력 10년 이상",
+      "checked": "2026-11-23",
+      "company": "스마일게이트",
+      "company_id": "smilegate",
+      "conditions": [
+        "정규직",
+        "마감: 11-30"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "샌드박스",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 120,
+      "needs": [
+        {
+          "detail": "현재 8개월. 112개월 더 필요",
+          "title": "게임 경력 10년 이상"
+        }
+      ],
+      "posted": "2026-11-04",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 10년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[샌드박스] 개발PM 담당(팀장급) 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286619"
+    },
+    "gj-286644": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "레드브릭하우스",
+      "company_id": "c-417195cb",
+      "conditions": [
+        "정규직  계약직 후 정규직 전환 검토 (3개월) 인턴직 후 정규직 전환 검토 (3개월~6개월 미만)",
+        "마감: 12-31"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-31 마감",
+      "deadline_date": "2026-12-31",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-04",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직  계약직 후 정규직 전환 검토 (3개월) 인턴직 후 정규직 전환 검토 (3개월~6개월 미만) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "커뮤니티 & 크리에이티브 마케팅 매니저",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286644"
+    },
+    "gj-286648": {
+      "added": "2026-11-23",
+      "career_req": "경력 12년 이상",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (헬로서치)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: 01-04"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-04 마감",
+      "deadline_date": "2027-01-04",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 전지역",
+      "min_years_months": 144,
+      "needs": [
+        {
+          "detail": "현재 8개월. 136개월 더 필요",
+          "title": "게임 경력 12년 이상"
+        }
+      ],
+      "posted": "2026-11-04",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 12년 이상 · 정규직 · 경기 전지역. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "(유명 중견 게임사) 신규 프로젝트 사업 총괄 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286648"
+    },
+    "gj-286658": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "NC",
+      "company_id": "ncsoft",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 11-30"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "AION2",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-05",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (협의 후 결정) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[NC][단기계약직][AION2] 게임 현지화 포르투갈어(브라질) 번역 / 검수 (Brazilian Portuguese Translator)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286658"
+    },
+    "gj-286668": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "게임덱스",
+      "company_id": "c-f6941caa",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-11-05",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "모바일 퍼포먼스 UA 마케터 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286668"
+    },
+    "gj-286680": {
+      "added": "2026-11-23",
+      "career_req": "경력 10년 이상",
+      "checked": "2026-11-23",
+      "company": "옴니크래프트랩스(크래프톤 계열회사)",
+      "company_id": "c-fdffea2b",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "OmniCraft Labs - Project GW",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 120,
+      "needs": [
+        {
+          "detail": "현재 8개월. 112개월 더 필요",
+          "title": "게임 경력 10년 이상"
+        }
+      ],
+      "posted": "2026-11-05",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 10년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[OmniCraft Labs - Project GW] 리드급 캐릭터 컨셉 (7년 이상)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286680"
+    },
+    "gj-286688": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "NC",
+      "company_id": "ncsoft",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 11-30"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": " Project JSY",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-05",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "신입 · 계약직 (협의 후 결정) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[NC][단기계약직][ Project JSY] AAA콘솔 액션RPG 프로젝트 캐릭터 컨셉 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286688"
+    },
+    "gj-286753": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "나날이",
+      "company_id": "c-cb704007",
+      "conditions": [
+        "정규직  계약직 후 정규직 전환 검토 (협의 후 결정) 인턴직 후 정규직 전환 검토 (협의 후 결정)",
+        "마감: 01-08"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-08 마감",
+      "deadline_date": "2027-01-08",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-08",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직  계약직 후 정규직 전환 검토 (협의 후 결정) 인턴직 후 정규직 전환 검토 (협의 후 결정) · 서울 마포구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[나날이 스튜디오] 게임 운영 매니저 (GM/CM)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286753"
+    },
+    "gj-286754": {
+      "added": "2026-11-23",
+      "career_req": "경력 4년 이상",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (헬로에이치알)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 48,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 40개월 더 필요",
+          "title": "게임 경력 4년 이상"
+        }
+      ],
+      "posted": "2026-11-09",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 4년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "1군 게임사 계열 스튜디오 개발PM 모집(중국어 가능자)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286754"
+    },
+    "gj-286767": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "젠틀매니악",
+      "company_id": "c-a83d39e2",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "호라이즌 워커",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        }
+      ],
+      "posted": "2026-11-09",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (협의 후 결정) · 서울 송파구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[호라이즌 워커] 모바일 게임 일본어 로컬라이제이션 담당자 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286767"
+    },
+    "gj-286769": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "젠틀매니악",
+      "company_id": "c-a83d39e2",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "호라이즌워커",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-09",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (협의 후 결정) · 서울 송파구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[호라이즌워커] 글로벌 게임 커뮤니티 매니저 (CM)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286769"
+    },
+    "gj-286779": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "NC",
+      "company_id": "ncsoft",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 12-18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-18 마감",
+      "deadline_date": "2026-12-18",
+      "duties": [],
+      "game": "미스트바운드",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-09",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "신입 · 계약직 (협의 후 결정) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[NC][단기계약직][미스트바운드] 해외 유명 IP 기반의 신규 프로젝트 BM 상품 설계자 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286779"
+    },
+    "gj-286808": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "에임드",
+      "company_id": "c-29a41ced",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서초구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-11-10",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 서초구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "UA 모바일 게임 퍼포먼스 마케터 (미들)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286808"
+    },
+    "gj-286809": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "에임드",
+      "company_id": "c-29a41ced",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서초구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-11-10",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 정규직 · 서울 서초구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "UA 모바일 게임 퍼포먼스 마케터(주니어)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286809"
+    },
+    "gj-286825": {
+      "added": "2026-11-23",
+      "career_req": "경력 7년 이상",
+      "checked": "2026-11-23",
+      "company": "위메이드플레이",
+      "company_id": "c-ac89457f",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "2026-11-12",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 7년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[위메이드플레이]모바일 게임 광고 사업 팀장",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286825"
+    },
+    "gj-286826": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "조이임팩트",
+      "company_id": "c-1173f758",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 구로구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-10",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 구로구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "WYD  운영",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286826"
+    },
+    "gj-286836": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "넵튠",
+      "company_id": "c-0d4988d3",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-11-11",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[넵튠] 미드코어사업실 마케터 채용 (3년 이상 7년 이하)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286836"
+    },
+    "gj-286837": {
+      "added": "2026-11-23",
+      "career_req": "경력 7년 이상",
+      "checked": "2026-11-23",
+      "company": "넵튠",
+      "company_id": "c-0d4988d3",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "2026-11-11",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 7년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[넵튠] 미드코어사업실 마케터 채용 (7년 이상 12년 이하)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286837"
+    },
+    "gj-286846": {
+      "added": "2026-11-23",
+      "career_req": "경력 7년 이상",
+      "checked": "2026-11-23",
+      "company": "위메이드",
+      "company_id": "wemade",
+      "conditions": [
+        "정규직",
+        "마감: 12-12"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-12 마감",
+      "deadline_date": "2026-12-12",
+      "duties": [],
+      "game": "",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "2026-11-11",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 7년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "기술PM (게임 서비스 및 블록체인 플랫폼)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286846"
+    },
+    "gj-286851": {
+      "added": "2026-11-23",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-11-23",
+      "company": "매드엔진",
+      "company_id": "madengine",
+      "conditions": [
+        "정규직",
+        "마감: 12-27"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-27 마감",
+      "deadline_date": "2026-12-27",
+      "duties": [],
+      "game": "NX 스튜디오",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "2026-11-11",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 5년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[NX 스튜디오] [Project TAL] 캐릭터 컨셉 아티스트 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286851"
+    },
+    "gj-286859": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "룬샷게임즈(크래프톤 계열회사)",
+      "company_id": "c-1b9637c2",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "Loonshot Games",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "2026-11-12",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[Loonshot Games] 커뮤니티 운영 및 관리 (3년이상)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286859"
+    },
+    "gj-286873": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "마상소프트",
+      "company_id": "c-15607897",
+      "conditions": [
+        "계약직 (2년)",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "부산",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "부산 해운대구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-12",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (2년) · 부산 해운대구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[부산] 게임 사업PM(국내/해외)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286873"
+    },
+    "gj-286878": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "라티스게임허브",
+      "company_id": "c-ed2c3c1d",
+      "conditions": [
+        "계약직 (3개월)",
+        "마감: 12-10"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-10 마감",
+      "deadline_date": "2026-12-10",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-11-12",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 계약직 (3개월) · 서울 송파구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "RPG 게임 CM 담당자 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286878"
+    },
+    "gj-286897": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "라티스게임허브",
+      "company_id": "c-ed2c3c1d",
+      "conditions": [
+        "계약직 (3개월)",
+        "마감: 12-10"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-10 마감",
+      "deadline_date": "2026-12-10",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-11-12",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 계약직 (3개월) · 서울 송파구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "다국어 게임 운영 관리 PM 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286897"
+    },
+    "gj-286911": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "메이저세븐",
+      "company_id": "c-b2cff53a",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "아우터플레인",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[아우터플레인] 라이브 서비스 운영 담당",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286911"
+    },
+    "gj-286952": {
+      "added": "2026-11-23",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-11-23",
+      "company": "에이버튼",
+      "company_id": "c-c902b48b",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "Project EA",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 5년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[Project EA] 시네마틱 아티스트",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286952"
+    },
+    "gj-286954": {
+      "added": "2026-11-23",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-11-23",
+      "company": "에이버튼",
+      "company_id": "c-c902b48b",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "Project EA",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 5년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[Project EA] 배경 아티스트",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286954"
+    },
+    "gj-286975": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "유모델러",
+      "company_id": "c-73691c1a",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "publish",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 전지역",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 전지역. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "모바일게임 UA·퍼포먼스 마케터 (글로벌 퍼블리싱 / 경력 2년 이상)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286975"
+    },
+    "gj-286976": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "엑스엔트",
+      "company_id": "c-40b00afb",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "인천 부평구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 정규직 · 인천 부평구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "미연시 FMV연애 시뮬레이션 게임 제작PM님 모십니다",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286976"
+    },
+    "gj-286995": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "케이앤웍스",
+      "company_id": "c-bb969c0a",
+      "conditions": [
+        "계약직 (3개월)",
+        "마감: 12-13"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-13 마감",
+      "deadline_date": "2026-12-13",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 계약직 (3개월) · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[경력] 카카오게임즈 파트너사 모바일/PC게임 커뮤니티 및 SNS관리 담당자 모집 (보훈대상자 우대)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286995"
+    },
+    "gj-286996": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "액토즈소프트",
+      "company_id": "c-71c92004",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "라테일사업실",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 중구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 중구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[라테일사업실] 모바일 사업PM 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=286996"
+    },
+    "gj-287000": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "케이앤웍스",
+      "company_id": "c-bb969c0a",
+      "conditions": [
+        "계약직 (3개월)",
+        "마감: 12-13"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-13 마감",
+      "deadline_date": "2026-12-13",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 계약직 (3개월) · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[신입/경력] 카카오게임즈 파트너사 PC/모바일게임 CS 담당자 모집 (보훈대상자 우대)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287000"
+    },
+    "gj-287001": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "케이앤웍스",
+      "company_id": "c-bb969c0a",
+      "conditions": [
+        "계약직 (3개월)",
+        "마감: 12-13"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-13 마감",
+      "deadline_date": "2026-12-13",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "신입 · 계약직 (3개월) · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[신입/경력] 카카오게임즈 파트너사 모바일게임 국내CS 담당자 모집 (보훈대상자 우대)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287001"
+    },
+    "gj-287002": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "케이앤웍스",
+      "company_id": "c-bb969c0a",
+      "conditions": [
+        "계약직 (3개월)",
+        "마감: 12-13"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-13 마감",
+      "deadline_date": "2026-12-13",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "2026-11-13",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "신입 · 계약직 (3개월) · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[신입/경력] 카카오게임즈 파트너사 모바일게임 글로벌 커뮤니티 관리 담당자 모집 (보훈대상자 우대)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287002"
+    },
+    "gj-287041": {
+      "added": "2026-11-23",
+      "career_req": "경력 5년 이상",
+      "checked": "2026-11-23",
+      "company": "컴투스",
+      "company_id": "com2us",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 5년 이상 · 정규직 · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[컴투스프로야구] 컨텐츠 마케터 (5년 이상)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287041"
+    },
+    "gj-287055": {
+      "added": "2026-11-23",
+      "career_req": "경력 2년 이상",
+      "checked": "2026-11-23",
+      "company": "프롬서울",
+      "company_id": "c-2903462b",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "아바타테크 스타트업",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 중구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 2년 이상 · 정규직 · 서울 중구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[아바타테크 스타트업] Product Manager(PM) l 2년 이상",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287055"
+    },
+    "gj-287094": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "베이글코드",
+      "company_id": "c-5755f857",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "CVS",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[CVS] Product Owner",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287094"
+    },
+    "gj-287104": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "히든몬스터",
+      "company_id": "hidden",
+      "conditions": [
+        "정규직",
+        "마감: 12-17"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-17 마감",
+      "deadline_date": "2026-12-17",
+      "duties": [],
+      "game": "경력 1-3년",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        },
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스 수준"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스 수준"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 서울 금천구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[경력 1-3년] 게임 마케팅 및 서비스 담당자 (일본어/영어/중국어 필수 택1)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287104"
+    },
+    "gj-287114": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "슈퍼진",
+      "company_id": "c-6988ea50",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "글로벌 캐주얼 게임 기획",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287114"
+    },
+    "gj-287132": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "세븐티세븐스트리트게임즈",
+      "company_id": "c-a39de758",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "NC 77ST",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "신입 · 계약직 (협의 후 결정) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[NC 77ST] [MDR] [단기계약직] 배경 컨셉 아티스트 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287132"
+    },
+    "gj-287199": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "스타픽시스튜디오",
+      "company_id": "c-d6fc8019",
+      "conditions": [
+        "정규직  계약직 후 정규직 전환 검토 (3개월)",
+        "마감: 12-20"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-20 마감",
+      "deadline_date": "2026-12-20",
+      "duties": [],
+      "game": "메이플스타/MSW",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 용인시",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스 수준"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직  계약직 후 정규직 전환 검토 (3개월) · 경기 용인시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[메이플스타/MSW] 게임 서비스 운영(한국, 중국어 간체, 영어)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287199"
+    },
+    "gj-287217": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "유비스",
+      "company_id": "c-7dbfb6e8",
+      "conditions": [
+        "정규직  계약직 (3개월)",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직  계약직 (3개월) · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "루나 크래프트 게임운영 신규 채용",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287217"
+    },
+    "gj-287232": {
+      "added": "2026-11-23",
+      "career_req": "경력 3년 이상",
+      "checked": "2026-11-23",
+      "company": "요스타홍콩리미티드(YOSTAR HON",
+      "company_id": "yostarcn",
+      "conditions": [
+        "계약직 (협의 후 결정)",
+        "마감: 채용시 마감"
+      ],
+      "country": "CN",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "상하이",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        },
+        {
+          "detail": "상하이 근무. 비자·이주 가능 여부를 내 스펙에서 선택",
+          "title": "현지 근무 결정"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "type": "overseas"
+          },
+          "status": "ask",
+          "text": "현지 근무 가능 (이주·근무 자격)"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 3년 이상 · 계약직 (협의 후 결정) · 서울. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "계약직"
+      ],
+      "title": "모바일 게임 운영 직군 모집(중국 상하이 근무)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287232"
+    },
+    "gj-287256": {
+      "added": "2026-11-23",
+      "career_req": "경력 1년 이상",
+      "checked": "2026-11-23",
+      "company": "이엑스투게임즈",
+      "company_id": "ex2",
+      "conditions": [
+        "정규직",
+        "마감: 채용시 마감"
+      ],
+      "country": "KR",
+      "deadline": "채용시 마감",
+      "deadline_date": null,
+      "duties": [],
+      "game": "Ex2게임즈",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력 1년 이상 · 정규직 · 서울 강남구. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[Ex2게임즈] 사업팀 (퍼포먼스 마케터, UA 크리에이티브 제작)",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287256"
+    },
+    "gj-287284": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "게임듀오",
+      "company_id": "c-3f6ec653",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "게임잡",
+      "summary": "경력무관 · 정규직 · 경기 성남시. 상세 업무는 원문에서 확인.",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[경력] 일본어 로컬라이제이션 모집",
+      "url": "https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=287284"
+    }
+  },
+  "updated": "2026-11-23"
+}

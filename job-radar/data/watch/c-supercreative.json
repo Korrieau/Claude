@@ -1,0 +1,65 @@
+{
+ "added": "2026-11-26",
+ "candidate_urls": [],
+ "careers_url": "https://www.gamejob.co.kr/Search/?searchText=%EC%8A%88%ED%8D%BC%ED%81%AC%EB%A6%AC%EC%97%90%EC%9D%B4%ED%8B%B0%EB%B8%8C",
+ "category": "game",
+ "category_label": "게임",
+ "closed_count": 0,
+ "country": "KR",
+ "history": [
+  {
+   "closed": 0,
+   "date": "2026-11-26",
+   "new": 0,
+   "open": 0
+  }
+ ],
+ "info": {
+  "business": "카오스 제로 나이트메어·에픽세븐 개발 (스마일게이트 계열)",
+  "benefits": [
+   "복지포인트 연 230만~300만원",
+   "조식 제공 + 중·석식 13,000원",
+   "무이자 사내 대출 최대 1억원",
+   "이사비 최대 200만원 (2년마다)",
+   "음료·간식 무제한",
+   "교육비·스터디·사내 도서관",
+   "장기근속 포상 휴가·휴가비",
+   "팀 워크숍·운영비·회식비"
+  ],
+  "benefits_src": "https://recruit.supercreative.kr/",
+  "hq": {
+   "address": "경기도 성남시 분당구 판교역로 192번길 12 5·6층",
+   "city": "경기 성남 (판교)"
+  },
+  "info_checked": "2026-11-29"
+ },
+ "ip_focus": false,
+ "last_checked": "2026-11-26",
+ "method": "gamejob",
+ "method_note": "신생 서브컬처 스튜디오. 현재 사업직 공고 없음 (개발직만)",
+ "minor": false,
+ "name": "슈퍼크리에이티브",
+ "new_count": 0,
+ "open_count": 0,
+ "verified": "2026-11-26",
+ "photos": [
+  {
+   "cap": "사내 카페",
+   "file": "art/office/supercreative-1.webp",
+   "kind": "office",
+   "src_page": "https://supercreative.kr/ko/culture/culture"
+  },
+  {
+   "cap": "라운지",
+   "file": "art/office/supercreative-2.webp",
+   "kind": "office",
+   "src_page": "https://supercreative.kr/ko/company/company"
+  },
+  {
+   "cap": "업무 공간",
+   "file": "art/office/supercreative-3.webp",
+   "kind": "office",
+   "src_page": "https://recruit.supercreative.kr/"
+  }
+ ]
+}

@@ -1,0 +1,350 @@
+# job-radar 데이터 갱신 방법
+
+- 앱 주소: https://claude.ai/artifact/7BgqVVRH6AbAXK7dsHK8Vg (본인만 열람·수정 가능)
+- 데이터 위치: 앱 안의 데이터베이스 (컬렉션 5개)
+- 갱신 방법 (지금): Claude에게 "공고 채워줘", "이 링크 공고 추가해줘"라고 요청 → Claude가 검색하고 정리해서 바로 넣음
+- 갱신 방법 (나중, A 단계): n8n → 구글 시트. 열 이름은 아래 표와 같게 맞춤
+- 시트로 옮기기: 공고 탭 오른쪽 위 **CSV** 버튼 → 구글 시트에서 가져오기
+
+---
+
+## 컬렉션 구조
+
+### jobs (공고 1개 = 문서 1개)
+| 필드 | 뜻 | 예시 |
+|---|---|---|
+| company_id / company | 회사 키 / 회사 이름 | epid / 에피드게임즈 |
+| game | 대표 게임 | 트릭컬 리바이브 |
+| title | 공고 제목 | [트릭컬 리바이브] 글로벌 사업PM 추가 모집 |
+| job_type | 공고 종류 (색이 바뀜) | bizpm, publish, service, design, local, mkt, ip |
+| country | 국가 | KR, JP, CN, US |
+| tags | 태그 목록 | 서브컬처, 정규직 |
+| career_req / min_years_months | 경력 조건 글 / 최소 경력(개월) | 무관 / 0 |
+| deadline / deadline_date | 마감 글 / 마감일 | 채용시 마감 / null |
+| posted, added, checked | 등록일, 앱에 넣은 날, 확인한 날 | 2026-10-27 |
+| url / apply_url | 원문 / 회사 지원 페이지 | |
+| summary | 카드에 보이는 2줄 요약 | |
+| duties, quals, prefs, conditions | 담당 업무, 지원 자격, 우대 사항, 근무 조건 (외국어 공고는 한글 번역) | |
+| reqs | 적합도 계산용 조건 목록 (아래) | |
+| needs | 지원에 필요한 스탯 (title, detail) | |
+
+| lite / raw / title_original | 자동 수집 공고 표시 / 원문 전체(번역 전) / 원래 제목. lite 공고는 duties가 비어 있고 앱이 원문을 펼쳐 보여줌 | |
+
+**reqs 한 줄**: `kind`(must 필수 / plus 우대), `text`, `status`(ok / part / no / ask), `reason`.
+내 스펙과 연결되는 조건은 `rule`을 붙이면 앱이 바로 다시 계산함:
+- 언어: `{"type":"lang","any":["ja","zh"],"min":"원어민"}`
+- 해외 출장: `{"type":"travel"}` / 해외 근무: `{"type":"overseas"}`
+- 그 외 `status:"ask"` 조건은 앱에서 "있음 / 조금 있음 / 없음" 버튼으로 답함 → `profile.answers["q:조건 텍스트"]`에 저장, 같은 텍스트 조건 전체에 반영
+- 홈 "답할 질문"에 답이 없는 조건이 공고 수 많은 순으로 뜸
+
+### companies (회사 1개 = 문서 1개)
+name, address, size, titles, work, benefits_posting, benefits_other, sources, checked
+
+### tests (CBT·베타테스트 1개 = 문서 1개)
+game, company, kind(CBT/베타), platform, start, end(모집 마감일), test_period, region, url, note, tone(색: job_type 값 중 하나)
+
+### profile/me (내 스펙)
+lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니스 / 원어민), learn, travel, overseas, place, career, notes, answers
+앱의 "내 스펙" 탭에서 바꾸면 여기에 저장됨
+
+### status (공고별 지원 상태)
+문서 이름 = 공고 id. status(관심 / 지원함 / 결과 대기 / 종료), updated
+
+---
+
+## 적합도 계산
+- 상한 규칙 (앱): 필수 언어 부족이면 요구 수준별 최대 원어민급 20 · 업무 45 · 회화 55 · 기초 65점 (한국어도 함께 요구하면 +15), 경력 부족이면 차이에 따라 75/55/40/25점, 둘 다면 5점 더 깎음.
+- 언어 조건이 데이터에 없어도 공고 원문이 일본어·중국어면 그 언어 비즈니스 수준을 필수로 봄 (한국어 공고는 제외).
+- 연차가 `min_years_months`에 없으면 본문의 "N년 이상/N年以上/N+ years" (우대·歓迎 문구는 제외)를 쓰고, 경력 조건이 비어 있을 때만 직급(시니어·리드 4년, 디렉터·부장 7년)으로 추정함. 수집 때 `min_years_months`를 꼭 채울 것.
+필수 조건 60점 + 우대 조건 30점 + 경력 조건 10점. 충족은 만점, 일부는 절반, 부족과 확인 필요는 0점.
+"확인 필요"가 모두 충족될 때의 최대 점수를 같이 표시.
+
+### news (홈 화면 "주요 소식" 1건 = 문서 1개)
+| 필드 | 뜻 |
+|---|---|
+| kind | job(신규 공고), deadline(마감 임박), industry(업계 소식), hiring(채용 동향), test(테스트), update |
+| date | 소식 날짜 |
+| title / body | 제목 / 2~3줄 요약 |
+| job_id 또는 url | 앱 안 공고로 연결하거나, 외부 원문(https) 또는 앱 화면(#tests 등)으로 연결 |
+| source | 출처 |
+| pin | true면 맨 앞에 고정 |
+
+마감 14일 이내 공고는 앱이 자동으로 "마감 임박" 소식을 만듦 (따로 저장하지 않음).
+
+### watch (추적 회사 1곳 = 문서 1개, 문서 id = companies·jobs의 company_id와 같음)
+| 필드 | 뜻 |
+|---|---|
+| name, category(game·vtuber·ip·goods·webtoon·platform), category_label, country | 기본 정보 |
+| careers_url / candidate_urls | 확인된 채용 페이지 / 확인 못 한 후보 주소 |
+| method | api(채용 시스템 데이터), page(채용 페이지 확인), page+gamejob, gamejob(게임잡으로 추적), wanted(원티드로 추적), manual(자동 접속 불가) |
+| logo / minor | 로고 이미지(240x120 PNG data URI) / 중소 회사 표시 |
+| ip_focus | IP 사업 관련 회사 (우선 표시) |
+| open_count | 마지막 확인 때 채용 페이지의 관련 공고 수 (모르면 null) |
+| new_count / closed_count | 마지막 확인에서 새로 생긴 / 내려간 공고 수 |
+| last_checked, history | 마지막 확인일, [{date, open, new, closed}] 기록 (최근 30개) |
+
+### jobs 추적 필드
+- `closed: true` + `deadline: "공고 내려감 (확인 날짜)"`: 공고가 내려감. 삭제하지 않음
+- `added`: 처음 발견한 날 (3일 이내면 앱에 NEW 표시)
+
+---
+
+## 묶음(pack) 컬렉션
+- `jobpacks/pNNN` = `{items:{<job id>: <jobs 문서>}, updated}` (문서 1개당 170KB 이하). `watchpacks/wNNN`도 같은 형식.
+- 앱은 jobs + jobpacks, watch + watchpacks를 합쳐서 보여줌. 같은 id가 단독 문서에도 있으면 단독 문서가 우선 → 공고 1건을 고칠 때는 `jobs/<id>`에 전체 문서를 쓰면 됨 (pack은 그대로 둬도 됨).
+- 대량 추가는 새 pack 문서로 (쓰기 횟수 절약).
+- lite 공고 중 지원 자격 목록이 없고 필수 조건도 없으면 앱이 점수를 70점으로 제한함.
+
+## 수집 경로 (자동 추적용)
+| 경로 | 방법 |
+|---|---|
+| miHoYo | jobs.mihoyo.com을 브라우저로 연 뒤 페이지 안에서 `ats.openout.mihoyo.com/ats-portal/v1/job/list`·`/job/info` POST |
+| HoYoverse | `api.ashbyhq.com/posting-api/job-board/hoyoverse` |
+| Crunchyroll·NC America·크래프톤 | `boards-api.greenhouse.io/v1/boards/{crunchyroll,ncamerica,krafton}/jobs?content=true` |
+| 텐센트 | `careers.tencent.com/tencentcareer/api/post/Query?keyword=...` / `ByPostId` (키워드: 二次元, 发行, 海外运营, IP, 周边 등) |
+| 게임잡 (전체) | 브라우저로 게임잡 목록 페이지를 연 뒤 페이지 안에서 `POST /Recruit/_GI_Job_List/` body `page=N&condition%5Bmenucode%5D=&condition%5Btabcode%5D=1&direct=0&order=1&pagesize=100&tabcode=1` (N=1.. 빈 페이지까지, 전체 약 1,300건). 상세 meta description(경력·고용형태·마감), 로고 `//file.gamejob.co.kr/net/Corp/CoImage/LogoView?FN=` |
+| 사람인 (국내 중소 회사) | `https://www.saramin.co.kr/zf_user/search/recruit?searchword=KW&recruitPageCount=100` curl 가능. `.item_recruit` 안 `.job_tit a`(rec_idx), `.corp_name a`, `.job_condition span`, `.job_date .date`, `.job_sector` |
+| Green (일본 중소 회사) | Playwright로 `https://www.green-japan.com/search?keyword=KW&page=N`, 공고 링크 `/company/ID/job/JID`, 상세 페이지 본문 "仕事内容" 구간 (지원 자격은 로그인 필요) |
+| 해외 중견 Greenhouse | riotgames, epicgames, scopely, 2k, roblox, twitch, neteasegames, hasbro, vizmedia, bungie / Lever: neowiz |
+| 잡코리아 | `https://www.jobkorea.co.kr/Search/?stext=KW&tabType=recruit&Page_No=N` curl 가능. 카드 `[data-sentry-component=CardJob]`, 본문 `/Recruit/GI_Read_Comt_Ifrm?Gno=ID`, 로고 `imgs.jobkorea.co.kr` (Referer 필요) |
+| GreetingHR 회사 페이지 | Playwright로 사이트를 열고 응답·`__NEXT_DATA__` 안의 `openingId`·`title`·`dueDate` 수집. 상세 `https://{사이트}/ko/o/{openingId}` 본문 텍스트. 사이트: careers.hybecorp.com, recruit.kakaogames.com, supercent / 111percent / antstudio / kstd-lezhin / epidgames `.career.greetinghr.com` |
+| 시프트업 | `https://shiftup.co.kr/recruit/recruit.php?searchkey=&category=0` curl 한 번에 전체(약 200건). `<div class="recruit_list">` 블록마다 `status ing/end`, `<h4>` 제목, `<li>` 직무·연차·고용형태, `recruit_desc` 본문. career.shiftup.co.kr은 빈 페이지(사용하지 않음) |
+| 스마일게이트 | careers.smilegate.com/apply/announce를 연 뒤 페이지 안에서 `POST /api/apply/announce/guest` (pageIndex, pageSize 50). 상세 `/apply/announce/view?seq=ID` |
+| 쿠로게임즈 · 릴리스 (Feishu) | `https://kurogame.jobs.feishu.cn/index/position/list?current=N&limit=100`을 페이지마다 열고 `/api/v1/search/job/posts` 응답 수집 (요청 서명 때문에 직접 호출 불가). 상세 `/index/position/{id}/detail`. lilithgames도 같은 방식 |
+| 하이퍼그리프 (Moka) | `https://jobs.hypergryph.com/apply/hypergryph/26325/#/jobs`를 Playwright로 열고 `button[data-page=N]`을 눌러 페이지마다 `a[href*="#/job/"]` 수집 (약 330건, API 응답은 암호화돼서 화면에서 읽음). 상세 `#/job/{id}` 본문의 "职位描述" ~ "申请职位" 구간 |
+| HRMOS (일본) | `https://hrmos.co/pages/{회사}/jobs?page=N` curl로 목록 (`<a href=".../jobs/ID"> ... <h2>제목</h2>`), 상세도 curl. 회사: cover-corp, bravegroup, cygames, sega, square-enix, colopl, klab, gungho, sumzap, yostar, nexon(재팬), gree. ANYCOLOR는 recruit.anycolor.co.jp/career/ 에 있는 hrmos 링크로 수집 |
+| axol (일본) | 목록 `job.axol.jp/{x}/c/{회사}/job/list` (도호는 `/public/job/list`), 상세 `/job/detail/ID`. 회사: toho(bx), sonymusic(hy, 애니플렉스 모회사), kadokawa(jn). "【社員紹介】" 붙은 공고는 중복이라 제외 |
+| HERP / jobcan (일본) | 굿스마일 `herp.careers/v1/goodsmile`, Donuts `recruit.jobcan.jp/donuts/list/all/all/N` (게임사업부·ANYLAND만) |
+| 페이퍼게임즈·빌리빌리·요스타(상하이) | (페이퍼게임즈는 수집 제외 — 2026-12-01 사용자 결정) 페이퍼게임즈 Feishu `papergames.jobs.feishu.cn/social/position/list?current=N&limit=100` (응답 수집), 빌리빌리 jobs.bilibili.com 페이지 안에서 `POST /api/srs/position/positionList` (pageSize 100, workTypeList ["3"]), 요스타 Moka `app.mokahr.com/social-recruitment/yostar/145292#/jobs` |
+| NHN·SOOP·넥슨 아메리카·반다이남코 미국 | NHN `careers.nhn.com/v1/job-postings?page=0&size=200`, SOOP `recruit.sooplive.com/recruit_list.php`, 넥슨 아메리카 `careers.jobscore.com/careers/nexonamericainc`, 반다이남코 미국 Greenhouse `bandainamco` |
+| 산바오 (Moka) | `jobs.sunborngame.com/social-recruitment/micateam/142158/#/` 홈에서 직무 분류(市场运营类·商务类·项目管理类·本地化类·产品策划类·质量管理类)를 하나씩 눌러 목록 수집 (페이지 넘김만으로는 일부 누락) |
+| MIXI / DeNA | MIXI HERP `herp.careers/v1/mixigroup`, DeNA Green `green-japan.com/company/1324`, DeNA Games Tokyo HERP `herp.careers/v1/dgtrecruit` |
+| KAMITSUBAKI (THINKR) | Wantedly `wantedly.com/companies/thinkr/projects` |
+| 레벨 인피니트 | `levelinfinite.com/careers/` 목록(`a.career-item[data-index]`, 66건 전부 DOM에 있음)을 JS로 클릭해 팝업 본문 수집 |
+| 스퀘어 에닉스 유럽 | Workable `POST apply.workable.com/api/v3/accounts/square-enix/jobs` |
+| 넷이즈 게임즈 | `hr.163.com/job-list.html`을 열고 페이지 안에서 `POST /api/hr163/position/queryPage` {currentPage,pageSize:100} (전체 약 2,600건). productName이 网易游戏（互娱）·网易游戏（雷火）·网易元气·星间/烈酷工作室, firstPostTypeName이 市场·运营·产品·内容·项目管理·客服인 것만 |
+| 엔씨소프트 | careers.ncsoft.com/apply/list 를 열어 첫 `/interface/apply/list` 요청의 헤더·본문을 잡은 뒤 page=2,3..로 같은 요청 반복 (pagesize 20 고정, 50으로 바꾸면 거부). 상세 `/apply/view/{jopenId}?companyId={regOpId}` (자주 빈 화면 → 재시도) |
+| 만쥬 (벽람항로) | Feishu `ooia5293gn.jobs.feishu.cn/index/position/list` (career.manjuu.com 연결) |
+| 넥슨 그룹 | careers.nexon.com은 Cloudflare 봇 차단 → 게임잡 전체 목록의 넥슨·넥슨게임즈·네오플·민트로켓·엔엑스쓰리 공고로 수집. "라이브(서비스) 기획자", "UX 분석가"는 포함 |
+| 원티드 | 브라우저로 wanted.co.kr을 연 뒤 페이지 안에서 `/api/chaos/search/v1/position?query=...` 검색, `/api/v4/jobs/{id}` 상세 (curl은 차단됨) |
+
+제외: 넷마블 계열, 디자인·아트·개발·QA·재무·인사 직군. 언어 때문에 거르지 않음.
+
+## 로고 수집 순서
+1. 게임잡 공고 페이지의 회사 로고 (LogoView)
+2. 사람인 회사 페이지 `company-info/view?csn=` 의 og:image (주소에 logo가 있을 때만. 사람인 기본 이미지는 버림)
+3. Green 회사 페이지 `alt="企業メインロゴ"` 이미지
+4. 공식 사이트 apple-touch-icon / Google favicon (128px)
+- 240x120 흰 바탕 PNG로 맞춰 `logo`에 저장. 앱은 watch 로고 → companies 로고 → 회사 이름 글자 순으로 표시.
+
+## 중복 정리
+- 같은 공고가 게임잡·사람인·원티드에 동시에 올라오는 경우가 많음. 회사명 앞 4글자 + 제목(공백·괄호·"모집/채용" 제거)이 같으면 하나만 남김 (게임잡 > 원티드 > 잡코리아 > 사람인 순).
+
+## 공고 원문 (bodypacks)
+- `bodypacks/bNNN` = `{items:{<job id>:{raw, duties?, quals?, prefs?, ocr?}}}` (문서 1개당 200KB 이하).
+- 본문 주소: 게임잡·잡코리아 `/Recruit/GI_Read_Comt_Ifrm?gno=ID`, 사람인 `/zf_user/jobs/relay/view-detail?rec_idx=ID&rec_seq=0`, 해외 ATS는 상세 API의 본문.
+- 본문 글자가 400자 미만이고 이미지가 있으면 `tesseract -l kor+eng --psm 4`로 이미지 글자를 읽어 `ocr:true`로 저장 (오타 가능).
+- 제목 패턴(담당업무/자격요건/우대사항)으로 나눠 duties·quals·prefs에 넣음. 앱은 "공고 원문 전체"를 펼친 상태로 보여줌.
+- 새 공고만 기존 pack 뒤에 새 pack으로 추가.
+
+## 번역 (tr)
+- `tr/<job id>` = `{summary, duties, quals, prefs, at}`. 앱의 번역 버튼이 만들어 저장. 미리 채워둬도 됨.
+
+## 회사 정보
+- watch 문서 `info` = `{summary, size, founded, address, site}`. 사람인 `company-info/view?csn=` 의 `.company_summary`·`.company_details`에서 수집.
+
+## 마감일
+- 날짜가 보이면 항상 `deadline_date`(YYYY-MM-DD)를 채움. 게임잡·사람인 목록 날짜, 잡코리아 페이지 meta "마감일 : YYYY.MM.DD", 원티드 due_time, 해외 ATS 필드.
+- "오늘마감/내일마감/D-3/~12/05" 같은 상대 표현은 수집한 날 기준으로 실제 날짜로 바꿔 저장.
+- 날짜가 정말 없을 때만 `deadline`에 "상시채용" 또는 "채용시 마감".
+- 앱은 `deadline_date`가 지난 공고를 자동으로 "마감됨" 처리해서 지원 가능 목록에서 뺌. 매일 추적 때는 마감·내려간 공고를 `closed:true`로 기록하고, 마감일이 바뀐 공고는 새 날짜로 고침.
+
+## 회사별 점검 원칙
+- 관심 회사(watch)마다 실제 채용 사이트(ATS)를 찾아 직접 수집. 채용 사이트를 모르면 홈페이지의 recruit/career/採用/招聘 링크를 따라가 ATS 주소를 찾음 (HRMOS, axol, HERP, jobcan, GreetingHR, Moka, Feishu, Greenhouse, Lever, Ashby, JobScore 등).
+- 회사 공고가 0~2건이면 수집이 빠졌을 가능성부터 의심하고 회사 사이트를 확인.
+- 카카오엔터테인먼트·데브시스터즈: GreetingHR 사이트 확인 결과 2026-11-24 기준 공개 공고 없음.
+
+## 확인 못 하는 곳 (회사 사이트에서 직접 확인)
+- 엔씨소프트 careers.ncsoft.com: 목록이 불안정하게 뜸 (게임잡 등으로 수집).
+- 넥슨 careers.nexon.com·CareerCross(만쥬 재팬): Cloudflare 봇 차단. 서산쥐: 공식 채용 사이트 없음(위챗). 774 inc.·코단샤 USA·Aniplex USA·스튜디오비사이드·스텔라이브: 공개 공고 목록 없음.
+- 애니메이트·코토부키야·무빅·세가 아메리카·Square Enix US(Workable): 사이트가 막혀 있거나 오류. 넥슨 career.nexon.com, 세가, KADOKAWA: 프록시에서 접속 차단. Cygames, 반다이남코: 403.
+
+## 숨긴 회사·공고
+- `profile/me`의 `hidden_cos`(회사 id 목록), `hidden_jobs`(공고 id 목록). 앱에서 사용자가 "이 회사 숨기기/이 공고 숨기기"로 저장.
+- 매일 추적 때 `hidden_cos` 회사는 새 공고를 수집·추가하지 않고, 보고와 소식(news)에도 넣지 않음. `hidden_jobs`는 소식·보고에서 제외.
+
+## 번역 묶음 (trpacks) — 매주
+- `trpacks/tNNN` = `{items:{<job id>:{summary,duties,quals,prefs,at,by}}}`. 앱은 trpacks + tr(앱 번역 버튼 결과)를 합쳐 공고 화면에 한국어로 보여줌 (tr가 우선).
+- 매주: `python3 tools/trprep.py IN.json` → 우선순위 순 최대 60건(한국 관련 → IP·굿즈 → 최근 8일 사업 직군)의 업무·자격·우대 줄만 뽑은 압축 입력.
+- 번역 결과는 `{"id":{"s":요약,"d":[업무],"q":[자격],"p":[우대]}}` 형식, 줄당 짧게 (업무 ≤5, 자격 ≤4). → `python3 tools/trpack.py OUT.json` → 새 `data/trpacks/tNNN.json` → ArtifactData set (trpacks).
+- 이미 번역된 id는 trprep가 자동으로 건너뜀. 나머지 공고는 앱의 "한국어로 번역하기" 버튼으로 필요할 때 번역.
+
+## 키아트 (카드 배경 이미지)
+
+- 파일: `art/<key>.webp` (960x540, webp q68). 앱과 함께 Artifact `files`로 게시 (`{"art/x.webp":"art/x.webp"}`).
+- 연결: 앱 HTML의 `ART_GAME`(공고 game·제목에 들어간 게임 이름 → key)과 `ART_CO`(company_id → 회사 대표 게임 key).
+- 우선순위: 공고의 게임 → 회사 대표 게임 → 없으면 다크 패널 + 로고.
+- 출처: Steam `IStoreBrowseService/GetItems` 의 `library_hero` (글자 없는 키아트) → 없으면 공식 사이트 og:image.
+- 로고만 있는 이미지·이벤트 배너·다른 게임 콜라보 이미지는 쓰지 않음. 새로 넣을 땐 시트로 한 번 눈으로 확인.
+
+### 관련 이미지 (키아트가 없는 회사·공고)
+
+- 순서: 공고의 게임 키아트(`ART_GAME`) → 회사 대표작(`ART_CO`, 여러 개면 공고마다 돌아가며) → 공고/회사 관련 이미지(`ART_X`) → 장르 참고 이미지(`ART_KW`/`ART_POOL`, 카드에 "참고 이미지" 표시).
+- `ART_X` 채우기 (새 회사·새 공고가 생길 때):
+  1. 키아트 없는 열린 공고를 JSON 목록(missing_jobs.json: id,url,company_id)으로 만든다.
+  2. `python3 tools/art_fill.py missing_jobs.json cand.json` — 사람인 상세 이미지, 게임잡 회사 사진, 그린 재팬 사진, 원티드 회사 이미지, 그 밖은 og:image 후보를 모은다.
+  3. `python3 tools/art_pick.py cand.json missing_jobs.json art/c <tmpdir>` 후 `--relax`로 한 번 더 — 로고·글자뿐인 이미지를 거르고 회사별(헤드헌팅은 공고별 `j-<id>`) 1장을 `art/c/<key>.webp`(640x360)로 저장, `art/c/_map.json` 갱신.
+  4. 앱 HTML의 `const ART_X=` 를 `_map.json` 내용으로 바꾸고, 새 이미지 파일을 Artifact publish `files`(root `job-radar`, 한 번에 255개 이하)로 같이 올린다.
+  5. 그래도 없는 회사: 네이버 이미지 검색 "<회사명> 사옥"(해외는 "<name> headquarters office") 상위 3장 중 회사 건물·사무실·회사 활동 사진을 눈으로 골라 쓴다. 다른 회사 건물이거나 무관하면 쓰지 않는다. 헤드헌팅(회사명 없음)은 참고 이미지 유지.
+
+## 범위 밖 공고·중복 (앱에서 자동 처리)
+
+- 앱의 `OUT_RE`에 걸리는 공고는 화면에 안 나온다: UA·퍼포먼스 마케터, 컨셉·배경·시네마틱 아티스트, 디자이너, 엔지니어·개발자·QA, 급여, 시스템·전투 기획, 레벨 디자인. (엔터 업계 "아티스트"=가수는 범위 안이라 걸지 않음)
+- 인턴(`INTERN_RE`)은 기본으로 숨기고, 공고 탭 "인턴 포함" 버튼으로 볼 수 있다.
+- 같은 회사의 같은 공고(괄호·대괄호 태그 제거 후 제목 일치)가 다른 채용 사이트에 또 있으면 하나만 남긴다: 공식 채용 사이트 > 게임잡·잡코리아·사람인. 같은 사이트 안의 같은 제목은 다른 공고로 보고 둔다. 헤드헌팅은 헤드헌팅 회사 이름 단위.
+- 수집 단계에서도 위 직군은 넣지 않는다. 앱 필터는 안전망이다.
+
+## 관심 회사 채용 주소 점검
+
+- watch의 careers_url이 회사 홈페이지(채용 시스템이 아님)이거나 method가 manual이면 실제로는 수집이 안 된다. 예: Lilith는 lilith.com으로 되어 있어 0건이었음 → lilithgames.jobs.feishu.cn 으로 수정.
+- 매일 실행 때 공고 0~2건 회사는 실제 ATS(GreetingHR, Feishu, Moka, HRMOS, Greenhouse, Workday 등)를 찾아 careers_url·method를 고친다.
+
+## 추가 수집 경로 (2026-11-25)
+
+| 회사 | 경로 | 비고 |
+|---|---|---|
+| 반다이남코 엔터테인먼트 (일본 본사) | https://hrmos.co/pages/bandainamcoent/jobs | 게임 프로듀스·마케팅·현지화·IP 브랜딩·홍보. 페이지의 JSON-LD(application/ld+json)에 제목·본문 있음 |
+| 사이버에이전트 그룹 (QualiArts, 아프리봇, CA Soa, 넬케 플래닝 등) | https://hrmos.co/pages/cyberagent-group/jobs | 그룹 전체라 게임·애니·IP 계열사 공고만 고른다 |
+| 애니메이트 그룹 (무빅, 프론티어웍스, 게이머즈 등) | https://hrmos.co/pages/animate-group/jobs | 굿즈 기획·이벤트·게임 프로듀스 |
+| 릴리스 게임즈 | https://lilithgames.jobs.feishu.cn/ | `/api/v1/search/job/posts` 응답 캡처. 대부분 개발·아트라 범위 내는 소수 |
+| 반다이남코코리아 | https://careerbandainamco.ninehire.site/ | 나인하이어 |
+| DeNA | https://career.dena.com/ | Green 1324와 함께 |
+| 라인게임즈 | https://recruit.line.games/ | |
+| 슈퍼크리에이티브 | https://recruit.supercreative.kr/ | |
+| SEGA of America | careers.sega.com → Paycom | |
+| 부시로드 | https://hrmos.co/pages/bushiroad/jobs | TCG·굿즈·출판·음악·애니. 아르바이트(PART_TIME)·법무·경리·SE·디자이너 제외 |
+| 포켓몬센터 | https://hrmos.co/pages/pokemoncenter/jobs | 해외 사업·EC 마케팅·글로벌 종합직. 매장 계약직·점장 제외 |
+| Cygames 전체 | https://recruit.cygames.co.jp/career/ (→ hrmos cygames) | 프로모션·현지화(일영·일한 코디네이터)·GM 등이 빠져 있었음. 목록 전체를 범위 기준으로 다시 확인 |
+| 프로젝트문 | 사람인·게임잡·잡코리아 검색 "프로젝트문" | 자체 채용 페이지 없음 |
+| 일본 게임업계 구인 (파미통 커리어) | API `https://syscareer.famitsu.com/api/job_search?page_number=N&count=100` (Referer career.famitsu.com/job-search), 상세 페이지 `https://career.famitsu.com/job-detail/<id>`, 상세 API `https://syscareer.famitsu.com/api/job_detail?job_id=<id>` → job_detail.display_duties(업무)·display_experiences(지원 자격: 【求める】 필수 / 【歓迎】 우대)·display_location | 약 1,800건. 제목 기준으로 범위 내만. 캡콤·코나미·코에이테크모·EXNOA·플래티넘·TMS 등 |
+| XD (심동) | https://xd-legacy.jobs.feishu.cn/ | Feishu |
+| 퍼펙트월드 게임즈 | https://app.mokahr.com/social-recruitment/pwrd/142341 (게임 필터) | Moka DOM 페이징. jobs.games.wanmei.com 은 응답 없음. 서브컬처(이환·타워 오브 판타지 등) 관련 공고만 |
+| 히어로게임즈 | https://careers.hero.com/ | |
+
+
+## 수집 우선순위
+
+- 서브컬처 게임·IP 회사가 우선이다. 서브컬처가 아닌 캐주얼·전략·SLG 위주 회사(Century Games, FunPlus, Moonton 등)는 새로 찾지 않는다.
+
+## 수집 우선 대상 (사용자 지시)
+- 서브컬처 게임사를 가장 먼저, 특히 해외 서브컬처 게임사와 그 한국 지사를 꼼꼼히 본다.
+- 한국 지사 이름 검색(사람인·잡코리아·게임잡): 코그노스피어(호요버스), 그리프라인, 요스타, 쿠로게임즈, 인폴드(페이퍼게임즈), 빌리빌리, 레벨인피니트, 넷이즈, 세가퍼블리싱, 반다이남코, 스퀘어에닉스, 코에이테크모, 엘리멘타, 산바오(선본), 릴리스, 4399, 37게임즈, 하오플레이, 퍼펙트월드 등.
+- 해외 본사 ATS 목록에서는 제목·본문에 韩国/韓国/Korea/서울이 있는 공고를 따로 다시 확인한다.
+- 레드브릭하우스(c-417195cb)는 사용자가 지정해서 항상 포함.
+- 너무 작은 회사·게임은 적당히 거름: 게임사가 아닌 소규모 회사(굿즈숍·MCN·광고대행·소규모 IP 업체)는 수집하지 않는 쪽으로. 앱도 기본으로 숨김("소규모 회사 포함" 버튼). 작은 서브컬처 게임사는 유지.
+- 사이버에이전트 그룹 HRMOS(cyberagent-group, 약 335건)에서는 QualiArts·CAM·ABEMA 애니·흥행본부·넬케 플래닝만. CyberZ·광고사업본부(대행)·피구 등은 제외.
+- 라센글 HRMOS `hrmos.co/pages/lasengle/jobs?page=N`, 네오위즈 Lever API `api.lever.co/v0/postings/neowiz?mode=json`, 굿스마일 HERP는 Playwright로 열어야 목록이 보임, Donuts jobcan은 게임·ANYLAND·VR/VTuber 사업부만.
+
+## 수집 메모 (2026-11-25)
+- 아틀라스: SONAR `atlus-recruit.snar.jp/index.aspx?id=OxnbAIS-2P8`(중도 비개발직) curl 한 번에 전체 본문.
+- 코에이테크모: `koeitecmo.co.jp/recruit/career/` 직무별 정적 페이지 (`system/ip*.html` = IP 비즈니스, `system/post-2x.html` = 비즈니스 개발·스토어).
+- 반다이남코 스튜디오: HRMOS `bandainamcostudios`. DeNA: HERP `denacareer`(게임 그룹은 개발 위주), IRIAM(버튜버 앱): HRMOS `iriam`.
+- 캡콤·포켓몬 컴퍼니: 채용 페이지가 자동 접속에서 비어 있음(확인 불가).
+- 넥슨 통합 채용(careers.nexon.com)은 보안 검사(봇 차단) 화면 → 우회하지 않음. 넥슨·넥슨게임즈·네오플 공고는 게임잡·잡코리아 경로.
+- 아카츠키 게임즈: `storage.googleapis.com/hr-ats-public-hr-jinji-prd/games/jobs/index.html` (2026-11-25 기준 QA 1건뿐).
+- 스튜디오비사이드 `studiobside.com/recruit/lists/ct/kr`, 프로젝트문·클로버게임즈: 공개 공고 없음 / 접속 불가.
+- 원티드: CloudFront가 자동 접속을 403으로 막음. 우회하지 않고 건너뜀.
+- 엔씨소프트 careers: /interface/apply/list 재현 실패 (새 페이지에서 요청을 못 잡음). 게임잡·잡코리아로 대체.
+- 수동 수집 묶음은 p100~ / b100~ 번호를 씀 (자동 수집 p047~와 겹치지 않게).
+
+## 서브컬처 필터 (앱)
+- 인턴 공고도 수집함 (체험형·전환형 포함). 앱은 인턴을 기본으로 보여줌. 아르바이트는 제외.
+- 웹툰·웹소설 회사와 공고는 수집하지 않음 (앱에서도 항상 숨김). 라이트노벨·일본 만화 출판은 서브컬처로 유지.
+- IP·라이선스·굿즈 공고는 IP가 서브컬처(게임·애니·버튜버·피규어·TCG·라이트노벨)일 때만 포함. 일반 캐릭터·브랜드·스포츠·K-pop IP는 제외.
+
+- `SUB_CO`(서브컬처 핵심 회사)는 공고 전체를 보여준다. 그 밖의 회사는 공고 제목·게임·요약·본문 앞부분에 `SUB_RE` 단서(애니, 미소녀, 수집형, IP, 굿즈, 버튜버, 웹툰, 二次元, アニメ, 작품명 등)가 있을 때만 보인다.
+- 캐릭터·IP 공고는 항상 포함: 직군이 ip이거나 제목·요약·본문에 IP·캐릭터·라이선스·굿즈·MD·상품화·licensing·merchandise·character 등이 있으면 서브컬처가 아니어도 보인다.
+- 숨긴 공고는 공고 탭 "서브컬처 외 포함" 버튼으로 볼 수 있다. 회사 탭도 서브컬처 공고가 없는 회사는 숨긴다.
+- 새 서브컬처 회사를 넣으면 `SUB_CO`에 id를 추가한다.
+
+- K-POP은 범위 밖: `KPOP_CO` 회사와 제목에 K-POP·케이팝이 있는 공고는 숨긴다. 단 버추얼·VTuber·버튜버가 언급되면 남긴다. 수집 때도 K-POP 기획사 공고는 넣지 않는다 (VTuber 사무소는 넣는다).
+
+### HRMOS 전체 페이지 확인 (2026-11-25 추가)
+- HRMOS는 1페이지에 최대 100건만 보임. `hrmos.co/pages/{org}/jobs?page=N`으로 끝까지 넘길 것 (cygames 357건, bravegroup 100건+).
+- 추가 확인된 org slug: capcom, pokemon, hal, aiming, klab, gree, enish, pokemoncenter, animate-group.
+- Aiming(c-aiming, 『陰の実力者になりたくて!』 운영)은 서브컬처 게임사로 분류.
+
+### 한국어 공고 우선 수집 (2026-11-26 추가)
+- 메이저 서브컬처사는 채용 사이트에서 `韩语` / `韩国` / `韓国` / `Korean` 키워드로 따로 검색해 빠진 공고를 확인할 것.
+  - NetEase: `POST hr.163.com/api/hr163/position/queryPage {"currentPage":1,"pageSize":100,"keyword":"韩语"}`
+  - Tencent: `careers.tencent.com/tencentcareer/api/post/Query?keyword=韩语&pageIndex=1&pageSize=100`
+  - Moka(퍼펙트월드 pwrd/142341, 요스타, 하이퍼그리프): `#/jobs?keyword=韩国`
+  - Feishu(쿠로): `/index/position/list?keywords=韩语`
+- 한국 시장 마케팅·운영·현지화 인턴은 무조건 포함 (예: 아난타 한국 마케팅 인턴).
+- 성우·보이스·사운드 공고는 제외 (앱에서도 자동 숨김: VOICE_RE).
+- 가챠 매출 순위(eog.gg/revenue)로 빠진 회사 확인. revenue.ennead.cc는 Cloudflare 차단이라 사용 안 함.
+- 새로 추가: 레벨5(c-level5, 공식 사이트), 블루포치(c-bluepoch, Moka blueinteractive/38433), 퍼펙트월드(c-pwrd).
+- 데브시스터즈는 수집 제외.
+- 넥슨·넥슨게임즈 공식 채용(careers.nexon.com)은 403 차단 → 잡코리아 검색(`jobkorea.co.kr/Search/?stext=넥슨&tabType=recruit`)으로 확인. 본문은 `/Recruit/GI_Read_Comt_Ifrm?Gno=`.
+- 디나미스원(c-dynamisone)은 게임잡 기업 페이지 M=44438003으로 추적. 릴리스·데브시스터즈는 제외 (앱 EXCL_CO).
+- 신생 서브컬처 스튜디오 추적: 컨트롤나인(c-control9, 게임잡 M=41909341), 빅게임스튜디오(c-biggame), 슈퍼크리에이티브(c-supercreative), 디나미스원, 라이온하트(lionheart.ninehire.site), 엔픽셀(npixel.ninehire.site). 대부분 게임잡·나인하이어에 개발직만 올림 → 사업직 나오면 수집.
+- 리멤버(career.rememberapp.co.kr)는 Cloudflare 차단.
+
+## 수집 도구 (tools/collect) — 토큰 절약용
+매번 사이트 접근법을 새로 찾지 말고 이 도구부터 돌릴 것.
+1. DB 내보내기: ArtifactData list → jobs, jobpacks, profile (limit 1000, out_dir=<scratch>/export).
+2. `python3 job-radar/tools/collect/run.py --export <scratch>/export --out <scratch>/cand.json`
+   - 소스: HRMOS 전체 org·전체 페이지, NetEase·Tencent 한국어 키워드, Famitsu(韓国 포함), HoYoverse Ashby, GameJob 전체, JobKorea 검색(넥슨·신생 스튜디오 등), Moka(퍼펙트월드·요스타·하이퍼그리프) 韩语/韩国 검색, Feishu(쿠로·XD·만쥬)는 게시판 전체.
+   - `--only hrmos,netease` 로 일부만 실행 가능.
+   - 범위 필터(직군·웹툰·성우 제외), 숨긴 회사·공고, 제외 회사(EXCL_CO), 기존 공고(url·제목 유사도), `data/skip.json`(검토 후 제외한 공고)를 모두 걸러서 한 줄 목록만 출력.
+3. 후보만 상세 확인(sources.hrmos_detail / jobkorea_detail, `node pw.js page <url>`) → 번역·팩 작성.
+4. 검토 후 넣지 않은 공고는 `data/skip.json`에 url을 추가 → 다음 수집 때 다시 안 나옴.
+
+## PC/모바일 공통 규칙 (2026-11-26)
+- 화면은 하나의 마크업을 폭에 따라 CSS로만 바꿔서 보여 줌. PC 전용 기능 복사본을 만들지 않음.
+- 폭 기준
+  - 768px 미만: 폰. 기본 화면이고 여기서 보이는 그대로가 기준.
+  - 768~1023px: 태블릿. 같은 화면을 760px 넓이 한 줄로 넓힘. 상세는 폰처럼 전체 화면.
+  - 1024px 이상: PC. 왼쪽 메뉴(`#side`, `sideHtml()`) + 가운데 목록(`#app`) + 오른쪽 상세 창(`#pane`). 1280px 이상은 메뉴·상세 창을 더 넓게 씀.
+- 상세 창은 폰 상세와 같은 `viewJob()`을 그대로 넣음. 그래서 상세에 기능을 넣으면 PC에도 자동으로 보임.
+- 목록·홈·회사·스펙 화면도 같은 `viewXxx()` 함수 하나를 씀. PC는 `body.dk` 아래 CSS로 배치만 바꿈.
+- 새 기능을 넣을 때
+  1. `viewXxx()` 안에 한 번만 만든다 (폰 기준으로).
+  2. PC에서 배치만 다르면 `@media (min-width:1024px)` 블록 안에 `body.dk ...` 규칙을 추가한다. 폰 규칙은 건드리지 않는다.
+  3. 새 메뉴 화면이면 `NAV`·`readHash()`·`routeOf()`·`viewFor()`에 같이 등록 → 폰 탭바와 PC 왼쪽 메뉴에 둘 다 나옴. 햄버거 메뉴(`menuHtml()`)에만 있는 항목은 `sideHtml()`에도 넣는다.
+  4. 고정 위치(`position:fixed`) 요소는 PC에서 왼쪽 메뉴(`--sideW`)·상세 창(`--paneW`)과 겹치지 않는지 확인.
+  5. 화면 상태(펼침, 가로 스크롤, 스크롤 위치)는 기존 uiSnap/uiRestore 규칙을 따른다 (`data-k`, `data-sx`).
+- 확인: 390·820·1024·1440px 폭에서 가로 스크롤 없음, 콘솔 오류 없음, 목록→상세→닫기 후 위치 유지.
+
+## 회사 정보·사진 (2026-11-26)
+- watch 문서 `info.hq` = `{city, address, kr}` (본사 도시·주소, 한국 지사), `info.benefits` = 복지 짧은 목록, `info.benefits_src` = 출처 페이지, `info.info_checked` = 확인일. `info.size`·`info.founded`는 비어 있을 때만 채움.
+- `photos` = `[{file, src_page, kind(hq|office), cap}]`. 파일은 `art/office/<회사id>-<n>.webp` (가로 1200px 이하, 약 150KB 이하). 회사 공식 채용·회사소개 페이지의 사옥·사무실 사진만. 스톡·뉴스·다른 회사 사진, 게임 키아트, 인물 인터뷰 컷은 쓰지 않음. 없으면 비워 둠.
+- 앱: 공고 상세 "회사 정보"와 회사 탭 카드에 사진 줄(누르면 크게, ←→·Esc), 본사·규모·설립, 복지 칩. 데이터가 없으면 아무것도 안 나옴.
+- 아티팩트 파일 수 한도 511개. 새 사진을 올리기 전 Artifact list `scope:"files"`로 개수를 확인하고, 넘치면 `art/c` 중 내용이 같은 이미지를 하나로 합친다(ART_X 값을 대표 파일로 바꾸고 나머지는 publish `files`에 null).
+- 1차 수집(42곳): 본사 40, 복지 22, 사진 25곳. 공식 자료 없음: 프로젝트문, 빅게임스튜디오(본사·복지·사진 모두), 사진 없음: 미호요, 하이퍼그리프, 넷이즈, 레벨 인피니트, 산바오, 서산쥐, 블루포치, 레벨5, KLab, 아프리봇, 반다이남코코리아, 스퀘어 에닉스, Aiming, EXNOA, 네오플, 요스타(CN 외) 등.
+
+### 2차 보강 (2026-11-29)
+- 사진·복지가 비어 있던 서브컬처 회사를 다시 수집. 출처: 회사 채용 사이트, 회사가 직접 올린 Green·Famitsu 회사 페이지와 공고(待遇・福利厚生 / display_welfare), 게임잡 기업 페이지 사진, 자사 ATS 공고 원문(HRMOS·Ashby·Moka)의 복지 항목.
+- Famitsu 공고 API `syscareer.famitsu.com/api/job_detail?job_id=JN...` 의 `job_detail.display_welfare`·`display_holiday`, `company.number_employees`·`date_establishment`에서 복지·규모·설립을 읽는다.
+- 아티팩트 파일 수 한도 때문에 2차 사진(49장)은 **에셋 저장소**에 올림 (페이지 capabilities에 `assets` 추가). DB `photos[].file`은 `/_blob/<id>`, `photos[].asset`은 id. 원본은 repo `art/office/`에 백업.
+- 앞으로 사진은 모두 에셋으로 올린다: Artifact publish `asset:true` + `file_paths`(한 번에 25개) → 결과 url을 `photos[].file`에 저장.
+- 아직 없음: 하이퍼그리프·넷이즈·서산쥐·블루포치·페이퍼게임즈(사진 추가분)·요스타 CN 복지 (공식 사이트에 사진·복지 글이 없거나 위챗에만 있음), 프로젝트문, 빅게임스튜디오, 아프리봇(사이버에이전트 그룹 공통), 애니플렉스·Aniplex USA·BNEA·SEGA of America·퍼펙트월드.
+
+## 수집 진행 표시 (meta/collect) — 2026-12-01
+- 앱 수집 버튼은 커넥터 없이 DB 문서 `meta/collect`를 읽어 게이지를 보여줌 (사용자 계정에 Claude Code Remote 커넥터가 없음 → 앱에서 직접 실행 불가, 채팅에서 "수집" 요청으로 실행).
+- 수집 작업은 시작 시 `{started_at, stage, pct:0}`, 단계마다 `stage`(짧은 한국어)·`pct`(0~100) 갱신, 끝나면 `finished_at`(ISO)·`status`("완료"/"중단") 기록.
+- ArtifactData file_path는 반드시 세션 scratchpad 안의 실제 파일 경로 사용 (밖의 심볼릭 링크 → 승인 대기에 걸려 수집이 멈춤).
+- 시간 단축: run.py는 소스를 동시에 4개씩 실행하고 `listed.json`(소스별 전체 목록)을 남김. 기존 공고 마감 확인은 공고를 하나씩 열지 말고 `python3 job-radar/tools/collect/close.py --export <export> --listed <dir>/listed.json --out <dir>/close` → 나온 writes_N.json(25건씩)을 그대로 batch로 보냄 (기존 single doc은 if_version 추가). 마감일 지난 공고 + 게임잡·HRMOS 목록에서 사라진 공고를 한 번에 처리.
+- run.py 추가 소스 (2026-12-01, tools/collect/sources2.py): Greenhouse(crunchyroll·ncamerica·neteasegames·vizmedia·bandainamco), Lever neowiz, 시프트업(진행중만), 스마일게이트 API(curl 직접 호출 됨), GreetingHR(카카오게임즈·더앤트·에피드, `__NEXT_DATA__`), 사람인(검색어 8개, UA Mozilla/5.0), Green Japan(검색어 6개×2쪽, 목록만), 레벨 인피니트, 레벨5, 아틀라스 SONAR, axol(도호·소니뮤직·카도카와), HERP(굿스마일·MIXI·DeNA Games Tokyo), jobcan(Donuts), Wantedly(thinkr), Moka 산바오(키워드 검색), Feishu 만쥬. 소스 안에서 한 번 재시도, 실패하면 건너뜀.
+- 전체 목록을 받는 소스(greenhouse·lever·smilegate·greeting·axol·herp·jobcan·wantedly·level5)는 listed.json의 `full`에 기록 → close.py가 목록에서 사라진 공고도 "공고 내려감"으로 처리 (회사·호스트가 같은 공고만).
+- 2차 개선 (2026-12-01):
+  - **Feishu 0건 원인**: `?keywords=` 주소 값은 API에 적용되지 않음(항상 0건). 목록 API(`/api/v1/search/job/posts`)는 페이지가 직접 서명해서 호출하고 첫 요청은 405, 재요청이 200. → `pw.js feishu <host>`가 `/index/position/list?current=N&limit=100`을 페이지마다 열어 200 응답을 잡아 전체 공고를 받음(쿠로·XD·만쥬). 한국어 여부는 본문 KO_RE로 표시. 상세 주소 `/index/position/{id}/detail`.
+  - **페이퍼게임즈(Infinity Nikki)는 수집 대상에서 뺌** (사용자 결정). run.py FEISHU 목록에서 제거.
+  - miHoYo: `pw.js mihoyo` — jobs.mihoyo.com을 연 뒤 페이지 안에서 `/ats-portal/v1/job/list` POST (hireType 1, channelDetailIds [1], pageSize 100, 총 약 211건). 주소 `https://jobs.mihoyo.com/#/position/{id}` (DB 기존 주소와 동일).
+  - 블루포치 Moka(blueinteractive/38433): `pw.js mokaall <url>` — 목록 하단 `next-page` 버튼(클래스에 next-page 포함)를 눌러 전체 수집(키워드 검색 아님). company_id c-bluepoch.
+  - ninehire(반다이남코코리아·라이온하트·엔픽셀): 홈페이지가 부르는 공개 JSON `https://{site}.ninehire.site/_backend/identity-access/homepage/recruitments?companyId=<uuid>&page=1&countPerPage=100` 를 curl로 호출(로그인 불필요). 공고 주소 `/job_posting/{addressKey}`. companyId: 반다이 762ed530-2d8f-11f1-8efc-6569138f14ee, 라이온하트 98ee94f0-fa9f-11ed-b5ba-1536259098fa, 엔픽셀 d69b6820-917a-11ed-ae38-7ba87f0f7180. 라이온하트·엔픽셀 company_id는 c-lionheart·c-npixel(DB에 없으면 새로 만들 것).
+  - ANYCOLOR: `pw.js anycolor` — 채용 페이지가 앱 키 헤더를 붙여 부르는 `api.anycolor.co.jp/recruits` 응답을 페이지에서 잡음(키 없이 curl 하면 Invalid App Key). 카테고리별 `recruitLinks` = HRMOS 공고 주소.
+  - 테스트(2026-12-01, 원본 수): 쿠로 393·XD 50·만쥬 56·블루포치 57·miHoYo 211·ninehire 35·ANYCOLOR 129 / 후보 총 582. 브라우저 소스가 비어 오면 run.py가 한 번 재시도.
+- 코드: tools/collect/sources3.py (ninehire·ANYCOLOR·miHoYo·Feishu·Moka 변환).
+- **여전히 run.py 밖**: NCSOFT careers (페이지가 `/interface/apply/list`를 불러오지만 목록이 "총 0건"으로 뜨는 때가 많고, 같은 요청을 다시 보내면 403, 페이지 넘김 방법도 못 찾음 → 한 번 재시도 후 건너뜀. 게임잡 등으로 수집), 산바오 Moka 전체(직무 분류를 눌러야 함, 키워드 검색만), 시프트업 마감 공고(일부러 제외).
+- **마감 공고 보관** `tools/collect/archive.py`: `python3 job-radar/tools/collect/archive.py --export <export> --out <dir> [--days 30] [--versions v.json]`. 마감일(deadline_date → deadline 문자열 날짜 → checked)이 30일 넘은 닫힌 공고를 찾아 `full/`(전체 복사본 → 새 컬렉션 `jobs_archive`)와 `stub/`(원본 자리에 `{archived:true, closed:true, id, company_id, title}`)을 만들고, 12건씩(쓰기 24개) `writes_N.json` 배치 파일을 씀. 스크립트는 DB에 쓰지 않음. 원본 doc 쓰기는 if_version 필수 → ArtifactData list 결과의 버전을 `{doc_id: version}` JSON으로 만들어 `--versions`에 넘길 것. jobpacks 안의 공고는 대상 아님.

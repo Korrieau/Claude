@@ -1,0 +1,45 @@
+{
+ "added": "2026-11-26",
+ "candidate_urls": [],
+ "careers_url": "https://www.level5.co.jp/recruit/career/",
+ "category": "game",
+ "category_label": "게임",
+ "closed_count": 0,
+ "country": "JP",
+ "history": [
+  {
+   "closed": 0,
+   "date": "2026-11-26",
+   "new": 4,
+   "open": 4
+  }
+ ],
+ "info": {
+  "business": "이나즈마 일레븐·요괴워치·니노쿠니",
+  "hq": {
+   "city": "일본 후쿠오카",
+   "address": "福岡県福岡市中央区薬院1-1-1 薬院ビジネスガーデン"
+  },
+  "benefits": [
+   "통근 수당·사회보험",
+   "상여금·퇴직금 공제",
+   "결혼·출산 축하금",
+   "주택대출·가족 수당",
+   "게임 구입 보조금",
+   "마사지 룸 (후쿠오카 본사)",
+   "완전 주5일 + 창립기념일·여름·연말연시 휴가",
+   "기념일 휴가"
+  ],
+  "benefits_src": "https://www.level5.co.jp/recruit/career/",
+  "info_checked": "2026-11-26"
+ },
+ "ip_focus": false,
+ "last_checked": "2026-11-26",
+ "method": "page",
+ "method_note": "공식 채용 페이지",
+ "minor": false,
+ "name": "레벨5 (LEVEL-5)",
+ "new_count": 4,
+ "open_count": 4,
+ "verified": "2026-11-26"
+}

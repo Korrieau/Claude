@@ -1,0 +1,25 @@
+{
+ "ats": "greenhouse",
+ "candidate_urls": [],
+ "careers_url": "https://boards-api.greenhouse.io/v1/boards/crunchyroll/jobs",
+ "category": "ip",
+ "category_label": "애니·IP·라이선스",
+ "closed_count": 0,
+ "country": "US",
+ "history": [
+  {
+   "date": "2026-11-23",
+   "open": 13,
+   "new": 11,
+   "closed": 0
+  }
+ ],
+ "ip_focus": true,
+ "last_checked": "2026-11-23",
+ "method": "api",
+ "method_note": "자동 수집 (채용 시스템 데이터)",
+ "name": "Crunchyroll",
+ "new_count": 11,
+ "open_count": 13,
+ "verified": "2026-11-23"
+}

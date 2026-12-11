@@ -1,0 +1,6303 @@
+{
+  "items": {
+    "sr-55439828": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "원유니버스",
+      "company_id": "c-b8885132",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/29(화)",
+        "분야: GM(게임운영) , 게임개발 수정일 26/10/30"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-29 마감",
+      "deadline_date": "2026-12-29",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 강남구. GM(게임운영) , 게임개발 수정일 26/10/30",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[원유니버스/게임회사] 모바일 게임 일본 서비스 운영 담당자",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55439828"
+    },
+    "sr-55440075": {
+      "added": "2026-11-23",
+      "career_req": "경력1년↑",
+      "checked": "2026-11-23",
+      "company": "게임듀오",
+      "company_id": "c-3f6ec653",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용",
+        "분야: 통/번역 , 일본어 , 게임개발 등록일 26/10/30"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력1년↑ · 정규직 · 경기 성남시. 통/번역 , 일본어 , 게임개발 등록일 26/10/30",
+      "tags": [
+        "정규직"
+      ],
+      "title": "일본어 로컬라이제이션 (게임 일본어 번역/현지화)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55440075"
+    },
+    "sr-55449637": {
+      "added": "2026-11-23",
+      "career_req": "경력2년↓",
+      "checked": "2026-11-23",
+      "company": "NC",
+      "company_id": "ncsoft",
+      "conditions": [
+        "계약직",
+        "마감: ~ 11/30(월)",
+        "분야: 게임기획 , 게임개발 , 통/번역 , MMORPG , 게임개발 수정일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력2년↓ · 계약직 · 경기 성남시. 게임기획 , 게임개발 , 통/번역 , MMORPG , 게임개발 수정일 26/11/02",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[단기계약직][AION2] 게임 현지화 프랑스어 번역 / 검수",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55449637"
+    },
+    "sr-55452026": {
+      "added": "2026-11-23",
+      "career_req": "경력7년↑",
+      "checked": "2026-11-23",
+      "company": "에이시스미디어",
+      "company_id": "c-73ab7777",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/02(수)",
+        "분야: 만화/웹툰 , 에디터 , 작가 , PD/AD/FD , 교열 외 등록일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-02 마감",
+      "deadline_date": "2026-12-02",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력7년↑ · 정규직 · 서울 강남구. 만화/웹툰 , 에디터 , 작가 , PD/AD/FD , 교열 외 등록일 26/11/02",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[에이시스미디어] 웹소설 PD 팀장 (판타지/무협)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55452026"
+    },
+    "sr-55452407": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "스마트빅",
+      "company_id": "c-fdcde7d4",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/02(수)",
+        "분야: 게임기획 , PM(프로젝트매니저) , 개발PM , QA/테스터 , 통/번역 외 등록일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-02 마감",
+      "deadline_date": "2026-12-02",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "부산 해운대구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 부산 해운대구. 게임기획 , PM(프로젝트매니저) , 개발PM , QA/테스터 , 통/번역 외 등록일 26/11/02",
+      "tags": [
+        "정규직"
+      ],
+      "title": "글로벌 게임 서비스 PM 포지션 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55452407"
+    },
+    "sr-55453043": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "크로마엔터테인먼트",
+      "company_id": "c-e0b8c58b",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/02(수)",
+        "분야: PD/AD/FD , 영상제작 , 광고기획사 등록일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-02 마감",
+      "deadline_date": "2026-12-02",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 강남구. PD/AD/FD , 영상제작 , 광고기획사 등록일 26/11/02",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[폭발성장 에이전시] 지식교양 · 브랜드다큐 콘텐츠 제작 PD",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55453043"
+    },
+    "sr-55453123": {
+      "added": "2026-11-23",
+      "career_req": "경력 1~10년",
+      "checked": "2026-11-23",
+      "company": "마플코퍼레이션",
+      "company_id": "c-e6cb7f10",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/01(화)",
+        "분야: 기획MD , 쇼핑몰 수정일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-01 마감",
+      "deadline_date": "2026-12-01",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 1~10년 · 정규직 · 서울 성동구. 기획MD , 쇼핑몰 수정일 26/11/02",
+      "tags": [
+        "정규직"
+      ],
+      "title": "IP 상품 기획 · 제작 MD",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55453123"
+    },
+    "sr-55454384": {
+      "added": "2026-11-23",
+      "career_req": "경력5년↑",
+      "checked": "2026-11-23",
+      "company": "스튜디오툰",
+      "company_id": "c-c0e7915c",
+      "conditions": [
+        "계약직",
+        "마감: ~ 12/02(수)",
+        "분야: 만화/웹툰 , 인터넷만화 등록일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-02 마감",
+      "deadline_date": "2026-12-02",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력5년↑ · 계약직 · 서울 마포구. 만화/웹툰 , 인터넷만화 등록일 26/11/02",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[네이버계열] 스튜디오툰 웹툰 PD(경력) 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55454384"
+    },
+    "sr-55454556": {
+      "added": "2026-11-23",
+      "career_req": "경력1년↑",
+      "checked": "2026-11-23",
+      "company": "비트로",
+      "company_id": "c-59d5e6e4",
+      "conditions": [
+        "정규직·계약직",
+        "마감: 채용시",
+        "분야: 기획 , PM(프로젝트매니저) , 서비스기획 , 기획MD , 리테일MD 외 등록일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 영등포구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력1년↑ · 정규직·계약직 · 서울 영등포구. 기획 , PM(프로젝트매니저) , 서비스기획 , 기획MD , 리테일MD 외 등록일 26/11/02",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[(주)비트로]2026년 IP사업팀(MD기획 및 제작) 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55454556"
+    },
+    "sr-55458894": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "서울머천다이징컴퍼니",
+      "company_id": "c-b2acb6e8",
+      "conditions": [
+        "정규직",
+        "마감: 오늘마감",
+        "분야: 일본어 , 영어 , 통/번역 , 특허관리 , IP(지식재산권) 외 수정일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입 · 정규직 · 서울 강남구. 일본어 , 영어 , 통/번역 , 특허관리 , IP(지식재산권) 외 수정일 26/11/02",
+      "tags": [
+        "정규직"
+      ],
+      "title": "라이선싱 신입 채용 [영어]",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55458894"
+    },
+    "sr-55459651": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "플레이파크",
+      "company_id": "c-d6acf62a",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/02(수)",
+        "분야: 사업기획 , 게임기획 , 사업관리 , 전략기획 , 콘텐츠기획 외 등록일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-02 마감",
+      "deadline_date": "2026-12-02",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "대구 동구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직·계약직 · 대구 동구. 사업기획 , 게임기획 , 사업관리 , 전략기획 , 콘텐츠기획 외 등록일 26/11/02",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[대구] 게임기획서, 사업기획서 인재 모십니다.",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55459651"
+    },
+    "sr-55460197": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "페퍼민트",
+      "company_id": "c-321feafe",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/02(수)",
+        "분야: 문화기획 , 출판기획 , 출판사 , 전자출판 등록일 26/11/02"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-02 마감",
+      "deadline_date": "2026-12-02",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 마포구. 문화기획 , 출판기획 , 출판사 , 전자출판 등록일 26/11/02",
+      "tags": [
+        "정규직"
+      ],
+      "title": "웹소설 로맨스/로판/BL 장르소설  PD님을 모십니다",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55460197"
+    },
+    "sr-55467159": {
+      "added": "2026-11-23",
+      "career_req": "경력5년↑",
+      "checked": "2026-11-23",
+      "company": "리디",
+      "company_id": "ridi",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/30(월)",
+        "분야: 만화/웹툰 , 영업MD , 컨텐츠제공 수정일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력5년↑ · 정규직 · 서울 강남구. 만화/웹툰 , 영업MD , 컨텐츠제공 수정일 26/11/03",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[리디] IP 일본 수출 담당자",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55467159"
+    },
+    "sr-55467322": {
+      "added": "2026-11-23",
+      "career_req": "경력8년↑",
+      "checked": "2026-11-23",
+      "company": "리디",
+      "company_id": "ridi",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/30(월)",
+        "분야: 만화/웹툰 , 기획MD , 온라인MD , 컨텐츠제공 등록일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 96,
+      "needs": [
+        {
+          "detail": "현재 8개월. 88개월 더 필요",
+          "title": "게임 경력 8년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력8년↑ · 정규직 · 서울 강남구. 만화/웹툰 , 기획MD , 온라인MD , 컨텐츠제공 등록일 26/11/03",
+      "tags": [
+        "정규직"
+      ],
+      "title": "글로벌 콘텐츠 팀리드",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55467322"
+    },
+    "sr-55467988": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (동호에이치알)",
+      "company_id": "headhunt",
+      "conditions": [
+        "계약직·파견직",
+        "마감: ~ 12/03(목)",
+        "분야: 만화/웹툰 , 사무행정 , 문서작성 , 사무직 , 서무 외 수정일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-03 마감",
+      "deadline_date": "2026-12-03",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 동작구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 계약직·파견직 · 서울 동작구. 만화/웹툰 , 사무행정 , 문서작성 , 사무직 , 서무 외 수정일 26/11/04",
+      "tags": [
+        "계약직·파견직"
+      ],
+      "title": "[고용전환] KT알파 본사 내 OTT 콘텐츠 자막 인재 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55467988"
+    },
+    "sr-55468256": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "무사이",
+      "company_id": "c-847cb7ae",
+      "conditions": [
+        "계약직",
+        "마감: ~ 12/03(목)",
+        "분야: PM(프로젝트매니저) , 게임 , 게임시나리오 등록일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-03 마감",
+      "deadline_date": "2026-12-03",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서초구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 계약직 · 서울 서초구. PM(프로젝트매니저) , 게임 , 게임시나리오 등록일 26/11/03",
+      "tags": [
+        "계약직"
+      ],
+      "title": "게임 프로젝트 매니저 채용/영어",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55468256"
+    },
+    "sr-55468654": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "투바이트",
+      "company_id": "c-f77ee44d",
+      "conditions": [
+        "프리랜서",
+        "마감: ~ 01/02(토)",
+        "분야: 일본어 , 중국어 , 일본어 , 통/번역 , 중국어 외 등록일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-02 마감",
+      "deadline_date": "2027-01-02",
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 안양시",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        },
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스 수준"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 프리랜서 · 경기 안양시. 일본어 , 중국어 , 일본어 , 통/번역 , 중국어 외 등록일 26/11/03",
+      "tags": [
+        "프리랜서"
+      ],
+      "title": "[투바이트플레이] 게임 현지화 중국어 - 일본어 프리랜서 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55468654"
+    },
+    "sr-55470583": {
+      "added": "2026-11-23",
+      "career_req": "경력10년↑",
+      "checked": "2026-11-23",
+      "company": "하이브",
+      "company_id": "hybe",
+      "conditions": [
+        "정규직",
+        "마감: ~ 01/02(토)",
+        "분야: 브랜드마케팅 , 브랜드기획 , 연예기획사 , 엔터테인먼트 수정일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-02 마감",
+      "deadline_date": "2027-01-02",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 용산구",
+      "min_years_months": 120,
+      "needs": [
+        {
+          "detail": "현재 8개월. 112개월 더 필요",
+          "title": "게임 경력 10년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력10년↑ · 정규직 · 서울 용산구. 브랜드마케팅 , 브랜드기획 , 연예기획사 , 엔터테인먼트 수정일 26/11/03",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[HYBE HBS] 어카운트 매니저",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55470583"
+    },
+    "sr-55470723": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "하이브",
+      "company_id": "hybe",
+      "conditions": [
+        "정규직",
+        "마감: ~ 01/02(토)",
+        "분야: 브랜드기획 , 라이프스타일브랜드전략 , 연예기획사 , 엔터테인먼트 수정일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-02 마감",
+      "deadline_date": "2027-01-02",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 용산구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 용산구. 브랜드기획 , 라이프스타일브랜드전략 , 연예기획사 , 엔터테인먼트 수정일 26/11/03",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[HYBE HBS] IP 광고 사업 팀",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55470723"
+    },
+    "sr-55471703": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "몬스터라이엇",
+      "company_id": "c-3d081e7a",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/03(목)",
+        "분야: PD/AD/FD , 만화/웹툰 , 만화/웹툰 , 출판기획 , 만화/웹툰 외 등록일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-03 마감",
+      "deadline_date": "2026-12-03",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "부산 부산진구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직·계약직 · 부산 부산진구. PD/AD/FD , 만화/웹툰 , 만화/웹툰 , 출판기획 , 만화/웹툰 외 등록일 26/11/03",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[(주)몬스터라이엇] 웹소설 제작 PD 경력직(신입) 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55471703"
+    },
+    "sr-55471744": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "케이더블유북스",
+      "company_id": "c-cb70588b",
+      "conditions": [
+        "기간제·계약직",
+        "마감: ~ 12/18(금)",
+        "분야: 출판기획 , 교열 , 만화/웹툰 , 출판사 , 편집 외 수정일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-18 마감",
+      "deadline_date": "2026-12-18",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 구로구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 기간제·계약직 · 서울 구로구. 출판기획 , 교열 , 만화/웹툰 , 출판사 , 편집 외 수정일 26/11/03",
+      "tags": [
+        "기간제·계약직"
+      ],
+      "title": "[KW북스] 해외만화 및 종이책 출판 기획자 채용(계약직)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55471744"
+    },
+    "sr-55472808": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "엠제이플렉스",
+      "company_id": "c-98f855e4",
+      "conditions": [
+        "파견직",
+        "마감: 상시채용",
+        "분야: 브랜드MD , 기획MD , AMD , 온라인MD , 상품관리 외 수정일 26/11/09"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 파견직 · 서울 송파구. 브랜드MD , 기획MD , AMD , 온라인MD , 상품관리 외 수정일 26/11/09",
+      "tags": [
+        "파견직"
+      ],
+      "title": "온라인커머스 AMD 채용 / 송파, 쇼핑몰, 굿즈, 포토샵, AI 툴",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55472808"
+    },
+    "sr-55473385": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~3년",
+      "checked": "2026-11-23",
+      "company": "에스에이엠지엔터테인먼트",
+      "company_id": "c-f1c59f2c",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/13(일)",
+        "분야: 브랜드MD , 기획MD , AMD , 온라인MD , 식품MD 외 등록일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-13 마감",
+      "deadline_date": "2026-12-13",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~3년 · 정규직 · 서울 강남구. 브랜드MD , 기획MD , AMD , 온라인MD , 식품MD 외 등록일 26/11/03",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[SAMG엔터] 이커머스 채널 온라인 MD 경력직 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55473385"
+    },
+    "sr-55473423": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "샌드박스네트워크",
+      "company_id": "sandbox",
+      "conditions": [
+        "계약직",
+        "마감: ~ 12/02(수)",
+        "분야: 애니메이션 , 영상제작 , 콘텐츠기획 , 영상디자인 , 콘텐츠디자인 외 수정일 26/11/19"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-02 마감",
+      "deadline_date": "2026-12-02",
+      "duties": [],
+      "game": "",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 용산구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        },
+        {
+          "kind": "plus",
+          "reason": "서브컬처 게임·IP 직무 지향 (목표 분야)",
+          "status": "ok",
+          "text": "서브컬처·애니 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 계약직 · 서울 용산구. 애니메이션 , 영상제작 , 콘텐츠기획 , 영상디자인 , 콘텐츠디자인 외 수정일 26/11/19",
+      "tags": [
+        "계약직"
+      ],
+      "title": "유튜브 AI 애니메이션 콘텐츠 프로듀서(계약)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55473423"
+    },
+    "sr-55473664": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "픽셀리티",
+      "company_id": "c-a7ecd594",
+      "conditions": [
+        "인턴직",
+        "마감: 채용시",
+        "분야: 게임기획 , 게임개발 , 게임기획·마케팅 , 게임디자인 , 게임 외 등록일 26/11/03"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. 게임기획 , 게임개발 , 게임기획·마케팅 , 게임디자인 , 게임 외 등록일 26/11/03",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "게임 기획자 정규직 전환형 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55473664"
+    },
+    "sr-55479441": {
+      "added": "2026-11-23",
+      "career_req": "경력",
+      "checked": "2026-11-23",
+      "company": "시스원",
+      "company_id": "c-3a53d7a9",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/04(금)",
+        "분야: 디지털디자인 , 일러스트레이터 , SI·시스템통합 , 시스템관리 , 솔루션업체 외 등록일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-04 마감",
+      "deadline_date": "2026-12-04",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "아시아·중동 필리핀",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 · 정규직 · 아시아·중동 필리핀. 디지털디자인 , 일러스트레이터 , SI·시스템통합 , 시스템관리 , 솔루션업체 외 등록일 26/11/04",
+      "tags": [
+        "정규직"
+      ],
+      "title": "웹툰 PD & AI 숏폼 콘텐츠 PD 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55479441"
+    },
+    "sr-55480330": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~9년",
+      "checked": "2026-11-23",
+      "company": "넥슨코리아",
+      "company_id": "nexon",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/04(금)",
+        "분야: 마케팅전략 , 게임 등록일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-04 마감",
+      "deadline_date": "2026-12-04",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~9년 · 정규직 · 경기 성남시. 마케팅전략 , 게임 등록일 26/11/04",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[플랫폼본부] UA실 UA 매니저",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55480330"
+    },
+    "sr-55480363": {
+      "added": "2026-11-23",
+      "career_req": "경력5년↑",
+      "checked": "2026-11-23",
+      "company": "넥슨코리아",
+      "company_id": "nexon",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/04(금)",
+        "분야: 웹기획 , 게임 등록일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-04 마감",
+      "deadline_date": "2026-12-04",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력5년↑ · 정규직 · 경기 성남시. 웹기획 , 게임 등록일 26/11/04",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[슈터본부] 슈터플랫폼실 웹서비스 기획자",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55480363"
+    },
+    "sr-55480596": {
+      "added": "2026-11-23",
+      "career_req": "경력5년↑",
+      "checked": "2026-11-23",
+      "company": "다날엔터테인먼트",
+      "company_id": "c-5c9bc588",
+      "conditions": [
+        "정규직",
+        "마감: ~ 01/03(일)",
+        "분야: 엔터테인먼트 , 글로벌마케팅 , 사업개발 , 엔터테인먼트 등록일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-03 마감",
+      "deadline_date": "2027-01-03",
+      "duties": [],
+      "game": "",
+      "job_type": "publish",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력5년↑ · 정규직 · 경기 성남시. 엔터테인먼트 , 글로벌마케팅 , 사업개발 , 엔터테인먼트 등록일 26/11/04",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[다날엔터테인먼트] 글로벌 사업개발 담당자 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55480596"
+    },
+    "sr-55483519": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "엔드나인게임즈",
+      "company_id": "c-f1722aa6",
+      "conditions": [
+        "계약직",
+        "마감: 채용시",
+        "분야: 마케팅전략 , 디지털마케팅 , 게임기획·마케팅 등록일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "충남 천안시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 계약직 · 충남 천안시. 마케팅전략 , 디지털마케팅 , 게임기획·마케팅 등록일 26/11/04",
+      "tags": [
+        "계약직"
+      ],
+      "title": "(주)엔드나인게임즈와 게임 마케팅을 함께해요",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55483519"
+    },
+    "sr-55484289": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "레진엔터테인먼트",
+      "company_id": "c-09192761",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/04(금)",
+        "분야: IP(지식재산권) , 마케팅기획 , 마케팅 , 엔터테인먼트 , 만화/웹툰 외 등록일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-04 마감",
+      "deadline_date": "2026-12-04",
+      "duties": [],
+      "game": "",
+      "job_type": "publish",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 성동구. IP(지식재산권) , 마케팅기획 , 마케팅 , 엔터테인먼트 , 만화/웹툰 외 등록일 26/11/04",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[다우키움 계열사] 북미 콘텐츠 전략/파트너십 담당 (3년 이상)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55484289"
+    },
+    "sr-55484568": {
+      "added": "2026-11-23",
+      "career_req": "경력1년↑",
+      "checked": "2026-11-23",
+      "company": "레진엔터테인먼트",
+      "company_id": "c-09192761",
+      "conditions": [
+        "계약직",
+        "마감: ~ 12/04(금)",
+        "분야: 만화/웹툰 , 기획MD , 리테일MD , 온라인MD , 유통MD 외 등록일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-04 마감",
+      "deadline_date": "2026-12-04",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력1년↑ · 계약직 · 서울 성동구. 만화/웹툰 , 기획MD , 리테일MD , 온라인MD , 유통MD 외 등록일 26/11/04",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[다우키움 계열사] 재이미샵 온라인 스토어 AMD (1년 이상)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55484568"
+    },
+    "sr-55484755": {
+      "added": "2026-11-23",
+      "career_req": "경력 2~4년",
+      "checked": "2026-11-23",
+      "company": "레진엔터테인먼트",
+      "company_id": "c-09192761",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/04(금)",
+        "분야: 사업관리 , 만화/웹툰 , 엔터테인먼트 , 일본어 , 마케팅기획 외 수정일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-04 마감",
+      "deadline_date": "2026-12-04",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 2~4년 · 정규직 · 서울 성동구. 사업관리 , 만화/웹툰 , 엔터테인먼트 , 일본어 , 마케팅기획 외 수정일 26/11/04",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[다우키움 계열사] 레진스낵 플랫폼 일본어 운영 담당 (2년이상)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55484755"
+    },
+    "sr-55484779": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "레진엔터테인먼트",
+      "company_id": "c-09192761",
+      "conditions": [
+        "계약직",
+        "마감: ~ 12/04(금)",
+        "분야: PM(프로젝트매니저) , 통/번역 , 스토리텔링 , 원고작성 , 만화/웹툰 외 수정일 26/11/04"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-04 마감",
+      "deadline_date": "2026-12-04",
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 계약직 · 서울 성동구. PM(프로젝트매니저) , 통/번역 , 스토리텔링 , 원고작성 , 만화/웹툰 외 수정일 26/11/04",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[다우키움 계열사] 대만어 웹툰 현지화 관리 (PM) (경력 무관)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55484779"
+    },
+    "sr-55484797": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "레진엔터테인먼트",
+      "company_id": "c-09192761",
+      "conditions": [
+        "정규직·계약직",
+        "마감: 상시채용",
+        "분야: 만화/웹툰 , 만화/웹툰 , 만화/웹툰 , PD/AD/FD , 컨텐츠제공 수정일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직·계약직 · 서울 성동구. 만화/웹툰 , 만화/웹툰 , 만화/웹툰 , PD/AD/FD , 컨텐츠제공 수정일 26/11/18",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[다우키움 계열사] 레진코믹스/봄툰 웹툰 PD",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55484797"
+    },
+    "sr-55486383": {
+      "added": "2026-11-23",
+      "career_req": "경력1년↑",
+      "checked": "2026-11-23",
+      "company": "어썸엔터테인먼트",
+      "company_id": "awesome",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 01/04(월)",
+        "분야: 마케팅 , 온라인마케팅 , 브랜드마케팅 , 디지털마케팅 , 뉴미디어 외 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-04 마감",
+      "deadline_date": "2027-01-04",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력1년↑ · 정규직·계약직 · 서울 성동구. 마케팅 , 온라인마케팅 , 브랜드마케팅 , 디지털마케팅 , 뉴미디어 외 수정일 26/11/05",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[어썸엔터테인먼트] 출판 마케터 경력직 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55486383"
+    },
+    "sr-55489709": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "카카오게임즈",
+      "company_id": "kakaogames",
+      "conditions": [
+        "인턴직",
+        "마감: 오늘마감",
+        "분야: 게임기획 , QA/테스터 , 통/번역 , 소프트웨어개발 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. 게임기획 , QA/테스터 , 통/번역 , 소프트웨어개발 수정일 26/11/05",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "[체험형 인턴] 현지화 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55489709"
+    },
+    "sr-55489710": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "카카오게임즈",
+      "company_id": "kakaogames",
+      "conditions": [
+        "인턴직",
+        "마감: 오늘마감",
+        "분야: 전략기획 , 시장조사 , 리서치 , M&A , 소프트웨어개발 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. 전략기획 , 시장조사 , 리서치 , M&A , 소프트웨어개발 수정일 26/11/05",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "[체험형 인턴] 전략기획 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55489710"
+    },
+    "sr-55489757": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "카카오게임즈",
+      "company_id": "kakaogames",
+      "conditions": [
+        "인턴직",
+        "마감: 오늘마감",
+        "분야: 게임기획 , 기획 , 전략기획 , 사업관리 , 소프트웨어개발 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. 게임기획 , 기획 , 전략기획 , 사업관리 , 소프트웨어개발 수정일 26/11/05",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "[체험형 인턴] 유료화 기획 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55489757"
+    },
+    "sr-55489766": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "카카오게임즈",
+      "company_id": "kakaogames",
+      "conditions": [
+        "인턴직",
+        "마감: 오늘마감",
+        "분야: 인플루언서 , 마케팅기획 , 인플루언서마케팅 , 마케팅기획 , 게임 외 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. 인플루언서 , 마케팅기획 , 인플루언서마케팅 , 마케팅기획 , 게임 외 수정일 26/11/05",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "[체험형 인턴] 도깨비의 세계 마케팅 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55489766"
+    },
+    "sr-55489771": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "카카오게임즈",
+      "company_id": "kakaogames",
+      "conditions": [
+        "인턴직",
+        "마감: 오늘마감",
+        "분야: 콘텐츠기획 , 시장조사 , 트렌드분석 , 시장조사 , 리서치 외 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. 콘텐츠기획 , 시장조사 , 트렌드분석 , 시장조사 , 리서치 외 수정일 26/11/05",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "[체험형 인턴] 글로벌 PC/콘솔 사업 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55489771"
+    },
+    "sr-55489782": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "카카오게임즈",
+      "company_id": "kakaogames",
+      "conditions": [
+        "인턴직",
+        "마감: 오늘마감",
+        "분야: 게임기획 , 퍼블리셔 , 시장조사 , 시장조사 , 소프트웨어개발 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "publish",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. 게임기획 , 퍼블리셔 , 시장조사 , 시장조사 , 소프트웨어개발 수정일 26/11/05",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "[체험형 인턴] 게임 퍼블리싱 지원 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55489782"
+    },
+    "sr-55489802": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "카카오게임즈",
+      "company_id": "kakaogames",
+      "conditions": [
+        "인턴직",
+        "마감: 오늘마감",
+        "분야: 마케팅기획 , 마케팅전략 , 마케팅 , 마케팅기획 , 콘텐츠관리 외 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. 마케팅기획 , 마케팅전략 , 마케팅 , 마케팅기획 , 콘텐츠관리 외 수정일 26/11/05",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "[체험형 인턴] 게임 마케팅 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55489802"
+    },
+    "sr-55489813": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "카카오게임즈",
+      "company_id": "kakaogames",
+      "conditions": [
+        "인턴직",
+        "마감: 오늘마감",
+        "분야: PM(프로젝트매니저) , QA/테스터 , 클라우드 , 아키텍쳐 , AWS 외 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. PM(프로젝트매니저) , QA/테스터 , 클라우드 , 아키텍쳐 , AWS 외 수정일 26/11/05",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "[체험형 인턴] 게임 기술PM 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55489813"
+    },
+    "sr-55489842": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "카카오게임즈",
+      "company_id": "kakaogames",
+      "conditions": [
+        "인턴직",
+        "마감: 오늘마감",
+        "분야: 사업기획 , 사업관리 , 서비스기획 , 이벤트프로모션 , MMORPG 외 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 인턴직 · 경기 성남시. 사업기획 , 사업관리 , 서비스기획 , 이벤트프로모션 , MMORPG 외 수정일 26/11/05",
+      "tags": [
+        "인턴직"
+      ],
+      "title": "[체험형 인턴] MMORPG 사업 인턴 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55489842"
+    },
+    "sr-55494161": {
+      "added": "2026-11-23",
+      "career_req": "경력2년↑",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (에이치알서비스)",
+      "company_id": "headhunt",
+      "conditions": [
+        "계약직",
+        "마감: ~ 12/05(토)",
+        "분야: 팝업스토어관리 , 상품관리 , 프로모션기획 , 온라인MD , 쇼핑몰 외 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-05 마감",
+      "deadline_date": "2026-12-05",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력2년↑ · 계약직 · 경기 성남시. 팝업스토어관리 , 상품관리 , 프로모션기획 , 온라인MD , 쇼핑몰 외 수정일 26/11/05",
+      "tags": [
+        "계약직"
+      ],
+      "title": "+[MD/중견기업/판교] 자체 콘텐츠 및 캐릭터 IP 온라인 MD",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55494161"
+    },
+    "sr-55495436": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "와이엔에스커머스",
+      "company_id": "c-e2299fa2",
+      "conditions": [
+        "정규직",
+        "마감: ~ 01/04(월)",
+        "분야: 기획MD , 구매 , 유통업 , 수입유통 등록일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-04 마감",
+      "deadline_date": "2027-01-04",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 하남시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 경기 하남시. 기획MD , 구매 , 유통업 , 수입유통 등록일 26/11/05",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[와이엔에스커머스] 상품 MD (기업선물/굿즈/판촉물 기획) 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55495436"
+    },
+    "sr-55495859": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "레진엔터테인먼트",
+      "company_id": "c-09192761",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/05(토)",
+        "분야: 사업기획 , 신사업발굴 , 사업개발 , 투자전략 , 신사업기획 외 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-05 마감",
+      "deadline_date": "2026-12-05",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 성동구. 사업기획 , 신사업발굴 , 사업개발 , 투자전략 , 신사업기획 외 수정일 26/11/05",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[다우키움 계열사] 레진US 플랫폼 전략/운영 기획 (경력 무관)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55495859"
+    },
+    "sr-55496861": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "드래곤미디어",
+      "company_id": "c-52825e1b",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용",
+        "분야: 사업기획 , 홍보대행사 , 이벤트대행 , 프로모션대행사 수정일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 금천구. 사업기획 , 홍보대행사 , 이벤트대행 , 프로모션대행사 수정일 26/11/05",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[드래곤미디어] 키오스크 사업팀 IP 굿즈 기획(대리~과장급)채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55496861"
+    },
+    "sr-55497135": {
+      "added": "2026-11-23",
+      "career_req": "경력5년↑",
+      "checked": "2026-11-23",
+      "company": "블루픽",
+      "company_id": "c-db71418e",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/05(토)",
+        "분야: 만화/웹툰 , 콘텐츠관리 , 콘텐츠기획 , 콘텐츠마케팅 , 출판사 등록일 26/11/05"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-05 마감",
+      "deadline_date": "2026-12-05",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 과천시",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력5년↑ · 정규직 · 경기 과천시. 만화/웹툰 , 콘텐츠관리 , 콘텐츠기획 , 콘텐츠마케팅 , 출판사 등록일 26/11/05",
+      "tags": [
+        "정규직"
+      ],
+      "title": "웹툰 유통 및 사업화 담당자 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55497135"
+    },
+    "sr-55501761": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "범진전자",
+      "company_id": "c-3c4cdae7",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/06(일)",
+        "분야: IP(지식재산권) , 특허관리 , 특허분석 , 기술지원 , 인증심사원 외 수정일 26/11/10"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-06 마감",
+      "deadline_date": "2026-12-06",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 수원시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직 · 경기 수원시. IP(지식재산권) , 특허관리 , 특허분석 , 기술지원 , 인증심사원 외 수정일 26/11/10",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[범진전자] 연구소 개발운영그룹 신입/경력 채용 (면접비 지급)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55501761"
+    },
+    "sr-55502174": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "케이에스브이이스포츠코리아",
+      "company_id": "c-05f1e398",
+      "conditions": [
+        "계약직",
+        "마감: ~ 11/29(일)",
+        "분야: SNS마케팅 , 스포츠마케팅 , 온라인마케팅 , 마케팅 , 콘텐츠마케팅 외 등록일 26/11/06"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-29 마감",
+      "deadline_date": "2026-11-29",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 계약직 · 서울 강남구. SNS마케팅 , 스포츠마케팅 , 온라인마케팅 , 마케팅 , 콘텐츠마케팅 외 등록일 26/11/06",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[젠지 이스포츠] FC 온라인 마케팅 사원",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55502174"
+    },
+    "sr-55503225": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "피아이코퍼레이션",
+      "company_id": "c-5e733298",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: 연예매니저 , 엔터테인먼트 등록일 26/11/06"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 연예매니저 , 엔터테인먼트 등록일 26/11/06",
+      "tags": [
+        "정규직"
+      ],
+      "title": "샤오홍슈(Xiaohongshu) 운영.기획 담당자",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55503225"
+    },
+    "sr-55505224": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~10년",
+      "checked": "2026-11-23",
+      "company": "티엠씨엔터",
+      "company_id": "c-282ec436",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/06(일)",
+        "분야: 마케팅기획 , 마케팅 , 마케팅전략 , 브랜드마케팅 , 콘텐츠마케팅 외 수정일 26/11/16"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-06 마감",
+      "deadline_date": "2026-12-06",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서초구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~10년 · 정규직 · 서울 서초구. 마케팅기획 , 마케팅 , 마케팅전략 , 브랜드마케팅 , 콘텐츠마케팅 외 수정일 26/11/16",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[엔터테인먼트]F&B 파트너 커머스 사업 및 온라인 몰 운영 팀원",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55505224"
+    },
+    "sr-55505989": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "라티스글로벌커뮤니케이션스",
+      "company_id": "c-7b7d0828",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/30(월)",
+        "분야: PM(프로젝트매니저) , 소프트웨어개발 수정일 26/11/06"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입 · 정규직 · 서울 송파구. PM(프로젝트매니저) , 소프트웨어개발 수정일 26/11/06",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[라티스] 게임 현지화 PM 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55505989"
+    },
+    "sr-55506131": {
+      "added": "2026-11-23",
+      "career_req": "경력2년↑",
+      "checked": "2026-11-23",
+      "company": "크래프톤",
+      "company_id": "krafton",
+      "conditions": [
+        "계약직",
+        "마감: 채용시",
+        "분야: 인사 , HRD , 게임개발 등록일 26/11/06"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력2년↑ · 계약직 · 서울 강남구. 인사 , HRD , 게임개발 등록일 26/11/06",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[HR Div.] 인재개발(HRD) 기획·운영 담당자 (2년 이상/계약직)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55506131"
+    },
+    "sr-55506856": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "뷰컴즈",
+      "company_id": "c-4d9a75f3",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/06(일)",
+        "분야: 교열 , 출판기획 , 출판사 , 편집 수정일 26/11/06"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-06 마감",
+      "deadline_date": "2026-12-06",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 영등포구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 영등포구. 교열 , 출판기획 , 출판사 , 편집 수정일 26/11/06",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[VIEWCOMMZ] 뷰컴즈(주) 웹소설 BL팀 편집자 PD (경력)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55506856"
+    },
+    "sr-55508305": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~4년",
+      "checked": "2026-11-23",
+      "company": "아이노케이",
+      "company_id": "c-037b4852",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/06(일)",
+        "분야: PM(프로젝트매니저) , 판매 , 서적·음반 , 문구·팬시 , 잡화매장 등록일 26/11/06"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-06 마감",
+      "deadline_date": "2026-12-06",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~4년 · 정규직·계약직 · 서울 송파구. PM(프로젝트매니저) , 판매 , 서적·음반 , 문구·팬시 , 잡화매장 등록일 26/11/06",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[Project Manager] 디즈니 굿즈 / K-POP 굿즈 PM 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55508305"
+    },
+    "sr-55513143": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "아이노케이",
+      "company_id": "c-037b4852",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/07(월)",
+        "분야: 브랜드기획 , 상품기획 , 전략기획 , 지점관리자 , 행사기획 외 등록일 26/11/07"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-07 마감",
+      "deadline_date": "2026-12-07",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직·계약직 · 서울 송파구. 브랜드기획 , 상품기획 , 전략기획 , 지점관리자 , 행사기획 외 등록일 26/11/07",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "BTL AE (팝업스토어 기획·운영 및 고객사 관리) 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55513143"
+    },
+    "sr-55516954": {
+      "added": "2026-11-23",
+      "career_req": "경력10년↑",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (HR컨설팅)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: 내일마감",
+        "분야: 게임기획 , GM(게임운영) , PM(프로젝트매니저) , 사업기획 , 전략기획 외 수정일 26/11/09"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.24 마감",
+      "deadline_date": "2026-11-24",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 120,
+      "needs": [
+        {
+          "detail": "현재 8개월. 112개월 더 필요",
+          "title": "게임 경력 10년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력10년↑ · 정규직 · 경기 성남시. 게임기획 , GM(게임운영) , PM(프로젝트매니저) , 사업기획 , 전략기획 외 수정일 26/11/09",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[유명게임그룹사] 샌드박스게임 프로젝트 사업 리드 (팀장/실장)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55516954"
+    },
+    "sr-55517048": {
+      "added": "2026-11-23",
+      "career_req": "경력 5~15년",
+      "checked": "2026-11-23",
+      "company": "비브라보",
+      "company_id": "c-65c187f9",
+      "conditions": [
+        "정규직·프리랜서",
+        "마감: ~ 11/30(월)",
+        "분야: PD/AD/FD , 웹소설PD , 출판사 수정일 26/11/09"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 중구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 5~15년 · 정규직·프리랜서 · 서울 중구. PD/AD/FD , 웹소설PD , 출판사 수정일 26/11/09",
+      "tags": [
+        "정규직·프리랜서"
+      ],
+      "title": "2026 하반기 웹소설 PD 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55517048"
+    },
+    "sr-55518643": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "맨파워그룹코리아",
+      "company_id": "c-18a40b21",
+      "conditions": [
+        "파견직",
+        "마감: 채용시",
+        "분야: IP(지식재산권) , Javascript , Java , 네트워크 , SQL 외 수정일 26/11/23"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서초구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 파견직 · 서울 서초구. IP(지식재산권) , Javascript , Java , 네트워크 , SQL 외 수정일 26/11/23",
+      "tags": [
+        "파견직"
+      ],
+      "title": "[서초역] 글로벌 바이오기업 사내 IT Support (헬프데스크/1Y)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55518643"
+    },
+    "sr-55523053": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "브리드컴퍼니",
+      "company_id": "c-09ce208d",
+      "conditions": [
+        "정규직·인턴직",
+        "마감: ~ 12/09(수)",
+        "분야: 사업관리 , 사무보조 , 자료조사 , 콘텐츠관리 , Excel 외 등록일 26/11/09"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-09 마감",
+      "deadline_date": "2026-12-09",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직·인턴직 · 서울 강남구. 사업관리 , 사무보조 , 자료조사 , 콘텐츠관리 , Excel 외 등록일 26/11/09",
+      "tags": [
+        "정규직·인턴직"
+      ],
+      "title": "[브리드] 웹소설 콘텐츠사업부, 사업파트 신입인턴/경력직 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55523053"
+    },
+    "sr-55532283": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "모드하우스",
+      "company_id": "c-6cc14a85",
+      "conditions": [
+        "정규직",
+        "마감: ~ 01/09(토)",
+        "분야: 공연기획 , 엔터테인먼트 , 연예기획사 , 엔터테인먼트 등록일 26/11/10"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-09 마감",
+      "deadline_date": "2027-01-09",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 공연기획 , 엔터테인먼트 , 연예기획사 , 엔터테인먼트 등록일 26/11/10",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[모드하우스] 공연사업 매니저(Tour Manager) 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55532283"
+    },
+    "sr-55532336": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "밥게이트",
+      "company_id": "c-85ac2f22",
+      "conditions": [
+        "정규직",
+        "마감: ~ 01/09(토)",
+        "분야: 중국어 , 통/번역 , 간체 , 게임 등록일 26/11/10"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-09 마감",
+      "deadline_date": "2027-01-09",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ko"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "한국어 비즈니스 수준"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 금천구. 중국어 , 통/번역 , 간체 , 게임 등록일 26/11/10",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[게임 번역] '한국어에서 중국어(간체)' 번역 정규직",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55532336"
+    },
+    "sr-55533300": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "몽컴퍼니",
+      "company_id": "c-0103d1f0",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/13(일)",
+        "분야: 웹디자인 , 웹기획 , 퍼블리싱 , 광고대행사 , 홍보대행사 등록일 26/11/10"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-13 마감",
+      "deadline_date": "2026-12-13",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 강남구. 웹디자인 , 웹기획 , 퍼블리싱 , 광고대행사 , 홍보대행사 등록일 26/11/10",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[몽컴퍼니] 치과 홈페이지 웹기획자 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55533300"
+    },
+    "sr-55533549": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "미나리엔터테인먼트",
+      "company_id": "c-e96df22e",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/10(목)",
+        "분야: 블로그마케팅 , 온라인마케팅 , 퍼포먼스마케팅 , 마케팅전략 , 마케팅 외 수정일 26/11/19"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-10 마감",
+      "deadline_date": "2026-12-10",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서초구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직·계약직 · 서울 서초구. 블로그마케팅 , 온라인마케팅 , 퍼포먼스마케팅 , 마케팅전략 , 마케팅 외 수정일 26/11/19",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "Join Us: 미나리엔터테인먼트 마케팅 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55533549"
+    },
+    "sr-55533679": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~6년",
+      "checked": "2026-11-23",
+      "company": "벌스워크",
+      "company_id": "c-9226064f",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/10(목)",
+        "분야: 온라인마케팅 , 마케팅전략 , 마케팅 , 글로벌마케팅 , 오프라인마케팅 외 등록일 26/11/10"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-10 마감",
+      "deadline_date": "2026-12-10",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~6년 · 정규직 · 서울 강남구. 온라인마케팅 , 마케팅전략 , 마케팅 , 글로벌마케팅 , 오프라인마케팅 외 등록일 26/11/10",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[벌스워크] 게임 마케팅 매니저",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55533679"
+    },
+    "sr-55534119": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "사람인에이치에스",
+      "company_id": "c-1df1ebba",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: IP(지식재산권) , 기술영업 , 영업MD , 네트워크영업 , 솔루션기술영업 외 등록일 26/11/10"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직 · 서울 강남구. IP(지식재산권) , 기술영업 , 영업MD , 네트워크영업 , 솔루션기술영업 외 등록일 26/11/10",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[엔터테인먼트 플랫폼 기업] 글로벌 IP 사업개발(B2B 영업) 경력",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55534119"
+    },
+    "sr-55534800": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "리디",
+      "company_id": "ridi",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/30(월)",
+        "분야: 만화/웹툰 , 인터넷만화 등록일 26/11/10"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 강남구. 만화/웹툰 , 인터넷만화 등록일 26/11/10",
+      "tags": [
+        "정규직"
+      ],
+      "title": "글로벌 자유연재 플랫폼 운영 매니저",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55534800"
+    },
+    "sr-55535722": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "스타쉽엔터테인먼트",
+      "company_id": "c-59af630f",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/10(목)",
+        "분야: 영상제작 , 영상편집 , 콘텐츠기획 , 콘텐츠마케팅 , 콘텐츠에디터 외 수정일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-10 마감",
+      "deadline_date": "2026-12-10",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직 · 서울 강남구. 영상제작 , 영상편집 , 콘텐츠기획 , 콘텐츠마케팅 , 콘텐츠에디터 외 수정일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[스타쉽엔터테인먼트] Creative Production팀 채용 (M/V 담당자)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55535722"
+    },
+    "sr-55536145": {
+      "added": "2026-11-23",
+      "career_req": "경력5년↓",
+      "checked": "2026-11-23",
+      "company": "에스케이텔레콤씨에스티원",
+      "company_id": "c-d4e1e314",
+      "conditions": [
+        "정규직",
+        "마감: ~ 01/09(토)",
+        "분야: 영업관리 , 바이어발굴/관리 , 해외영업지원 , E-스포츠 등록일 26/11/10"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-09 마감",
+      "deadline_date": "2027-01-09",
+      "duties": [],
+      "game": "",
+      "job_type": "publish",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력5년↓ · 정규직 · 서울 강남구. 영업관리 , 바이어발굴/관리 , 해외영업지원 , E-스포츠 등록일 26/11/10",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[Esports T1] Partnership Manager 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55536145"
+    },
+    "sr-55537197": {
+      "added": "2026-11-23",
+      "career_req": "경력2년↑",
+      "checked": "2026-11-23",
+      "company": "판다비즈",
+      "company_id": "c-fd49677d",
+      "conditions": [
+        "프리랜서",
+        "마감: ~ 12/10(목)",
+        "분야: 통/번역 , 아웃소싱 수정일 26/11/10"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-10 마감",
+      "deadline_date": "2026-12-10",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서대문구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ko"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "한국어 비즈니스 수준"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력2년↑ · 프리랜서 · 서울 서대문구. 통/번역 , 아웃소싱 수정일 26/11/10",
+      "tags": [
+        "프리랜서"
+      ],
+      "title": "중국어(간체) - 한국어 게임 번역·검수 프리랜서 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55537197"
+    },
+    "sr-55543061": {
+      "added": "2026-11-23",
+      "career_req": "경력7년↑",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (에이피써치)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: PM(프로젝트매니저) , 헤드헌팅 수정일 26/11/11"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력7년↑ · 정규직 · 서울 강남구. PM(프로젝트매니저) , 헤드헌팅 수정일 26/11/11",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[글로벌 게임사] 웹 PM",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55543061"
+    },
+    "sr-55544477": {
+      "added": "2026-11-23",
+      "career_req": "신입",
+      "checked": "2026-11-23",
+      "company": "글로벌드림",
+      "company_id": "c-a1064c6c",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/11(금)",
+        "분야: 마케팅기획 , 마케팅 , 마케팅전략 , 콘텐츠기획 , AE(광고기획자) 외 등록일 26/11/11"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-11 마감",
+      "deadline_date": "2026-12-11",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 영등포구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입 · 정규직 · 서울 영등포구. 마케팅기획 , 마케팅 , 마케팅전략 , 콘텐츠기획 , AE(광고기획자) 외 등록일 26/11/11",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[주식회사 글로벌드림] IP사업부 마케팅 팀 사원 채용 공고",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55544477"
+    },
+    "sr-55545481": {
+      "added": "2026-11-23",
+      "career_req": "경력10년↑",
+      "checked": "2026-11-23",
+      "company": "에스엠씨인터내셔널",
+      "company_id": "c-ed95b98a",
+      "conditions": [
+        "계약직",
+        "마감: ~ 01/10(일)",
+        "분야: 마케팅기획 , 마케팅전략 , 인플루언서마케팅 , SNS마케팅 , 광고마케팅 외 수정일 26/11/11"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-10 마감",
+      "deadline_date": "2027-01-10",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서초구",
+      "min_years_months": 120,
+      "needs": [
+        {
+          "detail": "현재 8개월. 112개월 더 필요",
+          "title": "게임 경력 10년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력10년↑ · 계약직 · 서울 서초구. 마케팅기획 , 마케팅전략 , 인플루언서마케팅 , SNS마케팅 , 광고마케팅 외 수정일 26/11/11",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[디저트39] 브랜드 콜라보·굿즈 마케터 채용 (경력)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55545481"
+    },
+    "sr-55545714": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "팬라이트(FANLIGHT Co.,Ltd.)",
+      "company_id": "c-74d91c8b",
+      "conditions": [
+        "정규직",
+        "마감: ~ 01/10(일)",
+        "분야: 엔터테인먼트 , 공연기획 , 공연기획 수정일 26/11/11"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-10 마감",
+      "deadline_date": "2027-01-10",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 엔터테인먼트 , 공연기획 , 공연기획 수정일 26/11/11",
+      "tags": [
+        "정규직"
+      ],
+      "title": "오퍼레이션즈팀/국내·외 콘서트 현장 운영 업무 담당자 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55545714"
+    },
+    "sr-55546577": {
+      "added": "2026-11-23",
+      "career_req": "경력5년↑",
+      "checked": "2026-11-23",
+      "company": "대원미디어",
+      "company_id": "daewonmedia",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/11(금)",
+        "분야: 영업관리 , 영업직 , 영업MD , 영업마케팅 , 영업전략 외 수정일 26/11/12"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-11 마감",
+      "deadline_date": "2026-12-11",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 용산구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력5년↑ · 정규직 · 서울 용산구. 영업관리 , 영업직 , 영업MD , 영업마케팅 , 영업전략 외 수정일 26/11/12",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[대원미디어] 브랜드라이선스사업팀 라이선스사업 담당자 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55546577"
+    },
+    "sr-55546598": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "한터글로벌",
+      "company_id": "c-db9b9ece",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/11(금)",
+        "분야: 기획MD , 온라인MD , 유통MD , 엔터테인먼트 수정일 26/11/11"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-11 마감",
+      "deadline_date": "2026-12-11",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 기획MD , 온라인MD , 유통MD , 엔터테인먼트 수정일 26/11/11",
+      "tags": [
+        "정규직"
+      ],
+      "title": "(주)한터글로벌 K-POP 앨범 & 굿즈 해외 영업 및 수출 담당자",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55546598"
+    },
+    "sr-55546762": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "키스톤마케팅컴퍼니",
+      "company_id": "c-35c8e8ca",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/11(금)",
+        "분야: 마케팅기획 , 온라인마케팅 , 마케팅 , 디지털마케팅 , 광고마케팅 외 등록일 26/11/11"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-11 마감",
+      "deadline_date": "2026-12-11",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 서초구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직 · 서울 서초구. 마케팅기획 , 온라인마케팅 , 마케팅 , 디지털마케팅 , 광고마케팅 외 등록일 26/11/11",
+      "tags": [
+        "정규직"
+      ],
+      "title": "광고대행사 게임 광고기획자(AE) (신입 및 경력 1~3년차)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55546762"
+    },
+    "sr-55547258": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "코그",
+      "company_id": "c-8c3156ff",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/11(금)",
+        "분야: 통/번역 , 로컬라이제이션 , 게임번역 , 로컬라이제이션 , 현지화 외 수정일 26/11/11"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-11 마감",
+      "deadline_date": "2026-12-11",
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "대구 중구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직·계약직 · 대구 중구. 통/번역 , 로컬라이제이션 , 게임번역 , 로컬라이제이션 , 현지화 외 수정일 26/11/11",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[코그] 게임 로컬라이제이션(영어) 담당자",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55547258"
+    },
+    "sr-55547864": {
+      "added": "2026-11-23",
+      "career_req": "경력2년↑",
+      "checked": "2026-11-23",
+      "company": "라이온브리지테크놀로지스코리아",
+      "company_id": "c-c1abce0b",
+      "conditions": [
+        "프리랜서",
+        "마감: 채용시",
+        "분야: 통/번역 , 소프트웨어개발 등록일 26/11/11"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력2년↑ · 프리랜서 · 서울 마포구. 통/번역 , 소프트웨어개발 등록일 26/11/11",
+      "tags": [
+        "프리랜서"
+      ],
+      "title": "트레이딩 카드게임 영한 현지화",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55547864"
+    },
+    "sr-55554132": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "투바이트",
+      "company_id": "c-f77ee44d",
+      "conditions": [
+        "프리랜서",
+        "마감: ~ 01/11(월)",
+        "분야: 통/번역 , 인도네시아어 , 인도네시아어 , 로컬라이제이션 , 게임번역 외 등록일 26/11/12"
+      ],
+      "country": "KR",
+      "deadline": "2027-01-11 마감",
+      "deadline_date": "2027-01-11",
+      "duties": [],
+      "game": "",
+      "job_type": "local",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 안양시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 프리랜서 · 경기 안양시. 통/번역 , 인도네시아어 , 인도네시아어 , 로컬라이제이션 , 게임번역 외 등록일 26/11/12",
+      "tags": [
+        "프리랜서"
+      ],
+      "title": "[투바이트플레이] 게임 현지화 인도네시아어 프리랜서 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55554132"
+    },
+    "sr-55556163": {
+      "added": "2026-11-23",
+      "career_req": "경력 4~8년",
+      "checked": "2026-11-23",
+      "company": "쿠팡",
+      "company_id": "c-73816cb8",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: IP(지식재산권) , 마케팅기획 , 마케팅기획 , 마케팅 , 마케팅전략 외 등록일 26/11/12"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 광진구",
+      "min_years_months": 48,
+      "needs": [
+        {
+          "detail": "현재 8개월. 40개월 더 필요",
+          "title": "게임 경력 4년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 4~8년 · 정규직 · 서울 광진구. IP(지식재산권) , 마케팅기획 , 마케팅기획 , 마케팅 , 마케팅전략 외 등록일 26/11/12",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[쿠팡] IP 사업 SNS & 숏폼 콘텐츠 마케터",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55556163"
+    },
+    "sr-55556935": {
+      "added": "2026-11-23",
+      "career_req": "경력 7~17년",
+      "checked": "2026-11-23",
+      "company": "쿠팡",
+      "company_id": "c-73816cb8",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: IP(지식재산권) , 영업MD , 네트워크영업 , 영업전략 , 티켓판매 외 등록일 26/11/12"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 광진구",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 7~17년 · 정규직 · 서울 광진구. IP(지식재산권) , 영업MD , 네트워크영업 , 영업전략 , 티켓판매 외 등록일 26/11/12",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[쿠팡] 로켓그로스 IP 사업개발 어카운트 매니저 (영업 담당자)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55556935"
+    },
+    "sr-55557933": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "에브리웨이",
+      "company_id": "c-ca8bd792",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: 게임기획 , AI(인공지능) , 문화기획 , 상품기획 , 앱기획 외 수정일 26/11/12"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 마포구. 게임기획 , AI(인공지능) , 문화기획 , 상품기획 , 앱기획 외 수정일 26/11/12",
+      "tags": [
+        "정규직"
+      ],
+      "title": "(주)에브리웨이 AI 영상/게임 제작 기획·전략 채용 공고",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55557933"
+    },
+    "sr-55558010": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "웹스크리에이티브",
+      "company_id": "c-ebe3dc1b",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/12(토)",
+        "분야: 마케팅기획 , PM(프로젝트매니저) , 행사기획 , 게임기획·마케팅 등록일 26/11/12"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-12 마감",
+      "deadline_date": "2026-12-12",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 강남구. 마케팅기획 , PM(프로젝트매니저) , 행사기획 , 게임기획·마케팅 등록일 26/11/12",
+      "tags": [
+        "정규직"
+      ],
+      "title": "글로벌 게임/브랜드 마케팅 AE(영어 가능자)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55558010"
+    },
+    "sr-55563284": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~15년",
+      "checked": "2026-11-23",
+      "company": "NC",
+      "company_id": "ncsoft",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/31(목)",
+        "분야: 게임기획 , 게임개발 , 콘텐츠기획 , 데이터분석 , 콘텐츠에디터 외 수정일 26/11/13"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-31 마감",
+      "deadline_date": "2026-12-31",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~15년 · 정규직 · 경기 성남시. 게임기획 , 게임개발 , 콘텐츠기획 , 데이터분석 , 콘텐츠에디터 외 수정일 26/11/13",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[리니지 클래식] 시스템&컨텐츠 기획자 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55563284"
+    },
+    "sr-55563751": {
+      "added": "2026-11-23",
+      "career_req": "경력 5~15년",
+      "checked": "2026-11-23",
+      "company": "씨제이이엔엠",
+      "company_id": "c-9580c3cb",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/29(일)",
+        "분야: IP(지식재산권) , 엔터테인먼트 , 콘텐츠기획 , 엔터테인먼트 수정일 26/11/13"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-29 마감",
+      "deadline_date": "2026-11-29",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 5~15년 · 정규직 · 서울 마포구. IP(지식재산권) , 엔터테인먼트 , 콘텐츠기획 , 엔터테인먼트 수정일 26/11/13",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[CJ ENM] 음악 IP(아티스트) 제작",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55563751"
+    },
+    "sr-55563908": {
+      "added": "2026-11-23",
+      "career_req": "경력 5~10년",
+      "checked": "2026-11-23",
+      "company": "씨제이이엔엠",
+      "company_id": "c-9580c3cb",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/29(일)",
+        "분야: 마케팅기획 , 마케팅 , 마케팅전략 , SNS마케팅 , 엔터테인먼트 수정일 26/11/13"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-29 마감",
+      "deadline_date": "2026-11-29",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 5~10년 · 정규직 · 서울 마포구. 마케팅기획 , 마케팅 , 마케팅전략 , SNS마케팅 , 엔터테인먼트 수정일 26/11/13",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[CJ ENM] 음악 IP(아티스트) 마케팅",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55563908"
+    },
+    "sr-55564172": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~10년",
+      "checked": "2026-11-23",
+      "company": "씨제이이엔엠",
+      "company_id": "c-9580c3cb",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/29(일)",
+        "분야: IP(지식재산권) , 콘텐츠기획 , 기획 , 엔터테인먼트 수정일 26/11/13"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-29 마감",
+      "deadline_date": "2026-11-29",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~10년 · 정규직 · 서울 마포구. IP(지식재산권) , 콘텐츠기획 , 기획 , 엔터테인먼트 수정일 26/11/13",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[CJ ENM] 아티스트 기획 및 제작(Visual Creative) 경력채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55564172"
+    },
+    "sr-55566834": {
+      "added": "2026-11-23",
+      "career_req": "경력 7~15년",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (에이치알비즈코리아)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/28(토)",
+        "분야: 기획 , 브랜드관리 , 브랜딩 , 스토리텔링 , 행사기획 외 수정일 26/11/21"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-28 마감",
+      "deadline_date": "2026-11-28",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 7~15년 · 정규직 · 경기 성남시. 기획 , 브랜드관리 , 브랜딩 , 스토리텔링 , 행사기획 외 수정일 26/11/21",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[브랜드관리] 그룹사 브랜드 기획/관리 운영 담당/세계적 게임사",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55566834"
+    },
+    "sr-55567207": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "닷밀",
+      "company_id": "c-94c065b3",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/13(일)",
+        "분야: 바잉MD , 브랜드MD , 기획MD , 오프라인MD , 온라인MD 외 등록일 26/11/13"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-13 마감",
+      "deadline_date": "2026-12-13",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 마포구. 바잉MD , 브랜드MD , 기획MD , 오프라인MD , 온라인MD 외 등록일 26/11/13",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[닷밀] IP전시/ 테마파크 본사 MD팀 팀원 채용 (3년 이상)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55567207"
+    },
+    "sr-55570471": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "농심이스포츠",
+      "company_id": "c-e27aa8d4",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/13(일)",
+        "분야: 영상디자이너 , PD/AD/FD , 촬영 , e-Sports , 유튜브 외 수정일 26/11/13"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-13 마감",
+      "deadline_date": "2026-12-13",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 구로구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 구로구. 영상디자이너 , PD/AD/FD , 촬영 , e-Sports , 유튜브 외 수정일 26/11/13",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[E스포츠] [농심 레드포스] 프로게임단 콘텐츠 PD 경력직 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55570471"
+    },
+    "sr-55570488": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "노블아트(NOVLArtInc.)",
+      "company_id": "c-0b5b1155",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: 게임개발 , AI(인공지능) , 크리에이터 , PD/AD/FD , 만화/웹툰 외 수정일 26/11/13"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 수원시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 경기 수원시. 게임개발 , AI(인공지능) , 크리에이터 , PD/AD/FD , 만화/웹툰 외 수정일 26/11/13",
+      "tags": [
+        "정규직"
+      ],
+      "title": "AI 활용 웹소설 및 영상 콘텐츠 크리에이터",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55570488"
+    },
+    "sr-55573452": {
+      "added": "2026-11-23",
+      "career_req": "경력 4~10년",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (헬로서치)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/03(목)",
+        "분야: 기획 , PM(프로젝트매니저) , 사업기획 , 통/번역 , 중국어 외 등록일 26/11/13"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-03 마감",
+      "deadline_date": "2026-12-03",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 48,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        },
+        {
+          "detail": "현재 8개월. 40개월 더 필요",
+          "title": "게임 경력 4년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 4~10년 · 정규직 · 서울 강남구. 기획 , PM(프로젝트매니저) , 사업기획 , 통/번역 , 중국어 외 등록일 26/11/13",
+      "tags": [
+        "정규직"
+      ],
+      "title": "(유명 게임사) 중국어 전략 담당",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55573452"
+    },
+    "sr-55577256": {
+      "added": "2026-11-23",
+      "career_req": "경력1년↑",
+      "checked": "2026-11-23",
+      "company": "위뉴",
+      "company_id": "c-27fd9414",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/16(수)",
+        "분야: IP(지식재산권) , 사업관리 , 문서작성 , 사무행정 , 서류관리 외 등록일 26/11/16"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-16 마감",
+      "deadline_date": "2026-12-16",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 고양시",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력1년↑ · 정규직 · 경기 고양시. IP(지식재산권) , 사업관리 , 문서작성 , 사무행정 , 서류관리 외 등록일 26/11/16",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[위뉴] 정부사업관리(연구행정) 및 경영지원 담당(사원급) 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55577256"
+    },
+    "sr-55580193": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "어센트원",
+      "company_id": "c-5b2068a7",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/15(화)",
+        "분야: 뉴미디어 , 엔터테인먼트 , 영상자막 , 영상제작 , 영상편집 외 수정일 26/11/16"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-15 마감",
+      "deadline_date": "2026-12-15",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 용산구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직 · 서울 용산구. 뉴미디어 , 엔터테인먼트 , 영상자막 , 영상제작 , 영상편집 외 수정일 26/11/16",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[테키라] 숏폼/SNS광고 기획 및 제작",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55580193"
+    },
+    "sr-55586122": {
+      "added": "2026-11-23",
+      "career_req": "경력 2~7년",
+      "checked": "2026-11-23",
+      "company": "노벨라스튜디오",
+      "company_id": "c-f08b81b4",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/16(수)",
+        "분야: 만화/웹툰 , 스토리텔링 , 드라마 , 소프트웨어개발 등록일 26/11/16"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-16 마감",
+      "deadline_date": "2026-12-16",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 2~7년 · 정규직 · 서울 마포구. 만화/웹툰 , 스토리텔링 , 드라마 , 소프트웨어개발 등록일 26/11/16",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[노벨라스튜디오] 경영지원 매니저 (2년 이상)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55586122"
+    },
+    "sr-55586352": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "플링캐스트",
+      "company_id": "c-97357e83",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/16(수)",
+        "분야: UI/UX디자인 , UI/UX , 컨텐츠제공 수정일 26/11/20"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-16 마감",
+      "deadline_date": "2026-12-16",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 정규직 · 서울 강남구. UI/UX디자인 , UI/UX , 컨텐츠제공 수정일 26/11/20",
+      "tags": [
+        "정규직"
+      ],
+      "title": "AI 캐릭터챗·스토리챗 여성향 플랫폼 : CX&마케팅팀 팀장 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55586352"
+    },
+    "sr-55586380": {
+      "added": "2026-11-23",
+      "career_req": "경력5년↑",
+      "checked": "2026-11-23",
+      "company": "유원솔루션",
+      "company_id": "c-e8888361",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/16(수)",
+        "분야: 사업기획 , 신사업발굴 , 기술사업화 , 시장조사 , R&D기획 외 등록일 26/11/16"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-16 마감",
+      "deadline_date": "2026-12-16",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력5년↑ · 정규직 · 서울 성동구. 사업기획 , 신사업발굴 , 기술사업화 , 시장조사 , R&D기획 외 등록일 26/11/16",
+      "tags": [
+        "정규직"
+      ],
+      "title": "유원IP그룹 기술사업화, 기술시장조사  및 R&D전략 기획(팀장급)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55586380"
+    },
+    "sr-55591337": {
+      "added": "2026-11-23",
+      "career_req": "경력 4~7년",
+      "checked": "2026-11-23",
+      "company": "제이와이피엔터테인먼트",
+      "company_id": "jyp",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/30(월)",
+        "분야: 콘텐츠기획 , 콘텐츠마케팅 , 콘텐츠에디터 , 트렌드분석 , 기획 외 수정일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강동구",
+      "min_years_months": 48,
+      "needs": [
+        {
+          "detail": "현재 8개월. 40개월 더 필요",
+          "title": "게임 경력 4년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 4~7년 · 정규직 · 서울 강동구. 콘텐츠기획 , 콘텐츠마케팅 , 콘텐츠에디터 , 트렌드분석 , 기획 외 수정일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[JYP ENTERTAINMENT] 콘텐츠 (경력)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55591337"
+    },
+    "sr-55591349": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~7년",
+      "checked": "2026-11-23",
+      "company": "제이와이피엔터테인먼트",
+      "company_id": "jyp",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/30(월)",
+        "분야: 마케팅기획 , 마케팅 , 마케팅전략 , 프로모션기획 , 제휴마케팅 외 수정일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "publish",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강동구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~7년 · 정규직 · 서울 강동구. 마케팅기획 , 마케팅 , 마케팅전략 , 프로모션기획 , 제휴마케팅 외 수정일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[JYP ENTERTAINMENT] 마케팅(제휴) (경력)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55591349"
+    },
+    "sr-55592717": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "아이샵케어",
+      "company_id": "c-e6f7217b",
+      "conditions": [
+        "계약직",
+        "마감: ~ 11/30(월)",
+        "분야: 사업기획 , 신사업발굴 , 사업개발 , IP(지식재산권) , TypeScript 외 수정일 26/11/23"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 계약직 · 서울 강남구. 사업기획 , 신사업발굴 , 사업개발 , IP(지식재산권) , TypeScript 외 수정일 26/11/23",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[토스플레이스 자회사/iShopCARE] 토스 결제 단말기 설치/원격 AS 매니저",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55592717"
+    },
+    "sr-55593009": {
+      "added": "2026-11-23",
+      "career_req": "경력 4~12년",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (헬로서치)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/30(월)",
+        "분야: ER(노무관리) , 게임개발 등록일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 48,
+      "needs": [
+        {
+          "detail": "현재 8개월. 40개월 더 필요",
+          "title": "게임 경력 4년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 4~12년 · 정규직 · 서울 강남구. ER(노무관리) , 게임개발 등록일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[유명게임사] 노사관계 운영 및 노무관리 담당 (4-12년)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55593009"
+    },
+    "sr-55593042": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "스마일비",
+      "company_id": "c-96b03e00",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/17(목)",
+        "분야: 마케팅기획 , 광고기획 , 신사업기획 , 영업기획 , PM(프로젝트매니저) 외 수정일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-17 마감",
+      "deadline_date": "2026-12-17",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직·계약직 · 서울 송파구. 마케팅기획 , 광고기획 , 신사업기획 , 영업기획 , PM(프로젝트매니저) 외 수정일 26/11/17",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "굿즈 영업기획 및 B2B영업 담당자 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55593042"
+    },
+    "sr-55593060": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~10년",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (헬로서치)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: ~ 11/30(월)",
+        "분야: AI(인공지능) , 게임개발 등록일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~10년 · 정규직 · 서울 강남구. AI(인공지능) , 게임개발 등록일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[유명게임사] AI 프로덕트 운영 및 품질관리 (3년이상)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55593060"
+    },
+    "sr-55593705": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "플랜비크리에이티브",
+      "company_id": "c-f8bfa7dc",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/17(목)",
+        "분야: 블로그마케팅 , 온라인마케팅 , 비즈니스마케팅 , 오프라인마케팅 , 콘텐츠마케팅 외 등록일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-17 마감",
+      "deadline_date": "2026-12-17",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 성동구. 블로그마케팅 , 온라인마케팅 , 비즈니스마케팅 , 오프라인마케팅 , 콘텐츠마케팅 외 등록일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[게임/영화] 바이럴마케팅 콘텐츠 담당 직원 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55593705"
+    },
+    "sr-55593871": {
+      "added": "2026-11-23",
+      "career_req": "경력7년↑",
+      "checked": "2026-11-23",
+      "company": "조아라",
+      "company_id": "c-3b8fbe30",
+      "conditions": [
+        "계약직",
+        "마감: ~ 11/30(월)",
+        "분야: 해외시장개척 , 해외영업관리 , PD/AD/FD , 만화/웹툰 , 콘텐츠유통 외 수정일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-11-30 마감",
+      "deadline_date": "2026-11-30",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력7년↑ · 계약직 · 서울 금천구. 해외시장개척 , 해외영업관리 , PD/AD/FD , 만화/웹툰 , 콘텐츠유통 외 수정일 26/11/17",
+      "tags": [
+        "계약직"
+      ],
+      "title": "조아라(J스튜디오)ㅣIP 사업 및 웹툰 사업 전반 경력직 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55593871"
+    },
+    "sr-55594004": {
+      "added": "2026-11-23",
+      "career_req": "경력 2~10년",
+      "checked": "2026-11-23",
+      "company": "레벨스 인크 (영업소)",
+      "company_id": "c-06d2dd08",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: 촬영감독 , PD/AD/FD , 엔터테인먼트 등록일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 2~10년 · 정규직 · 서울 강남구. 촬영감독 , PD/AD/FD , 엔터테인먼트 등록일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "라이브 콘텐츠 PD",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55594004"
+    },
+    "sr-55594822": {
+      "added": "2026-11-23",
+      "career_req": "경력 5~8년",
+      "checked": "2026-11-23",
+      "company": "키다리스튜디오",
+      "company_id": "kidari",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/17(목)",
+        "분야: 백엔드/서버개발 , 웹개발 , 챗봇 , AI(인공지능) , 종합포털 외 수정일 26/11/19"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-17 마감",
+      "deadline_date": "2026-12-17",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 5~8년 · 정규직 · 서울 성동구. 백엔드/서버개발 , 웹개발 , 챗봇 , AI(인공지능) , 종합포털 외 수정일 26/11/19",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[다우키움 계열사] AI 캐릭터 채팅 콘텐츠 기획 담당 (5년 이상)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55594822"
+    },
+    "sr-55595348": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "요요인터렉티브",
+      "company_id": "c-e40cdfaa",
+      "conditions": [
+        "계약직",
+        "마감: ~ 12/17(목)",
+        "분야: 게임기획 , 기획 , 앱기획 , 소프트웨어개발 수정일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-17 마감",
+      "deadline_date": "2026-12-17",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 계약직 · 서울 송파구. 게임기획 , 기획 , 앱기획 , 소프트웨어개발 수정일 26/11/17",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[메타버스/VR/AR개발사] 기획자 (콘텐츠기획/사업제안) 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55595348"
+    },
+    "sr-55595553": {
+      "added": "2026-11-23",
+      "career_req": "경력 5~8년",
+      "checked": "2026-11-23",
+      "company": "키다리스튜디오",
+      "company_id": "kidari",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/17(목)",
+        "분야: 만화/웹툰 , 백엔드/서버개발 , 웹개발 , 챗봇 , AI(인공지능) 외 수정일 26/11/19"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-17 마감",
+      "deadline_date": "2026-12-17",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 성동구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 5~8년 · 정규직 · 서울 성동구. 만화/웹툰 , 백엔드/서버개발 , 웹개발 , 챗봇 , AI(인공지능) 외 수정일 26/11/19",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[다우키움 계열사] AI 캐릭터 채팅 소설 PD (5년 이상)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55595553"
+    },
+    "sr-55596701": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "로커스",
+      "company_id": "c-c64a4635",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: PM(프로젝트매니저) , 기획 , 애니메이션 등록일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "devpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "전남광주 순천시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 전남광주 순천시. PM(프로젝트매니저) , 기획 , 애니메이션 등록일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "로커스 기업창작전담부서 Producer실 PD 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55596701"
+    },
+    "sr-55596864": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "플레이컴퍼니",
+      "company_id": "c-f15e0889",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/06(일)",
+        "분야: 상품기획 , QC , 제작관리 , 엔터테인먼트 , 프로덕션 수정일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-06 마감",
+      "deadline_date": "2026-12-06",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직 · 서울 마포구. 상품기획 , QC , 제작관리 , 엔터테인먼트 , 프로덕션 수정일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "엔터테인먼트(아티스트MD/굿즈/캐릭터IP) VC팀 상품기획 및 제작",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55596864"
+    },
+    "sr-55598037": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "넥슨스페이스",
+      "company_id": "c-05234d56",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/09(수)",
+        "분야: 사업기획 , 게임기획 , 타당성검토 , 사업관리 , 전략기획 외 수정일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-09 마감",
+      "deadline_date": "2026-12-09",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "제주 제주시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직 · 제주 제주시. 사업기획 , 게임기획 , 타당성검토 , 사업관리 , 전략기획 외 수정일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "넥슨뮤지엄 전시 콘텐츠 기획 및 소장품 관리 담당자 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55598037"
+    },
+    "sr-55598417": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "펀플랜(FUNPLANInc.)",
+      "company_id": "c-cab62444",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/19(토)",
+        "분야: 팝업스토어관리 , VMD , BTL , 행사기획 , 전시기획 외 수정일 26/11/23"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-19 마감",
+      "deadline_date": "2026-12-19",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강동구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직 · 서울 강동구. 팝업스토어관리 , VMD , BTL , 행사기획 , 전시기획 외 수정일 26/11/23",
+      "tags": [
+        "정규직"
+      ],
+      "title": "캐릭터 IP 팝업·전시·프로모션 현장 운영 매니저 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55598417"
+    },
+    "sr-55599219": {
+      "added": "2026-11-23",
+      "career_req": "경력1년↑",
+      "checked": "2026-11-23",
+      "company": "위펀",
+      "company_id": "c-67740bc3",
+      "conditions": [
+        "정규직",
+        "마감: 채용시",
+        "분야: 기획MD , 상품관리 , 채널관리 , 브랜드MD , 영업MD 외 수정일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 12,
+      "needs": [
+        {
+          "detail": "현재 8개월. 4개월 더 필요",
+          "title": "게임 경력 1년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력1년↑ · 정규직 · 서울 강남구. 기획MD , 상품관리 , 채널관리 , 브랜드MD , 영업MD 외 수정일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "기업 굿즈 기획/운영 담당 (B2B제안·제작·납기)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55599219"
+    },
+    "sr-55599340": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "팝콘에듀",
+      "company_id": "c-4296f712",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/17(목)",
+        "분야: 마케팅기획 , 수출입 , 브랜드기획 , 프로모션기획 , 브랜드기획 외 등록일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-17 마감",
+      "deadline_date": "2026-12-17",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "대구 동구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직·계약직 · 대구 동구. 마케팅기획 , 수출입 , 브랜드기획 , 프로모션기획 , 브랜드기획 외 등록일 26/11/17",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "보드게임회사  제작/마케팅 팀원 (영어가능자 충원)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55599340"
+    },
+    "sr-55599945": {
+      "added": "2026-11-23",
+      "career_req": "경력7년↑",
+      "checked": "2026-11-23",
+      "company": "니어스랩",
+      "company_id": "c-a989d66c",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/16(수)",
+        "분야: IP(지식재산권) , 네트워크 , 백엔드/서버개발 , 정보보안 , 보안관제 외 수정일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-16 마감",
+      "deadline_date": "2026-12-16",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 송파구",
+      "min_years_months": 84,
+      "needs": [
+        {
+          "detail": "현재 8개월. 76개월 더 필요",
+          "title": "게임 경력 7년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력7년↑ · 정규직 · 서울 송파구. IP(지식재산권) , 네트워크 , 백엔드/서버개발 , 정보보안 , 보안관제 외 수정일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "IT 운영매니저(IT Operations Manager)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55599945"
+    },
+    "sr-55599951": {
+      "added": "2026-11-23",
+      "career_req": "경력 10~15년",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (리앤파트너스서울)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: 오늘마감",
+        "분야: 사업기획 , 신사업기획 , 사업제휴 , 전략기획 , PM(프로젝트매니저) 외 등록일 26/11/17"
+      ],
+      "country": "KR",
+      "deadline": "2026.11.23 마감",
+      "deadline_date": "2026-11-23",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 120,
+      "needs": [
+        {
+          "detail": "현재 8개월. 112개월 더 필요",
+          "title": "게임 경력 10년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 10~15년 · 정규직 · 서울 강남구. 사업기획 , 신사업기획 , 사업제휴 , 전략기획 , PM(프로젝트매니저) 외 등록일 26/11/17",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[대기업] 신규 IP브랜딩 사업기획, 10년이상",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55599951"
+    },
+    "sr-55605525": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~7년",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (에이피써치)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/03(목)",
+        "분야: PM(프로젝트매니저) , PMO , PO(프로덕트오너) , 헤드헌팅 등록일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-03 마감",
+      "deadline_date": "2026-12-03",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~7년 · 정규직 · 서울 강남구. PM(프로젝트매니저) , PMO , PO(프로덕트오너) , 헤드헌팅 등록일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[글로벌 온라인 게임 플랫폼 개발사] PMO",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55605525"
+    },
+    "sr-55606456": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "히든몬스터",
+      "company_id": "hidden",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/18(금)",
+        "분야: 사업기획 , 전략기획 , 게임기획·마케팅 , 게임운영 , 게임 등록일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-18 마감",
+      "deadline_date": "2026-12-18",
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 금천구",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: HSK 5~6급",
+          "title": "중국어 비즈니스"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "en"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "영어 비즈니스"
+        },
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "zh"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "중국어 비즈니스 수준"
+        },
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 정규직 · 서울 금천구. 사업기획 , 전략기획 , 게임기획·마케팅 , 게임운영 , 게임 등록일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[경력 1-3년] 게임 마케팅/서비스 (일어/영어/중국어 택1 필수)",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55606456"
+    },
+    "sr-55607177": {
+      "added": "2026-11-23",
+      "career_req": "경력 5~10년",
+      "checked": "2026-11-23",
+      "company": "인코리아 프로페셔널(In Korea Professional)",
+      "company_id": "c-1581740b",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/03(목)",
+        "분야: 서비스기획 , 사업기획 , 전략기획 , 스튜디오 , 프로덕션 등록일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-03 마감",
+      "deadline_date": "2026-12-03",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강동구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 5~10년 · 정규직 · 서울 강동구. 서비스기획 , 사업기획 , 전략기획 , 스튜디오 , 프로덕션 등록일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[대기업 계열] Global IPX 라이선싱",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55607177"
+    },
+    "sr-55607446": {
+      "added": "2026-11-23",
+      "career_req": "경력2년↑",
+      "checked": "2026-11-23",
+      "company": "데이원드림",
+      "company_id": "c-5ee6a25f",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/18(금)",
+        "분야: 콘텐츠기획 , 콘텐츠마케팅 , 영상제작 , 영상편집 , 콘텐츠에디터 외 등록일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-18 마감",
+      "deadline_date": "2026-12-18",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 24,
+      "needs": [
+        {
+          "detail": "현재 8개월. 16개월 더 필요",
+          "title": "게임 경력 2년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력2년↑ · 정규직 · 서울 강남구. 콘텐츠기획 , 콘텐츠마케팅 , 영상제작 , 영상편집 , 콘텐츠에디터 외 등록일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[DayOneDream] 엔터테인먼트그룹 콘텐츠팀 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55607446"
+    },
+    "sr-55607562": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "엑스오플레이",
+      "company_id": "c-658aeee2",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/18(금)",
+        "분야: 유통MD , 영업관리 , 영업지원 , 영업마케팅 , 영업판촉 외 등록일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-18 마감",
+      "deadline_date": "2026-12-18",
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 마포구. 유통MD , 영업관리 , 영업지원 , 영업마케팅 , 영업판촉 외 등록일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[XOPLAY] 완구/굿즈 온라인 유통 MD 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55607562"
+    },
+    "sr-55607772": {
+      "added": "2026-11-23",
+      "career_req": "신입·경력",
+      "checked": "2026-11-23",
+      "company": "퍼솔코리아",
+      "company_id": "c-46f66455",
+      "conditions": [
+        "계약직",
+        "마감: ~ 12/03(목)",
+        "분야: 사무보조 , 온라인MD , 이커머스 , 유통업 수정일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-03 마감",
+      "deadline_date": "2026-12-03",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 중구",
+      "min_years_months": 0,
+      "needs": [
+        {
+          "detail": "필수 조건. 기준 예시: JLPT N2~N1",
+          "title": "일본어 비즈니스"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "must",
+          "reason": "",
+          "rule": {
+            "any": [
+              "ja"
+            ],
+            "min": "비즈니스",
+            "type": "lang"
+          },
+          "status": "no",
+          "text": "일본어 비즈니스"
+        },
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "신입·경력 · 계약직 · 서울 중구. 사무보조 , 온라인MD , 이커머스 , 유통업 수정일 26/11/18",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[일본계] 일본 유명 게임기업 이커머스 담당자 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55607772"
+    },
+    "sr-55608174": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "사람엔터테인먼트",
+      "company_id": "c-ff71a8eb",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/18(금)",
+        "분야: 연예매니저 , 연예 , 연예기획사 , 매니지먼트 , 엔터테인먼트 등록일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-18 마감",
+      "deadline_date": "2026-12-18",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 마포구",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직 · 서울 마포구. 연예매니저 , 연예 , 연예기획사 , 매니지먼트 , 엔터테인먼트 등록일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[사람엔터테인먼트] 매니저(신입가능) 모집",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55608174"
+    },
+    "sr-55608520": {
+      "added": "2026-11-23",
+      "career_req": "경력3년↑",
+      "checked": "2026-11-23",
+      "company": "IPX",
+      "company_id": "ipx",
+      "conditions": [
+        "계약직",
+        "마감: 채용시",
+        "분야: 영업관리 , 영업지원 , B2B , 매출관리 , 해외영업관리 외 등록일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 과천시",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력3년↑ · 계약직 · 경기 과천시. 영업관리 , 영업지원 , B2B , 매출관리 , 해외영업관리 외 등록일 26/11/18",
+      "tags": [
+        "계약직"
+      ],
+      "title": "[IPX(라인프렌즈)] BX Designer",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55608520"
+    },
+    "sr-55608960": {
+      "added": "2026-11-23",
+      "career_req": "경력 3~7년",
+      "checked": "2026-11-23",
+      "company": "헤드헌팅 (에이치알비즈코리아)",
+      "company_id": "headhunt",
+      "conditions": [
+        "정규직",
+        "마감: ~ 12/03(목)",
+        "분야: IT컨설팅 , 조직관리 , 트렌드분석 , 경영관리 , 경영지원 외 수정일 26/11/22"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-03 마감",
+      "deadline_date": "2026-12-03",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 성남시",
+      "min_years_months": 36,
+      "needs": [
+        {
+          "detail": "현재 8개월. 28개월 더 필요",
+          "title": "게임 경력 3년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "part",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력 3~7년 · 정규직 · 경기 성남시. IT컨설팅 , 조직관리 , 트렌드분석 , 경영관리 , 경영지원 외 수정일 26/11/22",
+      "tags": [
+        "정규직"
+      ],
+      "title": "[정책협력] 그룹 사업 지원 협력 및 정책관리 담당/세계적게임사",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55608960"
+    },
+    "sr-55609137": {
+      "added": "2026-11-23",
+      "career_req": "경력4년↑",
+      "checked": "2026-11-23",
+      "company": "니우스엔",
+      "company_id": "c-39ccc378",
+      "conditions": [
+        "정규직",
+        "마감: 상시채용",
+        "분야: 퍼포먼스마케팅 , 애니메이션 , 멀티·동영상 수정일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "상시채용",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "mkt",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 48,
+      "needs": [
+        {
+          "detail": "현재 8개월. 40개월 더 필요",
+          "title": "게임 경력 4년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력4년↑ · 정규직 · 서울 강남구. 퍼포먼스마케팅 , 애니메이션 , 멀티·동영상 수정일 26/11/18",
+      "tags": [
+        "정규직"
+      ],
+      "title": "퍼포먼스 마케터 채용",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55609137"
+    },
+    "sr-55611024": {
+      "added": "2026-11-23",
+      "career_req": "경력5년↑",
+      "checked": "2026-11-23",
+      "company": "더그림엔터테인먼트",
+      "company_id": "c-a93d8b78",
+      "conditions": [
+        "정규직·계약직",
+        "마감: 채용시",
+        "분야: 사업기획 , 출판사 수정일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "채용시",
+      "deadline_date": null,
+      "duties": [],
+      "game": "",
+      "job_type": "ip",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "서울 강남구",
+      "min_years_months": 60,
+      "needs": [
+        {
+          "detail": "현재 8개월. 52개월 더 필요",
+          "title": "게임 경력 5년 이상"
+        }
+      ],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+          "status": "part",
+          "text": "IP·콘텐츠 사업 이해"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력5년↑ · 정규직·계약직 · 서울 강남구. 사업기획 , 출판사 수정일 26/11/18",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[더그림엔터테인먼트] (파트장급) 국내외 IP 라이선서 발굴",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55611024"
+    },
+    "sr-55611524": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "스타픽시스튜디오",
+      "company_id": "c-d6fc8019",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/18(금)",
+        "분야: 게임기획 , 게임개발 , 게임개발 등록일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-18 마감",
+      "deadline_date": "2026-12-18",
+      "duties": [],
+      "game": "",
+      "job_type": "service",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 용인시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직·계약직 · 경기 용인시. 게임기획 , 게임개발 , 게임개발 등록일 26/11/18",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[메이플스타/MSW] 게임 기획자",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55611524"
+    },
+    "sr-55611556": {
+      "added": "2026-11-23",
+      "career_req": "경력무관",
+      "checked": "2026-11-23",
+      "company": "스타픽시스튜디오",
+      "company_id": "c-d6fc8019",
+      "conditions": [
+        "정규직·계약직",
+        "마감: ~ 12/18(금)",
+        "분야: 사업기획 , 마케팅전략 , 사업관리 , 신사업기획 , 게임기획·마케팅 등록일 26/11/18"
+      ],
+      "country": "KR",
+      "deadline": "2026-12-18 마감",
+      "deadline_date": "2026-12-18",
+      "duties": [],
+      "game": "",
+      "job_type": "bizpm",
+      "lang_original_label": "한국어",
+      "lite": true,
+      "location": "경기 용인시",
+      "min_years_months": 0,
+      "needs": [],
+      "posted": "",
+      "prefs": [],
+      "quals": [],
+      "raw": "",
+      "reqs": [
+        {
+          "kind": "plus",
+          "reason": "넷마블 게임사업PM (SQC) 8개월",
+          "status": "ok",
+          "text": "게임 업계 실무 경력"
+        }
+      ],
+      "source": "사람인",
+      "summary": "경력무관 · 정규직·계약직 · 경기 용인시. 사업기획 , 마케팅전략 , 사업관리 , 신사업기획 , 게임기획·마케팅 등록일 26/11/18",
+      "tags": [
+        "정규직·계약직"
+      ],
+      "title": "[메이플스타/MSW] 사업PM",
+      "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55611556"
+    }
+  },
+  "updated": "2026-11-23"
+}

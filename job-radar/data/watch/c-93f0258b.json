@@ -1,0 +1,65 @@
+{
+ "added": "2026-11-23",
+ "candidate_urls": [],
+ "careers_url": "https://www.green-japan.com/company/6946",
+ "category": "goods",
+ "category_label": "굿즈·MD",
+ "closed_count": 0,
+ "country": "JP",
+ "history": [
+  {
+   "closed": 0,
+   "date": "2026-11-23",
+   "new": 2,
+   "open": 2
+  }
+ ],
+ "info": {
+  "address": "일본",
+  "founded": "2018",
+  "size": "212명",
+  "hq": {
+   "city": "일본 도쿄",
+   "address": "東京都目黒区青葉台3-6-28 住友不動産青葉台タワー"
+  },
+  "benefits": [
+   "집세 보조 월 3만엔 (시부야 2역 이내) / CA그룹 5년 이상 월 5만엔",
+   "저녁 식사 보조",
+   "사내 카페",
+   "독감 예방접종",
+   "동아리 지원",
+   "무료 자판기·정수기",
+   "인센티브 제도",
+   "여름휴가 3일·연말연시 휴가"
+  ],
+  "benefits_src": "https://www.green-japan.com/company/6946/job/101423",
+  "info_checked": "2026-11-29"
+ },
+ "ip_focus": true,
+ "last_checked": "2026-11-23",
+ "logo": "data:image/png;base64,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",
+ "method": "green",
+ "method_note": "Green(일본 채용 사이트)으로 추적",
+ "minor": true,
+ "name": "Colorful Palette",
+ "new_count": 2,
+ "open_count": 2,
+ "verified": "2026-11-23",
+ "photos": [
+  {
+   "file": "/_blob/fd176d1bf228f1b9cd4f6ddae6269cde",
+   "src_page": "https://www.green-japan.com/company/6946",
+   "kind": "office",
+   "cap": "오피스 굿즈 전시",
+   "asset": "fd176d1bf228f1b9cd4f6ddae6269cde"
+  },
+  {
+   "file": "/_blob/ff61a3439817938675af8abcc340584c",
+   "src_page": "https://www.green-japan.com/company/6946",
+   "kind": "office",
+   "cap": "업무 공간",
+   "asset": "ff61a3439817938675af8abcc340584c"
+  }
+ ],
+ "id": "c-93f0258b"
+}

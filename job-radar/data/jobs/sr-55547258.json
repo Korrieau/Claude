@@ -1,0 +1,55 @@
+{
+  "added": "2026-11-23",
+  "career_req": "경력무관",
+  "checked": "2026-11-25",
+  "company": "코그",
+  "company_id": "c-8c3156ff",
+  "conditions": [
+    "정규직·계약직",
+    "마감: ~ 12/11(금)",
+    "분야: 통/번역 , 로컬라이제이션 , 게임번역 , 로컬라이제이션 , 현지화 외 수정일 26/11/11"
+  ],
+  "country": "KR",
+  "deadline": "2026-12-24 마감",
+  "deadline_date": "2026-12-24",
+  "duties": [],
+  "game": "",
+  "job_type": "local",
+  "lang_original_label": "한국어",
+  "lite": true,
+  "location": "대구 중구",
+  "min_years_months": 0,
+  "needs": [],
+  "posted": "",
+  "prefs": [],
+  "quals": [],
+  "raw": "",
+  "reqs": [
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "any": [
+          "en"
+        ],
+        "min": "비즈니스",
+        "type": "lang"
+      },
+      "status": "no",
+      "text": "영어 비즈니스"
+    },
+    {
+      "kind": "plus",
+      "reason": "넷마블 게임사업PM (SQC) 8개월",
+      "status": "ok",
+      "text": "게임 업계 실무 경력"
+    }
+  ],
+  "source": "사람인",
+  "summary": "경력무관 · 정규직·계약직 · 대구 중구. 통/번역 , 로컬라이제이션 , 게임번역 , 로컬라이제이션 , 현지화 외 수정일 26/11/11",
+  "tags": [
+    "정규직·계약직"
+  ],
+  "title": "[코그] 게임 로컬라이제이션(영어) 담당자",
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55547258"
+}

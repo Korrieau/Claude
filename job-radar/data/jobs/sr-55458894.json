@@ -1,0 +1,56 @@
+{
+  "added": "2026-11-23",
+  "career_req": "신입",
+  "checked": "2026-11-25",
+  "closed": true,
+  "company": "서울머천다이징컴퍼니",
+  "company_id": "c-b2acb6e8",
+  "conditions": [
+    "정규직",
+    "마감: 오늘마감",
+    "분야: 일본어 , 영어 , 통/번역 , 특허관리 , IP(지식재산권) 외 수정일 26/11/02"
+  ],
+  "country": "KR",
+  "deadline": "공고 내려감 (확인 2026-11-25)",
+  "deadline_date": "2026-11-23",
+  "duties": [],
+  "game": "",
+  "job_type": "ip",
+  "lang_original_label": "한국어",
+  "lite": true,
+  "location": "서울 강남구",
+  "min_years_months": 0,
+  "needs": [],
+  "posted": "",
+  "prefs": [],
+  "quals": [],
+  "raw": "",
+  "reqs": [
+    {
+      "kind": "must",
+      "reason": "",
+      "rule": {
+        "any": [
+          "en"
+        ],
+        "min": "비즈니스",
+        "type": "lang"
+      },
+      "status": "no",
+      "text": "영어 비즈니스"
+    },
+    {
+      "kind": "plus",
+      "reason": "게임 IP 사업 PM 실무 8개월. IP 라이선스·MD 직접 경험은 없음",
+      "status": "part",
+      "text": "IP·콘텐츠 사업 이해"
+    }
+  ],
+  "source": "사람인",
+  "summary": "신입 · 정규직 · 서울 강남구. 일본어 , 영어 , 통/번역 , 특허관리 , IP(지식재산권) 외 수정일 26/11/02",
+  "tags": [
+    "정규직"
+  ],
+  "title": "라이선싱 신입 채용 [영어]",
+  "url": "https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55458894"
+}
