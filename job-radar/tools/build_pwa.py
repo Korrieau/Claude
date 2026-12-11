@@ -7,7 +7,7 @@ app = (R / "job-radar-app.html").read_text("utf-8")
 shim = (R / "tools" / "pwa_shim.js").read_text("utf-8")
 head = ('<meta name="theme-color" content="#111111"><meta name="apple-mobile-web-app-capable" content="yes">'
         '<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black">'
-        '<meta name="apple-mobile-web-app-title" content="Job Radar"><meta name="format-detection" content="telephone=no">'
+        '<meta name="apple-mobile-web-app-title" content="RECRUIT"><meta name="format-detection" content="telephone=no">'
         '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">'
         '<link rel="icon" type="image/png" href="icons/icon-192.png">')
 assert app.count("</head>") == 1
