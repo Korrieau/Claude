@@ -7,7 +7,7 @@ usage: python3 export_pwa.py EXPORT_DIR [OUT_DIR]
 Never reads profile/status. Drops closed postings older than 30 days and keeps
 only a 600-char excerpt of each posting's raw text.
 """
-import json, sys, datetime
+import json, re, sys, datetime
 from pathlib import Path
 
 RAW_MAX = 600
@@ -50,6 +50,11 @@ def main():
             continue
         for k in BIG_DROP:
             j.pop(k, None)
+        # privacy: reqs[].reason/status and needs[].detail are judgments about the user's own career
+        j["reqs"] = [{k: v for k, v in r.items() if k not in ("reason", "status")} for r in j.get("reqs") or []]
+        for n in j.get("needs") or []:
+            n["detail"] = ""
+            n["title"] = re.sub(r"\s*\(현재[^)]*\)", "", n.get("title") or "")
         if isinstance(j.get("raw"), str):
             j["raw"] = j["raw"][:RAW_MAX]
         jobs.append(j)
