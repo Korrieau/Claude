@@ -1,0 +1,44 @@
+name: job-radar-collect
+on:
+  schedule:
+    # 08:43, 14:43, 20:43 KST
+    - cron: "43 23,5,11 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write   # commit job-radar/pwa/data
+  actions: write    # start the Pages deploy
+concurrency:
+  group: job-radar-data
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install
+        run: |
+          pip install -q anthropic requests
+          cd job-radar/tools/collect && npm init -y >/dev/null && npm i -q playwright@1.49.1 && npx playwright install --with-deps chromium
+      - name: Collect
+        run: python job-radar/tools/collect/actions_collect.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: Save data
+        run: |
+          git config user.name "job-radar-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add job-radar/pwa/data job-radar/data/skip.json 2>/dev/null || true
+          git diff --cached --quiet && { echo "no change"; exit 0; }
+          git commit -q -m "job-radar data $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull -q --rebase origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done
+      - name: Deploy
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/job-radar-pages.yml/dispatches" -f ref="${GITHUB_REF_NAME}"
+        env:
+          GH_TOKEN: ${{ github.token }}
