@@ -1,8 +1,9 @@
 name: job-radar-collect
 on:
   schedule:
-    # once a day, 08:43 KST
+    # twice a day: 08:43 and 17:43 KST
     - cron: "43 23 * * *"
+    - cron: "43 8 * * *"   # 17:43 KST: second run so afternoon postings show up the same day
   workflow_dispatch:
 permissions:
   contents: write   # commit job-radar/pwa/data
