@@ -55,13 +55,18 @@ def bodies_of(d):
 
 
 def fill_body(j, b):
+    """Posting text for the detail screen only, kept in its own field `bx` so scoring and filters
+    (which read raw/quals) give the same results as before."""
     if not b:
         return
+    bx = {}
     if not j.get("raw") and isinstance(b.get("raw"), str):
-        j["raw"] = b["raw"][:RAW_MAX]
+        bx["raw"] = b["raw"][:RAW_MAX]
     for k in ("duties", "quals", "prefs"):
         if not j.get(k) and b.get(k):
-            j[k] = [str(x)[:ITEM_MAX] for x in b[k][:LIST_MAX]]
+            bx[k] = [str(x)[:ITEM_MAX] for x in b[k][:LIST_MAX]]
+    if bx:
+        j["bx"] = bx
 
 
 def fill_only(bdir, out):
