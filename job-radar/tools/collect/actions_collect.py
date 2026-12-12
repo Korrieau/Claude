@@ -48,7 +48,8 @@ REL_RE = re.compile(r"게임|게이밍|game|gaming|ゲーム|游戏|e-?sports|e�
 
 
 # game / IP companies whose names carry no game word (checked against company + listing card)
-GAME_CO_RE = re.compile(r"넥슨(?:게임즈|코리아)|NEXON|네오플|엔씨소프트|NCSOFT|넷마블|크래프톤|Krafton|스마일게이트|펄어비스|카카오게임즈|컴투스|위메이드|데브시스터즈|시프트업|"
+GAME_CO_RE = re.compile(r"코그노스피어|Cognosphere|호요버스|HoYoverse|미호요|miHoYo|그리프라인|GRYPHLINE|하이퍼그리프|Hypergryph|엘리멘타|Elementa|페이퍼게임즈|Papergames|인폴드|Infold|쿠로게임즈|Kuro ?Games|빌리빌리|bilibili|넷이즈|NetEase|요스타|Yostar|선본|Sunborn|릴리스 ?게임즈|Lilith|퍼펙트 ?월드|Perfect World|텐센트|Tencent|레벨 ?인피니트|Level Infinite|37 ?게임즈|37GAMES|4399|엑스디 ?글로벌|X\.?D\. ?Global|즈롱|Zlongame|펀플러스|FunPlus|블루포치|Bluepoch|문톤|Moonton|하오플레이|룽청|클로버게임즈|만쥬|Manjuu|"
+                        r"넥슨(?:게임즈|코리아)|NEXON|네오플|엔씨소프트|NCSOFT|넷마블|크래프톤|Krafton|스마일게이트|펄어비스|카카오게임즈|컴투스|위메이드|데브시스터즈|시프트업|"
                         r"네오위즈|그라비티|웹젠|라이엇|Riot|블리자드|Blizzard|Electronic Arts|EA Korea|111퍼센트|슈퍼센트|넵튠|베이글코드|드림에이지|하이브|HYBE|위버스|"
                         r"SM엔터|JYP|YG엔터|CJ ENM|씨제이이엔엠|라프텔|Laftel|리디|RIDI|태피툰|Tappytoon|콘텐츠퍼스트|키다리|레진|Lezhin|모드하우스|메이크스타|"
                         r"サイバーエージェント|CyberAgent|バンダイ|BANDAI|セガ|SEGA|コナミ|KONAMI|スクウェア|SQUARE ENIX|カプコン|CAPCOM|KADOKAWA|アニプレックス|Aniplex|"

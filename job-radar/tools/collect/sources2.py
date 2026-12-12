@@ -118,7 +118,7 @@ def greeting():
     return out
 
 
-def saramin(queries=("스마일게이트", "카카오게임즈", "서브컬처 게임 사업", "게임 일본어", "게임 중국어", "게임 현지화", "게임 퍼블리싱 PM", "게임 운영 CM")):
+def saramin(queries=("스마일게이트", "카카오게임즈", "코그노스피어", "그리프라인", "엘리멘타", "페이퍼게임즈", "넷이즈", "요스타", "쿠로게임즈", "빌리빌리", "릴리스게임즈", "퍼펙트월드", "37게임즈", "하오플레이", "클로버게임즈", "블루포치", "서브컬처 게임 사업", "게임 일본어", "게임 중국어", "게임 현지화", "게임 퍼블리싱 PM", "게임 운영 CM")):
     out, seen = [], set()
     for q in queries:
         h = _get(f"https://www.saramin.co.kr/zf_user/search/recruit?searchword={quote(q)}&recruitPageCount=100")
