@@ -148,7 +148,7 @@ function gHome(){
       :`<p class="g-cv-pick"><span class="g-cv-ttl">오늘의 공고</span><span class="g-cv-sub">${S.ready?"오늘 새 공고 없음":"불러오는 중"}</span></p>`}
     </section>
     <main class="g-main">${stateNote()}
-    ${window.JRSPEC&&!window.JRSPEC.has()?`<p class="g-keyw"><b>내 데이터가 연결되지 않았습니다.</b> 관심 공고·제외 목록·스펙은 처음 받은 <b>#k= 링크</b>로 한 번 열어야 이 기기에 들어옵니다. 홈 화면 앱을 새로 설치했다면 그 링크로 다시 열어 주세요.</p>`:""}
+    ${window.JRSPEC&&!window.JRSPEC.has()?`<div class="g-keyw"><b>내 데이터가 연결되지 않았습니다.</b> 받은 링크(<b>#k=</b>로 끝나는 주소)를 복사해 아래에 붙여넣으세요. 관심 공고·스펙·제외 목록이 바로 들어옵니다.<span class="g-keyin"><input id="gKeyIn" placeholder="링크 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="g-btn1 sm" id="gKeyGo"><span>연결</span></button></span></div>`:""}
     <section class="g-stats">${stat('data-btabgo="new"',newL.length,"이번 주 새 공고","bl")}${stat('data-btabgo="soon"',soonL.length,"7일 안 마감",soonL.length?"hot":"")}${stat('data-btabgo="saved"',savedL.length,"관심 공고")}${stat('href="#spec"',qs,"답할 질문",qs?"hot":"")}</section>
     <section>${gH("추천 공고","PICK UP",nToday?`<em class="g-h-tag">오늘 +${nToday}</em>`:"")}
       ${rec.length?`<ul class="g-list">${rec.filter(x=>x!==bn).slice(0,5).map(gRow).join("")}</ul><button class="g-more-b" data-btabgo="rec">추천 공고 모두 보기</button>`:`<p class="g-empty">${S.ready?"추천할 공고가 없습니다":""}</p>`}</section>
@@ -387,3 +387,10 @@ const LINLIKE_RE=/\bMMO|오딘|ODIN|발할라|리니지|Lineage|아키에이지|
 
 /* PWA: Korean titles for postings written in other languages (data/titles_ko.json, free MT) */
 if(window.__JR_PWA) fetch("data/titles_ko.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{ if(!d) return; window.__JR_TK=d; try{ applyHide(); render(); }catch(_){} }).catch(()=>{});
+
+/* PWA: paste the #k= link (or the bare key) to connect this install; the home-screen app always starts without the key */
+document.addEventListener("click",e=>{ const b=e.target.closest("#gKeyGo"); if(!b) return; e.preventDefault();
+  const v=(document.getElementById("gKeyIn")||{}).value||"", m=v.match(/(?:k=)?([A-Za-z0-9_-]{40,})/);
+  if(!m){ toast("링크를 다시 확인해 주세요"); return; }
+  try{ localStorage.setItem("jr_spec_key",m[1]); }catch(_){}
+  toast("연결 중…"); (window.JRSPEC?window.JRSPEC.load():Promise.resolve(false)).then(ok=>{ if(ok===false){ toast("키가 맞지 않습니다. 받은 링크를 그대로 붙여넣어 주세요"); try{ localStorage.removeItem("jr_spec_key"); }catch(_){} return; } setTimeout(()=>location.reload(),400); }); },true);
