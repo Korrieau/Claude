@@ -1,13 +1,10 @@
-/* ===== RECRUIT GK-UI: in-game UI language of Gakuen iDOLM@STER + Shirakami Fubuki key colour.
-   Reference and mapping: job-radar/design-notes-gakumas.md. Replaces every screen of the base app.
-     home        <- game home (key art, side glass buttons, banner, big main pill, arch nav, round corner buttons)
-     RECRUIT     <- ranking list (grade + thumbnail + score rows) with text tabs and section band
-     job detail  <- idol commu header + produce history panel + 3-colour parameters + step indicator + 3-button row
-     companies   <- idol select (art, bracket subtitle, big name, card carousel)
-     company     <- popup panel with tinted head and round X
-     spec        <- section bands over glass panels
-     CBT         <- training (研修) cards with CLEAR-style stamp
-     sub screens <- grey capsule (home / ? / back) + round menu button ===== */
+/* ===== RECRUIT GK-UI v4: visual language of the Gakuen iDOLM@STER official website (gakuen.idolmaster-official.jp).
+   Reference and mapping: data-update-guide.md "디자인 기준 (학마스)". Replaces every screen of the base app.
+     shell    <- white page with pale geometric tiles, orange gradient, leaf corners (0 R 0 R), thin letter-spaced headings
+     home     <- key visual frame + number tiles + "Pick Up" list + orange section cards (site footer nav)
+     list     <- one card per posting with every fact: company, title, 등록일, D-n/상시, country·city, language, years, type, fit
+     detail   <- framed key visual, fact grid, step buttons, duties / quals / prefs / original text
+     PC       <- same markup; left nav + list + detail pane (>=1024px) ===== */
 function appName(){ return "RECRUIT"; }
 function gIco(n){ const P={
   home:'<path d="M4 10.5 12 5l8 5.5"/><path d="M6 10v9h12v-9"/><path d="M9.5 19v-5h5v5"/><path d="M12 5V3"/>',
@@ -25,38 +22,7 @@ function gIco(n){ const P={
   hide:'<path d="M4 4l16 16"/><path d="M10.6 6.1A9.6 9.6 0 0 1 12 6c5 0 8.5 4.5 9 6-.3.9-1.3 2.4-2.9 3.7M6.6 7.6C4.6 9 3.4 11 3 12c.5 1.5 4 6 9 6 1.6 0 3-.4 4.2-1"/>',
   csv:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>', install:'<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 8v6M9.5 11.5 12 14l2.5-2.5"/>' };
   return `<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]||""}</svg>`; }
-function gGrade(t){ return t>=90?["S","s"]:t>=80?["A+","a"]:t>=70?["A","a"]:t>=60?["B+","b"]:t>=50?["B","b"]:["C","c"]; }
-function gNum(n,u){ return `<b class="g-n">${n}</b>${u?`<small class="g-u">${u}</small>`:""}`; }
-function gDD(j){ if(j.closed) return `<span class="g-dd end">마감</span>`; const d=daysLeft(j.deadline_date);
-  if(d===null) return `<span class="g-dd">${esc(dLabel(j))}</span>`; if(d===0) return `<span class="g-dd hot">오늘 마감</span>`;
-  return `<span class="g-dd ${d<=3?"hot":""}"><small>D-</small>${d}</span>`; }
-function gLogo(id,name){ const l=logoOf(id); return `<span class="g-ic">${l?`<img src="${esc(l)}" alt="" loading="lazy">`:`<b>${esc(shortName(name||"")).slice(0,4)}</b>`}</span>`; }
-function gThumb(j){ const a=artInfo(j).src;
-  return `<span class="g-th">${a?`<img class="g-th-a" src="${a}" alt="" loading="lazy">`:`<span class="g-th-n"></span>`}${gLogo(j.company_id,j.company)}${isNew(j)?`<em class="g-tag">NEW</em>`:""}</span>`; }
-function gBg(src){ return `<div class="g-kv" aria-hidden="true">${src?`<img src="${src}" alt="">`:""}</div>`; }
-function gDateW(s){ if(!s) return ""; const d=new Date(s+"T00:00:00"); return isNaN(d)?s:`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`; }
-
-/* ---------- shell ---------- */
-function gCur(){ return S.route==="jobs"&&S.btab==="saved"?"saved":S.route==="job"?"jobs":S.route; }
-function gTop(icon,t){ return `<header class="g-top"><h1 class="g-pill">${gIco(icon)}<span>${esc(t)}</span></h1><div class="g-top-r">${collectBtn()}</div></header>`; }
-function gArc(){ const cur=gCur();
-  const it=[["home","home","홈"],["jobs","rec","공고"],["saved","saved","관심"],["companies","co","회사"],["spec","spec","스펙"]];
-  return `<nav class="g-nav" aria-label="화면">${it.map(([id,ic,l])=>{
-    const at=`class="g-nav-i ${cur===id?"on":""}" ${cur===id?'aria-current="page"':""}`, inner=`${gIco(ic)}<span>${l}</span>`;
-    return id==="saved"?`<button data-btabgo="saved" ${at}>${inner}</button>`:id==="jobs"?`<a href="#jobs" data-btabgo="rec" ${at}>${inner}</a>`:`<a href="#${id}" ${at}>${inner}</a>`; }).join("")}</nav>${gMenuBtn()}`; }
-function gMenuBtn(){ const dot=openQuestions().length>0; return `<button class="g-rb r" id="menuBtn" aria-label="메뉴">${gIco("menu")}${dot?'<i class="g-dot"></i>':""}</button>`; }
-function gCap(back){ return `<nav class="g-cap" aria-label="이동"><a href="#home" aria-label="홈">${gIco("home")}</a><i></i><a href="#install" aria-label="도움말">${gIco("help")}</a><i></i><a href="${esc(back||"#jobs")}" aria-label="뒤로">${gIco("back")}</a></nav>${gMenuBtn()}`; }
-/* base views (spec, install, hidden) still call these */
-function topbar(){ const T={install:["install","홈 화면에 추가"],hidden:["hide","제외 목록"],spec:["spec","스펙"],tests:["beta","CBT 모집"]}[S.route]||["dia",appName()]; return gTop(T[0],T[1]); }
-function secHead(){ return ""; }
-function tabbar(){ return ""; }
-function baFoot(){ return ""; }
-function menuHtml(){
-  const it=[["#tests","beta","CBT 모집","베타 테스트 신청"],["#install","install","홈 화면에 추가","앱처럼 쓰기"],["#hidden","hide","제외 목록","숨긴 공고 · 회사"]];
-  return `<div class="g-mn"><div class="g-pop-h"><h2>메뉴</h2><i></i></div><ul>${it.map(([h,ic,l,s])=>`<li><a href="${h}">${gIco(ic)}<span>${l}<small>${s}</small></span></a></li>`).join("")}<li><button id="menuCsv">${gIco("csv")}<span>CSV 내보내기<small>공고 목록 저장</small></span></button></li></ul></div>`;
-}
-function renderDesk(){ const side=$("#side"), pane=$("#pane"), bg=$("#paneBg"); document.body.classList.remove("dk","dock","split"); [side,pane,bg].forEach(el=>{ if(el){ el.hidden=true; el.innerHTML=""; } }); }
-
+/* ---------- job pools ---------- */
 /* ---------- job pools ---------- */
 function bBase(){
   let L=S.jobs.map(j=>({j,sc:score(j)}));
@@ -81,44 +47,72 @@ function bPool(tab){
     :(a,b)=>(!!a.j.closed-!!b.j.closed)||(b.sc.total-a.sc.total));
 }
 
-/* ---------- HOME ---------- */
-function gHome(){
-  const open=S.jobs.filter(j=>!j.closed), t=today();
-  const nToday=open.filter(j=>(j.added||"")>=t).length, nWeek=bPool("new").length;
-  const nSoon=bPool("soon").filter(x=>daysLeft(x.j.deadline_date)<=7).length;
-  const savedL=bPool("saved"), qs=openQuestions().length, nTest=S.tests.filter(x=>{const d=daysLeft(x.end);return d===null||d>=0;}).length;
-  const picks=bPool("rec").filter(x=>artInfo(x.j).src).slice(0,5), hero=picks[0];
-  const bi=Math.min(S.hbi||0,Math.max(picks.length-1,0)), bn=picks[bi];
-  const due=savedL.filter(x=>{const d=daysLeft(x.j.deadline_date);return !x.j.closed&&d!==null&&d>=0&&d<=7;}).length;
-  const side=(href,attr,ic,l,n,hot)=>`<${href?`a href="${href}"`:"button"} ${attr||""} class="g-sb">${gIco(ic)}${n?`<em class="${hot?"hot":""}">${n}</em>`:""}<span>${l}</span></${href?"a":"button"}>`;
-  return `<div class="g-root g-home">${gBg(hero?artInfo(hero.j).src:"")}
-    <div class="g-home-t">
-      <a class="g-lv" href="#jobs" data-btabgo="new" aria-label="이번 주 새 공고 ${nWeek}건"><small>NEW</small><b>${nWeek}</b></a>
-      <div class="g-res">${collectBtn()}<span class="g-res-p">${gIco("saved")}${gNum(savedL.length)}</span></div>
-    </div>
-    ${bn?`<a class="g-bn" href="#job-${esc(bn.j.id)}"><img src="${artInfo(bn.j).src}" alt=""><span class="g-bn-l">추천</span><span class="g-bn-t">${esc(shortName(bn.j.company))}</span></a>
-      ${picks.length>1?`<div class="g-bn-d">${picks.map((_,i)=>`<button data-hbi="${i}" aria-label="${i+1}번 배너" aria-pressed="${i===bi}"></button>`).join("")}</div>`:""}`:""}
-    <div class="g-side l">${side(null,'data-btabgo="soon"',"clock","마감 임박",nSoon,nSoon>0)}${side("#spec","","q","답할 질문",qs,qs>0)}</div>
-    <div class="g-side r">${side(null,'data-btabgo="new"',"rec","새 공고",nWeek)}${side("#tests","","beta","CBT",nTest)}${side(null,'data-btabgo="saved"',"saved","관심 마감",due,due>0)}</div>
-    ${hero?`<a class="g-hero-c" href="#job-${esc(hero.j.id)}"><span>${esc(shortName(hero.j.company))}</span><b>${esc(hero.j.title)}</b></a>`:""}
-    <div class="g-main-b">${nToday?`<em class="g-tag">오늘 +${nToday}</em>`:""}<button class="g-big" data-btabgo="rec"><span>공고 보기</span><i aria-hidden="true"></i></button></div>
-    ${stateNote()?`<div class="g-home-n">${stateNote()}</div>`:""}
-    ${gArc()}</div>`;
+/* ---------- small parts ---------- */
+const G_EN={home:"Home",jobs:"Recruit",saved:"Favorite",companies:"Company",spec:"Profile",tests:"Beta Test",install:"Install",hidden:"Hidden",job:"Recruit"};
+function gNum(n,u){ return `<b class="g-n">${n}</b>${u?`<small class="g-u">${u}</small>`:""}`; }
+function gMD(s){ if(!s) return ""; const m=String(s).match(/(\d{4})-(\d{2})-(\d{2})/); return m?`${m[2]}.${m[3]}`:""; }
+function gDD(j){ if(j.closed) return `<span class="g-dd end">마감</span>`; const d=daysLeft(j.deadline_date);
+  if(d===null) return `<span class="g-dd always">${esc(dLabel(j))}</span>`; if(d<0) return `<span class="g-dd end">마감</span>`; if(d===0) return `<span class="g-dd hot">오늘 마감</span>`;
+  return `<span class="g-dd ${d<=3?"hot":d<=7?"soon":""}">D-${d}</span>`; }
+// logos sit on a neutral tile; multiply drops the white matte that most logo files carry
+// logo files are 240x120 white canvases with the mark small in the middle: crop to the mark once (cached) so it fills the tile
+const G_LT={}; let _gltQ=0;
+function gTrim(src){
+  if(!src||!/^data:image\//.test(src)) return src; const c=G_LT[src]; if(typeof c==="string") return c; if(c!==undefined) return src;
+  G_LT[src]=0; const im=new Image();
+  im.onload=()=>{ try{ const w=im.naturalWidth,h=im.naturalHeight,cv=document.createElement("canvas"); cv.width=w; cv.height=h; const x=cv.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0);
+      const d=x.getImageData(0,0,w,h).data; let x0=w,y0=h,x1=-1,y1=-1;
+      for(let y=0;y<h;y++) for(let i=0;i<w;i++){ const k=(y*w+i)*4; if(d[k+3]>24&&(d[k]<232||d[k+1]<232||d[k+2]<232)){ if(i<x0)x0=i; if(i>x1)x1=i; if(y<y0)y0=y; if(y>y1)y1=y; } }
+      if(x1<0||(x1-x0>w-8&&y1-y0>h-8)){ G_LT[src]=1; return; }
+      x0=Math.max(0,x0-2); y0=Math.max(0,y0-2); x1=Math.min(w-1,x1+2); y1=Math.min(h-1,y1+2);
+      const o=document.createElement("canvas"); o.width=x1-x0+1; o.height=y1-y0+1; o.getContext("2d").drawImage(cv,x0,y0,o.width,o.height,0,0,o.width,o.height);
+      G_LT[src]=o.toDataURL("image/png"); clearTimeout(_gltQ); _gltQ=setTimeout(scheduleRender,150);
+    }catch(_){ G_LT[src]=1; } };
+  im.onerror=()=>{ G_LT[src]=1; }; im.src=src; return src; }
+function gLogo(id,name,cls){ const l=gTrim(logoOf(id)); return `<span class="g-logo ${cls||""}">${l?`<img src="${esc(l)}" alt="" loading="lazy">`:`<b>${esc(shortName(name||"")).slice(0,2)}</b>`}</span>`; }
+function gYears(j){ const y=yearsText(j); return /미기재|무관/.test(y)?"경력 무관":/신입|^경력/.test(y)?y.replace(/\s*이상$/,"↑"):`경력 ${y.replace(/\s*이상$/,"↑")}`; }
+function gLangT(l){ return String(l||"").replace(/^(\S+)\s+\1/,"$1"); }
+function gLang(j){ const l=langTexts(j)[0]; return l?gLangT(l):"언어 조건 없음"; }
+function gLangOk(j){ const sc=score(j); const r=sc.reqs.find(r=>r.rule&&r.rule.type==="lang"&&r.kind==="must"); return r?(r.status==="no"?"no":r.status==="ok"?"ok":""):""; }
+function gH(ko,en,extra){ return `<h2 class="g-h"><span class="g-h-en" aria-hidden="true">${en}</span><span class="g-h-ko">${ko}</span>${extra||""}</h2>`; }
+
+/* ---------- shell ---------- */
+function gCur(){ const r=S.route==="job"&&isDk()?routeOf(_baseHash):S.route; return (r==="jobs"||r==="job")&&S.btab==="saved"?"saved":r==="job"?"jobs":r; }
+function gTop(t,en){ const dot=openQuestions().length>0;
+  return `<header class="g-top"><h1 class="g-title"><i class="g-spark" aria-hidden="true"></i><span>${esc(t)}</span><small aria-hidden="true">${esc(en||"")}</small></h1>
+    <div class="g-top-r">${collectBtn()}<button class="g-mbtn" id="menuBtn" aria-label="메뉴">${gIco("menu")}${dot?'<i class="g-dot"></i>':""}</button></div></header>`; }
+function gNav(){ const cur=gCur(), qs=openQuestions().length;
+  const it=[["home","home","홈"],["jobs","rec","공고"],["saved","saved","관심"],["companies","co","회사"],["spec","spec","내 스펙"]];
+  const main=it.map(([id,ic,l])=>{
+    const at=`class="g-nav-i ${cur===id?"on":""}" ${cur===id?'aria-current="page"':""}`, inner=`${gIco(ic)}<span>${l}</span>${id==="spec"&&qs?`<em>${qs}</em>`:""}`;
+    return id==="saved"?`<button data-btabgo="saved" ${at}>${inner}</button>`:id==="jobs"?`<a href="#jobs" data-btabgo="rec" ${at}>${inner}</a>`:`<a href="#${id}" ${at}>${inner}</a>`; }).join("");
+  const sub=[["#tests","beta","CBT 모집","tests"],["#install","install","홈 화면에 추가","install"],["#hidden","hide","제외 목록","hidden"]]
+    .map(([h,ic,l,id])=>`<a href="${h}" class="g-nav-s ${cur===id?"on":""}" ${cur===id?'aria-current="page"':""}>${gIco(ic)}<span>${l}</span></a>`).join("")+`<button class="g-nav-s" id="menuCsv">${gIco("csv")}<span>CSV 내보내기</span></button>`;
+  return `<nav class="g-nav" aria-label="화면"><a class="g-brand" href="#home"><i class="g-spark"></i><b>${appName()}</b><small>Game Job Radar</small></a><div class="g-nav-m">${main}</div><div class="g-nav-x">${sub}<div class="g-nav-c">${collectBtn().replace('id="collectBtn"','id="collectBtnS"')}</div></div></nav>`; }
+/* base views (spec, install, hidden) still call these */
+function topbar(){ const T={install:"홈 화면에 추가",hidden:"제외 목록",spec:"내 스펙",tests:"CBT 모집"}[S.route]||appName(); return gTop(T,G_EN[S.route]); }
+function secHead(){ return ""; }
+function tabbar(){ return ""; }
+function baFoot(){ return ""; }
+function menuHtml(){
+  const it=[["#tests","beta","CBT 모집","베타 테스트 신청"],["#install","install","홈 화면에 추가","앱처럼 쓰기"],["#hidden","hide","제외 목록","숨긴 공고 · 회사"]];
+  return `<div class="g-mn"><p class="g-mn-h">메뉴</p><ul>${it.map(([h,ic,l,s])=>`<li><a href="${h}">${gIco(ic)}<span>${l}<small>${s}</small></span></a></li>`).join("")}<li><button id="menuCsv">${gIco("csv")}<span>CSV 내보내기<small>공고 목록 저장</small></span></button></li></ul></div>`;
 }
 
-/* ---------- RECRUIT list ---------- */
-function gRow(x){ const j=x.j, sc=x.sc, st=S.status[j.id]?.status, lang=langTexts(j)[0], [g,gc]=gGrade(sc.total), a=artInfo(j).src;
+/* ---------- list row: every fact on one card ---------- */
+function gRow(x){ const j=x.j, sc=x.sc, st=S.status[j.id]?.status, a=artInfo(j).src, posted=j.added||j.posted, lk=gLangOk(j);
   return `<li class="g-row ${j.closed?"closed":""} ${READ.has(j.id)?"read":""}"><a href="#job-${esc(j.id)}">
-    <span class="g-ri ${a?"":"no"}">${a?`<img src="${a}" alt="" loading="lazy">`:""}<span class="g-ri-s"></span>
-      <span class="g-gr ${gc}" aria-label="적합도 ${sc.total}점"><b>${g}</b><small>${sc.total}</small></span>
-      ${gLogo(j.company_id,j.company)}${isNew(j)?`<em class="g-tag">NEW</em>`:""}</span>
-    <span class="g-bd"><span class="g-co">${esc(shortName(j.company))}<i>${esc(locText(j))}</i></span>
+    <span class="g-th ${a?"":"no"}">${a?`<img src="${a}" alt="" loading="lazy" decoding="async">`:gLogo(j.company_id,j.company,"lg")}${isNew(j)?`<em class="g-new">NEW</em>`:""}</span>
+    <span class="g-bd">
+      <span class="g-co">${a?gLogo(j.company_id,j.company,"sm"):""}<b>${esc(shortName(j.company))}</b><span class="g-loc">${esc(locText(j))}</span></span>
       <span class="g-tt">${esc(j.title)}</span>
-      <span class="g-mt"><span class="g-chip">${esc(typeOf(j).label)}</span>${gDD(j)}${lang?`<span class="g-lg">${esc(lang)}</span>`:""}</span></span></a>
+      <span class="g-mt">${gDD(j)}${posted?`<span class="g-date">등록 ${gMD(posted)}</span>`:""}<span class="g-fit" aria-label="적합도 ${sc.total}점"><small>적합</small>${sc.total}</span></span>
+      <span class="g-tags"><span class="g-t lang ${lk}">${esc(gLang(j))}</span><span class="g-t">${esc(gYears(j))}</span><span class="g-t type">${esc(typeOf(j).label)}</span></span>
+    </span></a>
     <button class="g-star ${st?"on":""}" data-star="${esc(j.id)}" aria-pressed="${!!st}" aria-label="${st?"관심 해제":"관심 저장"}">${gIco("saved")}</button></li>`; }
-function gPop(title,body,foot,close){ return `<div class="g-pop" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="g-pop-in">
-    <div class="g-pop-h"><h2>${esc(title)}</h2><i></i></div><div class="g-pop-b">${body}</div>${foot?`<div class="g-pop-f">${foot}</div>`:""}
-  </div><button class="g-x" ${close} aria-label="닫기"></button></div>`; }
+function gPop(title,body,foot,close){ return `<div class="g-pop" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="g-pop-bg" ${close}></div><div class="g-pop-in">
+    <div class="g-pop-h"><h2>${esc(title)}</h2><button class="g-x" ${close} aria-label="닫기"></button></div><div class="g-pop-b">${body}</div>${foot?`<div class="g-pop-f">${foot}</div>`:""}
+  </div></div>`; }
 function gFilter(tab){ const opt=(attr,val,on,l)=>`<button ${attr}="${val}" aria-pressed="${on}">${l}</button>`;
   const nf=[S.q,S.country&&S.country!=="all",S.jtype,S.ko,S.showIntern,S.showNonSub,S.showMinor].filter(Boolean).length;
   return gPop("조건",`
@@ -126,172 +120,210 @@ function gFilter(tab){ const opt=(attr,val,on,l)=>`<button ${attr}="${val}" aria
       <p class="g-pl">국가</p><div class="g-opts">${COUNTRIES.map(([c,l])=>opt("data-country",c,(S.country||"all")===c,l)).join("")}</div>
       <p class="g-pl">직군</p><div class="g-opts">${[["","전체"],...Object.entries(TYPES).filter(([k])=>k!=="design").map(([k,v])=>[k,v.label])].map(([k,l])=>opt("data-gotype",k,(S.jtype||"")===k,l)).join("")}</div>
       <p class="g-pl">포함</p><div class="g-opts"><button data-ko aria-pressed="${!!S.ko}">한국어 공고만</button>${S.internCount?`<button data-intern aria-pressed="${!!S.showIntern}">인턴</button>`:""}${S.nonSubCount?`<button data-nonsub aria-pressed="${!!S.showNonSub}">서브컬처 외</button>`:""}${S.minorCount?`<button data-minor aria-pressed="${!!S.showMinor}">소규모 회사</button>`:""}</div>
-      ${tab==="all"?`<p class="g-pl">정렬</p><div class="g-opts">${[["fit","적합도"],["new","최신"],["deadline","마감"]].map(([k,l])=>opt("data-sort",k,(S.sort||"fit")===k,l)).join("")}</div>`:""}`,
-    `${nf?`<button class="g-btn2" data-fsreset>초기화</button>`:""}<button class="g-btn1" data-bfilter>${gIco("arrow")}<span>${gNum(S.listIds.length,"건 보기")}</span></button>`,"data-bfilter"); }
-function gBand(label,count,extra){ return `<h2 class="g-band"><span>${label}</span>${count!=null?`<span class="g-band-c">${gNum(count,"건")}</span>`:""}${extra||""}</h2>`; }
+      ${tab==="all"?`<p class="g-pl">정렬</p><div class="g-opts">${[["fit","적합도"],["new","최신순"],["deadline","마감순"]].map(([k,l])=>opt("data-sort",k,(S.sort||"fit")===k,l)).join("")}</div>`:""}`,
+    `${nf?`<button class="g-btn2" data-fsreset>초기화</button>`:""}<button class="g-btn1" data-bfilter>${gNum(S.listIds.length,"건 보기")}</button>`,"data-bfilter"); }
+
+/* ---------- HOME: official-site structure (key visual, numbers, pick-up list, section cards) ---------- */
+function gHome(){
+  const open=S.jobs.filter(j=>!j.closed), t=today();
+  const nToday=open.filter(j=>(j.added||"")>=t).length, newL=bPool("new"), soonL=bPool("soon").filter(x=>daysLeft(x.j.deadline_date)<=7);
+  const savedL=bPool("saved"), qs=openQuestions().length, nTest=S.tests.filter(x=>{const d=daysLeft(x.end);return d===null||d>=0;}).length;
+  const rec=bPool("rec"), picks=rec.filter(x=>artInfo(x.j).src).slice(0,5);
+  const bi=Math.min(S.hbi||0,Math.max(picks.length-1,0)), bn=picks[bi];
+  const stat=(attr,n,l,hot)=>`<${attr.startsWith("href")?"a":"button"} ${attr} class="g-stat ${hot?"hot":""}"><b class="g-n">${n}</b><span>${l}</span></${attr.startsWith("href")?"a":"button"}>`;
+  const card=(attr,ko,en,n)=>`<${attr.startsWith("href")?"a":"button"} ${attr} class="g-sc"><span class="g-sc-l">${ko}</span><small>${n}</small><span class="g-sc-en" aria-hidden="true">${en}</span></${attr.startsWith("href")?"a":"button"}>`;
+  return `<div class="g-root g-home">${gTop("홈","Home")}<main class="g-main">${stateNote()}
+    ${bn?`<section class="g-kv">
+      <a class="g-kv-f" href="#job-${esc(bn.j.id)}"><span class="g-kv-img"><img src="${artInfo(bn.j).src}" alt=""></span>
+        <span class="g-kv-c"><span class="g-kv-tag">PICK UP</span><span class="g-co">${gLogo(bn.j.company_id,bn.j.company,"sm")}<b>${esc(shortName(bn.j.company))}</b><span class="g-loc">${esc(locText(bn.j))}</span></span>
+        <span class="g-tt">${esc(bn.j.title)}</span><span class="g-mt">${gDD(bn.j)}<span class="g-t lang">${esc(gLang(bn.j))}</span><span class="g-fit"><small>적합</small>${bn.sc.total}</span></span></span></a>
+      ${picks.length>1?`<div class="g-dots">${picks.map((_,i)=>`<button data-hbi="${i}" aria-label="${i+1}번 추천" aria-pressed="${i===bi}"></button>`).join("")}</div>`:""}</section>`:""}
+    <section class="g-stats">${stat('data-btabgo="new"',newL.length,"이번 주 새 공고")}${stat('data-btabgo="soon"',soonL.length,"7일 안 마감",soonL.length>0)}${stat('data-btabgo="saved"',savedL.length,"관심 공고")}${stat('href="#spec"',qs,"답할 질문",qs>0)}</section>
+    <section class="g-sec2">${gH("추천 공고","Pick Up",nToday?`<em class="g-h-tag">오늘 +${nToday}</em>`:"")}
+      ${rec.length?`<ul class="g-list">${rec.slice(0,5).map(gRow).join("")}</ul><button class="g-more-b" data-btabgo="rec">MORE<i></i></button>`:`<p class="g-empty">${S.ready?"추천할 공고가 없습니다":""}</p>`}</section>
+    ${soonL.length?`<section class="g-sec2">${gH("마감 임박","Deadline")}<ul class="g-list">${soonL.slice(0,3).map(gRow).join("")}</ul><button class="g-more-b" data-btabgo="soon">MORE<i></i></button></section>`:""}
+    <section class="g-scs">${card('data-btabgo="all"',"공고 전체","Recruit",`${open.length}건`)}${card('href="#companies"',"회사","Company",`${S.watch.length}곳`)}${card('href="#tests"',"CBT 모집","Beta Test",`${nTest}건`)}${card('href="#spec"',"내 스펙","Profile","적합도 기준")}</section>
+  </main>${gNav()}</div>`;
+}
+
+/* ---------- list ---------- */
 function gJobs(){
   const tab=S.btab||"rec", pool=bPool(tab); S.listIds=pool.map(x=>x.j.id);
-  const lim=S.blimit||20, saved=tab==="saved", label=saved?"관심 공고":bTabs().find(x=>x[0]===tab)[1];
+  const lim=S.blimit||20, saved=tab==="saved";
   const nf=[S.q,S.country&&S.country!=="all",S.jtype,S.ko].filter(Boolean).length, cof=S.cof&&S.watch.find(w=>w.id===S.cof);
-  return `<div class="g-root">${gTop(saved?"saved":"rec",saved?"관심":"공고")}
-  <nav class="g-tabs ft" aria-label="분류">${saved?`<span class="g-tabs-t">관심 공고</span>`:bTabs().map(([k,l],i)=>`${i?'<i aria-hidden="true">✦</i>':""}<button data-btab="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}<button class="g-fb ${nf?"on":""}" data-bfilter aria-label="조건">${gIco("filter")}${nf?`<b>${nf}</b>`:""}</button></nav>
+  const chip=(attr,on,l)=>`<button ${attr} aria-pressed="${!!on}" class="g-qc">${l}</button>`;
+  const quick=saved?"":`<div class="g-qf" data-sx="qf"><button class="g-qc g-qf-f ${nf?"on":""}" data-bfilter>${gIco("filter")}<span>조건${nf?` ${nf}`:""}</span></button>
+    ${cof?`<button class="g-qc on" data-cofx>${esc(shortName(cof.name))} ✕</button>`:""}
+    ${chip("data-ko",S.ko,"한국어 공고")}${COUNTRIES.filter(c=>c[0]!=="all").map(([c,l])=>chip(`data-country="${S.country===c?"all":c}"`,S.country===c,l)).join("")}
+    ${tab==="all"?[["fit","적합도순"],["new","최신순"],["deadline","마감순"]].map(([k,l])=>chip(`data-sort="${k}"`,(S.sort||"fit")===k,l)).join(""):""}</div>`;
+  return `<div class="g-root g-jobs">${gTop(saved?"관심":"공고",saved?"Favorite":"Recruit")}
+  ${saved?"":`<nav class="g-tabs" aria-label="분류">${bTabs().map(([k,l])=>`<button data-btab="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</nav>`}
+  ${quick}
   <main class="g-main">${stateNote()}
-    ${gBand(esc(label),pool.length,(nf||cof)?`<button class="g-band-f" ${cof?'data-cofx':'data-bfilter'}>${cof?esc(shortName(cof.name))+" ✕":"조건 "+nf}</button>`:"")}
+    <p class="g-count">${gNum(pool.length,"건")}<span>${saved?"마감일 순":tab==="rec"?"적합도 순":tab==="soon"?"마감일 순":tab==="new"?"등록일 순":({fit:"적합도 순",new:"최신 순",deadline:"마감 순"})[S.sort||"fit"]}</span></p>
     ${pool.length?`<ul class="g-list">${pool.slice(0,lim).map(gRow).join("")}</ul>${pool.length>lim?`<div class="g-more" data-more aria-hidden="true"></div>`:""}`
       :`<p class="g-empty">${saved?"관심 공고가 없습니다.<br>공고의 ☆를 누르면 여기에 모입니다.":"조건에 맞는 공고가 없습니다."}</p>`}
-  </main>${S.bfilter?gFilter(tab):""}${gArc()}</div>`;
+  </main>${S.bfilter?gFilter(tab):""}${gNav()}</div>`;
 }
 
 /* ---------- job detail ---------- */
-function gJob(){
+function gJob(inPane){
   const j=(S.allJobs||S.jobs).find(x=>x.id===S.param), back=_baseHash&&!_baseHash.startsWith("#job")?_baseHash:"#jobs";
-  if(!j) return `<div class="g-root">${gTop("rec","공고")}<main class="g-main">${stateNote()}${S.ready?`<p class="g-empty">공고를 찾을 수 없습니다</p>`:""}</main>${gCap(back)}</div>`;
+  const bar=`<div class="g-dbar"><a class="g-back" href="${esc(back)}" aria-label="${inPane?"닫기":"목록으로"}">${inPane?'<span class="g-xx"></span>닫기':gIco("back")+"목록"}</a>${j?gNavPN():""}</div>`;
+  if(!j) return `<div class="g-root g-jobv">${inPane?"":gTop("공고","Recruit")}${bar}<main class="g-main">${stateNote()}${S.ready?`<p class="g-empty">공고를 찾을 수 없습니다</p>`:""}</main>${inPane?"":gNav()}</div>`;
   const hidJ=(prof().hidden_jobs||[]).includes(j.id);
   const bd=(S.bodies||{})[j.id]||{}; const J0={...j,raw:bd.raw||j.raw,duties:(j.duties||[]).length?j.duties:(bd.duties||[]),quals:(j.quals||[]).length?j.quals:(bd.quals||[]),prefs:(j.prefs||[]).length?j.prefs:(bd.prefs||[])};
   const tr=(S.tr||{})[j.id]; const needTr=!!J0.raw&&!(J0.duties||[]).length&&j.lang_original_label!=="한국어";
   const J2=tr?{...J0,duties:tr.duties||[],quals:tr.quals||[],prefs:tr.prefs||[],summary:tr.summary||j.summary}:J0;
-  const t=typeOf(j), sc=score(j), st=S.status[j.id]?.status, w=S.watch.find(x=>x.id===j.company_id), nv=navInfo(), [g,gc]=gGrade(sc.total);
+  const t=typeOf(j), sc=score(j), st=S.status[j.id]?.status, w=S.watch.find(x=>x.id===j.company_id);
   const lines=a=>(a||[]).map(x=>String(x).replace(/^[\s·ㆍ•∙\-\*•・■□◆◇○●▪]+/,"")).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("");
-  const sec=(h,a)=>(a||[]).length?`<h3 class="g-h3">${h}</h3><ul class="g-ul">${lines(a)}</ul>`:"";
+  const sec=(h,en,a)=>(a||[]).length?`<section class="g-ds">${gH(h,en)}<ul class="g-ul">${lines(a)}</ul></section>`:"";
   const miss=sc.reqs.filter(r=>r.kind==="must"&&r.status==="no"), ask=sc.reqs.filter(r=>r.status==="ask"||r.answered);
-  const d=daysLeft(j.deadline_date), art=artInfo(j).src, langs=langTexts(j);
+  const d=daysLeft(j.deadline_date), art=artInfo(j).src, langs=langTexts(j), posted=j.added||j.posted;
   const steps=["관심","지원 예정","지원함","결과 대기","종료"], si=steps.indexOf(st);
-  const posted=j.added||j.posted, tl=[posted?["게시",gDateW(posted),0]:null,["오늘",gDateW(today()),1],j.deadline_date?["마감",gDateW(j.deadline_date),d!==null&&d>=0&&d<=3?2:0]:null].filter(Boolean);
-  return `<div class="g-root g-jobv">${gBg(art)}${gTop("rec","공고")}
+  const hasBody=(J2.duties||[]).length||(J2.quals||[]).length||(J2.prefs||[]).length;
+  const raw=(J0.raw||"").trim(), cut=raw.length>=590;
+  const fact=(l,v,cls)=>`<div class="g-f ${cls||""}"><dt>${l}</dt><dd>${v}</dd></div>`;
+  return `<div class="g-root g-jobv">${inPane?"":gTop("공고","Recruit")}${bar}
   <main class="g-main">
-    <section class="g-id">
-      <p class="g-id-s">${esc(j.company)}</p>
-      <h2 class="g-id-n">${esc(j.title)}</h2>
-      ${j.title_original&&j.title_original!==j.title?`<p class="g-id-r">${esc(j.title_original)}</p>`:""}
-      <p class="g-id-p"><span>근무지</span>${esc(j.location||locText(j))}</p>
-      ${nv?`<p class="g-id-x">${gNum(nv.i+1)}<small> / ${nv.n}</small></p>`:""}
+    ${art?`<div class="g-hero"><img src="${art}" alt=""></div>`:""}
+    <section class="g-head">
+      <p class="g-co" ${w?`data-comodal="${esc(w.id)}" role="button" tabindex="0" aria-label="회사 정보"`:""}>${gLogo(j.company_id,j.company,"md")}<b>${esc(j.company)}</b>${w?`<span class="g-co-i">회사 정보 ›</span>`:""}</p>
+      <h2 class="g-jt">${esc(j.title)}</h2>
+      ${j.title_original&&j.title_original!==j.title?`<p class="g-jo">${esc(j.title_original)}</p>`:""}
+      <div class="g-badges">${gDD(j)}${isNew(j)?`<span class="g-new">NEW</span>`:""}<span class="g-fit big"><small>적합도</small>${sc.total}</span></div>
     </section>
-    <article class="g-panel g-hist">
-      <div class="g-hist-h"><span>${esc(t.label)}</span>${isNew(j)?`<em class="g-pp">NEW</em>`:""}<time>${gDateW(posted)}</time></div>
-      <div class="g-hist-s"><span class="g-gr big ${gc}"><b>${g}</b></span><span class="g-score">${gNum(sc.total,"점")}<small>적합도</small></span>
-        <span class="g-hist-ic" ${w?`data-comodal="${esc(w.id)}" role="button" tabindex="0" aria-label="회사 정보"`:""}>${gLogo(j.company_id,j.company)}</span></div>
-      <div class="g-par">
-        <div class="p1"><small>마감</small><b>${j.closed?"마감":d===null?esc(dLabel(j)):d===0?"오늘":gNum(d,"일")}</b><i>${j.deadline_date?esc(j.deadline_date.slice(5).replace("-","/")):"&nbsp;"}</i></div>
-        <div class="p2"><small>언어</small><b class="t">${esc(langs[0]||"조건 없음")}</b><i>${langs.length>1?`외 ${langs.length-1}개`:"&nbsp;"}</i></div>
-        <div class="p3"><small>경력</small><b class="t">${esc(yearsText(j))}</b><i>${sc.gap>0?`<span class="red">${Math.ceil(sc.gap/12)}년 부족</span>`:"&nbsp;"}</i></div>
-      </div>
-      ${miss.length?`<p class="g-warn">필수 조건 ${miss.length}개가 부족합니다</p>`:""}
-    </article>
+    <dl class="g-facts">
+      ${fact("등록일",posted?gMD(posted):"-")}
+      ${fact("마감",j.closed?"마감":d===null?esc(dLabel(j)):`${d===0?"오늘":"D-"+d}<small>${esc(gMD(j.deadline_date))}</small>`,d!==null&&d>=0&&d<=3?"hot":"")}
+      ${fact("근무지",esc(j.location||locText(j)),"wide")}
+      ${fact("언어",esc(gLangT(langs[0])||"조건 없음")+(langs.length>1?`<small>${esc(langs.slice(1).map(gLangT).join(" · "))}</small>`:""),`wide ${gLangOk(j)==="no"?"bad":""}`)}
+      ${fact("경력",esc(yearsText(j))+(sc.gap>0?`<small class="red">${Math.ceil(sc.gap/12)}년 부족</small>`:""))}
+      ${fact("직군",esc(t.label))}
+    </dl>
+    ${miss.length?`<p class="g-warn">필수 조건 ${miss.length}개가 부족합니다</p>`:""}
     <div class="g-step" role="group" aria-label="지원 단계">${steps.map((s,i)=>`<button data-setst="${s}" class="${i<=si?"on":""} ${i===si?"cur":""}" aria-pressed="${i===si}"><b>${i+1}</b><span>${s}</span></button>`).join("")}</div>
-    ${tl.length>1?`<article class="g-panel"><h3 class="g-h3 first">일정</h3><ol class="g-tl">${tl.map(([l,v,k])=>`<li class="${k===1?"now":k===2?"hot":""}"><b>${l}</b><span>${v}</span></li>`).join("")}</ol></article>`:""}
-    <article class="g-panel g-doc">
+    <article class="g-doc">
       ${needTr&&!tr?`<p><button class="g-btn2 sm" id="trBtn" data-id="${esc(j.id)}" ${S.trBusy===j.id?"disabled":""}>${S.trBusy===j.id?"번역 중…":"한국어로 번역"}</button></p>`:""}
-      ${sec("담당 업무",J2.duties)}${sec("지원 자격",J2.quals)}${sec("우대 사항",J2.prefs)}${sec("근무 조건",j.conditions)}
-      ${!(J2.duties||[]).length&&J2.summary?`<h3 class="g-h3">요약</h3><p class="g-p">${esc(J2.summary)}</p>`:""}
-      ${miss.length?`<h3 class="g-h3">부족한 조건</h3><ul class="g-ul">${miss.map(r=>`<li class="red">${esc(r.text)}</li>`).join("")}</ul>`:""}
-      ${ask.length?`<h3 class="g-h3">답할 질문</h3>${ask.map(r=>`<p class="g-askq">${esc(r.text)}</p>${ansBtns(r)}`).join("")}`:""}
-      <h3 class="g-h3">출처</h3><p class="g-p sub">${esc(j.source||"")} · 확인 ${esc(j.checked||"")}</p>
-      ${J0.raw?`<details class="g-raw"><summary>원문 펼치기</summary><pre>${esc(J0.raw)}</pre></details>`:""}
+      ${sec("담당 업무","Job",J2.duties)}${sec("지원 자격","Requirements",J2.quals)}${sec("우대 사항","Preferred",J2.prefs)}${sec("근무 조건","Conditions",j.conditions)}
+      ${J2.summary&&!hasBody?`<section class="g-ds">${gH("요약","Summary")}<p class="g-p">${esc(J2.summary)}</p></section>`:""}
+      ${raw?`<section class="g-ds">${gH("공고 원문","Original")}<details class="g-raw" data-k="raw" ${(J2.duties||[]).length?"":"open"}><summary>원문 펼치기 · 접기</summary><pre>${esc(raw)}${cut?"…":""}</pre>${cut?`<p class="g-p sub">앞부분만 보입니다. 전체는 <a href="${esc(j.url)}" target="_blank" rel="noopener">원문 사이트</a>에서 보세요.</p>`:""}</details></section>`
+        :!hasBody?`<section class="g-ds">${gH("공고 원문","Original")}<p class="g-p sub">이 공고는 본문을 가져오지 못했습니다. 아래 <b>원문 보기</b>로 사이트에서 확인하세요.</p></section>`:""}
+      ${miss.length?`<section class="g-ds">${gH("부족한 조건","Check")}<ul class="g-ul">${miss.map(r=>`<li class="red">${esc(r.text)}</li>`).join("")}</ul></section>`:""}
+      ${ask.length?`<section class="g-ds">${gH("답할 질문","Question")}${ask.map(r=>`<p class="g-askq">${esc(r.text)}</p>${ansBtns(r)}`).join("")}</section>`:""}
+      <p class="g-src">출처 ${esc(j.source||"")} · 확인 ${esc(j.checked||"")}</p>
       <p class="g-doc-x"><button data-x="${esc(j.id)}">${gIco("hide")}${hidJ?"제외됨":"이 공고 제외"}</button></p>
     </article>
   </main>
-  <div class="g-act"><button class="g-btn2 ${st?"on":""}" id="saveBtn">${gIco("saved")}<span>${st?"저장됨":"관심"}</span></button><a class="g-btn1" href="${esc(j.url)}" target="_blank" rel="noopener">${gIco("arrow")}<span>원문 보기</span></a>${w?`<button class="g-btn2" data-comodal="${esc(w.id)}">${gIco("co")}<span>회사</span></button>`:`<span></span>`}</div>
-  ${gCap(back)}${S.comodal?gCoModal():""}</div>`;
+  <div class="g-act"><button class="g-btn2 ${st?"on":""}" id="saveBtn" aria-pressed="${!!st}">${gIco("saved")}<span>${st?"관심 저장됨":"관심"}</span></button><a class="g-btn1" href="${esc(j.url)}" target="_blank" rel="noopener"><span>원문 보기</span>${gIco("link")}</a></div>
+  ${inPane?"":gNav()}${S.comodal?gCoModal():""}</div>`;
 }
+function gNavPN(){ const nv=navInfo(); if(!nv) return ""; return `<div class="g-pn"><button data-nav="-1" ${nv.prev?"":"disabled"} aria-label="이전 공고">‹</button><span>${gNum(nv.i+1)}<small> / ${nv.n}</small></span><button data-nav="1" ${nv.next?"":"disabled"} aria-label="다음 공고">›</button></div>`; }
 
 /* ---------- company popup ---------- */
 function gCoModal(){
   const w=S.watch.find(x=>x.id===S.comodal); if(!w) return "";
-  const c=S.companies.find(x=>x.id===w.id), js=S.jobs.filter(j=>j.company_id===w.id&&!j.closed), art=js.map(j=>artInfo(j).src).find(Boolean);
-  return gPop(w.name,`${art?`<div class="g-pop-img"><img src="${art}" alt="">${gLogo(w.id,w.name)}</div>`:""}
-      <p class="g-p">${esc(coI(w).summary||w.category_label||"")}</p><div class="g-ci">${coInfo(w)}${c?companyCard(c):w.info?infoCard(w):""}</div>`,
-    `${w.careers_url?`<a class="g-btn2" href="${esc(w.careers_url)}" target="_blank" rel="noopener">${gIco("link")}<span>채용 페이지</span></a>`:""}${js.length?`<button class="g-btn1" data-cof="${esc(w.id)}" data-btabgo="all">${gIco("arrow")}<span>${gNum(js.length,"건 보기")}</span></button>`:""}
+  const c=S.companies.find(x=>x.id===w.id), js=S.jobs.filter(j=>j.company_id===w.id&&!j.closed);
+  return gPop(w.name,`<div class="g-cm-h">${gLogo(w.id,w.name,"lg")}<div><p class="g-cm-c">${esc(w.category_label||"게임사")} · ${esc(CNAME[w.country]||w.country||"")}</p><p class="g-p">${esc(coI(w).summary||"")}</p></div></div>
+      <div class="g-ci">${coInfo(w)}${c?companyCard(c):w.info?infoCard(w):""}</div>`,
+    `${w.careers_url?`<a class="g-btn2" href="${esc(w.careers_url)}" target="_blank" rel="noopener">${gIco("link")}<span>채용 페이지</span></a>`:""}${js.length?`<button class="g-btn1" data-cof="${esc(w.id)}" data-btabgo="all">${gNum(js.length,"건 보기")}</button>`:""}
      <button class="g-btn3" data-hide="co" data-hid="${esc(w.id)}">이 회사 제외</button>`,'data-comodal=""');
 }
 
-/* ---------- companies: idol-select layout ---------- */
+/* ---------- companies: card grid ---------- */
 function gCo(){
   let list=[...S.watch];
   if(S.wcat&&S.wcat!=="all") list=list.filter(w=>w.category===S.wcat);
   const wq=(S.wq||"").trim().toLowerCase(); if(wq) list=list.filter(w=>(w.name+" "+(w.id||"")).toLowerCase().includes(wq));
-  const jobsOf=id=>S.jobs.filter(j=>j.company_id===id&&!j.closed);
-  list.sort((a,b)=>(jobsOf(b.id).length-jobsOf(a.id).length)||a.name.localeCompare(b.name));
-  let i=list.findIndex(w=>w.id===S.cosel); if(i<0) i=0; const sel=list[i];
-  const js=sel?jobsOf(sel.id).map(j=>({j,sc:score(j)})).sort((a,b)=>b.sc.total-a.sc.total):[], ci=sel?coI(sel):{};
-  const art=js.map(x=>artInfo(x.j).src).find(Boolean), lim=S.wlimit||60;
-  return `<div class="g-root g-cov">${gBg(art)}${gTop("co","회사")}
-  <main class="g-main">${stateNote()}
-    ${sel?`<section class="g-id r">
-      <p class="g-id-s">[${esc(sel.category_label||"게임사")}]</p>
-      <h2 class="g-id-n" data-comodal="${esc(sel.id)}" role="button" tabindex="0">${esc(sel.name)}</h2>
-      <p class="g-id-m"><span>${gIco("rec")}${gNum(js.length,"건")}</span><span>${esc(CNAME[sel.country]||sel.country||"")}</span>${ci.size?`<span>${esc(ci.size)}</span>`:""}</p>
-      <button class="g-btn2 sm" data-comodal="${esc(sel.id)}">${gIco("info")}<span>회사 정보</span></button>
-    </section>`:""}
-    <div class="g-cof"><input id="wqInput" type="search" placeholder="회사 검색" value="${esc(S.wq||"")}" autocomplete="off">
-      <div class="g-tabs sm">${WCAT.map(([k,l],n)=>`${n?'<i aria-hidden="true">✦</i>':""}<button data-wcat="${k}" aria-pressed="${(S.wcat||"all")===k}">${l}</button>`).join("")}</div></div>
-    <div class="g-cards" data-sx="cards">${list.slice(0,lim).map(w=>{ const n=jobsOf(w.id).length; return `<button data-cosel="${esc(w.id)}" aria-pressed="${sel&&sel.id===w.id}" class="g-cc">${gLogo(w.id,w.name)}<span>${esc(shortName(w.name))}</span>${n?`<em>${n}</em>`:""}</button>`; }).join("")}${list.length>lim?`<button id="wMore" class="g-cc more"><span>+${list.length-lim}</span></button>`:""}</div>
-    ${sel?(js.length?`${gBand(esc(shortName(sel.name))+" 공고",js.length)}<ul class="g-list">${js.slice(0,8).map(gRow).join("")}</ul>${js.length>8?`<button class="g-btn2 wide" data-cof="${esc(sel.id)}" data-btabgo="all"><span>공고 ${js.length}건 모두 보기</span></button>`:""}`:`<p class="g-empty">지금 열린 공고가 없습니다</p>`):`<p class="g-empty">조건에 맞는 회사가 없습니다</p>`}
-  </main>${S.comodal?gCoModal():""}${gArc()}</div>`;
+  const cnt={}; S.jobs.forEach(j=>{ if(!j.closed) cnt[j.company_id]=(cnt[j.company_id]||0)+1; });
+  list.sort((a,b)=>((cnt[b.id]||0)-(cnt[a.id]||0))||a.name.localeCompare(b.name));
+  const lim=S.wlimit||60;
+  return `<div class="g-root g-cov">${gTop("회사","Company")}
+  <div class="g-cof"><input id="wqInput" type="search" placeholder="회사 이름 검색" value="${esc(S.wq||"")}" autocomplete="off"></div>
+  <nav class="g-tabs" aria-label="분류">${WCAT.map(([k,l])=>`<button data-wcat="${k}" aria-pressed="${(S.wcat||"all")===k}">${l}</button>`).join("")}</nav>
+  <main class="g-main">${stateNote()}<p class="g-count">${gNum(list.length,"곳")}<span>열린 공고 많은 순</span></p>
+    ${list.length?`<div class="g-cgrid">${list.slice(0,lim).map(w=>{ const n=cnt[w.id]||0, hq=coI(w).hq?.city;
+      return `<button class="g-cc" data-comodal="${esc(w.id)}">${gLogo(w.id,w.name,"md")}<span class="g-cc-b"><b>${esc(shortName(w.name))}</b><small>${esc([CNAME[w.country]||w.country,hq].filter(Boolean).join(" · "))}</small></span><span class="g-cc-n ${n?"":"z"}">${n?gNum(n,"건"):"공고 없음"}</span></button>`; }).join("")}</div>
+      ${list.length>lim?`<button id="wMore" class="g-more-b">MORE<i></i></button>`:""}`:`<p class="g-empty">조건에 맞는 회사가 없습니다</p>`}
+  </main>${S.comodal?gCoModal():""}${gNav()}</div>`;
 }
 
-/* ---------- spec: section bands over glass panels ---------- */
+/* ---------- spec ---------- */
 function gSpec(){
   const full=viewSpec(), cut=full.indexOf("<main"); let h=full.slice(cut);
   h=h.replace(/<main class="pad">/,'<main class="g-main g-spec">');
   const KO={LANGUAGE:"언어",PRIORITY:"회사 우선순위",CONDITIONS:"근무 조건",CAREER:"게임 경력",NOTES:"이력 메모",THEME:"화면 테마",PWA:"폰 앱"};
-  h=h.replace(/<section class="grp">\s*<div class="gh"><b class="w">([^<]*)<\/b><span>([^<]*)<\/span><\/div>/g,(m,a,b)=>{ const sub=b.replace(/^\/\/\s*/,""); return `<details class="g-sec" data-k="spec-${a}" ${a==="LANGUAGE"?"open":""}><summary class="g-band"><span>${KO[a]||sub}</span><small>${KO[a]&&sub!==KO[a]?sub:""}</small><i class="g-chev"></i></summary><div class="g-panel">`; });
+  h=h.replace(/<section class="grp">\s*<div class="gh"><b class="w">([^<]*)<\/b><span>([^<]*)<\/span><\/div>/g,(m,a,b)=>{ const sub=b.replace(/^\/\/\s*/,""); return `<details class="g-sec" data-k="spec-${a}" ${a==="LANGUAGE"?"open":""}><summary class="g-band"><span>${KO[a]||sub}</span><small>${a.charAt(0)+a.slice(1).toLowerCase()}</small><i class="g-chev"></i></summary><div class="g-panel">`; });
   h=h.replace(/<details( open)?><summary class="gh"[^>]*>[\s\S]*?<\/summary>/,'<div class="g-sync">').replace(/<\/details>\s*<\/section>/,'</div></section>');
-  h=h.replace(/<section class="grp">/g,'<details class="g-sec" data-k="spec-sync"><summary class="g-band"><span>동기화</span><small>선택</small><i class="g-chev"></i></summary><div class="g-panel">');
+  h=h.replace(/<section class="grp">/g,'<details class="g-sec" data-k="spec-sync"><summary class="g-band"><span>동기화</span><small>Sync</small><i class="g-chev"></i></summary><div class="g-panel">');
   h=h.replace(/<\/section>/g,'</div></details>');
-  return `<div class="g-root">${gTop("spec","스펙")}${h}${gArc()}</div>`;
+  return `<div class="g-root">${gTop("내 스펙","Profile")}${h}${gNav()}</div>`;
 }
 
-/* ---------- CBT: training cards ---------- */
+/* ---------- CBT ---------- */
 function gTests(){
   const all=[...S.tests].sort((a,b)=>(a.end||"9999").localeCompare(b.end||"9999"));
   const on=S.ttab||"open", isOpen=x=>{ const d=daysLeft(x.end); return d===null||d>=0; };
   const list=all.filter(x=>on==="open"?isOpen(x):!isOpen(x));
-  return `<div class="g-root">${gTop("beta","CBT 모집")}
-  <nav class="g-tabs" aria-label="분류"><button data-ttab="open" aria-pressed="${on==="open"}">모집 중</button><i aria-hidden="true">✦</i><button data-ttab="end" aria-pressed="${on==="end"}">마감</button></nav>
-  <main class="g-main">${stateNote()}${gBand(on==="open"?"모집 중":"마감",list.length)}
+  return `<div class="g-root">${gTop("CBT 모집","Beta Test")}
+  <nav class="g-tabs" aria-label="분류"><button data-ttab="open" aria-pressed="${on==="open"}">모집 중</button><button data-ttab="end" aria-pressed="${on==="end"}">마감</button></nav>
+  <main class="g-main">${stateNote()}<p class="g-count">${gNum(list.length,"건")}</p>
     ${list.length?`<div class="g-tc">${list.map(x=>{ const d=daysLeft(x.end), end=d!==null&&d<0;
-      return `<article class="g-tcc ${end?"end":""}"><span class="g-tcc-a">${esc((x.game||"?").slice(0,1))}</span><h3>【${esc(x.kind||"CBT")}】${esc(x.game)}</h3>
-        <p>${esc(x.company||"")}${x.platform?` · ${esc(x.platform)}`:""}</p><p class="sub">모집 ${x.start?esc(x.start.slice(5)):"?"} ~ ${x.end?esc(x.end.slice(5)):"미정"}</p>
-        ${end?`<span class="g-stamp">END</span>`:`<span class="g-tcc-d">${d===null?"상시":gNum(d,"일")}</span>`}
+      return `<article class="g-tcc ${end?"end":""}"><h3>【${esc(x.kind||"CBT")}】${esc(x.game)}</h3>
+        <p>${esc(x.company||"")}${x.platform?` · ${esc(x.platform)}`:""}</p><p class="sub">모집 ${x.start?esc(gMD(x.start)):"?"} ~ ${x.end?esc(gMD(x.end)):"미정"}</p>
+        <span class="g-dd ${end?"end":d!==null&&d<=3?"hot":""}">${end?"마감":d===null?"상시":"D-"+d}</span>
         ${x.url?`<a class="g-btn1 sm" href="${esc(x.url)}" target="_blank" rel="noopener"><span>${end?"보기":"신청하기"}</span></a>`:""}</article>`; }).join("")}</div>`
       :S.ready?`<p class="g-empty">${on==="open"?"모집 중인 테스트가 없습니다":"마감된 테스트가 없습니다"}</p>`:""}
-  </main>${gCap("#home")}</div>`;
+  </main>${gNav()}</div>`;
 }
 
-/* ---------- routing ---------- */
+/* ---------- routing / render: phone = one screen; PC (>=1024px) = left nav + list + detail pane ---------- */
 function viewFor(r){ return r==="companies"?gCo():r==="spec"?gSpec():r==="tests"?gTests():r==="jobs"?gJobs()
-  :r==="install"?`<div class="g-root g-sub">${viewInstall()}${gCap("#home")}</div>`:r==="hidden"?`<div class="g-root g-sub">${viewHidden()}${gCap("#spec")}</div>`:gHome(); }
-var _bio=null;
+  :r==="install"?`<div class="g-root g-sub">${viewInstall()}${gNav()}</div>`:r==="hidden"?`<div class="g-root g-sub">${viewHidden()}${gNav()}</div>`:gHome(); }
+var _bio=null, _gpk="";
+function renderDesk(split){
+  const side=$("#side"), pane=$("#pane"), bg=$("#paneBg"), B=document.body.classList;
+  B.remove("dk","dock","split"); B.toggle("gdk",isDk()); B.toggle("gsplit",!!split);
+  if(side){ side.hidden=true; side.innerHTML=""; } if(bg) bg.hidden=true;
+  if(!pane) return;
+  if(!split){ pane.hidden=true; pane.innerHTML=""; _gpk=""; return; }
+  const same=_gpk===S.param, st=same?uiSnap(pane):null, py=pane.scrollTop;
+  pane.hidden=false; pane.className="pane g-pane"; pane.innerHTML=gJob(true);
+  if(st){ uiRestore(pane,{...st,y:window.scrollY}); pane.scrollTop=py; } else pane.scrollTop=0;
+  _gpk=S.param;
+  const h="#job-"+S.param; document.querySelectorAll('#app a[href^="#job-"]').forEach(a=>{ const on=a.getAttribute("href")===h; a.parentElement.classList.toggle("on",on); });
+  if(typeof _navScroll!=="undefined"&&_navScroll){ _navScroll=false; document.querySelector("#app .g-row.on")?.scrollIntoView({block:"nearest"}); }
+}
 function render(){
   if(_rq){ cancelAnimationFrame(_rq); _rq=0; }
-  const app=$("#app"), key=S.route+":"+(S.param||"")+":"+(S.btab||""), same=key===S.lastRoute, st=same?uiSnap(app):null;
-  if(!same){ S.lastRoute=key; S.comodal=""; S.bfilter=false; if(S.route==="jobs") S.blimit=20; }
-  app.className="app g-app r-"+S.route;
-  app.innerHTML=S.route==="job"?gJob():viewFor(S.route);
-  if(st) uiRestore(app,st); else if(!same) window.scrollTo(0,0);
-  renderDesk();
+  const split=isDk()&&S.route==="job", r=split?routeOf(_baseHash):S.route;
+  const app=$("#app"), key=(split?r+":":S.route+":"+(S.param||""))+":"+(S.btab||""), same=key===S.lastRoute, st=same?uiSnap(app):null;
+  if(!same){ S.lastRoute=key; S.bfilter=false; if(!split) S.comodal=""; if(r==="jobs"&&!split) S.blimit=S.blimit||20; }
+  app.className="app g-app r-"+(split?r:S.route);
+  app.innerHTML=S.route==="job"&&!split?gJob(false):viewFor(r);
+  if(st) uiRestore(app,st);
+  renderDesk(split);
   if(S.route==="job"&&S.param&&(S.allJobs||[]).some(x=>x.id===S.param)) markRead(S.param);
   if(_bio) _bio.disconnect();
   const sen=app.querySelector("[data-more]");
   if(sen&&"IntersectionObserver" in window){ _bio=new IntersectionObserver(es=>{ if(es.some(e=>e.isIntersecting)){ _bio.disconnect(); S.blimit=(S.blimit||20)+20; render(); } },{rootMargin:"600px"}); _bio.observe(sen); }
 }
-function bGo(tab){ S.btab=tab; S.blimit=20; S.reach="all"; S.bfilter=false; if(location.hash!=="#jobs") location.hash="#jobs"; else render(); }
+function bGo(tab){ S.btab=tab; S.blimit=20; S.reach="all"; S.bfilter=false; if(location.hash!=="#jobs") location.hash="#jobs"; else { render(); window.scrollTo(0,0); } }
 document.addEventListener("click",e=>{
-  const b=e.target.closest("button,a,[data-comodal]"); if(!b) return;
+  const b=e.target.closest("button,a,[data-comodal],.g-pop-bg"); if(!b) return;
   const d=b.dataset;
   if(d.btabgo){ e.preventDefault(); e.stopPropagation(); S.cof=d.cof||null; try{ closeMenu(); }catch(_){} S.comodal=""; bGo(d.btabgo); return; }
   if(d.comodal!==undefined){ e.preventDefault(); e.stopPropagation(); S.comodal=d.comodal; render(); return; }
-  if(b.tagName!=="BUTTON") return;
+  if(b.tagName!=="BUTTON"&&!b.classList.contains("g-pop-bg")) return;
   if(d.cofx!==undefined){ S.cof=null; render(); return; }
   if(d.hbi!==undefined){ S.hbi=+d.hbi; render(); return; }
   if(d.btab){ S.btab=d.btab; S.blimit=20; render(); window.scrollTo(0,0); return; }
-  if(d.bfilter!==undefined){ S.bfilter=!S.bfilter; render(); return; }
-  if(d.cosel){ e.stopPropagation(); S.cosel=d.cosel; render(); return; }
+  if(d.bfilter!==undefined){ e.stopPropagation(); S.bfilter=!S.bfilter; render(); return; }
   if(d.ttab){ S.ttab=d.ttab; render(); return; }
   if(d.setst&&S.param){ e.stopPropagation(); setStatus(S.param,d.setst); return; }
 },true);
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(S.comodal){ S.comodal=""; render(); } else if(S.bfilter){ S.bfilter=false; render(); } });
 /* loading: app name + tips */
-(function(){ const tips=["공고의 ☆를 누르면 관심 공고로 모입니다.","내 스펙에서 언어 수준을 바꾸면 적합도가 다시 계산됩니다.","공고 목록은 내리면 계속 나옵니다.","공고 화면에서 옆으로 밀면 다음 공고로 넘어갑니다.","공고는 하루 세 번 자동으로 새로 모입니다."];
+(function(){ const tips=["공고의 ☆를 누르면 관심 공고로 모입니다.","내 스펙에서 언어 수준을 바꾸면 적합도가 다시 계산됩니다.","공고 목록은 내리면 계속 나옵니다.","공고 화면 위의 ‹ › 로 다음 공고로 넘어갑니다.","공고는 매일 아침 자동으로 새로 모입니다."];
   const el=document.getElementById("bootTip"); if(el) el.textContent=tips[Math.floor(Math.random()*tips.length)];
   const lg=document.querySelector(".x-boot .lg b"); if(lg) lg.textContent=appName(); })();

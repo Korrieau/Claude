@@ -2,7 +2,10 @@
 """Export a Job Radar DB dump (ArtifactData list out_dir layout) to static JSON for the PWA.
 
 usage: python3 export_pwa.py EXPORT_DIR [OUT_DIR]
-  EXPORT_DIR has jobs/ jobpacks/ watch/ watchpacks/ news/ meta/ (companies/ optional)
+       python3 export_pwa.py --fill-bodies BODYPACKS_DIR [OUT_DIR]   (only add posting text to an existing jobs.json)
+  EXPORT_DIR has jobs/ jobpacks/ watch/ watchpacks/ news/ meta/ (companies/ and bodypacks/ optional)
+  Postings whose text lives only in bodypacks (rb) get their 600-char excerpt and duties/quals/prefs from there,
+  so the PWA detail screen is never empty.
   OUT_DIR defaults to ../pwa/data
 Never reads profile/status. Drops closed postings older than 30 days and keeps
 only a 600-char excerpt of each posting's raw text.
@@ -37,13 +40,51 @@ def merge(root, single, packs):
     return list(m.values())
 
 
+LIST_MAX, ITEM_MAX = 10, 200
+
+
+def bodies_of(d):
+    m = {}
+    for f in sorted(Path(d).glob("*.json")):
+        try:
+            x = json.loads(f.read_text("utf-8"))
+        except Exception as e:
+            print("skip", f, e, file=sys.stderr); continue
+        m.update((x.get("data", x).get("items") or {}))
+    return m
+
+
+def fill_body(j, b):
+    if not b:
+        return
+    if not j.get("raw") and isinstance(b.get("raw"), str):
+        j["raw"] = b["raw"][:RAW_MAX]
+    for k in ("duties", "quals", "prefs"):
+        if not j.get(k) and b.get(k):
+            j[k] = [str(x)[:ITEM_MAX] for x in b[k][:LIST_MAX]]
+
+
+def fill_only(bdir, out):
+    bodies = bodies_of(bdir)
+    f = out / "jobs.json"
+    jobs = json.loads(f.read_text("utf-8"))
+    for j in jobs:
+        fill_body(j, bodies.get(j["id"]))
+    f.write_text(json.dumps(jobs, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    print("jobs", len(jobs), f.stat().st_size // 1024, "KB", "bodies", len(bodies))
+
+
 def main():
+    if sys.argv[1] == "--fill-bodies":
+        out = Path(sys.argv[3]) if len(sys.argv) > 3 else Path(__file__).resolve().parent.parent / "pwa" / "data"
+        return fill_only(sys.argv[2], out)
     root = sys.argv[1]
     out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path(__file__).resolve().parent.parent / "pwa" / "data"
     out.mkdir(parents=True, exist_ok=True)
     today = datetime.date.today()
     cutoff = (today - datetime.timedelta(days=CLOSED_DAYS)).isoformat()
 
+    bodies = bodies_of(Path(root) / "bodypacks") if (Path(root) / "bodypacks").is_dir() else {}
     jobs = []
     for j in merge(root, "jobs", "jobpacks"):
         if j.get("closed") and str(j.get("checked") or j.get("deadline_date") or "0000") < cutoff:
@@ -57,6 +98,7 @@ def main():
             n["title"] = re.sub(r"\s*\(현재[^)]*\)", "", n.get("title") or "")
         if isinstance(j.get("raw"), str):
             j["raw"] = j["raw"][:RAW_MAX]
+        fill_body(j, bodies.get(j["id"]))
         jobs.append(j)
 
     # keep postings found by the GitHub Actions collector that the DB does not have yet (same id or url -> DB wins)

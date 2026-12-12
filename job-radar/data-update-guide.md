@@ -146,6 +146,7 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - 본문 글자가 400자 미만이고 이미지가 있으면 `tesseract -l kor+eng --psm 4`로 이미지 글자를 읽어 `ocr:true`로 저장 (오타 가능).
 - 제목 패턴(담당업무/자격요건/우대사항)으로 나눠 duties·quals·prefs에 넣음. 앱은 "공고 원문 전체"를 펼친 상태로 보여줌.
 - 새 공고만 기존 pack 뒤에 새 pack으로 추가.
+- **PWA(폰 앱)**: bodypacks는 PWA에 그대로 올리지 않음. DB 내보내기 폴더에 `bodypacks/`도 함께 받아 두면 `export_pwa.py`가 본문이 bodypacks에만 있는 공고(rb)에 원문 앞 600자 + 업무·자격·우대(각 10줄, 줄당 200자)를 넣음. 이미 만든 jobs.json에만 넣을 때: `python3 job-radar/tools/export_pwa.py --fill-bodies <bodypacks 폴더>`. 이게 빠지면 PWA 상세가 요약 한 줄만 나오는 빈 화면이 됨.
 
 ## 번역 (tr)
 - `tr/<job id>` = `{summary, duties, quals, prefs, at}`. 앱의 번역 버튼이 만들어 저장. 미리 채워둬도 됨.
@@ -348,3 +349,38 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - 코드: tools/collect/sources3.py (ninehire·ANYCOLOR·miHoYo·Feishu·Moka 변환).
 - **여전히 run.py 밖**: NCSOFT careers (페이지가 `/interface/apply/list`를 불러오지만 목록이 "총 0건"으로 뜨는 때가 많고, 같은 요청을 다시 보내면 403, 페이지 넘김 방법도 못 찾음 → 한 번 재시도 후 건너뜀. 게임잡 등으로 수집), 산바오 Moka 전체(직무 분류를 눌러야 함, 키워드 검색만), 시프트업 마감 공고(일부러 제외).
 - **마감 공고 보관** `tools/collect/archive.py`: `python3 job-radar/tools/collect/archive.py --export <export> --out <dir> [--days 30] [--versions v.json]`. 마감일(deadline_date → deadline 문자열 날짜 → checked)이 30일 넘은 닫힌 공고를 찾아 `full/`(전체 복사본 → 새 컬렉션 `jobs_archive`)와 `stub/`(원본 자리에 `{archived:true, closed:true, id, company_id, title}`)을 만들고, 12건씩(쓰기 24개) `writes_N.json` 배치 파일을 씀. 스크립트는 DB에 쓰지 않음. 원본 doc 쓰기는 if_version 필수 → ArtifactData list 결과의 버전을 `{doc_id: version}` JSON으로 만들어 `--versions`에 넘길 것. jobpacks 안의 공고는 대상 아님.
+
+## 디자인 기준 (학마스) — 2026-12-12
+학원 아이돌마스터 공식 사이트(gakuen.idolmaster-official.jp — 홈·프로듀서과·학원안내 페이지)를 Playwright로 열어 스크린샷과 계산된 CSS를 보고 정함. 로고·캐릭터·그림은 쓰지 않고 색·글꼴·모양·배치만 가져옴.
+
+**색 (사이트에서 측정한 값)**
+| 쓰임 | 값 | 사이트 |
+|---|---|---|
+| 주황 그라데이션 | `#FF7600 → #F39800` (90deg) | 헤더 메뉴, 탭 버튼, 하단 메뉴 카드, 로딩 |
+| 주황 (제목·선) | `#F39800` | h2 제목 글자, 영상 썸네일 1px 테두리 |
+| 크림 | `#FFE7BF` (앱 연한 바탕 `#FFF5E6`) | 강조 글자 바탕 |
+| 본문 회색 | `#535353` (앱 진한 글자 `#333`) | 본문 대부분 |
+| 바탕 | `#FFFFFF` + 무늬 `#F0F0F0~#F4F4F4` | 흰 바탕 위 옅은 도형 |
+| 빨강 (마감 임박만) | `#E30F25` | 사이트 강조 |
+| 초록 (조건 충족) | `#008969` | 캐릭터 이름표 |
+- 앱 작은 주황 글자는 대비 때문에 `#C25E00` 사용 (흰 바탕에서 `#F39800`은 큰 글자·선에만).
+
+**글꼴**: 사이트 = IBM Plex Sans JP(본문·제목) + Poppins(영문·숫자). 앱 = IBM Plex Sans KR + Poppins (Google Fonts).
+
+**모양·배치 (사이트 → 앱)**
+- 잎사귀 모서리: 버튼·탭 `border-radius:0 20px`(왼쪽 위·오른쪽 아래만 각짐), 썸네일 `51px 0`. → 앱 카드·버튼·칩 `0 16px 0 16px`, 큰 그림 `30px 0 30px 0`.
+- 그림 테두리: 1px 주황 선 + 안쪽 여백 5px의 이중 틀 → 홈 대표 그림, 공고 상세 그림.
+- 제목(h2): 얇은 글씨(weight 200~300) + 넓은 자간(0.3em) 주황 글자, 앞에 빗금 2줄 + 반짝이 표시, 뒤에 큰 영문 외곽선 글자("Game System", "Media") → 앱 섹션 제목 `.g-h` (예: 추천 공고 + "Pick Up").
+- MORE 버튼: 흰 바탕 + 주황 1px 테두리, Poppins 자간 넓게, 오른쪽에 꺾인 화살 선 → `.g-more-b`.
+- 탭: 주황 테두리 버튼, 선택은 주황 그라데이션 채움(학원안내 Movie/Fankit/Comics) → 공고 분류·회사 분류 탭.
+- 페이지 이동 카드: 주황 그라데이션 + 흰 안쪽 선 + 흰 이름표 + 큰 반투명 영문(사이트 아래 메뉴) → 홈 아래 바로가기 4개.
+- 바탕: 흰색 위 아주 옅은 사각형·1/4원·삼각형·X 무늬 타일 → `.g-root::before` SVG 타일.
+- 점 표시: 기울인 마름모 점(◆◇) → 홈 추천 넘김 점, 목록 글머리.
+
+**화면 구조 (2026-12-12 개편)**
+- 폰: 위 머리줄(제목 + 수집 상태 + ≡) / 아래 탭 5개 홈·공고·관심·회사·내 스펙. PC(1024px 이상): 같은 `gNav()`가 왼쪽 메뉴로 바뀌고 CBT·홈 화면에 추가·제외 목록·CSV·수집 상태도 그 아래에 나옴. 공고를 열면 오른쪽 상세 창(`#pane`), 목록 자리 유지.
+- 목록 카드 한 장에: 회사(로고) · 나라·도시 / 제목(2줄) / 마감 D-n·상시 · 등록 MM.DD · 적합 점수 / 언어+수준 · 경력 · 직군. 목록 위 칩: 조건(시트) · 한국어 공고 · 나라 · (전체 탭) 정렬.
+- 그림: 키아트 원본이 600×300·900×500이므로 화면에서 600px보다 크게 늘리지 않음 (상세·홈 그림 최대 600px, 목록 썸네일 104px·160px). 비율 고정 + `object-fit:cover`. 그림이 없으면 썸네일 자리에 로고.
+- 로고: 원본이 240×120 흰 바탕 안에 작게 들어 있음 → 앱이 처음 그릴 때 캔버스로 흰 여백을 잘라(`gTrim`) 타일을 채우고, 옅은 회색 타일 위에 `mix-blend-mode:multiply`로 흰 바탕을 없앰.
+- 상세: 그림 → 회사·제목·마감·적합도 → 사실 표(등록일·마감·근무지·언어·경력·직군) → 지원 단계 → 담당 업무·지원 자격·우대 사항·근무 조건 → 공고 원문(업무 목록이 없으면 펼친 상태) → 출처. 아래 고정: 관심 / 원문 보기. 위 줄: 목록(PC는 닫기) + ‹ n/N ›.
+- 코드: `tools/gk_ui.css`, `tools/gk_ui.js` → `python3 job-radar/tools/apply_ui.py`로 앱에 넣고 `build_pwa.py`.
