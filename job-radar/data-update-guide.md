@@ -402,3 +402,13 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
   2. 키는 예약 작업 trig_01JbYvM7kkXKmzULs67YEmco 이전 프롬프트에만 있었음 → 사용자에게 받은 1회용 링크(#k=…)의 값을 `JR_SPEC_KEY`로 넣고 `python3 job-radar/tools/encrypt_profile.py <me.json>` (키는 파일·커밋·로그에 남기지 말 것)
   3. job-radar/pwa/data/profile.enc 커밋 → main과 작업 브랜치에 push
 - 앱 수집 버튼의 "요청 확인" 예약 작업 2개는 꺼둠 (수집은 GitHub Actions 매일 08:43).
+## 공고 전문·번역·이미지 (폰 앱, 2026-12-12)
+- 공고마다 `pwa/data/body/<공고 id>.json` = `{raw(전문, 최대 12,000자), raw_ko(한국어 기계 번역), duties/quals/prefs, tr(Claude 번역 묶음 있으면 그것), images(이미지 공고 원본 주소), lang}`. 앱은 공고를 열 때만 이 파일을 받음 → 첫 화면 데이터는 그대로.
+- 만들기: `python3 job-radar/tools/pwa_bodies.py --bodypacks <DB bodypacks 폴더> --trpacks <DB trpacks 폴더>` (없는 파일만 만듦, `--force`로 다시, `--ids a,b`로 일부만). 매일 자동 수집(actions_collect.py)이 새 공고에 대해 자동 실행.
+- 본문 출처 순서: DB bodypacks → 게임잡·잡코리아·사람인 본문 iframe(글자+이미지) → Greenhouse API → 나머지는 브라우저로 페이지 글자(`pw.js page`, 원티드도 됨. 단 GitHub 서버에서는 원티드 403). 페이지 위쪽 메뉴 글자는 '포지션 상세/职位描述/Job Description/仕事内容…' 제목 앞을 잘라냄.
+- 번역: Claude 번역(trpacks)이 있으면 업무·자격·우대는 그것, 전문은 무료 Google 기계 번역(키 없음). 상세 화면에서 '한국어 번역 / 원문' 전환.
+- 이미지 공고: 원본 이미지 주소를 그대로 보여줌(`referrerpolicy=no-referrer`). 글이 500자 미만이거나 OCR 공고면 이미지를 글보다 먼저 보여줌.
+- claude.ai 아티팩트는 DB bodypacks를 그대로 씀(이 파일은 폰 앱 전용).
+
+## 화면 테마 (2026-12-12)
+- 내 스펙 → 화면 테마 → 라이트/다크. 다크는 `html[data-theme="dark"]` 색 변수(배경 #0E1117, 카드 #161A22, 글자 #E9EDF3, 파랑 글자 #7DB4FF). 키컬러는 파랑(#2B7FE0, 글자 #1A5FC2).
