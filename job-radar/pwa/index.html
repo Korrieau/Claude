@@ -1722,6 +1722,22 @@ div.g-warn{display:block;margin:12px 0 0;padding:12px 14px;border-left:3px solid
 div.g-warn>b{display:block;margin-bottom:6px;color:var(--red);font:700 13px/1.3 var(--f)}
 div.g-warn ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
 div.g-warn li{display:flex;flex-direction:column;gap:2px}div.g-warn li span{font-weight:700}div.g-warn li small{color:var(--sub);font-size:12px}
+.g-lt{margin:14px 0 0}
+.g-lt table{width:100%;border-collapse:collapse;font:400 13px/1.35 var(--f);background:var(--card);border-radius:13px;overflow:hidden}
+.g-lt th{padding:8px 10px;text-align:left;font:500 11.5px/1 var(--f);color:var(--sub);background:var(--card2)}
+.g-lt td{padding:10px;border-top:1px solid var(--line);vertical-align:top;color:var(--ink)}
+.g-lt td small{display:block;margin-top:3px;font-size:11.5px;color:var(--sub)}
+.g-lt td i{display:block;margin-top:2px;font-style:normal;font-weight:700;font-size:12px}
+.g-lt tr.ok td i{color:var(--blue-t)}.g-lt tr.no td i{color:var(--red)}.g-lt tr.soft td i{color:var(--sub)}
+.g-lk{display:inline-block;padding:3px 8px;border-radius:999px;font:700 11.5px/1 var(--f)}
+.g-lk.must{background:rgba(221,53,58,.12);color:var(--red)}.g-lk.plus{background:var(--card2);color:var(--sub)}
+.g-sb{margin:14px 0 0}
+.g-sb dl{margin:0;background:var(--card);border-radius:13px;overflow:hidden}
+.g-sb dl>div{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:10px 12px;border-top:1px solid var(--line)}
+.g-sb dl>div:first-child{border-top:0}
+.g-sb dt{font:500 12px/1.5 var(--f);color:var(--sub)}
+.g-sb dd{margin:0;display:flex;flex-direction:column;gap:2px}.g-sb dd b{font:700 14px/1.3 var(--f);color:var(--ink)}.g-sb dd small{font:400 12px/1.4 var(--f);color:var(--sub)}
+.g-sb .cap dd b{color:var(--red)}.g-sb .fin{background:var(--card2)}.g-sb .fin dd b{font:400 22px/1 var(--n);color:var(--blue-t)}
 
 /*/GK-UI-CSS*/
 </style>
@@ -3325,6 +3341,8 @@ function gJob(inPane){
       ${fact("경력",esc(yearsText(j))+(sc.gap>0?`<small class="red">${Math.ceil(sc.gap/12)}년 부족</small>`:""))}
       ${fact("직군",esc(t.label),"wide")}
     </dl>
+    ${gScoreBox(j,sc)}
+    ${gLangTable(sc)}
     ${(miss.length||sc.gap>0)?`<div class="g-warn"><b>부족한 조건</b><ul>${miss.map(r=>`<li><span>${esc(r.text||"필수 조건")}</span>${r.reason?`<small>${esc(String(r.reason).replace(/\. ?필요 수준: ?/," → 필요: "))}</small>`:""}</li>`).join("")}${sc.gap>0?`<li><span>경력 약 ${Math.round(needMonths(j).m/12)}년 이상</span><small>내 게임 경력 ${months()}개월 → ${sc.gap>=12?Math.floor(sc.gap/12)+"년 ":""}${sc.gap%12?sc.gap%12+"개월 ":""}부족</small></li>`:""}</ul></div>`:""}
     <article class="g-doc">
       ${needTr&&!tr?`<p><button class="g-btn2 sm" id="trBtn" data-id="${esc(j.id)}" ${S.trBusy===j.id?"disabled":""}>${S.trBusy===j.id?"번역 중…":"한국어로 번역"}</button></p>`:""}
@@ -3541,6 +3559,31 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-farset]")
       const hit=keys.some(w=>mine.includes(w));
       return {status:hit?"ok":"part", reason:hit?"자동 판단: 내 경력·메모와 맞음":"자동 판단: 확인 필요"}; }
     return _er2(r); }; }
+
+/* Language conditions, one row per language: 필수/우대, level asked, my level, met or not */
+function gLangTable(sc){ const p=prof(), LV=["못 함","학습 중","기초","일상 회화","비즈니스","원어민"];
+  const rows=[]; (sc.reqs||[]).filter(r=>r.rule&&r.rule.type==="lang").forEach(r=>{
+    const codes=(r.rule.any||[]).filter(c=>c!=="xx"), name=r.rule.label||codes.map(c=>LANG_NAMES[c]||c).join(" 또는 "), lv=gLv(r.rule.min||"원어민");
+    const key=r.kind+"|"+name, prev=rows.find(x=>x.key===key);
+    if(prev){ if(LV.indexOf(lv)>LV.indexOf(prev.lv)) Object.assign(prev,{lv,r}); return; }
+    rows.push({key,kind:r.kind,name,lv,codes,r}); });
+  if(!rows.length) return "";
+  rows.sort((a,b)=>(a.kind==="must"?0:1)-(b.kind==="must"?0:1));
+  const my=c=>c.length?c.map(x=>p.lang?.[x]||"못 함").sort((a,b)=>LV.indexOf(b)-LV.indexOf(a))[0]:"못 함";
+  return `<section class="g-lt">${gH("언어 조건","Language")}<table><thead><tr><th>언어</th><th>구분</th><th>요구 수준</th><th>내 수준</th></tr></thead><tbody>${rows.map(x=>{ const ok=evalReq(x.r).status==="ok", m=my(x.codes);
+    return `<tr class="${ok?"ok":x.kind==="must"?"no":"soft"}"><td><b>${esc(x.name)}</b>${x.r.implied?`<small>공고가 이 언어로 작성됨</small>`:x.r.text?`<small>${esc(String(x.r.text).slice(0,60))}</small>`:""}</td><td><span class="g-lk ${x.kind}">${x.kind==="must"?"필수":"우대"}</span></td><td>${esc(x.lv)}</td><td>${esc(m)} <i>${ok?"충족":x.kind==="must"?"부족":"미충족"}</i></td></tr>`; }).join("")}</tbody></table></section>`; }
+
+/* Score breakdown: condition fit + company preference mixed by the weight, then the ceiling that applied and why */
+function gScoreBox(j,sc){ const w=sc.pref.w||0, fitPart=Math.round((1-w)*sc.fit), prefPart=Math.round(w*sc.pref.pts), raw=fitPart+prefPart;
+  const musts=sc.reqs.filter(r=>r.kind==="must"), ok=musts.filter(r=>r.status==="ok").length;
+  const why=[]; sc.reqs.filter(r=>r.kind==="must"&&r.status==="no"&&r.rule&&r.rule.type==="lang").forEach(r=>why.push(`필수 ${(r.rule.any||[]).map(c=>LANG_NAMES[c]||c).join("·")} ${gLv(r.rule.min)} 부족`));
+  if(sc.gap>0) why.push(`경력 ${sc.gap>=12?Math.floor(sc.gap/12)+"년 ":""}${sc.gap%12?sc.gap%12+"개월 ":""}부족`);
+  const rows=[
+    ["조건 맞춤",`${sc.fit}점`,`필수 ${musts.length}개 중 ${ok}개 충족${sc.career.status==="ok"?" · 경력 충족":""}${sc.koWanted?" · 한국어 원어민 우대":""}`],
+    ["회사 선호",`${sc.pref.pts}점`,`${sc.pref.label} (내 스펙 › 회사 우선순위)`],
+    ["합산",`${raw}점`,`조건 ${Math.round((1-w)*100)}% + 회사 ${Math.round(w*100)}%`]];
+  if(sc.cap!=null&&sc.total<raw) rows.push(["상한",`최대 ${sc.cap}점`,why.join(" · ")||"필수 조건 부족"]);
+  return `<section class="g-sb">${gH("점수 내역","Score")}<dl>${rows.map(r=>`<div class="${r[0]==="상한"?"cap":""}"><dt>${r[0]}</dt><dd><b>${r[1]}</b><small>${esc(r[2])}</small></dd></div>`).join("")}<div class="fin"><dt>최종</dt><dd><b>${sc.total}점</b></dd></div></dl></section>`; }
 
 /*/GK-UI-JS*/
 </script>
