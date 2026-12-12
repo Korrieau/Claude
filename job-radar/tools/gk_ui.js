@@ -171,7 +171,7 @@ function gJobs(){
   ${saved?"":`<nav class="g-tabs" aria-label="분류">${bTabs().map(([k,l])=>`<button data-btab="${k}" aria-pressed="${tab===k}">${l}</button>`).join("")}</nav>`}
   ${quick}
   <main class="g-main">${stateNote()}
-    <p class="g-count">${gNum(pool.length,"건")}<span>${saved?"마감일 순":tab==="rec"?"적합도 순":tab==="soon"?"마감일 순":tab==="new"?"등록일 순":({fit:"적합도 순",new:"최신 순",deadline:"마감 순"})[S.sort||"fit"]}</span></p>
+    <p class="g-count">${gNum(pool.length,"건")}<span class="g-sortsw">${[["fit","적합도"],["new","최신"],["deadline","마감"]].map(([k,l])=>`<button data-sortt="${saved?"saved":tab}|${k}" aria-pressed="${gSortOf(saved?"saved":tab)===k}">${l}</button>`).join("")}</span></p>
     ${pool.length?`<ul class="g-list">${pool.slice(0,lim).map(gRow).join("")}</ul>${pool.length>lim?`<div class="g-more" data-more aria-hidden="true"></div>`:""}`
       :`<p class="g-empty">${saved?"관심 공고가 없습니다.<br>공고의 ☆를 누르면 여기에 모입니다.":"조건에 맞는 공고가 없습니다."}</p>`}
   </main>${S.bfilter?gFilter(tab):""}${gNav()}</div>`;
@@ -484,3 +484,17 @@ function gFmt(t){
 
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-skills]"); if(!b) return; e.preventDefault();
   saveProfile({skills:(document.getElementById("gSkills")||{}).value||""}); toast("경험 키워드를 저장했습니다"); },true);
+
+/* Per-tab sort (적합도 / 최신 / 마감), remembered on this device */
+const G_SORT_DEF={rec:"fit",new:"new",soon:"deadline",saved:"deadline"};
+function gSortOf(tab){ try{ const m=JSON.parse(localStorage.getItem("jr_sortt")||"{}"); if(m[tab]) return m[tab]; }catch(_){} return tab==="all"?(S.sort||"fit"):(G_SORT_DEF[tab]||"fit"); }
+{ const _bp=bPool; bPool=function(tab){ const r=_bp(tab), k=gSortOf(tab), def=tab==="all"?(S.sort||"fit"):G_SORT_DEF[tab];
+    if(!r||k===def) return r;
+    const gone=x=>!!x.j.closed, dt=x=>(x.j.added||x.j.posted||""), dl=x=>x.j.deadline_date||"9999";
+    const f=k==="new"?(a,b)=>(gone(a)-gone(b))||dt(b).localeCompare(dt(a))||b.sc.total-a.sc.total
+          :k==="deadline"?(a,b)=>(gone(a)-gone(b))||dl(a).localeCompare(dl(b))||b.sc.total-a.sc.total
+          :(a,b)=>(gone(a)-gone(b))||b.sc.total-a.sc.total;
+    return [...r].sort(f); }; }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-sortt]"); if(!b) return; e.preventDefault();
+  const [tab,k]=b.dataset.sortt.split("|"); let m={}; try{ m=JSON.parse(localStorage.getItem("jr_sortt")||"{}"); }catch(_){}
+  m[tab]=k; try{ localStorage.setItem("jr_sortt",JSON.stringify(m)); }catch(_){} if(tab==="all") S.sort=k; render(); },true);
