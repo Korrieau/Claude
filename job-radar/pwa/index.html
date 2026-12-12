@@ -1709,7 +1709,8 @@ body::before,body::after{display:none!important}
       var at=e.at||0, cur=lsGet("profile_at")||0, loc=lsGet("profile");
       return crypto.subtle.importKey("raw", b64u(k), {name:"AES-GCM"}, false, ["decrypt"]).then(function(key){
         return crypto.subtle.decrypt({name:"AES-GCM", iv:b64u(e.iv)}, key, b64u(e.ct)); }).then(function(buf){
-        var p=JSON.parse(new TextDecoder().decode(buf));
+        var p=JSON.parse(new TextDecoder().decode(buf)), more=mergeStatus(p._status); delete p._status;
+        if(more){ try{ if(!sessionStorage.getItem("jr_st_re")){ sessionStorage.setItem("jr_st_re","1"); setTimeout(function(){ location.reload(); },300); } }catch(_){} }
         if(loc&&cur>=at){
           // the phone copy is newer: keep it, but never lose hidden companies/postings that the app DB has
           var add=false; ["hidden_cos","hidden_jobs"].forEach(function(f){ var a=loc[f]||[], b=p[f]||[]; b.forEach(function(x){ if(a.indexOf(x)<0){ a.push(x); add=true; } }); loc[f]=a; });
@@ -1718,6 +1719,11 @@ body::before,body::after{display:none!important}
         lsSet("profile", p); lsSet("profile_at", at); notify(); return true; });
     }).catch(function(err){ try{ console.warn("spec:", String(err)); }catch(_){} return false; });
   }
+  // saved posts from the app DB (profile.enc "_status"): add the ones this phone lacks; a newer local removal wins
+  function mergeStatus(ds){ if(!ds) return false; var st=lsGet("c_status")||{}, tb=lsGet("tomb_status")||{}, add=false;
+    Object.keys(ds).forEach(function(k){ var v=ds[k]||{}, t=Date.parse(v.updated||"")||0; if(st[k]||!v.status) return; if(tb[k]&&tb[k]>=t) return;
+      st[k]={status:v.status, updated:v.updated, at:t}; add=true; });
+    if(add) lsSet("c_status", st); return add; }
   window.JRSPEC={load:loadSpec, has:function(){ return !!specKey(); }};
   loadSpec();
 
