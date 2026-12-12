@@ -2192,7 +2192,11 @@ function score(j){
   const bonus0=(koWanted?(langNo?15:12):0)+(SUBGAME_CO.has(j.company_id)?14:SUB_CO.has(j.company_id)?5:0);
   /* far work places (Americas, Europe): unless Korea-based */
   const far=typeof isFar==="function"&&isFar(j); if(far) cap=Math.min(cap,30);
-  const bonus=far?0:bonus0;
+  /* role fit (user, 2026-12-12): 사업PM·퍼블리싱·IP·BD·마케팅 are the targets; other roles −10 and half bonus */
+  const core=["bizpm","publish","ip","bd","mkt"].includes(j.job_type);
+  const bonus=far?0:core?bonus0:bonus0/2, rolePen=core?0:10;
+  /* experience after the bonuses (counted as 1 year): 2 years small minus, 3-4 years at most 70 */
+  const expCap=minM>=36?70:100, expPen=minM>=24&&minM<36?5:0;
   const radj=roleAdj(j); total=Math.max(0,total+radj);
   const capped = total>cap; total=Math.min(total,cap);
   const askGain = conf*reqs.filter(r=>r.status==="ask").reduce((a,r)=>a+(r.kind==="must"?mw:pw),0);
@@ -2200,7 +2204,7 @@ function score(j){
   const pref=prefOf(j), fit=Math.round(total);
   const mix=v=>Math.min(cap,(1-pref.w)*v+pref.w*pref.pts);
   const maxFit=thin?Math.min(70,total+askGain):total+askGain;
-  return {reqs, career, conf, fit, pref, total:Math.round(Math.min(100,mix(total)+bonus)), max:Math.round(Math.min(100,Math.max(mix(total),mix(maxFit))+bonus)), bonus, mustNo, ask, thin, cap:capped?cap:null, langNo, gap, koWanted, radj, far};
+  return {reqs, career, conf, fit, pref, total:Math.round(Math.max(0,Math.min(expCap,100,mix(total)+bonus-rolePen-expPen))), max:Math.round(Math.max(0,Math.min(expCap,100,Math.max(mix(total),mix(maxFit))+bonus-rolePen-expPen))), bonus, core, mustNo, ask, thin, cap:capped?cap:null, langNo, gap, koWanted, radj, far};
 }
 
 /* ---------- db ---------- */
