@@ -36,7 +36,7 @@ LANG_OF = {"JP": "ja", "CN": "zh", "TW": "zh", "US": "en", "SG": "en", "UK": "en
 # rule-based scope filter: drop non-business roles that run.py lets through
 NOT_RE = re.compile(r"Accounting|Accountant|FP&A|Financ|\bTax\b|Payroll|Treasury|Audit|People (?:Ops|Partner|Business)|(?-i:\bHR\b)|Talent Acq|Recruiter|Recruiting|HRBP|Legal|Counsel|Compliance|"
                     r"Engineer|Software|Developer|Data Scien|Security|(?-i:\bIT\b)|Corporate Develop|Facilit|Office Manager|Administrat|Executive Assist|"
-                    r"특허|상표|지식재산|회계|재무|세무|인사(?:팀|담당|기획|총무|노무|관리|운영|제도|HR)|채용 ?담당|리크루터|법무|총무|경리|엔지니어|개발자|"
+                    r"특허|상표|지식재산|회계|재무|세무|인사 ?(?:팀|담당|기획|총무|노무|관리|운영|제도|HR)|채용 ?담당|리크루터|법무|총무|경리|엔지니어|개발자|"
                     r"会計|経理|財務|(?<!法)人事|採用担当|法務|総務|(?<![(（])エンジニア|财务|会计|人力资源|招聘专员|法务|行政|开发工程师|(?<!管理)工程师", re.I)
 
 # general job boards (keyword search) return unrelated postings ("넥슨" -> 넥슨 사내카페, IPX 아르바이트 …):
@@ -93,7 +93,58 @@ def mt(texts):
     return out
 
 
+REGION = r"(?:서울|경기|인천|부산|대구|대전|광주|울산|세종|강원|충북|충남|전북|전남|경북|경남|제주|전국|아시아|해외|미국|일본|중국)"
+
+
+def company_of(c):
+    """company name for listings that only carry it in the card text (GameJob: before the title, JobKorea: after it)"""
+    if c.get("company"):
+        return c["company"]
+    ctx, t = re.sub(r"\s+", " ", c.get("ctx") or "").strip(), re.sub(r"\s+", " ", c.get("title_original") or "").strip()
+    if not ctx or not t or t not in ctx:
+        return ""
+    if c.get("src") == "GameJob":
+        name = ctx[:ctx.index(t)].strip()
+    elif c.get("src") == "JobKorea":
+        m = re.match(r"\s*(.+?)\s+" + REGION + r"\b", ctx[ctx.index(t) + len(t):])
+        name = m.group(1) if m else ""
+    else:
+        name = ""
+    name = re.sub(r"^\(?주\)|^㈜|㈜$|\(주\)$|주식회사\s*", "", name).strip()
+    return name if 1 < len(name) <= 40 else ""
+
+
+def _watch_index():
+    try:
+        out = []
+        for w in json.loads((DATA / "watch.json").read_text("utf-8")):
+            for part in re.split(r"\s*[()/]\s*", w.get("name") or ""):
+                part = part.strip()
+                if len(part) >= 2:
+                    out.append((re.sub(r"\s+", "", part).lower(), w["id"], w["name"]))
+        return out
+    except Exception:
+        return []
+
+
+WATCH_IX = _watch_index()
+
+
+def company_id_of(name):
+    n = re.sub(r"\s+", "", name or "").lower()
+    if not n:
+        return ""
+    for key, wid, _ in WATCH_IX:
+        if key == n or (len(key) >= 3 and (n.startswith(key) or key.startswith(n) and len(n) >= 3)):
+            return wid
+    return ""
+
+
 def make_job(c, ai):
+    if not c.get("company"):
+        c = {**c, "company": company_of(c)}
+    if not c.get("company_id") and c.get("company"):
+        c = {**c, "company_id": company_id_of(c["company"])}
     src = (c.get("src") or "x").split(":")[0].lower()
     key = str(c.get("key") or "")
     jid = f"{PREFIX.get(src, 'a')}-{re.sub(r'[^A-Za-z0-9_-]', '', key)[:24]}" if key and len(key) < 40 and not key.startswith("http") \

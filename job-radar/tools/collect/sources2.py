@@ -136,17 +136,27 @@ def saramin(queries=("스마일게이트", "카카오게임즈", "서브컬처 �
 
 
 def green_japan(queries=("ゲーム 海外", "ゲーム プロデューサー", "ゲーム 運営", "ゲーム マーケティング", "ゲーム ローカライズ", "IP ライセンス"), pages=2):
-    out, seen = [], set()
+    out, seen, cos = [], set(), {}
     for q in queries:
         for pg in range(1, pages + 1):
             h = _get(f"https://www.green-japan.com/search?keyword={quote(q)}&page={pg}")
+            cos.update(green_companies(h))
             for m in re.finditer(r'"jobOfferUrl":"(/company/\d+/job/(\d+))","labelName":"([^"]*)".*?"title":"([^"]*)"', h):
                 if m.group(2) in seen:
                     continue
                 seen.add(m.group(2))
                 t = (m.group(4) + " " + m.group(3)).strip()
                 out.append(_c("GreenJP", None, "", t, "https://www.green-japan.com" + m.group(1), "JP", key=f"grj-{m.group(2)}"))
+    for c in out:  # company name from the search payload ("company":{"id":..,"name":..})
+        cm = re.search(r"/company/(\d+)/", c["url"])
+        if cm and cos.get(cm.group(1)):
+            c["company"] = c["ctx"] = cos[cm.group(1)]
     return out
+
+
+def green_companies(h):
+    return {m.group(1): re.sub(r"^株式会社\s*|\s*株式会社$", "", html.unescape(m.group(2))).strip()
+            for m in re.finditer(r'"company":\{"id":(\d+),"name":"([^"]*)"', h or "")}
 
 
 def levelinfinite():
