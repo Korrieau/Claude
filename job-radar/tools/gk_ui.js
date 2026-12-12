@@ -121,12 +121,12 @@ function gPop(title,body,foot,close){ return `<div class="g-pop" role="dialog" a
     <div class="g-pop-h"><h2>${esc(title)}</h2><button class="g-x" ${close} aria-label="닫기"></button></div><div class="g-pop-b">${body}</div>${foot?`<div class="g-pop-f">${foot}</div>`:""}
   </div></div>`; }
 function gFilter(tab){ const opt=(attr,val,on,l)=>`<button ${attr}="${val}" aria-pressed="${on}">${l}</button>`;
-  const nf=[S.q,S.country&&S.country!=="all",S.jtype,S.ko,S.showIntern,S.showNonSub,S.showMinor].filter(Boolean).length;
+  const nf=[S.q,S.country&&S.country!=="all",S.jtype,S.ko,S.showIntern,S.showContract,S.showNonSub,S.showMinor].filter(Boolean).length;
   return gPop("조건",`
       <p class="g-pl">검색</p><div class="g-srch"><input id="qInput" type="search" placeholder="회사 · 게임 · 제목" value="${esc(S.q||"")}" autocomplete="off">${sugHtml()}</div>
       <p class="g-pl">국가</p><div class="g-opts">${COUNTRIES.map(([c,l])=>opt("data-country",c,(S.country||"all")===c,l)).join("")}</div>
       <p class="g-pl">직군</p><div class="g-opts">${[["","전체"],...Object.entries(TYPES).filter(([k])=>k!=="design").map(([k,v])=>[k,v.label])].map(([k,l])=>opt("data-gotype",k,(S.jtype||"")===k,l)).join("")}</div>
-      <p class="g-pl">포함</p><div class="g-opts"><button data-ko aria-pressed="${!!S.ko}">한국어 공고만</button>${S.internCount?`<button data-intern aria-pressed="${!!S.showIntern}">인턴</button>`:""}${S.nonSubCount?`<button data-nonsub aria-pressed="${!!S.showNonSub}">서브컬처 외</button>`:""}${S.minorCount?`<button data-minor aria-pressed="${!!S.showMinor}">소규모 회사</button>`:""}</div>
+      <p class="g-pl">포함</p><div class="g-opts"><button data-ko aria-pressed="${!!S.ko}">한국어 공고만</button>${S.internCount?`<button data-intern aria-pressed="${!!S.showIntern}">인턴</button>`:""}${S.contractCount?`<button data-contract aria-pressed="${!!S.showContract}">계약직·프리랜서</button>`:""}${S.nonSubCount?`<button data-nonsub aria-pressed="${!!S.showNonSub}">서브컬처 외</button>`:""}${S.minorCount?`<button data-minor aria-pressed="${!!S.showMinor}">소규모 회사</button>`:""}</div>
       ${tab==="all"?`<p class="g-pl">정렬</p><div class="g-opts">${[["fit","적합도"],["new","최신순"],["deadline","마감순"]].map(([k,l])=>opt("data-sort",k,(S.sort||"fit")===k,l)).join("")}</div>`:""}`,
     `${nf?`<button class="g-btn2" data-fsreset>초기화</button>`:""}<button class="g-btn1" data-bfilter><span>${S.listIds.length}건 보기</span></button>`,"data-bfilter"); }
 
@@ -402,7 +402,7 @@ const LINLIKE_RE=/\bMMO|오딘|ODIN|발할라|리니지|Lineage|아키에이지|
   if(S.jobs){ const n0=S.jobs.length; S.jobs=S.jobs.filter(j=>!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))); S.nonSubCount=(S.nonSubCount||0)+(n0-S.jobs.length); }
   /* never miss a good fit: postings from non-subculture companies come back when they score 60+ for me */
   if(S.jobs&&!S.showNonSub&&typeof isSub==="function"){ const p=prof(), hj=new Set(p.hidden_jobs||[]), hc=new Set(p.hidden_cos||[]), have=new Set(S.jobs.map(j=>j.id));
-    const back=(S.allJobs||[]).filter(j=>!j.closed&&!have.has(j.id)&&!hj.has(j.id)&&!hc.has(j.company_id)&&!isSub(j)&&!WEBTOON_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.company||""))&&!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))&&!(p.hide_far!==false&&FAR_CC.has(j.country))&&score(j).total>=60);
+    const back=(S.allJobs||[]).filter(j=>!j.closed&&!have.has(j.id)&&!hj.has(j.id)&&!hc.has(j.company_id)&&!HIDE_CO.has(j.company_id)&&!isTrans(j)&&!isNonGame(j)&&!isOut(j)&&!isKpop(j)&&(S.showContract||!isContract(j))&&(S.showIntern||!isIntern(j))&&!isSub(j)&&!WEBTOON_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.company||""))&&!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))&&!(p.hide_far!==false&&FAR_CC.has(j.country))&&score(j).total>=60);
     if(back.length){ S.jobs=S.jobs.concat(back); S.fitBack=back.length; } }
   return r; }; }
 

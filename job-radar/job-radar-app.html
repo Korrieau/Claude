@@ -2061,7 +2061,7 @@ window.addEventListener("pagehide",()=>{ saveVisit(); });
 // added is a date (no time): newer day = new; same day = new only if it was not in the list at the last leave.
 function isSince(j){ if(!LASTV||!j.added) return false; const d=new Date(LASTV).toISOString().slice(0,10); return j.added>d||(j.added===d&&!SEEN.has(j.id)); }
 function coName(id){ return (S.watch.find(w=>w.id===id)||{}).name||(S.jobs.find(j=>j.company_id===id)||{}).company||id; }
-const FSET=["reach","country","jtype","cof","q","ko","newOnly","showNonSub","showMinor","showIntern","sort"];
+const FSET=["reach","country","jtype","cof","q","ko","newOnly","showNonSub","showMinor","showIntern","showContract","sort"];
 function curFilter(){ return {reach:S.reach||"all",country:S.country||"all",jtype:S.jtype||null,cof:S.cof||null,q:(S.q||"").trim(),ko:!!S.ko,newOnly:!!S.newOnly,showNonSub:!!S.showNonSub,showMinor:!!S.showMinor,showIntern:S.showIntern!==false,sort:S.sort||"fit"}; }
 function filterChips(){ const c=[];
   if(S.reach==="saved") c.push(["reach","★ 저장"]); else if(S.reach==="now") c.push(["reach","지금 지원 가능"]); else if(S.reach==="goal") c.push(["reach","목표"]);
@@ -2145,8 +2145,18 @@ function dayGroup(j){ const t=today(), y=new Date(Date.now()-864e5).toISOString(
 /* Scope guard: roles the user never wants (shown nowhere), interns (hidden unless toggled), and cross-board duplicates. */
 const OUT_RE=/(UA|퍼포먼스)\s*\/?\s*(퍼포먼스\s*)?(마케터|매니저|마케팅)|UA\s*크리에이티브|User Acquisition|performance marketing|UA Manager|(컨셉|배경|시네마틱|캐릭터|이펙트|애니메이션)\s*아티스트|캐릭터\s*컨셉|배경\s*컨셉|원화가|모델러|애니메이터|VFX|디자이너|\bdesigner\b|엔지니어|\bengineer\b|개발자|\bdeveloper\b|프로그래머|\bQA\b|테스터|payroll|급여|시스템\s*[&·]?\s*(컨텐츠|콘텐츠)?\s*기획|전투\s*기획|레벨\s*디자/i;
 const INTERN_RE=/인턴|체험형\s*인턴|\bintern(ship)?s?\b|インターン|实习/i;
+/* Learned from the user's exclusions (2026-12-12, see data-update-guide "제외 규칙"):
+   contract / freelance roles are hidden unless the "계약직" filter is on; translators and linguists, and
+   non-game creator/MCN/K-pop/animation/webtoon/commerce postings from general job boards are always out. */
+const CONTRACT_RE=/계약직|단기 ?계약|프리랜서|파견|아르바이트|업무 ?위탁|육아휴직 ?대체|\bfreelance|\(contract\)|\bcontractor\b|業務委託|契約社員|派遣社員|アルバイト|兼职|外包/i;
+const TRANS_RE=/번역가|번역 ?작업자|번역 ?검수|번역 ?프리랜서|Linguist|에디터 모집|翻訳者|翻译员|통번역/i;
+const NONGAME_RE=/크리에이터|MCN|유튜브|YouTube|스트리머|틱톡|TikTok|숏폼|쇼츠|릴스|K-?POP|아이돌|아티스트|팬 ?마케팅|애니메이션 ?(제작|PD)|라인 ?프로듀서|제작 ?진행|웹툰|웹소설|노블코믹스|만화 ?편집|영상 ?콘텐츠|콘텐츠 ?PD|AI ?(콘텐츠|이미지|영상)|커머스|쇼핑몰|VMD|굿즈샵|판촉|광고 ?(대행|기획|영업)|インフルエンサー|アイドル|配信者|YouTuber|オシカツ|推し活/i;
+const GENBOARD=/jobkorea|saramin|wanted\.co|green-japan|wantedly/;
+const HIDE_CO=new Set(["c-3d4d2ee0","c-64127c0a","c-d31ea92d","c-e5b8616a","c-5b84638e"]); /* 갤럭시코퍼레이션·비앤비플레이·더블랙레이블·비엔에이·메타플러그 (user, 2026-12-12) */
 const ttl=j=>(j.title||"")+" "+(j.title_original||"");
 const isOut=j=>OUT_RE.test(ttl(j)), isIntern=j=>INTERN_RE.test(ttl(j));
+const isContract=j=>CONTRACT_RE.test(ttl(j)), isTrans=j=>TRANS_RE.test(ttl(j));
+const isNonGame=j=>GENBOARD.test(j.url||"")&&!SUB_CO.has(j.company_id)&&!BIG_CO.has(j.company_id)&&!GAME_CO.has(j.company_id)&&!SUBGAME_CO.has(j.company_id)&&NONGAME_RE.test(ttl(j)+" "+(j.company||""));
 const BOARD=/gamejob|jobkorea|saramin|wanted\.co|green-japan|wantedly/;
 function normTitle(t){ return (t||"").replace(/\[[^\]]*\]|\([^)]*\)|【[^】]*】|추가\s*(모집|채용)|모집|채용|공고|담당자/g,"").replace(/\s+/g,"").toLowerCase(); }
 function dedupe(list){ const best=new Map(); const rank=j=>(BOARD.test(j.url||"")?0:2)+((j.duties||[]).length?1:0);
@@ -2186,13 +2196,14 @@ function isMinorCo(j){
 }
 function applyHide(){
   const p=prof(), hj=new Set(p.hidden_jobs||[]), hc=new Set(p.hidden_cos||[]);
-  const base0=(S.allJobs||[]).filter(j=>!hj.has(j.id)&&!hc.has(j.company_id)&&!isOut(j)&&!isKpop(j)&&!isWebtoon(j)&&!isVoice(j));
+  const base0=(S.allJobs||[]).filter(j=>!hj.has(j.id)&&!hc.has(j.company_id)&&!HIDE_CO.has(j.company_id)&&!isTrans(j)&&!isNonGame(j)&&!isOut(j)&&!isKpop(j)&&!isWebtoon(j)&&!isVoice(j));
   S.nonSubCount=base0.filter(j=>!j.closed&&!isSub(j)).length;
   const base=base0.filter(j=>S.showNonSub||isSub(j));
   S.internCount=base.filter(j=>!j.closed&&isIntern(j)).length;
   // Very small non-game companies (goods shops, MCNs, small IP firms) are hidden by default; small game studios stay.
   S.minorCount=base.filter(j=>!j.closed&&isMinorCo(j)).length;
-  S.jobs=dedupe(base.filter(j=>(S.showIntern||!isIntern(j))&&(S.showMinor||!isMinorCo(j))));
+  S.contractCount=base.filter(j=>!j.closed&&isContract(j)).length;
+  S.jobs=dedupe(base.filter(j=>(S.showIntern||!isIntern(j))&&(S.showContract||!isContract(j))&&(S.showMinor||!isMinorCo(j))));
   const visCo=new Set(S.jobs.map(j=>j.company_id));
   S.watch=(S.allWatch||[]).filter(w=>!hc.has(w.id)&&!KPOP_CO.has(w.id)&&w.category!=="webtoon"&&!WEBTOON_CO_RE.test(w.name||"")&&(S.showNonSub||SUB_CO.has(w.id)||visCo.has(w.id)));
 }
@@ -2900,6 +2911,7 @@ document.addEventListener("click", async e=>{
   if(b.dataset.nonsub!==undefined){ S.showNonSub=!S.showNonSub; applyHide(); render(); return; }
   if(b.dataset.minor!==undefined){ S.showMinor=!S.showMinor; applyHide(); render(); return; }
   if(b.dataset.intern!==undefined){ S.showIntern=!S.showIntern; applyHide(); render(); return; }
+  if(b.dataset.contract!==undefined){ S.showContract=!S.showContract; applyHide(); render(); return; }
   if(b.dataset.gotype!==undefined){ S.jtype=b.dataset.gotype||null; S.limit=40; if(S.jtype&&S.route!=="jobs"){ S.cof=null; S.country="all"; location.hash="jobs"; } else render(); return; }
   if(b.dataset.prio){ const P={...PREF_DEFAULT,...(prof().pref||{})}, o=[...P.order], i=o.indexOf(b.dataset.prio), k=i+(+b.dataset.dir); if(k<0||k>=o.length) return; [o[i],o[k]]=[o[k],o[i]]; saveProfile({pref:{...P,order:o}}); return; }
   if(b.dataset.prb){ const P={...PREF_DEFAULT,...(prof().pref||{})}, k=b.dataset.prb; saveProfile({pref:{...P,[k]:P[k]===false}}); return; }
@@ -3109,12 +3121,12 @@ function gPop(title,body,foot,close){ return `<div class="g-pop" role="dialog" a
     <div class="g-pop-h"><h2>${esc(title)}</h2><button class="g-x" ${close} aria-label="닫기"></button></div><div class="g-pop-b">${body}</div>${foot?`<div class="g-pop-f">${foot}</div>`:""}
   </div></div>`; }
 function gFilter(tab){ const opt=(attr,val,on,l)=>`<button ${attr}="${val}" aria-pressed="${on}">${l}</button>`;
-  const nf=[S.q,S.country&&S.country!=="all",S.jtype,S.ko,S.showIntern,S.showNonSub,S.showMinor].filter(Boolean).length;
+  const nf=[S.q,S.country&&S.country!=="all",S.jtype,S.ko,S.showIntern,S.showContract,S.showNonSub,S.showMinor].filter(Boolean).length;
   return gPop("조건",`
       <p class="g-pl">검색</p><div class="g-srch"><input id="qInput" type="search" placeholder="회사 · 게임 · 제목" value="${esc(S.q||"")}" autocomplete="off">${sugHtml()}</div>
       <p class="g-pl">국가</p><div class="g-opts">${COUNTRIES.map(([c,l])=>opt("data-country",c,(S.country||"all")===c,l)).join("")}</div>
       <p class="g-pl">직군</p><div class="g-opts">${[["","전체"],...Object.entries(TYPES).filter(([k])=>k!=="design").map(([k,v])=>[k,v.label])].map(([k,l])=>opt("data-gotype",k,(S.jtype||"")===k,l)).join("")}</div>
-      <p class="g-pl">포함</p><div class="g-opts"><button data-ko aria-pressed="${!!S.ko}">한국어 공고만</button>${S.internCount?`<button data-intern aria-pressed="${!!S.showIntern}">인턴</button>`:""}${S.nonSubCount?`<button data-nonsub aria-pressed="${!!S.showNonSub}">서브컬처 외</button>`:""}${S.minorCount?`<button data-minor aria-pressed="${!!S.showMinor}">소규모 회사</button>`:""}</div>
+      <p class="g-pl">포함</p><div class="g-opts"><button data-ko aria-pressed="${!!S.ko}">한국어 공고만</button>${S.internCount?`<button data-intern aria-pressed="${!!S.showIntern}">인턴</button>`:""}${S.contractCount?`<button data-contract aria-pressed="${!!S.showContract}">계약직·프리랜서</button>`:""}${S.nonSubCount?`<button data-nonsub aria-pressed="${!!S.showNonSub}">서브컬처 외</button>`:""}${S.minorCount?`<button data-minor aria-pressed="${!!S.showMinor}">소규모 회사</button>`:""}</div>
       ${tab==="all"?`<p class="g-pl">정렬</p><div class="g-opts">${[["fit","적합도"],["new","최신순"],["deadline","마감순"]].map(([k,l])=>opt("data-sort",k,(S.sort||"fit")===k,l)).join("")}</div>`:""}`,
     `${nf?`<button class="g-btn2" data-fsreset>초기화</button>`:""}<button class="g-btn1" data-bfilter><span>${S.listIds.length}건 보기</span></button>`,"data-bfilter"); }
 
@@ -3390,7 +3402,7 @@ const LINLIKE_RE=/\bMMO|오딘|ODIN|발할라|리니지|Lineage|아키에이지|
   if(S.jobs){ const n0=S.jobs.length; S.jobs=S.jobs.filter(j=>!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))); S.nonSubCount=(S.nonSubCount||0)+(n0-S.jobs.length); }
   /* never miss a good fit: postings from non-subculture companies come back when they score 60+ for me */
   if(S.jobs&&!S.showNonSub&&typeof isSub==="function"){ const p=prof(), hj=new Set(p.hidden_jobs||[]), hc=new Set(p.hidden_cos||[]), have=new Set(S.jobs.map(j=>j.id));
-    const back=(S.allJobs||[]).filter(j=>!j.closed&&!have.has(j.id)&&!hj.has(j.id)&&!hc.has(j.company_id)&&!isSub(j)&&!WEBTOON_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.company||""))&&!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))&&!(p.hide_far!==false&&FAR_CC.has(j.country))&&score(j).total>=60);
+    const back=(S.allJobs||[]).filter(j=>!j.closed&&!have.has(j.id)&&!hj.has(j.id)&&!hc.has(j.company_id)&&!HIDE_CO.has(j.company_id)&&!isTrans(j)&&!isNonGame(j)&&!isOut(j)&&!isKpop(j)&&(S.showContract||!isContract(j))&&(S.showIntern||!isIntern(j))&&!isSub(j)&&!WEBTOON_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.company||""))&&!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))&&!(p.hide_far!==false&&FAR_CC.has(j.country))&&score(j).total>=60);
     if(back.length){ S.jobs=S.jobs.concat(back); S.fitBack=back.length; } }
   return r; }; }
 

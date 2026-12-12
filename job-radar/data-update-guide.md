@@ -431,3 +431,12 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - **폰 앱 jobs.json 줄이기** `tools/pwa_slim.py`: 공고 본문 파일(`pwa/data/body/<id>.json`)이 있는 공고는 `bx`를 빼고, 마감 30일 지난 공고는 raw·업무·자격·우대도 뺌(본문은 공고를 열 때 body 파일에서 읽음). 공고 자체는 지우지 않음(관심 공고 유지). 매일 수집(actions_collect.py)과 export_pwa.py가 자동 실행. 2026-12-12 기준 11.3MB → 7.6MB.
 - **jobcan 수집**: `sources2.JOBCAN` 목록(Donuts, 아크시스템웍스 `arcsy`)에 회사 추가만 하면 됨.
 - 부시로드(`bushiroad`, HRMOS)·QualiArts(`qualiarts`, 사이버에이전트 그룹 HRMOS)는 이미 추적 중. `data/watch/bushiroad.json`·`qualiarts.json`은 예전 내보내기의 빈 파일이라 무시(실제 값은 DB watch·`pwa/data/watch.json`).
+
+## 제외 규칙 (사용자 제외 기록에서 학습, 2026-12-12)
+- 앱(job-radar-app.html, applyHide + gk_ui.js의 점수 60+ 되살리기)에서 항상 제외:
+  - `HIDE_CO`: 사용자가 지정한 회사 (갤럭시코퍼레이션·비앤비플레이·더블랙레이블·비엔에이·메타플러그). 수집 쪽은 `common.EXCL_CO`.
+  - `TRANS_RE`: 번역가·Linguist·번역 프리랜서·에디터 모집 (현지화 PM·매니저는 남김).
+  - `isNonGame`: 일반 구인 사이트(잡코리아·사람인·원티드·Green·Wantedly) 공고 중 게임 회사 목록(SUB_CO·BIG_CO·GAME_CO·SUBGAME_CO)에 없는 회사이면서 크리에이터·MCN·K-POP·아이돌·애니 제작·웹툰·커머스·광고 판촉 단어가 있는 것.
+- 기본 숨김, 필터 "계약직·프리랜서"로 켬: `CONTRACT_RE` (계약직·단기 계약·프리랜서·파견·업무위탁·육아휴직 대체·contract).
+- 근거: profile/me `hidden_cos` 39곳·`hidden_jobs` 39건 중 다수가 위 유형(웹툰·MCN·애니 스튜디오·굿즈 커머스, 계약직 CS·현지화, 번역 프리랜서, 서구 대형사 Scopely·Roblox·Hasbro).
+- **매주 재학습**: 예약 작업 "Job Radar 제외 규칙 주간 갱신"이 일요일 밤 새 hidden_cos·hidden_jobs를 보고 공통점이 있으면 위 규칙을 넓히거나 회사를 HIDE_CO에 추가함. 한두 건뿐인 패턴은 규칙으로 만들지 않음.

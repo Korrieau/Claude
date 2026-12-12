@@ -24,7 +24,7 @@ OUT_RE = re.compile(
     r"Engineer|Scientist|Developer|Programmer|Designer|Artist|Animator|Sound|Audio|Voice|QA\b|Tester|Recruiter|Legal|Finance|Accountant|Security|Payroll",
     re.I)
 WEBTOON_RE = re.compile(r"웹툰|웹소설|webtoon|web ?novel", re.I)
-EXCL_CO = {"lilith", "devsisters", "c-8c3156ff"}  # + profile hidden_cos at runtime
+EXCL_CO = {"lilith", "devsisters", "c-8c3156ff", "c-3d4d2ee0", "c-64127c0a", "c-d31ea92d", "c-e5b8616a", "c-5b84638e"}  # + profile hidden_cos at runtime
 KO_RE = re.compile(r"韩语|韩国|韓国|韓国語|Korean|Korea|한국어|한국 ?시장")
 
 
