@@ -39,7 +39,9 @@ def pw(*a):
             got = json.loads(r.stdout or "[]")
         except Exception:
             print("pw failed", a[:2], r.stderr[-300:], file=sys.stderr); got = []
-        if got or a[0] not in ("feishu", "mokaall", "mihoyo", "anycolor"):
+        if not got and r.stderr.strip():
+            print("pw", a[0], "stderr:", r.stderr.strip()[-400:], file=sys.stderr)
+        if got or a[0] not in ("feishu", "mokaall", "mihoyo", "anycolor", "wanted"):
             return got
     return got
 
