@@ -55,6 +55,9 @@ GAME_CO_RE = re.compile(r"넥슨(?:게임즈|코리아)|NEXON|네오플|엔씨�
                         r"ANYCOLOR|にじさんじ|COVER|ホロライブ|hololive|DMM|Cygames|ミクシィ|MIXI|DeNA|グリー|GREE|KLab|Aiming|Yostar|HoYoverse|miHoYo|NetEase|Tencent", re.I)
 
 
+MMO_RE = re.compile(r"\bMMO|오딘|ODIN|발할라|리니지|Lineage|아키에이지|ArcheAge|アーキエイジ|나이트 ?크로우|Night ?Crows|로한|ROHAN|(?<![가-힣A-Za-z])롬(?![가-힣])|뮤 ?(오리진|온라인|모나크)|MU ?(Origin|Online|Monarch)|R2M|에오스|히트 ?2|HIT ?2|아레스|미르 ?(4|M)|MIR ?(4|M)|레이븐 ?2|프라시아|아이온|AION|쓰론 ?앤 ?리버티|THRONE AND LIBERTY|TL ?(사업|운영|라이브)|로스트 ?아크|Lost ?Ark|검은 ?사막|Black ?Desert|이미르|Ymir|라그나로크|Ragnarok|ラグナロク|메이플 ?스토리|MapleStory|바람의 ?나라|데카론|엘리온|블레스 ?언리쉬드|아스달|RF 온라인|던전앤파이터 ?모바일 ?MMO", re.I)
+
+
 def in_scope(c):
     if c.get("src") == "Wanted" and (c.get("q") or "") in ("게임", "서브컬처"):
         return True   # Wanted's own search matches these against the company's industry too
@@ -197,6 +200,8 @@ def main():
 
     n0 = len(cands)
     cands = [c for c in cands if not NOT_RE.search(c.get("title_original") or "") and in_scope(c)]
+    # Lineage-style games and MMORPGs: never collected (same list as LINLIKE_RE in tools/gk_ui.js)
+    cands = [c for c in cands if not MMO_RE.search(" ".join(str(c.get(k) or "") for k in ("title_original", "title", "game")))]
     print(f"scope filter: {n0} -> {len(cands)}")
     if len(cands) > MAX_NEW:
         print(f"WARNING: {len(cands)} candidates, only {MAX_NEW} kept (JR_MAX_NEW)")

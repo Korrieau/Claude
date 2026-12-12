@@ -18,6 +18,9 @@
   function docsOf(name){
     if(STATIC[name]) return load(STATIC[name].replace(".json","")).then(function(a){ return a.map(function(x){ var d=Object.assign({},x); delete d.id; return mkDoc(x.id,d); }); });
     if(name==="meta") return load("meta").then(function(m){ return [mkDoc("collect", m||{})]; });
+    if(name==="tests"){ var m3=lsGet("c_tests")||{};   // public CBT list (data/tests.json) + anything saved on this phone
+      return load("tests").catch(function(){ return []; }).then(function(a){ var out={}; (a||[]).forEach(function(x){ var d=Object.assign({},x); delete d.id; out[x.id]=d; });
+        Object.keys(m3).forEach(function(k){ out[k]=m3[k]; }); return Object.keys(out).map(function(k){ return mkDoc(k,out[k]); }); }); }
     if(LOCAL[name]){ var m2=lsGet("c_"+name)||{}; return Promise.resolve(Object.keys(m2).map(function(k){ return mkDoc(k,m2[k]); })); }
     return Promise.resolve([]);   // jobpacks, watchpacks, bodypacks, trpacks: not used in the PWA
   }
