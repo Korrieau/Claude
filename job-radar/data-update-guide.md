@@ -421,3 +421,6 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - 카드 ⋯ 버튼: 이 공고만 제외 / 이 회사 공고 전부 제외. 상세의 지원 단계 바는 없앰.
 - 내 스펙 › 게임 경력: 앱에서 직접 추가·수정·삭제(회사, 직무, 개월, 메모, 게임 경력 포함 여부).
 - 폰 앱에서 #k= 키가 없으면 홈에 "내 데이터가 연결되지 않았습니다" 안내가 뜸(관심 공고·제외 목록·스펙이 안 들어오는 원인).
+- CBT 모집: 매일 08:43 수집 때 `tools/collect/tests_collect.py`가 한국·일본 게임 뉴스(구글 뉴스 RSS)에서 CBT·베타 테스터 모집을 찾아 `pwa/data/tests.json`에 추가(게임별 1건, MMORPG 제외, 30일 뒤 자동 삭제). 09:31 루틴이 앱 DB `tests`에도 넣음. 같은 게임의 다른 이름은 `aliases`에 적어 두면 중복으로 안 들어옴.
+- 린라·MMORPG: 앱(LINLIKE_RE, gk_ui.js)과 수집(MMO_RE, actions_collect.py)에서 항상 제외.
+- 폰 복구: `JR_RESTORE=<새 값> JR_SPEC_KEY=… encrypt_profile.py profile.json STATUS_DIR` → 폰이 다음 실행 때 관심 공고·스펙을 앱 DB 기준으로 한 번 되살림(값이 바뀔 때마다 1회).

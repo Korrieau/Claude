@@ -13,7 +13,11 @@
 "start": "2026-11-19",
 "test_period": "추후 공지",
 "tone": "mkt",
-"url": "https://www.invenglobal.com/articles/28689/webzen-begins-recruiting-cbt-participants-for-two-new-titles-starting-nov-19"
+"url": "https://www.invenglobal.com/articles/28689/webzen-begins-recruiting-cbt-participants-for-two-new-titles-starting-nov-19",
+"aliases": [
+"디겜폭",
+"LAST STAGE"
+]
 },
 {
 "id": "fizzglee-chasing-kaledo",
@@ -45,7 +49,10 @@
 "start": "2026-11-19",
 "test_period": "2026년 12월 (세부 일정 추후 공지)",
 "tone": "publish",
-"url": "https://www.invenglobal.com/articles/28689/webzen-begins-recruiting-cbt-participants-for-two-new-titles-starting-nov-19"
+"url": "https://www.invenglobal.com/articles/28689/webzen-begins-recruiting-cbt-participants-for-two-new-titles-starting-nov-19",
+"aliases": [
+"GATE OF GATES"
+]
 },
 {
 "id": "smilegate-miresi-cbt1",
@@ -57,7 +64,11 @@
 "end": null,
 "url": "https://www.inven.co.kr/webzine/news/?news=324230",
 "note": "실시간 턴제 수집형 RPG. 1차 글로벌 CBT 신청, 선발제. 일정은 공식 디스코드·X에서 공개 예정",
-"added": "2026-12-12"
+"added": "2026-12-12",
+"aliases": [
+"MIRESI",
+"미래시"
+]
 },
 {
 "id": "rewinding-cadence-cbt1",
@@ -69,6 +80,101 @@
 "end": null,
 "url": "https://rewindingcadence.wiki/faq/",
 "note": "First Loop 클로즈드 베타 신청 접수. 공식 페이지의 신청 버튼 → PC 사양 설문",
-"added": "2026-12-12"
+"added": "2026-12-12",
+"aliases": [
+"リワインディング",
+"Rewinding"
+]
+},
+{
+"id": "n-신더시티",
+"game": "신더시티",
+"kind": "CBT",
+"company": "엔씨",
+"platform": "",
+"start": "2026-12-11",
+"end": null,
+"url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1SME40RFJfSXViWjljUmVRTmw3OFh4em5TSUYtb3V3MmFFcDV2Ml9Ualh4NFJaQjJqOUlFMDg5TlJPSDRaRTNGcXZIZVdfUDV3enk0SThzNmprMW11RFl6LXpPMWNhTGNt?oc=5",
+"note": "엔씨, 슈팅 신작 '신더시티' 신규 트레일러 공개… CBT 모집 시작",
+"added": "2026-12-12",
+"src": "news"
+},
+{
+"id": "n-마스터-오브-판타지",
+"game": "마스터 오브 판타지",
+"kind": "CBT",
+"company": "",
+"platform": "",
+"start": "2026-12-09",
+"end": null,
+"url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE45UzQ0bFlnR2MyYlNLQ0xGemdtS3h2cjZyNHRyYjdZOUxtZ1g2bHRyMU5zMU5QY0RGM1NjbUhNU3BPVmM1M2xMT0U1c2lOMjMtWDVvaw?oc=5",
+"note": "모집 3배 신청에 '마스터 오브 판타지' CBT 1000명으로 확대",
+"added": "2026-12-12",
+"src": "news"
+},
+{
+"id": "n-slashzero",
+"game": "SlashZero",
+"kind": "CBT",
+"company": "",
+"platform": "",
+"start": "2026-12-01",
+"end": null,
+"url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNXzBBWFZ5VzEwVVRLRmZlSVcyeW5zaHNYaVdBYlVsZG54X3JRcklDMkRUcUdaV2Z1aFF0aEF1UEMteVpiVE9ZOWgxZk03X1BRV2RKdzdjazlUTk0yWk5FZzMxRGtjNS00N3BnUktWM3MxbWVQQWlUdmZSSDMtSzM0WU93?oc=5",
+"note": "地上と空中を行き来してコンボをつなぐアクションローグライク「SlashZero」，クローズドβテストの参加者募集を開始",
+"added": "2026-12-12",
+"src": "news"
+},
+{
+"id": "n-world-rivals-pickleball",
+"game": "World Rivals Pickleball",
+"kind": "CBT",
+"company": "",
+"platform": "",
+"start": "2026-12-10",
+"end": null,
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1ZUFhkWXZnTlpLQmFJcUpSX3VqUU9ZU05CYnp0aVM2bU43VkJyejdaTDNqVF9xWHV3algzb3dDSjVfaHhPRzlnZU5ZZFJKZ0s2TGFlM0pQeGp0eVVsTWg5TDk1ODdhbEZxVWc?oc=5",
+"note": "スマートフォン向けピックルボール対戦ゲーム『World Rivals Pickleball』、第1回クローズドβテストの参加者募集を開始！",
+"added": "2026-12-12",
+"src": "news"
+},
+{
+"id": "n-えもじの子-歩-えもっとfriends",
+"game": "えもじの子（歩）えもっとFRIENDS",
+"kind": "CBT",
+"company": "",
+"platform": "",
+"start": "2026-12-01",
+"end": null,
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0yS1ZLX1JMYTRQMGp6UzVTT3dPUFNGZ25VRURLLXRrbFBFb0M4NVV1RjI2empoMEpORjBOdlZoOUhIbWRTQkh4U3B2ajNWWjBLYml3RlJubGNJR1RlRUlxejl2clF3SXFPMlE?oc=5",
+"note": "【LINE GAME】えもじの子（仮）初のアプリゲーム 「えもじの子（歩）えもっとFRIENDS」2027年リリース予定。本日よりテスト観測（クローズドβテスト）の参加者募集を開始！ | LINEヤフー株式会社（LINE GAME）のプレスリリース",
+"added": "2026-12-12",
+"src": "news"
+},
+{
+"id": "n-のぶニャがの野望-ニャン下布武",
+"game": "のぶニャがの野望 ニャン下布武",
+"kind": "CBT",
+"company": "",
+"platform": "",
+"start": "2026-12-04",
+"end": null,
+"url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9FZTdDbEcxd3gwM1RqYlJFY0E0aGxsdXF6U214dEV0a0R1VlJwYkZWVXhteHY4T0dObm5DNVRaUkhQVzEzWWU0Mw?oc=5",
+"note": "『のぶニャがの野望 ニャン下布武』初のゲームプレイ映像を公開、台湾地域向けCBT参加者募集も実施中！",
+"added": "2026-12-12",
+"src": "news"
+},
+{
+"id": "n-ブル-コブナント",
+"game": "ブルーコブナント",
+"kind": "CBT",
+"company": "",
+"platform": "",
+"start": "2026-12-06",
+"end": null,
+"url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBRQmVNdE5jUXg3dnRTQm5qaHNqcm9ZZnNfOW9DTkxiYjMzOW5QbkcxTDU2RVQzT1BYTU9YendYUWVTUlZ0Z3FSZFBTZ3N0UG1aVWlwSlBsX0Rtc3hqWHZrazJNSmFQTFk4NlE?oc=5",
+"note": "『ブルーコブナント』『バーン・ノア・ブレイズ』が中国にて初回CBTの参加募集者を開始―日本未上陸の注目ゲーム3選【2026年12月6日】",
+"added": "2026-12-12",
+"src": "news"
 }
 ]
