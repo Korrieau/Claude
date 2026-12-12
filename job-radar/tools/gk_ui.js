@@ -196,7 +196,10 @@ function gJob(inPane){
   const d=daysLeft(j.deadline_date), art=artInfo(j).src, langs=langTexts(j), posted=j.added||j.posted;
   const steps=["관심","지원 예정","지원함","결과 대기","종료"], si=steps.indexOf(st);
   const hasBody=(J2.duties||[]).length||(J2.quals||[]).length||(J2.prefs||[]).length;
-  const rawO=(J0.raw||"").trim(), rawK=(pb&&pb.raw_ko||"").trim(), oKo=isKo(rawO), raw=oKo?rawO:rawK, trWait=!!rawO&&!oKo&&!rawK;
+  const JUNK=/ICP|公网安备|备案|공공 ?네트워크 ?보안|ICP ?번호|^\s*(申请职位|立即投递|구직 신청|지원하기|응모하기)\s*$/;
+  const clean=t=>(t||"").split("\n").filter(l=>!JUNK.test(l)).join("\n").trim();
+  const rawO=clean(J0.raw), rawK=clean(pb&&pb.raw_ko), oKo=isKo(rawO), raw0=oKo?rawO:rawK, thin=!!pb&&raw0.replace(/\s/g,"").length<40&&!(pb.images||[]).length&&!(J0.duties||[]).length,
+    raw=thin?"":raw0, trWait=!thin&&!!rawO&&!oKo&&!rawK;
   const cut=!pb&&rawO.length>=590&&rawO.length<=620, imgs=(pb&&pb.images)||[], imgFirst=imgs.length&&(rawO.length<500||(pb&&pb.ocr));
   const imgSec=imgs.length?`<section class="g-ds">${gH("공고 이미지","Image")}<div class="g-imgs">${imgs.map(u=>`<img src="${esc(u)}" alt="공고 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}</div></section>`:"";
   const fact=(l,v,cls)=>`<div class="g-f ${cls||""}"><dt>${l}</dt><dd>${v}</dd></div>`;
@@ -223,7 +226,7 @@ function gJob(inPane){
       ${J2.summary&&!hasBody?`<section class="g-ds">${gH("요약","Summary")}<p class="g-p">${esc(J2.summary)}</p></section>`:""}
       ${imgFirst?imgSec:""}
       ${raw?`<section class="g-ds">${gH("공고 내용","Detail")}<details class="g-raw" data-k="raw" ${(J2.duties||[]).length?"":"open"}><summary>전체 내용 펼치기 · 접기</summary><pre>${esc(raw)}${cut?"…":""}</pre>${!oKo?`<p class="g-p sub">자동 번역입니다.</p>`:""}${cut?`<p class="g-p sub">앞부분만 있습니다. 전체는 아래 <b>원문 보기</b>에서 확인하세요.</p>`:""}</details></section>`
-        :trWait?`<section class="g-ds">${gH("공고 내용","Detail")}<p class="g-p sub">한국어 번역을 준비하고 있습니다. 잠시 뒤 다시 열어 주세요.</p></section>`:pb===undefined?`<section class="g-ds"><p class="g-p sub">공고 내용을 불러오는 중…</p></section>`:!hasBody&&!imgs.length?`<section class="g-ds">${gH("공고 전문","Full text")}<p class="g-p sub">이 공고는 본문을 가져오지 못했습니다. 아래 <b>원문 보기</b>로 사이트에서 확인하세요.</p></section>`:""}
+        :thin?`<section class="g-ds">${gH("공고 내용","Detail")}<p class="g-p sub">원본 공고에 상세 설명이 없습니다. 아래 <b>원문 보기</b>에서 회사 페이지를 확인해 주세요.</p></section>`:trWait?`<section class="g-ds">${gH("공고 내용","Detail")}<p class="g-p sub">한국어 번역을 준비하고 있습니다. 잠시 뒤 다시 열어 주세요.</p></section>`:pb===undefined?`<section class="g-ds"><p class="g-p sub">공고 내용을 불러오는 중…</p></section>`:!hasBody&&!imgs.length?`<section class="g-ds">${gH("공고 전문","Full text")}<p class="g-p sub">이 공고는 본문을 가져오지 못했습니다. 아래 <b>원문 보기</b>로 사이트에서 확인하세요.</p></section>`:""}
       ${imgFirst?"":imgSec}
       ${miss.length?`<section class="g-ds">${gH("부족한 조건","Check")}<ul class="g-ul">${miss.map(r=>`<li class="red">${esc(r.text)}</li>`).join("")}</ul></section>`:""}
       ${ask.length?`<section class="g-ds">${gH("답할 질문","Question")}${ask.map(r=>`<p class="g-askq">${esc(r.text)}</p>${ansBtns(r)}`).join("")}</section>`:""}
@@ -397,3 +400,17 @@ document.addEventListener("click",e=>{ const b=e.target.closest("#gKeyGo"); if(!
   toast("연결 중…"); (window.JRSPEC?window.JRSPEC.load(true):Promise.resolve(false)).then(ok=>{ if(ok===false){ toast("키가 맞지 않습니다. 받은 링크를 그대로 붙여넣어 주세요"); try{ localStorage.removeItem("jr_spec_key"); }catch(_){} return; } setTimeout(()=>location.reload(),400); }); },true);
 
 function gKeyBox(){ return `<div class="g-keyw"><b>내 데이터 연결</b> — 받은 링크(<b>#k=</b>로 끝나는 주소)를 복사해 붙여넣고 연결을 누르세요. 관심 공고·경력·메모·답변이 앱 DB 기준으로 다시 들어옵니다.<span class="g-keyin"><input id="gKeyIn" placeholder="링크 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="g-btn1 sm" id="gKeyGo"><span>연결</span></button></span></div>`; }
+
+/* Scoring fixes:
+   1) a language level written loosely ("일본어 비즈니스", "Business") must not count as met: map it onto LANG_LV
+   2) experience: "경력 (프로듀서급)"-style requirements without a number, and producer/manager titles, imply years */
+function gLv(s){ s=String(s||""); if(LANG_LV.includes(s)) return s; if(/원어민|native|ネイティブ|母語|母语/i.test(s)) return "원어민";
+  if(/일상|회화|conversation|会話|会话/i.test(s)) return "일상 회화"; if(/기초|basic|基礎|基础/i.test(s)) return "기초"; return "비즈니스"; }
+{ const _er=evalReq; evalReq=function(r){ if(r&&r.rule&&r.rule.type==="lang"&&!LANG_LV.includes(r.rule.min||"원어민")) r={...r,rule:{...r.rule,min:gLv(r.rule.min)}}; return _er(r); }; }
+{ const _nm=needMonths; needMonths=function(j){ const v=_nm(j); if(v.m) return v;
+    const cr=j.career_req||"", tt=(j.title_original||"")+" "+(j.title||"");
+    if(/신입|未経験|entry|no experience|무관|不問|不限|新卒|인턴|intern|インターン|实习/i.test(cr+" "+tt)) return v;
+    if(/assistant|어시스턴트|アシスタント|\bAP\b|주니어|junior|ジュニア|助理/i.test(tt)) return v;
+    if(/(?<!어시스턴트 ?)프로듀서|(?<!assistant )producer|(?<!アシスタント)プロデューサー|制作人|PD(?![a-z])|프로듀서급/i.test(tt+" "+cr)) return {m:36,src:"title"};
+    if(/^경력|경력\s*\(|경력직|中途|経験者|experienced/i.test(cr)) return {m:24,src:"career"};
+    return v; }; }

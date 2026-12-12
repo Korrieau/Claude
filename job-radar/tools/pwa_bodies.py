@@ -176,7 +176,18 @@ def mt(text):
         if x is None:
             return ""
         out.append(x)
-    return "\n".join(s.strip("\n") for s in out).strip()
+    return fix_ko("\n".join(s.strip("\n") for s in out).strip())
+
+
+# MT slips in recruiting phrases: "非母语者TOPIK 5级" means non-native speakers need TOPIK 5, not "non-native wanted"
+FIXES = [(re.compile(r"\(TOPIK ?(\d)급 ?이상, ?비원어민\)"), r"(비원어민은 TOPIK \1급 이상)"),
+         (re.compile(r"비원어민(?:의 경우)? ?TOPIK ?(\d)급"), r"비원어민은 TOPIK \1급")]
+
+
+def fix_ko(t):
+    for rx, rep in FIXES:
+        t = rx.sub(rep, t)
+    return t
 
 
 def translate_missing(limit=None):
