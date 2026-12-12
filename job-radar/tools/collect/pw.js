@@ -60,18 +60,18 @@ const [mode, ...args] = process.argv.slice(2);
     } else if (mode === 'feishu') {
       // feishu <host>: the list page signs its own /api/v1/search/job/posts call (first try 405, retry 200).
       // The ?keywords= URL param is NOT applied by the API (always 0 rows) -> open every page (limit=100) and capture the 200 response.
-      const [host] = args; const seen = new Set(); let total = null;
+      const [host, base = 'index'] = args; const seen = new Set(); let total = null;
       for (let pg = 1; pg <= 15; pg++) {
         let d = null;
         const h = async r => { if (/search\/job\/posts/.test(r.url()) && r.status() === 200 && !d) { try { d = JSON.parse(await r.text()); } catch (e) { } } };
         p.on('response', h);
-        await p.goto(`https://${host}/index/position/list?current=${pg}&limit=100`, { waitUntil: 'domcontentloaded', timeout: 40000 }).catch(() => { });
+        await p.goto(`https://${host}/${base}/position/list?current=${pg}&limit=100`, { waitUntil: 'domcontentloaded', timeout: 40000 }).catch(() => { });
         for (let i = 0; i < 20 && !d; i++) await wait(500);
         p.off('response', h);
         const L = (d && d.data && d.data.job_post_list) || [];
         if (d && d.data) total = d.data.count;
         let n = 0;
-        for (const x of L) if (!seen.has(x.id)) { seen.add(x.id); n++; out.push({ src: 'Feishu', title_original: x.title, key: x.id, url: `https://${host}/index/position/${x.id}/detail`, raw: `${x.description || ''}\n${x.requirement || ''}`.slice(0, 3000), ctx: (x.city_info && x.city_info.name) || (x.recruit_type && x.recruit_type.name) || '' }); }
+        for (const x of L) if (!seen.has(x.id)) { seen.add(x.id); n++; out.push({ src: 'Feishu', title_original: x.title, key: x.id, url: `https://${host}/${base}/position/${x.id}/detail`, raw: `${x.description || ''}\n${x.requirement || ''}`.slice(0, 3000), ctx: (x.city_info && x.city_info.name) || (x.recruit_type && x.recruit_type.name) || '' }); }
         if (!n || (total && seen.size >= total)) break;
       }
     } else if (mode === 'mokaall') {

@@ -1718,6 +1718,10 @@ html[data-theme="dark"] .x-boot .lg b{-webkit-text-stroke-color:#EEEEEE}
 .g-far span{display:flex;flex-direction:column;gap:3px;font:500 14px/1.3 var(--f);color:var(--ink)}.g-far small{font:400 12px/1.3 var(--f);color:var(--sub)}
 .g-far button{min-width:64px;height:34px;padding:0 14px;border-radius:999px;font:700 13px/1 var(--f);background:var(--card2);color:var(--ink)}
 .g-far button[aria-pressed="true"]{background:var(--blue-f);color:#fff}
+div.g-warn{display:block;margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--red);border-radius:0 13px 13px 0;background:rgba(221,53,58,.08);color:var(--ink);font:400 13px/1.45 var(--f)}
+div.g-warn>b{display:block;margin-bottom:6px;color:var(--red);font:700 13px/1.3 var(--f)}
+div.g-warn ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+div.g-warn li{display:flex;flex-direction:column;gap:2px}div.g-warn li span{font-weight:700}div.g-warn li small{color:var(--sub);font-size:12px}
 
 /*/GK-UI-CSS*/
 </style>
@@ -3321,7 +3325,7 @@ function gJob(inPane){
       ${fact("경력",esc(yearsText(j))+(sc.gap>0?`<small class="red">${Math.ceil(sc.gap/12)}년 부족</small>`:""))}
       ${fact("직군",esc(t.label),"wide")}
     </dl>
-    ${miss.length?`<p class="g-warn">필수 조건 ${miss.length}개가 부족합니다</p>`:""}
+    ${(miss.length||sc.gap>0)?`<div class="g-warn"><b>부족한 조건</b><ul>${miss.map(r=>`<li><span>${esc(r.text||"필수 조건")}</span>${r.reason?`<small>${esc(String(r.reason).replace(/\. ?필요 수준: ?/," → 필요: "))}</small>`:""}</li>`).join("")}${sc.gap>0?`<li><span>경력 약 ${Math.round(needMonths(j).m/12)}년 이상</span><small>내 게임 경력 ${months()}개월 → ${sc.gap>=12?Math.floor(sc.gap/12)+"년 ":""}${sc.gap%12?sc.gap%12+"개월 ":""}부족</small></li>`:""}</ul></div>`:""}
     <article class="g-doc">
       ${needTr&&!tr?`<p><button class="g-btn2 sm" id="trBtn" data-id="${esc(j.id)}" ${S.trBusy===j.id?"disabled":""}>${S.trBusy===j.id?"번역 중…":"한국어로 번역"}</button></p>`:""}
       ${sec("담당 업무","Job",J2.duties)}${sec("지원 자격","Requirements",J2.quals)}${sec("우대 사항","Preferred",J2.prefs)}${sec("근무 조건","Conditions",j.conditions)}
