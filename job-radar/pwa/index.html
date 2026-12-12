@@ -1699,12 +1699,18 @@ body::before,body::after{display:none!important}
   // the profile is stored under localStorage jr_pwa_profile. It arrives automatically from data/profile.enc
   // (AES-GCM, written daily by the Claude job); the key comes once via the link #k=<base64url> and stays on this phone.
   // "스펙 가져오기" in 내 스펙 remains as a manual fallback.
+  // iPhone: a home-screen app has its own storage and "홈 화면에 추가" saves the CURRENT URL, so in a normal Safari
+  // tab the key stays in the URL (#k=… shows the home screen) and is stripped only inside the installed app.
+  function specKey(){ try{ return localStorage.getItem("jr_spec_key")||""; }catch(e){ return ""; } }
+  function standalone(){ try{ return matchMedia("(display-mode: standalone)").matches || navigator.standalone===true; }catch(e){ return false; } }
   (function(){ var h=location.hash||"", m=h.match(/(?:^#|&)k=([A-Za-z0-9_-]{40,})/);
     if(m){ try{ localStorage.setItem("jr_spec_key", m[1]); }catch(e){}
-      var rest=h.replace(/(^#|&)k=[A-Za-z0-9_-]+/,"$1").replace(/^#&/,"#").replace(/&$/,"");
-      try{ history.replaceState(null,"",location.pathname+location.search+(rest&&rest!=="#"?rest:"#home")); }catch(e){} } })();
+      if(standalone()){ try{ history.replaceState(null,"",location.pathname+location.search+"#home"); }catch(e){} } }
+    // browser tab: whenever the home screen is shown, put the key back in the URL so adding to the home screen keeps it
+    function keep(){ var k=specKey(); if(!k||standalone()) return; var hh=location.hash||"";
+      if(hh===""||hh==="#"||hh==="#home"){ try{ history.replaceState(null,"",location.pathname+location.search+"#k="+k); }catch(e){} } }
+    keep(); window.addEventListener("hashchange", function(){ setTimeout(keep,0); }); })();
   function b64u(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
-  function specKey(){ try{ return localStorage.getItem("jr_spec_key")||""; }catch(e){ return ""; } }
   function loadSpec(){
     var k=specKey(); if(!k||!(window.crypto&&crypto.subtle)) return Promise.resolve(false);
     return fetch("data/profile.enc",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("profile.enc "+r.status); return r.json(); }).then(function(e){
