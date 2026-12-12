@@ -384,3 +384,8 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - 로고: 원본이 240×120 흰 바탕 안에 작게 들어 있음 → 앱이 처음 그릴 때 캔버스로 흰 여백을 잘라(`gTrim`) 타일을 채우고, 옅은 회색 타일 위에 `mix-blend-mode:multiply`로 흰 바탕을 없앰.
 - 상세: 그림 → 회사·제목·마감·적합도 → 사실 표(등록일·마감·근무지·언어·경력·직군) → 지원 단계 → 담당 업무·지원 자격·우대 사항·근무 조건 → 공고 원문(업무 목록이 없으면 펼친 상태) → 출처. 아래 고정: 관심 / 원문 보기. 위 줄: 목록(PC는 닫기) + ‹ n/N ›.
 - 코드: `tools/gk_ui.css`, `tools/gk_ui.js` → `python3 job-radar/tools/apply_ui.py`로 앱에 넣고 `build_pwa.py`.
+
+## 폰 앱 스펙·관심 공고 전달 (2026-12-12)
+- `profile.enc`에 DB `status`(관심 공고)도 같이 넣을 수 있음: `encrypt_profile.py <me.json> <status 폴더>` → 암호화된 `_status`. 폰 앱은 폰에 없는 관심 공고만 추가하고, 폰에서 더 늦게 지운 것은 다시 넣지 않음.
+- 폰 앱은 폰 쪽 스펙이 더 새것이어도 `profile.enc`의 숨긴 회사·공고(hidden_cos·hidden_jobs)는 항상 합침 → 제외 기록이 사라지지 않음. (폰에서 제외를 풀어도 DB에 남아 있으면 다시 숨겨짐: 제외 해제는 claude.ai 앱에서.)
+- 2026-12-12 매일 작업(09:31)은 `Korrieau/Claude` 쓰기 권한이 없어 profile.enc를 push하지 못함(403). 동기화 저장소 job-radar-sync도 없음.
