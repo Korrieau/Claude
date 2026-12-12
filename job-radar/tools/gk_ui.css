@@ -386,7 +386,7 @@ body::before,body::after{display:none!important}
 /* ---------- loading: title-screen style ---------- */
 .x-boot{background:#FFFFFF!important;color:#333333!important;display:block!important}
 .x-boot::before,.x-boot::after{display:none!important}
-.x-boot-bg{position:absolute;inset:0;opacity:1!important;background:radial-gradient(120% 60% at 80% 0%,#FFE7BF 0%,rgba(205,238,251,0) 60%),radial-gradient(90% 50% at 0% 100%,#D8F6EF 0%,rgba(216,246,239,0) 60%),#FFFFFF!important}
+.x-boot-bg{position:absolute;inset:0;opacity:1!important;background:radial-gradient(120% 60% at 80% 0%,#FFE7BF 0%,rgba(255,231,191,0) 60%),radial-gradient(90% 50% at 0% 100%,#FFF5E6 0%,rgba(255,245,230,0) 60%),#FFFFFF!important}
 .x-boot-bg::after{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='620' viewBox='0 0 420 620'%3E%3Cg fill='%23fff' fill-opacity='.6'%3E%3Cpath d='M340 20l110 110-110 110-110-110z'/%3E%3Cpath d='M60 380l70 70-70 70-70-70z'/%3E%3C/g%3E%3Cg fill='none' stroke='%23fff' stroke-width='1.5'%3E%3Ccircle cx='40' cy='140' r='96'/%3E%3Cpath d='M340 52l78 78-78 78-78-78z'/%3E%3C/g%3E%3C/svg%3E") 0 0/420px 620px repeat!important}
 .x-boot .lg{position:absolute;left:0;right:0;top:34%;text-align:center;filter:none!important}
 .x-boot .lg b{display:block;font:300 44px/1 "Poppins",sans-serif!important;letter-spacing:.32em!important;padding-left:.32em;color:#C25E00!important}
