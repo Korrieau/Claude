@@ -3326,6 +3326,16 @@ function gLv(s){ s=String(s||""); if(LANG_LV.includes(s)) return s; if(/원어�
 
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-farset]"); if(!b) return; e.preventDefault();
   saveProfile({hide_far:prof().hide_far===false}); applyHide(); render(); toast(prof().hide_far!==false?"미국·유럽 근무 공고를 숨깁니다":"미국·유럽 근무 공고도 보여줍니다"); },true);
+/* Requirements without a machine rule and without a stored verdict (e.g. "서브컬처 이해와 애정", "커뮤니케이션"):
+   soft skills / understanding / interest count as met; experience items count as half unless my career or notes mention the field */
+{ const _er2=evalReq; evalReq=function(r){ if(r&&!r.rule&&!r.status){ const t=String(r.text||"");
+      if(/커뮤니케이션|소통|능동|주도적|끈기|책임감|적극|열정|애정|이해|관심|협업|유연|꼼꼼|성실|센스|감각|好き|理解|熱意|コミュニケーション|沟通|热爱|了解|communication|passion|understanding|interest/i.test(t)&&!/경험|경력|실무|経験|经验|experience/i.test(t))
+        return {status:"ok", reason:"자동 판단: 태도·이해 항목"};
+      const p=prof(), mine=[(p.career||[]).map(c=>[c.org,c.role,c.note].join(" ")).join(" "), p.notes||""].join(" ");
+      const keys=(t.match(/[가-힣A-Za-z]{2,}/g)||[]).filter(w=>!/경험|경력|실무|이상|우대|보유|있는|분|가능|관련|업무/.test(w));
+      const hit=keys.some(w=>mine.includes(w));
+      return {status:hit?"ok":"part", reason:hit?"자동 판단: 내 경력·메모와 맞음":"자동 판단: 확인 필요"}; }
+    return _er2(r); }; }
 
 /*/GK-UI-JS*/
 </script>
