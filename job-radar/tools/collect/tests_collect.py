@@ -5,7 +5,7 @@ Free, no key. One entry per game (name taken from the quotes in the headline). M
 skipped (MMO_RE from actions_collect). Entries found by this script carry "src":"news" and drop out 30 days after
 they were first seen; hand-written entries are never touched.
 """
-import datetime, email.utils, html, json, re, sys, urllib.parse, urllib.request
+import datetime, email.utils, hashlib, html, json, re, sys, urllib.parse, urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -67,7 +67,7 @@ def main():
             except Exception:
                 d = today.isoformat()
             co = head.split(",")[0].strip() if "," in head[:20] else ""
-            tests.append({"id": "n-" + k, "game": game, "kind": "CBT", "company": co if len(co) <= 15 else "",
+            tests.append({"id": "n-" + hashlib.md5(k.encode()).hexdigest()[:10], "game": game, "kind": "CBT", "company": co if len(co) <= 15 else "",
                           "platform": "", "start": d, "end": None, "url": link, "note": head, "added": today.isoformat(),
                           "src": "news"})
             have.add(k); names.append(re.split(r"[:：(（]", game)[0].strip().lower())
