@@ -1738,6 +1738,13 @@ div.g-warn li{display:flex;flex-direction:column;gap:2px}div.g-warn li span{font
 .g-sb dt{font:500 12px/1.5 var(--f);color:var(--sub)}
 .g-sb dd{margin:0;display:flex;flex-direction:column;gap:2px}.g-sb dd b{font:700 14px/1.3 var(--f);color:var(--ink)}.g-sb dd small{font:400 12px/1.4 var(--f);color:var(--sub)}
 .g-sb .cap dd b{color:var(--red)}.g-sb .fin{background:var(--card2)}.g-sb .fin dd b{font:400 22px/1 var(--n);color:var(--blue-t)}
+.g-body{margin:10px 0 8px;padding:16px;border-radius:var(--ri);background:var(--card);color:var(--ink);font:400 14.5px/1.75 var(--f);word-break:keep-all;overflow-wrap:anywhere}
+.g-body h4{margin:18px 0 6px;padding-left:9px;border-left:3px solid var(--blue);font:700 15px/1.4 var(--f);color:var(--ink)}
+.g-body h4:first-child{margin-top:0}
+.g-body p{margin:0 0 8px}
+.g-body ul,.g-body ol{margin:0 0 10px;padding-left:20px}
+.g-body li{margin:0 0 5px;padding-left:2px}
+.g-body ul li::marker{color:var(--blue)}.g-body ol li::marker{color:var(--blue-t);font-weight:700}
 
 /*/GK-UI-CSS*/
 </style>
@@ -3148,11 +3155,10 @@ function gJob(inPane){
     ${gLangTable(sc)}
     ${(miss.length||sc.gap>0)?`<div class="g-warn"><b>부족한 조건</b><ul>${miss.map(r=>`<li><span>${esc(r.text||"필수 조건")}</span>${r.reason?`<small>${esc(String(r.reason).replace(/\. ?필요 수준: ?/," → 필요: "))}</small>`:""}</li>`).join("")}${sc.gap>0?`<li><span>경력 약 ${Math.round(needMonths(j).m/12)}년 이상</span><small>내 게임 경력 ${months()}개월 → ${sc.gap>=12?Math.floor(sc.gap/12)+"년 ":""}${sc.gap%12?sc.gap%12+"개월 ":""}부족</small></li>`:""}</ul></div>`:""}
     <article class="g-doc">
-      ${needTr&&!tr?`<p><button class="g-btn2 sm" id="trBtn" data-id="${esc(j.id)}" ${S.trBusy===j.id?"disabled":""}>${S.trBusy===j.id?"번역 중…":"한국어로 번역"}</button></p>`:""}
-      ${sec("담당 업무","Job",J2.duties)}${sec("지원 자격","Requirements",J2.quals)}${sec("우대 사항","Preferred",J2.prefs)}${sec("근무 조건","Conditions",j.conditions)}
+      ${raw?"":sec("담당 업무","Job",J2.duties)+sec("지원 자격","Requirements",J2.quals)+sec("우대 사항","Preferred",J2.prefs)}${sec("근무 조건","Conditions",j.conditions)}
       ${J2.summary&&!hasBody?`<section class="g-ds">${gH("요약","Summary")}<p class="g-p">${esc(J2.summary)}</p></section>`:""}
       ${imgFirst?imgSec:""}
-      ${raw?`<section class="g-ds">${gH("공고 내용","Detail")}<details class="g-raw" data-k="raw" ${(J2.duties||[]).length?"":"open"}><summary>전체 내용 펼치기 · 접기</summary><pre>${esc(raw)}${cut?"…":""}</pre>${!oKo?`<p class="g-p sub">자동 번역입니다.</p>`:""}${cut?`<p class="g-p sub">앞부분만 있습니다. 전체는 아래 <b>원문 보기</b>에서 확인하세요.</p>`:""}</details></section>`
+      ${raw?`<section class="g-ds">${gH("공고 내용","Detail")}<div class="g-body">${gFmt(raw)}${cut?"…":""}</div>${!oKo?`<p class="g-p sub">자동 번역입니다.</p>`:""}${cut?`<p class="g-p sub">앞부분만 있습니다. 전체는 아래 <b>원문 보기</b>에서 확인하세요.</p>`:""}</details></section>`
         :thin?`<section class="g-ds">${gH("공고 내용","Detail")}<p class="g-p sub">원본 공고에 상세 설명이 없습니다. 아래 <b>원문 보기</b>에서 회사 페이지를 확인해 주세요.</p></section>`:trWait?`<section class="g-ds">${gH("공고 내용","Detail")}<p class="g-p sub">한국어 번역을 준비하고 있습니다. 잠시 뒤 다시 열어 주세요.</p></section>`:pb===undefined?`<section class="g-ds"><p class="g-p sub">공고 내용을 불러오는 중…</p></section>`:!hasBody&&!imgs.length?`<section class="g-ds">${gH("공고 전문","Full text")}<p class="g-p sub">이 공고는 본문을 가져오지 못했습니다. 아래 <b>원문 보기</b>로 사이트에서 확인하세요.</p></section>`:""}
       ${imgFirst?"":imgSec}
       ${miss.length?`<section class="g-ds">${gH("부족한 조건","Check")}<ul class="g-ul">${miss.map(r=>`<li class="red">${esc(r.text)}</li>`).join("")}</ul></section>`:""}
@@ -3387,6 +3393,24 @@ function gScoreBox(j,sc){ const w=sc.pref.w||0, fitPart=Math.round((1-w)*sc.fit)
     ["합산",`${raw}점`,`조건 ${Math.round((1-w)*100)}% + 회사 ${Math.round(w*100)}%`]];
   if(sc.cap!=null&&sc.total<raw) rows.push(["상한",`최대 ${sc.cap}점`,why.join(" · ")||"필수 조건 부족"]);
   return `<section class="g-sb">${gH("점수 내역","Score")}<dl>${rows.map(r=>`<div class="${r[0]==="상한"?"cap":""}"><dt>${r[0]}</dt><dd><b>${r[1]}</b><small>${esc(r[2])}</small></dd></div>`).join("")}<div class="fin"><dt>최종</dt><dd><b>${sc.total}점</b></dd></div></dl></section>`; }
+
+/* Posting text -> headings, lists and paragraphs (translated text keeps its line breaks but no structure) */
+function gFmt(t){
+  const HEAD=/^(?:\[|【|■|●|◆|▶|<)?\s*(담당\s*업무|주요\s*업무|업무\s*(내용|소개)?|하는\s*일|이런\s*일|직무(\s*(설명|내용|요구사항|소개))?|역할|자격\s*(요건|사항|조건)?|지원\s*자격|필수\s*(조건|사항|요건)|요구\s*사항|이런\s*분|우대\s*(사항|조건)?|이런\s*분이면\s*더\s*좋아요|혜택|복지|복리\s*후생|근무\s*(조건|환경|지|시간|형태)|전형\s*(절차|과정)|채용\s*(절차|과정)|기타(\s*사항)?|회사\s*소개|팀\s*소개|포지션\s*소개|우리는\s*누구인가|About|What\s+you|Responsibilities|Qualifications|Requirements|Preferred|Benefits|Job\s+description)\b[^\n]{0,14}$/i;
+  const BUL=/^\s*(?:[-–•·ㆍ・▪◦*※✓✔]|\d{1,2}[.)、]|[①-⑳]|[a-z][.)])\s*/i;
+  let L=String(t||"").replace(/\r/g,"").split("\n").map(x=>x.replace(/\s+/g," ").trim()).filter(Boolean);
+  const M=[]; L.forEach(x=>{ const prev=M[M.length-1];
+    if(prev&&(/^[,.;:)\]」』、。]/.test(x)||(/^(및|그리고|또는|등|포함)(\s|$)/.test(x)&&!BUL.test(x))||(prev.length<=3&&!BUL.test(prev)))) M[M.length-1]=(prev+" "+x).replace(/\s+([,.;:)\]])/g,"$1");
+    else M.push(x); });
+  let h="", list=null;
+  const close=()=>{ if(list){ h+=`<${list.t}>${list.i.join("")}</${list.t}>`; list=null; } };
+  M.forEach((x,i)=>{ const nx=M[i+1]||"";
+    const isHead=HEAD.test(x)||(/^(\[|【|■|●|◆|▶).{1,24}(\]|】)?$/.test(x)&&x.length<=26)||(x.length<=22&&/:$/.test(x))||(x.length<=18&&!/[.。!?]$/.test(x)&&BUL.test(nx)&&!BUL.test(x))||(x.length<=22&&!BUL.test(x)&&!/[.。!?,、]$/.test(x)&&!/^\d/.test(x)&&nx.length>x.length+15);
+    if(isHead){ close(); h+=`<h4>${esc(x.replace(/^[\[【■●◆▶<\s]+|[\]】>:：\s]+$/g,""))}</h4>`; return; }
+    const m=x.match(BUL);
+    if(m){ const t=/^\s*\d/.test(m[0])||/[①-⑳]/.test(m[0])?"ol":"ul"; if(!list||list.t!==t){ close(); list={t,i:[]}; } list.i.push(`<li>${esc(x.slice(m[0].length))}</li>`); return; }
+    close(); h+=`<p>${esc(x)}</p>`; });
+  close(); return h; }
 
 /*/GK-UI-JS*/
 </script>
