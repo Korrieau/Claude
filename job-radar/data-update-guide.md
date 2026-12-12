@@ -395,3 +395,10 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - **제외 필터(NOT_RE) 정밀화**: '채용', '인사이트', 'Campus Recruitment', 'Unit'까지 걸던 규칙을 직무 단어(회계·재무·인사팀·엔지니어·개발자·특허 등)로 좁힘. 项目管理工程师·制作進行(エンジニア) 같은 PM 직무는 통과.
 - **일반 구인 사이트 게임·엔터 확인** (`in_scope`): 잡코리아·사람인·Green·원티드는 검색어가 넓어서(예: 잡코리아 "넥슨" → 넥슨 사내카페, IPX 아르바이트) 제목·회사·목록 카드(업종)에 게임/IP/애니/버튜버/현지화 등 단어나 주요 게임·IP 회사 이름(`GAME_CO_RE`)이 있을 때만 넣음. 원티드 "게임"·"서브컬처" 검색 결과는 그대로 넣음.
 - **새 소스**: 원티드(`pw.js wanted`, 브라우저 안 API. 직접 호출은 CDN이 막음, `wanted-user-*` 헤더 필요, 한 번에 20건) — 검색어 `WANTED_QUERIES`. Greenhouse 보드 추가: riotgames·scopely·hasbro·2k·krafton·epicgames·roblox·bungie·twitch (예전엔 손으로만 수집). Greenhouse 공고 나라는 근무지로 정함(`place_cc`).
+
+## 폰 앱 스펙 반영 (수동, 2026-12-12)
+- 매일 Claude 작업(09:31)은 저장소 쓰기 권한이 없어 스펙 파일을 갱신하지 않음. 사용자가 스펙을 바꾸면 Claude 세션이 직접 반영:
+  1. ArtifactData get profile/me (out_dir scratchpad)
+  2. 키는 예약 작업 trig_01JbYvM7kkXKmzULs67YEmco 이전 프롬프트에만 있었음 → 사용자에게 받은 1회용 링크(#k=…)의 값을 `JR_SPEC_KEY`로 넣고 `python3 job-radar/tools/encrypt_profile.py <me.json>` (키는 파일·커밋·로그에 남기지 말 것)
+  3. job-radar/pwa/data/profile.enc 커밋 → main과 작업 브랜치에 push
+- 앱 수집 버튼의 "요청 확인" 예약 작업 2개는 꺼둠 (수집은 GitHub Actions 매일 08:43).
