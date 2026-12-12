@@ -133,7 +133,8 @@ function gHome(){
   const open=S.jobs.filter(j=>!j.closed), t=today();
   const nToday=open.filter(j=>(j.added||"")>=t).length, newL=bPool("new"), soonL=bPool("soon").filter(x=>daysLeft(x.j.deadline_date)<=7);
   const savedL=bPool("saved"), qs=openQuestions().length, nTest=S.tests.filter(x=>{const d=daysLeft(x.end);return d===null||d>=0;}).length;
-  const rec=bPool("rec"), picks=rec.filter(x=>artInfo(x.j).src).slice(0,5);
+  const rec=bPool("rec"), lastDay=rec.reduce((m,x)=>(x.j.added||"")>m?(x.j.added||"").slice(0,10):m,""), pickDay=rec.some(x=>(x.j.added||"")>=t)?t:lastDay,
+    picks=(()=>{ const seen=new Set(); return rec.filter(x=>{ if((x.j.added||"").slice(0,10)<pickDay) return false; const k=shortName(x.j.company)+"|"+x.j.title; if(seen.has(k)) return false; seen.add(k); return true; }).slice(0,5); })();
   const bi=Math.min(S.hbi||0,Math.max(picks.length-1,0)), bn=picks[bi], dt=today().replace(/-/g,".");
   const stat=(attr,n,l,c)=>`<${attr.startsWith("href")?"a":"button"} ${attr} class="g-stat ${c||""}"><b class="g-n">${n}</b><span>${l}</span></${attr.startsWith("href")?"a":"button"}>`;
   const card=(attr,ko,en,n)=>`<${attr.startsWith("href")?"a":"button"} ${attr} class="g-sc"><span class="g-sc-l">${ko}</span><span class="g-sc-en" aria-hidden="true">${en}</span><small>${n}</small></${attr.startsWith("href")?"a":"button"}>`;
@@ -141,10 +142,10 @@ function gHome(){
     <section class="g-cover" ${gArt(bn?artInfo(bn.j).src:"")}>
       <div class="g-cv-top"><span>GAME JOB RADAR<br>${dt} · 서브컬처·게임 사업 공고</span><b>${appName()}</b></div>
       <span class="g-cv-word" aria-hidden="true">${appName()}</span>
-      ${bn?`<a class="g-cv-pick" href="#job-${esc(bn.j.id)}"><span class="g-cv-ttl">오늘의 공고</span><span class="g-cv-sub">새 공고 ${nToday}건 · 마감 임박 ${soonL.length}건</span>
+      ${bn?`<a class="g-cv-pick" href="#job-${esc(bn.j.id)}"><span class="g-cv-ttl">오늘의 추천 ${bi+1}/${picks.length}</span><span class="g-cv-sub">${pickDay===t?"오늘":gMD(pickDay)} 새 공고 중 · 적합도 ${bn.sc.total}</span>
         <span class="g-cv-job">${gLogo(bn.j.company_id,bn.j.company,"sm")}${esc(shortName(bn.j.company))} · ${esc(bn.j.title)}</span></a>
       ${picks.length>1?`<div class="g-dots">${picks.map((_,i)=>`<button data-hbi="${i}" aria-label="${i+1}번 추천" aria-pressed="${i===bi}"></button>`).join("")}</div>`:""}`
-      :`<p class="g-cv-pick"><span class="g-cv-ttl">오늘의 공고</span><span class="g-cv-sub">${S.ready?"추천 공고 없음":"불러오는 중"}</span></p>`}
+      :`<p class="g-cv-pick"><span class="g-cv-ttl">오늘의 공고</span><span class="g-cv-sub">${S.ready?"오늘 새 공고 없음":"불러오는 중"}</span></p>`}
     </section>
     <main class="g-main">${stateNote()}
     ${window.JRSPEC&&!window.JRSPEC.has()?`<p class="g-keyw"><b>내 데이터가 연결되지 않았습니다.</b> 관심 공고·제외 목록·스펙은 처음 받은 <b>#k= 링크</b>로 한 번 열어야 이 기기에 들어옵니다. 홈 화면 앱을 새로 설치했다면 그 링크로 다시 열어 주세요.</p>`:""}
@@ -378,4 +379,7 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-cadd],[da
   saveProfile({career:cur.filter(c=>c.org||c.role||c.months)}); toast("경력을 저장했습니다"); },true);
 window.addEventListener("hashchange",()=>{ try{ closeX(); }catch(_){} });
 /* postings with no company id get one from the Korean company name, so "이 회사 제외" works for them too */
-{ const _ah=applyHide; applyHide=function(){ (S.allJobs||[]).forEach(j=>{ if(!j.company_id&&j.company){ const n=shortName(j.company); if(n&&n!=="?") j.company_id="n-"+n.replace(/\s+/g,""); } }); return _ah.apply(this,arguments); }; }
+{ const _ah=applyHide; applyHide=function(){ const TK=window.__JR_TK; if(TK) (S.allJobs||[]).forEach(j=>{ const k=TK[j.id]; if(k&&j.title!==k){ if(!j.title_original) j.title_original=j.title; j.title=k; } }); (S.allJobs||[]).forEach(j=>{ if(!j.company_id&&j.company){ const n=shortName(j.company); if(n&&n!=="?") j.company_id="n-"+n.replace(/\s+/g,""); } }); return _ah.apply(this,arguments); }; }
+
+/* PWA: Korean titles for postings written in other languages (data/titles_ko.json, free MT) */
+if(window.__JR_PWA) fetch("data/titles_ko.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{ if(!d) return; window.__JR_TK=d; try{ applyHide(); render(); }catch(_){} }).catch(()=>{});

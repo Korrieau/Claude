@@ -206,6 +206,31 @@ def translate_missing(limit=None):
     print("translated", n, file=sys.stderr)
 
 
+def build_titles():
+    """data/titles_ko.json {id: Korean title} for open postings whose title is not Korean; one MT call per ~40 titles"""
+    f = DATA / "titles_ko.json"
+    have = json.loads(f.read_text("utf-8")) if f.exists() else {}
+    jobs = json.loads((DATA / "jobs.json").read_text("utf-8"))
+    ids = {j["id"] for j in jobs}
+    need = [j for j in jobs if not j.get("closed") and j["id"] not in have and len(re.findall("[가-힣]", j.get("title") or "")) < 2]
+    for i in range(0, len(need), 40):
+        grp = need[i:i + 40]
+        out = mt("\n".join((j["title"] or "").replace("\n", " ") for j in grp)).split("\n")
+        if len(out) == len(grp):
+            for j, t in zip(grp, out):
+                if t.strip():
+                    have[j["id"]] = t.strip()
+    # batch MT sometimes leaves a line in English: retry those one by one (short acronyms like IPX/APM stay as they are)
+    titles = {j["id"]: j.get("title") or "" for j in jobs}
+    for k in [k for k, v in have.items() if len(re.findall("[가-힣]", v)) < 2 and len(titles.get(k, "")) > 6]:
+        t = mt(titles[k])
+        if len(re.findall("[가-힣]", t)) >= 2:
+            have[k] = t.strip()
+    have = {k: v for k, v in have.items() if k in ids}
+    f.write_text(json.dumps(have, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    print("titles", len(have), "new", len(need), file=sys.stderr)
+
+
 def is_ko(t):
     t = (t or "")[:1500]
     return len(KO.findall(t)) > max(30, len(t) * 0.15)
@@ -216,7 +241,10 @@ def main():
     a.add_argument("--bodypacks"); a.add_argument("--trpacks"); a.add_argument("--ids"); a.add_argument("--force", action="store_true")
     a.add_argument("--no-fetch", action="store_true"); a.add_argument("--no-mt", action="store_true")
     a.add_argument("--translate-missing", action="store_true", help="only add translations to existing files")
+    a.add_argument("--titles", action="store_true", help="only build data/titles_ko.json (Korean titles for non-Korean postings)")
     a = a.parse_args()
+    if a.titles:
+        return build_titles()
     if a.translate_missing:
         return translate_missing()
     OUT.mkdir(parents=True, exist_ok=True)
