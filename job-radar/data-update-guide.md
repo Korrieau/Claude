@@ -146,7 +146,7 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - 본문 글자가 400자 미만이고 이미지가 있으면 `tesseract -l kor+eng --psm 4`로 이미지 글자를 읽어 `ocr:true`로 저장 (오타 가능).
 - 제목 패턴(담당업무/자격요건/우대사항)으로 나눠 duties·quals·prefs에 넣음. 앱은 "공고 원문 전체"를 펼친 상태로 보여줌.
 - 새 공고만 기존 pack 뒤에 새 pack으로 추가.
-- **PWA(폰 앱)**: bodypacks는 PWA에 그대로 올리지 않음. DB 내보내기 폴더에 `bodypacks/`도 함께 받아 두면 `export_pwa.py`가 본문이 bodypacks에만 있는 공고(rb)에 원문 앞 600자 + 업무·자격·우대(각 10줄, 줄당 200자)를 넣음. 이미 만든 jobs.json에만 넣을 때: `python3 job-radar/tools/export_pwa.py --fill-bodies <bodypacks 폴더>`. 이게 빠지면 PWA 상세가 요약 한 줄만 나오는 빈 화면이 됨.
+- **PWA(폰 앱)**: bodypacks는 PWA에 그대로 올리지 않음. DB 내보내기 폴더에 `bodypacks/`도 함께 받아 두면 `export_pwa.py`가 본문이 bodypacks에만 있는 공고(rb)에 원문 앞 600자 + 업무·자격·우대(각 10줄, 줄당 200자)를 `bx` 필드에 넣음 (상세 화면 표시 전용. raw·quals에 넣으면 적합도·필터 결과가 바뀌므로 넣지 않음). 이미 만든 jobs.json에만 넣을 때: `python3 job-radar/tools/export_pwa.py --fill-bodies <bodypacks 폴더>`. 이게 빠지면 PWA 상세가 요약 한 줄만 나오는 빈 화면이 됨.
 
 ## 번역 (tr)
 - `tr/<job id>` = `{summary, duties, quals, prefs, at}`. 앱의 번역 버튼이 만들어 저장. 미리 채워둬도 됨.

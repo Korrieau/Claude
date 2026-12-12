@@ -3154,7 +3154,7 @@ function gJob(inPane){
   const bar=`<div class="g-dbar"><a class="g-back" href="${esc(back)}" aria-label="${inPane?"닫기":"목록으로"}">${inPane?'<span class="g-xx"></span>닫기':gIco("back")+"목록"}</a>${j?gNavPN():""}</div>`;
   if(!j) return `<div class="g-root g-jobv">${inPane?"":gTop("공고","Recruit")}${bar}<main class="g-main">${stateNote()}${S.ready?`<p class="g-empty">공고를 찾을 수 없습니다</p>`:""}</main>${inPane?"":gNav()}</div>`;
   const hidJ=(prof().hidden_jobs||[]).includes(j.id);
-  const bd=(S.bodies||{})[j.id]||{}; const J0={...j,raw:bd.raw||j.raw,duties:(j.duties||[]).length?j.duties:(bd.duties||[]),quals:(j.quals||[]).length?j.quals:(bd.quals||[]),prefs:(j.prefs||[]).length?j.prefs:(bd.prefs||[])};
+  const bd=(S.bodies||{})[j.id]||j.bx||{}; const J0={...j,raw:bd.raw||j.raw,duties:(j.duties||[]).length?j.duties:(bd.duties||[]),quals:(j.quals||[]).length?j.quals:(bd.quals||[]),prefs:(j.prefs||[]).length?j.prefs:(bd.prefs||[])};
   const tr=(S.tr||{})[j.id]; const needTr=!!J0.raw&&!(J0.duties||[]).length&&j.lang_original_label!=="한국어";
   const J2=tr?{...J0,duties:tr.duties||[],quals:tr.quals||[],prefs:tr.prefs||[],summary:tr.summary||j.summary}:J0;
   const t=typeOf(j), sc=score(j), st=S.status[j.id]?.status, w=S.watch.find(x=>x.id===j.company_id);
