@@ -26,11 +26,13 @@ const [mode, ...args] = process.argv.slice(2);
       }
     } else if (mode === 'wanted') {
       await p.setExtraHTTPHeaders({ 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });  // the CDN refuses HeadlessChrome
-      await p.goto('https://www.wanted.co.kr/search?query=%EA%B2%8C%EC%9E%84&tab=position', { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => { }); await wait(3000);
+      const gr = await p.goto('https://www.wanted.co.kr/search?query=%EA%B2%8C%EC%9E%84&tab=position', { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(e => { console.error('wanted goto', e.message); return null; }); await wait(3000);
+      console.error('wanted page', gr && gr.status(), await p.title());
       const seen = new Set();
       for (const q of args) for (let off = 0; off < 1000; off += 20) {
         const d = await p.evaluate(async ([q, off]) => { try { const r = await fetch(`/api/chaos/search/v1/position?${Date.now()}=&query=${encodeURIComponent(q)}&country=all&years=-1&sort=job.latest_order&limit=20&offset=${off}`,
-          { headers: { 'wanted-user-agent': 'user-web', 'wanted-user-language': 'ko', 'wanted-user-country': 'KR', accept: 'application/json, text/plain, */*' } }); return r.ok ? await r.json() : null; } catch (e) { return null; } }, [q, off]);
+          { headers: { 'wanted-user-agent': 'user-web', 'wanted-user-language': 'ko', 'wanted-user-country': 'KR', accept: 'application/json, text/plain, */*' } }); return r.ok ? await r.json() : { err: r.status }; } catch (e) { return { err: String(e) }; } }, [q, off]);
+        if (d && d.err) { console.error('wanted api', q, off, d.err); break; }
         const rows = (d && d.data) || []; let n = 0;
         for (const j of rows) { if (!j.id || seen.has(j.id)) continue; seen.add(j.id); n++;
           const loc = j.address || {}, co = j.company || {};
