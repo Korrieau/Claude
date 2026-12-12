@@ -69,11 +69,16 @@
   function loadSpec(){
     var k=specKey(); if(!k||!(window.crypto&&crypto.subtle)) return Promise.resolve(false);
     return fetch("data/profile.enc",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("profile.enc "+r.status); return r.json(); }).then(function(e){
-      var at=e.at||0, cur=lsGet("profile_at")||0;
-      if(lsGet("profile")&&cur>=at) return false;
+      var at=e.at||0, cur=lsGet("profile_at")||0, loc=lsGet("profile");
       return crypto.subtle.importKey("raw", b64u(k), {name:"AES-GCM"}, false, ["decrypt"]).then(function(key){
         return crypto.subtle.decrypt({name:"AES-GCM", iv:b64u(e.iv)}, key, b64u(e.ct)); }).then(function(buf){
-        var p=JSON.parse(new TextDecoder().decode(buf)); lsSet("profile", p); lsSet("profile_at", at); notify(); return true; });
+        var p=JSON.parse(new TextDecoder().decode(buf));
+        if(loc&&cur>=at){
+          // the phone copy is newer: keep it, but never lose hidden companies/postings that the app DB has
+          var add=false; ["hidden_cos","hidden_jobs"].forEach(function(f){ var a=loc[f]||[], b=p[f]||[]; b.forEach(function(x){ if(a.indexOf(x)<0){ a.push(x); add=true; } }); loc[f]=a; });
+          if(!add) return false; lsSet("profile", loc); notify(); return true; }
+        if(loc) ["hidden_cos","hidden_jobs"].forEach(function(f){ (loc[f]||[]).forEach(function(x){ p[f]=p[f]||[]; if(p[f].indexOf(x)<0) p[f].push(x); }); });
+        lsSet("profile", p); lsSet("profile_at", at); notify(); return true; });
     }).catch(function(err){ try{ console.warn("spec:", String(err)); }catch(_){} return false; });
   }
   window.JRSPEC={load:loadSpec, has:function(){ return !!specKey(); }};
