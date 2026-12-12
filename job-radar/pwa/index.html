@@ -2183,15 +2183,16 @@ function score(j){
   const koWanted = reqs.some(r=>r.rule&&r.rule.type==="lang"&&(r.rule.any||[]).includes("ko")) ||
     /韩语|韓国語|韓国向け|韓国市場|韩国市场|韩服|Korean|한국어|한국 ?시장|한국 ?지역|한국향|Korea(?:n)? market|K-?market/i.test([j.title,j.title_original,rawOf(j).slice(0,2500),(S.bodies?.[j.id]?.raw||"").slice(0,2500)].join(" "));
   const koTitle = /한국|韩国|韩语|韓国|Korea|Korean|\(韩\)|韩服/i.test([j.title,j.title_original].join(" "));
-  const KO_LIFT = koTitle ? 25 : 15;
+  const KO_LIFT = koTitle ? 30 : 20;
   langMiss.forEach(r=>{ const other=(r.rule.any||[]).includes("xx"); cap=Math.min(cap, (LANG_CAP[r.rule.min||"원어민"]??45)+(koWanted&&!other?KO_LIFT:0)); });
   if(gap>0) cap=Math.min(cap, gap<=6?75: gap<=18?55: gap<=30?40: 25);
   if(langNo&&gap>0) cap-=5;
-  if(koWanted) total+=langNo?8:5;   /* Korean asked or welcome: the user's native language */
-  /* subculture game companies first */
-  total+=SUBGAME_CO.has(j.company_id)?8:SUB_CO.has(j.company_id)?3:0;
+  /* bonuses added after the caps (so they also reorder capped postings): Korean asked or welcome (the user's native language),
+     subculture game companies first. Not for far work places. */
+  const bonus0=(koWanted?(langNo?15:12):0)+(SUBGAME_CO.has(j.company_id)?14:SUB_CO.has(j.company_id)?5:0);
   /* far work places (Americas, Europe): unless Korea-based */
   const far=typeof isFar==="function"&&isFar(j); if(far) cap=Math.min(cap,30);
+  const bonus=far?0:bonus0;
   const radj=roleAdj(j); total=Math.max(0,total+radj);
   const capped = total>cap; total=Math.min(total,cap);
   const askGain = conf*reqs.filter(r=>r.status==="ask").reduce((a,r)=>a+(r.kind==="must"?mw:pw),0);
@@ -2199,7 +2200,7 @@ function score(j){
   const pref=prefOf(j), fit=Math.round(total);
   const mix=v=>Math.min(cap,(1-pref.w)*v+pref.w*pref.pts);
   const maxFit=thin?Math.min(70,total+askGain):total+askGain;
-  return {reqs, career, conf, fit, pref, total:Math.round(mix(total)), max:Math.round(Math.max(mix(total),mix(maxFit))), mustNo, ask, thin, cap:capped?cap:null, langNo, gap, koWanted, radj, far};
+  return {reqs, career, conf, fit, pref, total:Math.round(Math.min(100,mix(total)+bonus)), max:Math.round(Math.min(100,Math.max(mix(total),mix(maxFit))+bonus)), bonus, mustNo, ask, thin, cap:capped?cap:null, langNo, gap, koWanted, radj, far};
 }
 
 /* ---------- db ---------- */
