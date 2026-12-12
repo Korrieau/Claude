@@ -1799,13 +1799,13 @@ html[data-theme="dark"] .x-boot .lg b{-webkit-text-stroke-color:#EEEEEE}
       if(hh===""||hh==="#"||hh==="#home"){ try{ history.replaceState(null,"",location.pathname+location.search+"#k="+k); }catch(e){} } }
     keep(); window.addEventListener("hashchange", function(){ setTimeout(keep,0); }); })();
   function b64u(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
-  function loadSpec(){
+  function loadSpec(forceAll){
     var k=specKey(); if(!k||!(window.crypto&&crypto.subtle)) return Promise.resolve(false);
     return fetch("data/profile.enc",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("profile.enc "+r.status); return r.json(); }).then(function(e){
       var at=e.at||0, cur=lsGet("profile_at")||0, loc=lsGet("profile");
       return crypto.subtle.importKey("raw", b64u(k), {name:"AES-GCM"}, false, ["decrypt"]).then(function(key){
         return crypto.subtle.decrypt({name:"AES-GCM", iv:b64u(e.iv)}, key, b64u(e.ct)); }).then(function(buf){
-        var p=JSON.parse(new TextDecoder().decode(buf)), force=!!p._restore&&lsGet("restore_done")!==p._restore, more=mergeStatus(p._status, p._restore); delete p._status; delete p._restore;
+        var p=JSON.parse(new TextDecoder().decode(buf)), force=!!forceAll||(!!p._restore&&lsGet("restore_done")!==p._restore), more=mergeStatus(p._status, forceAll?("f"+Date.now()):p._restore); delete p._status; delete p._restore;
         if(force){ // restore: the app DB spec wins; keep a phone value only where the DB has nothing
           var mg=Object.assign({}, p); if(loc) Object.keys(loc).forEach(function(f){ var v=p[f]; if(v==null||v===""||(Array.isArray(v)&&!v.length)||(typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length)) mg[f]=loc[f]; });
           ["hidden_cos","hidden_jobs"].forEach(function(f){ ((loc&&loc[f])||[]).forEach(function(x){ mg[f]=mg[f]||[]; if(mg[f].indexOf(x)<0) mg[f].push(x); }); });
@@ -3094,7 +3094,7 @@ async function exportCsv(){
 }
 
 readHash();
-boot();
+setTimeout(boot,0);  // after the GK-UI layer below has defined its functions
 /*GK-UI-JS*/
 /* ===== RECRUIT GK-UI v4: visual language of the Gakuen iDOLM@STER official website (gakuen.idolmaster-official.jp).
    Reference and mapping: data-update-guide.md "디자인 기준 (학마스)". Replaces every screen of the base app.
@@ -3246,7 +3246,7 @@ function gHome(){
       :`<p class="g-cv-pick"><span class="g-cv-ttl">오늘의 공고</span><span class="g-cv-sub">${S.ready?"오늘 새 공고 없음":"불러오는 중"}</span></p>`}
     </section>
     <main class="g-main">${stateNote()}
-    ${window.JRSPEC&&!window.JRSPEC.has()?`<div class="g-keyw"><b>내 데이터가 연결되지 않았습니다.</b> 받은 링크(<b>#k=</b>로 끝나는 주소)를 복사해 아래에 붙여넣으세요. 관심 공고·스펙·제외 목록이 바로 들어옵니다.<span class="g-keyin"><input id="gKeyIn" placeholder="링크 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="g-btn1 sm" id="gKeyGo"><span>연결</span></button></span></div>`:""}
+    ${window.JRSPEC&&(!window.JRSPEC.has()||!Object.keys(S.status||{}).length||!(prof().career||[]).length||!Object.keys(prof().answers||{}).length)?gKeyBox():""}
     <section class="g-stats">${stat('data-btabgo="new"',newL.length,"이번 주 새 공고","bl")}${stat('data-btabgo="soon"',soonL.length,"7일 안 마감",soonL.length?"hot":"")}${stat('data-btabgo="saved"',savedL.length,"관심 공고")}${stat('href="#spec"',qs,"답할 질문",qs?"hot":"")}</section>
     <section>${gH("추천 공고","PICK UP",nToday?`<em class="g-h-tag">오늘 +${nToday}</em>`:"")}
       ${rec.length?`<ul class="g-list">${rec.filter(x=>x!==bn).slice(0,5).map(gRow).join("")}</ul><button class="g-more-b" data-btabgo="rec">추천 공고 모두 보기</button>`:`<p class="g-empty">${S.ready?"추천할 공고가 없습니다":""}</p>`}</section>
@@ -3377,6 +3377,7 @@ function gSpec(){
   h=h.replace(/<details( open)?><summary class="gh"[^>]*>[\s\S]*?<\/summary>/,'<div class="g-sync">').replace(/<\/details>\s*<\/section>/,'</div></section>');
   h=h.replace(/<section class="grp">/g,'<details class="g-sec" data-k="spec-sync"><summary class="g-band"><span>동기화</span><small>Sync</small><i class="g-chev"></i></summary><div class="g-panel">');
   h=h.replace(/<\/section>/g,'</div></details>');
+  if(window.JRSPEC) h=h.replace(/<main class="g-main g-spec">/,m=>m+gKeyBox());
   return `<div class="g-root">${gTop("내 스펙","Profile")}${h}${gNav()}</div>`;
 }
 
@@ -3491,7 +3492,9 @@ document.addEventListener("click",e=>{ const b=e.target.closest("#gKeyGo"); if(!
   const v=(document.getElementById("gKeyIn")||{}).value||"", m=v.match(/(?:k=)?([A-Za-z0-9_-]{40,})/);
   if(!m){ toast("링크를 다시 확인해 주세요"); return; }
   try{ localStorage.setItem("jr_spec_key",m[1]); }catch(_){}
-  toast("연결 중…"); (window.JRSPEC?window.JRSPEC.load():Promise.resolve(false)).then(ok=>{ if(ok===false){ toast("키가 맞지 않습니다. 받은 링크를 그대로 붙여넣어 주세요"); try{ localStorage.removeItem("jr_spec_key"); }catch(_){} return; } setTimeout(()=>location.reload(),400); }); },true);
+  toast("연결 중…"); (window.JRSPEC?window.JRSPEC.load(true):Promise.resolve(false)).then(ok=>{ if(ok===false){ toast("키가 맞지 않습니다. 받은 링크를 그대로 붙여넣어 주세요"); try{ localStorage.removeItem("jr_spec_key"); }catch(_){} return; } setTimeout(()=>location.reload(),400); }); },true);
+
+function gKeyBox(){ return `<div class="g-keyw"><b>내 데이터 연결</b> — 받은 링크(<b>#k=</b>로 끝나는 주소)를 복사해 붙여넣고 연결을 누르세요. 관심 공고·경력·메모·답변이 앱 DB 기준으로 다시 들어옵니다.<span class="g-keyin"><input id="gKeyIn" placeholder="링크 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="g-btn1 sm" id="gKeyGo"><span>연결</span></button></span></div>`; }
 
 /*/GK-UI-JS*/
 </script>

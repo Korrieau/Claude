@@ -69,13 +69,13 @@
       if(hh===""||hh==="#"||hh==="#home"){ try{ history.replaceState(null,"",location.pathname+location.search+"#k="+k); }catch(e){} } }
     keep(); window.addEventListener("hashchange", function(){ setTimeout(keep,0); }); })();
   function b64u(s){ s=s.replace(/-/g,"+").replace(/_/g,"/"); while(s.length%4) s+="="; var b=atob(s), u=new Uint8Array(b.length); for(var i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u; }
-  function loadSpec(){
+  function loadSpec(forceAll){
     var k=specKey(); if(!k||!(window.crypto&&crypto.subtle)) return Promise.resolve(false);
     return fetch("data/profile.enc",{cache:"no-cache"}).then(function(r){ if(!r.ok) throw new Error("profile.enc "+r.status); return r.json(); }).then(function(e){
       var at=e.at||0, cur=lsGet("profile_at")||0, loc=lsGet("profile");
       return crypto.subtle.importKey("raw", b64u(k), {name:"AES-GCM"}, false, ["decrypt"]).then(function(key){
         return crypto.subtle.decrypt({name:"AES-GCM", iv:b64u(e.iv)}, key, b64u(e.ct)); }).then(function(buf){
-        var p=JSON.parse(new TextDecoder().decode(buf)), force=!!p._restore&&lsGet("restore_done")!==p._restore, more=mergeStatus(p._status, p._restore); delete p._status; delete p._restore;
+        var p=JSON.parse(new TextDecoder().decode(buf)), force=!!forceAll||(!!p._restore&&lsGet("restore_done")!==p._restore), more=mergeStatus(p._status, forceAll?("f"+Date.now()):p._restore); delete p._status; delete p._restore;
         if(force){ // restore: the app DB spec wins; keep a phone value only where the DB has nothing
           var mg=Object.assign({}, p); if(loc) Object.keys(loc).forEach(function(f){ var v=p[f]; if(v==null||v===""||(Array.isArray(v)&&!v.length)||(typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length)) mg[f]=loc[f]; });
           ["hidden_cos","hidden_jobs"].forEach(function(f){ ((loc&&loc[f])||[]).forEach(function(x){ mg[f]=mg[f]||[]; if(mg[f].indexOf(x)<0) mg[f].push(x); }); });

@@ -148,7 +148,7 @@ function gHome(){
       :`<p class="g-cv-pick"><span class="g-cv-ttl">오늘의 공고</span><span class="g-cv-sub">${S.ready?"오늘 새 공고 없음":"불러오는 중"}</span></p>`}
     </section>
     <main class="g-main">${stateNote()}
-    ${window.JRSPEC&&!window.JRSPEC.has()?`<div class="g-keyw"><b>내 데이터가 연결되지 않았습니다.</b> 받은 링크(<b>#k=</b>로 끝나는 주소)를 복사해 아래에 붙여넣으세요. 관심 공고·스펙·제외 목록이 바로 들어옵니다.<span class="g-keyin"><input id="gKeyIn" placeholder="링크 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="g-btn1 sm" id="gKeyGo"><span>연결</span></button></span></div>`:""}
+    ${window.JRSPEC&&(!window.JRSPEC.has()||!Object.keys(S.status||{}).length||!(prof().career||[]).length||!Object.keys(prof().answers||{}).length)?gKeyBox():""}
     <section class="g-stats">${stat('data-btabgo="new"',newL.length,"이번 주 새 공고","bl")}${stat('data-btabgo="soon"',soonL.length,"7일 안 마감",soonL.length?"hot":"")}${stat('data-btabgo="saved"',savedL.length,"관심 공고")}${stat('href="#spec"',qs,"답할 질문",qs?"hot":"")}</section>
     <section>${gH("추천 공고","PICK UP",nToday?`<em class="g-h-tag">오늘 +${nToday}</em>`:"")}
       ${rec.length?`<ul class="g-list">${rec.filter(x=>x!==bn).slice(0,5).map(gRow).join("")}</ul><button class="g-more-b" data-btabgo="rec">추천 공고 모두 보기</button>`:`<p class="g-empty">${S.ready?"추천할 공고가 없습니다":""}</p>`}</section>
@@ -279,6 +279,7 @@ function gSpec(){
   h=h.replace(/<details( open)?><summary class="gh"[^>]*>[\s\S]*?<\/summary>/,'<div class="g-sync">').replace(/<\/details>\s*<\/section>/,'</div></section>');
   h=h.replace(/<section class="grp">/g,'<details class="g-sec" data-k="spec-sync"><summary class="g-band"><span>동기화</span><small>Sync</small><i class="g-chev"></i></summary><div class="g-panel">');
   h=h.replace(/<\/section>/g,'</div></details>');
+  if(window.JRSPEC) h=h.replace(/<main class="g-main g-spec">/,m=>m+gKeyBox());
   return `<div class="g-root">${gTop("내 스펙","Profile")}${h}${gNav()}</div>`;
 }
 
@@ -393,4 +394,6 @@ document.addEventListener("click",e=>{ const b=e.target.closest("#gKeyGo"); if(!
   const v=(document.getElementById("gKeyIn")||{}).value||"", m=v.match(/(?:k=)?([A-Za-z0-9_-]{40,})/);
   if(!m){ toast("링크를 다시 확인해 주세요"); return; }
   try{ localStorage.setItem("jr_spec_key",m[1]); }catch(_){}
-  toast("연결 중…"); (window.JRSPEC?window.JRSPEC.load():Promise.resolve(false)).then(ok=>{ if(ok===false){ toast("키가 맞지 않습니다. 받은 링크를 그대로 붙여넣어 주세요"); try{ localStorage.removeItem("jr_spec_key"); }catch(_){} return; } setTimeout(()=>location.reload(),400); }); },true);
+  toast("연결 중…"); (window.JRSPEC?window.JRSPEC.load(true):Promise.resolve(false)).then(ok=>{ if(ok===false){ toast("키가 맞지 않습니다. 받은 링크를 그대로 붙여넣어 주세요"); try{ localStorage.removeItem("jr_spec_key"); }catch(_){} return; } setTimeout(()=>location.reload(),400); }); },true);
+
+function gKeyBox(){ return `<div class="g-keyw"><b>내 데이터 연결</b> — 받은 링크(<b>#k=</b>로 끝나는 주소)를 복사해 붙여넣고 연결을 누르세요. 관심 공고·경력·메모·답변이 앱 DB 기준으로 다시 들어옵니다.<span class="g-keyin"><input id="gKeyIn" placeholder="링크 붙여넣기" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="g-btn1 sm" id="gKeyGo"><span>연결</span></button></span></div>`; }
