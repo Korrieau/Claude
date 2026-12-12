@@ -35,7 +35,7 @@
 |---|---|
 | `tools/collect/actions_collect.py` | Actions 수집: 후보 찾기(run.py) → 마감 처리(close.py) → 규칙 필터 + 무료 기계번역 → `pwa/data/*.json` |
 | `tools/encrypt_profile.py` | 스펙 암호화 → `pwa/data/profile.enc` (열쇠는 환경 변수로만 받음) |
-| `tools/export_pwa.py` | Claude 앱 DB 내보내기 → `pwa/data/*.json` (Actions가 찾은 공고는 유지) |
+| `tools/export_pwa.py` | Claude 앱 DB 내보내기 → `pwa/data/*.json` (Actions가 찾은 공고는 유지, `bodypacks/`가 있으면 원문 앞 600자·업무·자격 채움) |
 | `tools/build_pwa.py` | `job-radar-app.html` → `pwa/index.html` (앱을 고친 뒤 실행) |
 | `tools/pwa_shim.js` | PWA용 저장소(정적 JSON + localStorage), 동기화, 지금 수집 |
 | `pwa/` | 앱 화면 (GitHub Pages로 배포) |
