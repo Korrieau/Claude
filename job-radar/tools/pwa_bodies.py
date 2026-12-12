@@ -186,7 +186,9 @@ def translate_missing(limit=None):
         d = json.loads(f.read_text("utf-8"))
         if d.get("lang") == "ko" or d.get("raw_ko") or not d.get("raw"):
             continue
-        rk = mt(d["raw"])
+        rk, fails = mt(d["raw"]), 0
+        while not rk and fails < 6:  # rate limited: wait and try again before giving up
+            fails += 1; time.sleep(90 * fails); rk = mt(d["raw"])
         if not rk:
             print("MT unavailable, stopped after", n, file=sys.stderr); break
         d["raw_ko"] = rk
