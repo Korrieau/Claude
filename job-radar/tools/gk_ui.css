@@ -544,3 +544,85 @@ html,body{background:#F3F5F8!important}
 .x-boot .x-load em{color:#fff!important;font-style:normal}
 .x-boot .ln{left:24px!important;right:24px!important;bottom:36px!important;height:2px!important;background:rgba(255,255,255,.25)!important;border-radius:0!important}
 .x-boot .ln i{background:#fff!important;border-radius:0!important}
+/* posting full text: language switch + original images */
+.g-seg{display:inline-flex;margin:0 0 10px;border:1px solid #D9DEE5;border-radius:18px;overflow:hidden;background:#fff}
+.g-seg button{position:relative;height:34px;padding:0 14px;font:600 13px/1 var(--f);color:var(--sub)}
+.g-seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.g-seg button::after{content:"";position:absolute;left:0;right:0;top:-5px;bottom:-5px}
+.g-imgs{display:flex;flex-direction:column;gap:8px}
+.g-imgs img{display:block;width:100%;max-width:860px;height:auto;margin:0 auto;border-radius:0 12px 0 12px;background:#fff}
+
+/* ===================== dark theme (내 스펙 → 화면 테마 → 다크) ===================== */
+html[data-theme="dark"]{color-scheme:dark}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#0E1117!important}
+html[data-theme="dark"] .g-root,html[data-theme="dark"] .g-pane{--page:#0E1117;--card:#161A22;--ink:#E9EDF3;--ink2:#C5CCD7;--sub:#9AA4B4;--mute:#6B7585;--line:#262C37;--tile:#1C212B;
+  --cream:#14243A;--cream2:#1E3656;--or-d:#7DB4FF;--or-t:#8DBEFF;--fb-d:#7DB4FF;--fb-l:#14243A;--dark:#0B0D12;color:var(--ink)}
+html[data-theme="dark"] .g-root::before{background:#0E1117!important}
+html[data-theme="dark"] .g-top{background:rgba(22,26,34,.96)}
+html[data-theme="dark"] .g-title{color:var(--ink)}
+html[data-theme="dark"] :is(.g-tabs,.g-nav,.g-dbar,.g-act,.g-pop-in,.g-stat,.g-sc,.g-facts,.g-panel,.g-band,.g-tcc,.g-cc,.g-seg,.g-more-b,.g-step button,.g-opts button,.g-qc,.g-srch input,.g-cof input,.g-btn2){background:#161A22!important;color:var(--ink)}
+html[data-theme="dark"] :is(.g-qc,.g-opts button,.g-seg,.g-step button,.g-srch input,.g-cof input){border-color:#2E3542!important}
+html[data-theme="dark"] .g-qc[aria-pressed="true"],html[data-theme="dark"] .g-qc.on,html[data-theme="dark"] .g-seg button[aria-pressed="true"]{background:#E9EDF3!important;color:#0E1117!important}
+html[data-theme="dark"] .g-opts button[aria-pressed="true"],html[data-theme="dark"] .g-step button.on{background:var(--cream)!important;color:var(--or-d)!important;border-color:#2B5A99!important}
+html[data-theme="dark"] .g-step button.cur{background:var(--grad)!important;color:#fff!important}
+html[data-theme="dark"] .g-btn2{border-color:#3A78C9!important;color:var(--or-d)!important}
+html[data-theme="dark"] .g-tabs{border-bottom-color:var(--line)}
+html[data-theme="dark"] .g-nav{border-color:var(--line)}
+html[data-theme="dark"] .g-nav-i{color:#8C96A6}
+html[data-theme="dark"] .g-nav-i.on,html[data-theme="dark"] .g-nav-s.on{color:var(--or-d);background:transparent}
+html[data-theme="dark"] body.gdk .g-nav-i.on{background:var(--cream)}
+html[data-theme="dark"] :is(.g-stat,.g-sc,.g-facts,.g-panel,.g-band,.g-tcc,.g-cc){box-shadow:0 0 0 1px var(--line)}
+html[data-theme="dark"] .g-stat .g-n,html[data-theme="dark"] .g-sc-l{color:var(--ink)}
+html[data-theme="dark"] .g-f{border-bottom-color:var(--line)}
+html[data-theme="dark"] .g-raw pre{background:#11151C;border-left-color:#2B5A99;color:var(--ink)}
+html[data-theme="dark"] .g-raw summary{border-color:var(--line);color:var(--ink2)}
+html[data-theme="dark"] .g-t{background:#1F2530;color:var(--ink2)}
+html[data-theme="dark"] .g-warn{background:#3A1418;color:#FFB3BC}
+html[data-theme="dark"] .g-imgs img{background:#fff}
+html[data-theme="dark"] .g-root .cbtn{background:#161A22!important;border-color:#2E3542!important;color:var(--ink2)!important}
+html[data-theme="dark"] .g-x{background:#232935!important}.g-x::before,.g-x::after{}
+html[data-theme="dark"] .g-x::before,html[data-theme="dark"] .g-x::after{background:#C5CCD7}
+html[data-theme="dark"] .g-pop-bg{background:rgba(0,0,0,.6)}
+html[data-theme="dark"] .g-pop-f{border-color:var(--line)}
+html[data-theme="dark"] .g-p,html[data-theme="dark"] .g-ul li,html[data-theme="dark"] .g-f dd{color:var(--ink)}
+html[data-theme="dark"] .g-root .empty,html[data-theme="dark"] .g-root .banner-state{background:var(--cream)!important;border-color:var(--cream2)!important;color:var(--ink2)!important}
+html[data-theme="dark"] .g-dots button{background:#3A4250!important}
+html[data-theme="dark"] .g-dots button[aria-pressed="true"]{background:var(--or)!important}
+html[data-theme="dark"] #pane.g-pane{background:#0E1117!important;border-left-color:var(--line)!important}
+html[data-theme="dark"] #menu.menu{background:#161A22!important;border-color:var(--line)!important}
+html[data-theme="dark"] .g-mn a,html[data-theme="dark"] .g-mn button,html[data-theme="dark"] .g-mn span{color:var(--ink)!important}
+html[data-theme="dark"] .g-mn li+li{border-color:var(--line)}
+html[data-theme="dark"] .g-spec .set,html[data-theme="dark"] .g-spec .prio li,html[data-theme="dark"] .g-spec .career{border-color:var(--line)}
+html[data-theme="dark"] .g-spec .set .l,html[data-theme="dark"] .g-spec .prio li span,html[data-theme="dark"] .g-spec .career div{color:var(--ink)!important}
+html[data-theme="dark"] .g-spec .sel,html[data-theme="dark"] .g-spec .prio li button{background:#1F2530!important}
+html[data-theme="dark"] .g-spec .sel span{color:var(--ink)!important}
+html[data-theme="dark"] .g-spec .impact,html[data-theme="dark"] .g-spec>.alert{background:var(--cream)!important;color:var(--ink2)!important}
+html[data-theme="dark"] .g-spec .impact b{color:var(--or-d)!important}
+html[data-theme="dark"] .g-spec textarea,html[data-theme="dark"] .g-spec input{background:#11151C!important;color:var(--ink)!important;border-color:#2E3542!important}
+html[data-theme="dark"] .g-spec .prio-w button{background:#161A22!important;color:var(--ink2)!important;border-color:#2E3542!important}
+html[data-theme="dark"] .g-ci *{color:var(--ink)!important}
+html[data-theme="dark"] .g-sub main.pad>*{background:#161A22!important}
+html[data-theme="dark"] .g-sub li,html[data-theme="dark"] .g-sub p,html[data-theme="dark"] .g-sub span,html[data-theme="dark"] .g-sub h2{color:var(--ink)!important}
+
+/* ===== polish: one corner motif (leaf), less generic chrome ===== */
+.g-band{letter-spacing:0;font:600 15.5px/1.2 var(--f);color:var(--ink)}
+.g-band small{color:var(--or-d)}
+.g-qc{border-radius:0 10px 0 10px}
+.g-seg{border-radius:0 12px 0 12px}
+/* collect status: small text with a state dot, not a capsule */
+.g-top .cbtn{border:0!important;background:none!important;padding:0 4px!important;font:500 11px/1 var(--f)!important;color:var(--sub)!important}
+/* application steps: a track with nodes (official-site step indicator) instead of five boxes */
+.g-step{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin:4px 0 8px;padding:6px 0 0}
+.g-step::before{content:"";position:absolute;left:10%;right:10%;top:20px;height:2px;background:var(--line)}
+.g-step button{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 0 6px;border:0!important;background:none!important;border-radius:0;color:var(--sub);font:500 11.5px/1.2 var(--f);min-height:52px}
+.g-step b{display:flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--card,#fff);border:2px solid #D3D9E2;font:600 12px/1 var(--fn);color:var(--sub);position:relative;z-index:1}
+.g-step button.on b{border-color:var(--or);color:var(--or-d)}
+.g-step button.on{color:var(--or-d)}
+.g-step button.cur b{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 0 0 4px rgba(43,127,224,.18)}
+.g-step button.cur{color:var(--ink);font-weight:600}
+html[data-theme="dark"] .g-step button{background:none!important}
+html[data-theme="dark"] .g-step b{background:#161A22;border-color:#2E3542}
+html[data-theme="dark"] .g-step button.on,html[data-theme="dark"] .g-step button.cur{background:none!important}
+/* warning: left rule, not a pink pill */
+.g-warn{border-radius:0;border-left:3px solid #E30F25;background:transparent;padding:6px 12px;color:#B3102A;font-weight:600}
+html[data-theme="dark"] .g-warn{background:transparent;color:#FF8A96}

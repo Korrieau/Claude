@@ -228,6 +228,11 @@ def main():
         news = [n for n in news if n.get("id") != nid] + [doc]
         (DATA / "news.json").write_text(json.dumps(news, ensure_ascii=False, separators=(",", ":")), "utf-8")
     print(f"candidates {len(cands)}, added {len(added)}, closed {closed}")
+    # full posting text + Korean translation + images for the new postings (data/body/<id>.json, see tools/pwa_bodies.py)
+    if added:
+        r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "pwa_bodies.py"), "--ids", ",".join(j["id"] for j in added)],
+                           cwd=ROOT, capture_output=True, text=True, timeout=2400)
+        print("bodies:", (r.stderr or "").strip()[-300:])
 
 
 if __name__ == "__main__":

@@ -6,6 +6,7 @@
      detail   <- framed key visual, fact grid, step buttons, duties / quals / prefs / original text
      PC       <- same markup; left nav + list + detail pane (>=1024px) ===== */
 function appName(){ return "RECRUIT"; }
+function applyTheme(t){ document.documentElement.dataset.theme=t; const m=document.querySelector('meta[name="theme-color"]'); if(m) m.content=t==="dark"?"#0E1117":"#FFFFFF"; }
 function gIco(n){ const P={
   home:'<path d="M4 10.5 12 5l8 5.5"/><path d="M6 10v9h12v-9"/><path d="M9.5 19v-5h5v5"/><path d="M12 5V3"/>',
   rec:'<rect x="5" y="4" width="14" height="16" rx="1.5"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',
@@ -178,8 +179,8 @@ function gJob(inPane){
   const bar=`<div class="g-dbar"><a class="g-back" href="${esc(back)}" aria-label="${inPane?"닫기":"목록으로"}">${inPane?'<span class="g-xx"></span>닫기':gIco("back")+"목록"}</a>${j?gNavPN():""}</div>`;
   if(!j) return `<div class="g-root g-jobv">${inPane?"":gTop("공고","Recruit")}${bar}<main class="g-main">${stateNote()}${S.ready?`<p class="g-empty">공고를 찾을 수 없습니다</p>`:""}</main>${inPane?"":gNav()}</div>`;
   const hidJ=(prof().hidden_jobs||[]).includes(j.id);
-  const bd=(S.bodies||{})[j.id]||j.bx||{}; const J0={...j,raw:bd.raw||j.raw,duties:(j.duties||[]).length?j.duties:(bd.duties||[]),quals:(j.quals||[]).length?j.quals:(bd.quals||[]),prefs:(j.prefs||[]).length?j.prefs:(bd.prefs||[])};
-  const tr=(S.tr||{})[j.id]; const needTr=!!J0.raw&&!(J0.duties||[]).length&&j.lang_original_label!=="한국어";
+  const pb=gBody(j.id), bd=(S.bodies||{})[j.id]||pb||j.bx||{}; const J0={...j,raw:bd.raw||j.raw,duties:(j.duties||[]).length?j.duties:(bd.duties||[]),quals:(j.quals||[]).length?j.quals:(bd.quals||[]),prefs:(j.prefs||[]).length?j.prefs:(bd.prefs||[])};
+  const tr=(S.tr||{})[j.id]||(pb&&pb.tr); const needTr=!pb&&!!J0.raw&&!(J0.duties||[]).length&&j.lang_original_label!=="한국어";
   const J2=tr?{...J0,duties:tr.duties||[],quals:tr.quals||[],prefs:tr.prefs||[],summary:tr.summary||j.summary}:J0;
   const t=typeOf(j), sc=score(j), st=S.status[j.id]?.status, w=S.watch.find(x=>x.id===j.company_id);
   const lines=a=>(a||[]).map(x=>String(x).replace(/^[\s·ㆍ•∙\-\*•・■□◆◇○●▪]+/,"")).filter(Boolean).map(x=>`<li>${esc(x)}</li>`).join("");
@@ -188,7 +189,9 @@ function gJob(inPane){
   const d=daysLeft(j.deadline_date), art=artInfo(j).src, langs=langTexts(j), posted=j.added||j.posted;
   const steps=["관심","지원 예정","지원함","결과 대기","종료"], si=steps.indexOf(st);
   const hasBody=(J2.duties||[]).length||(J2.quals||[]).length||(J2.prefs||[]).length;
-  const raw=(J0.raw||"").trim(), cut=raw.length>=590;
+  const rawO=(J0.raw||"").trim(), rawK=(pb&&pb.raw_ko||"").trim(), showK=!!rawK&&S.rawLang!=="orig", raw=showK?rawK:rawO;
+  const cut=!pb&&rawO.length>=590&&rawO.length<=620, imgs=(pb&&pb.images)||[], imgFirst=imgs.length&&(rawO.length<500||(pb&&pb.ocr));
+  const imgSec=imgs.length?`<section class="g-ds">${gH("공고 이미지","Image")}<div class="g-imgs">${imgs.map(u=>`<img src="${esc(u)}" alt="공고 이미지" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}</div></section>`:"";
   const fact=(l,v,cls)=>`<div class="g-f ${cls||""}"><dt>${l}</dt><dd>${v}</dd></div>`;
   return `<div class="g-root g-jobv">${inPane?"":gTop("공고","Recruit")}${bar}
   <main class="g-main">
@@ -214,8 +217,10 @@ function gJob(inPane){
       ${needTr&&!tr?`<p><button class="g-btn2 sm" id="trBtn" data-id="${esc(j.id)}" ${S.trBusy===j.id?"disabled":""}>${S.trBusy===j.id?"번역 중…":"한국어로 번역"}</button></p>`:""}
       ${sec("담당 업무","Job",J2.duties)}${sec("지원 자격","Requirements",J2.quals)}${sec("우대 사항","Preferred",J2.prefs)}${sec("근무 조건","Conditions",j.conditions)}
       ${J2.summary&&!hasBody?`<section class="g-ds">${gH("요약","Summary")}<p class="g-p">${esc(J2.summary)}</p></section>`:""}
-      ${raw?`<section class="g-ds">${gH("공고 원문","Original")}<details class="g-raw" data-k="raw" ${(J2.duties||[]).length?"":"open"}><summary>원문 펼치기 · 접기</summary><pre>${esc(raw)}${cut?"…":""}</pre>${cut?`<p class="g-p sub">앞부분만 보입니다. 전체는 <a href="${esc(j.url)}" target="_blank" rel="noopener">원문 사이트</a>에서 보세요.</p>`:""}</details></section>`
-        :!hasBody?`<section class="g-ds">${gH("공고 원문","Original")}<p class="g-p sub">이 공고는 본문을 가져오지 못했습니다. 아래 <b>원문 보기</b>로 사이트에서 확인하세요.</p></section>`:""}
+      ${imgFirst?imgSec:""}
+      ${raw?`<section class="g-ds">${gH(showK?"공고 전문 (번역)":"공고 전문","Full text")}${rawK?`<div class="g-seg" role="group" aria-label="언어"><button data-rawlang="ko" aria-pressed="${showK}">한국어 번역</button><button data-rawlang="orig" aria-pressed="${!showK}">원문</button></div>`:""}<details class="g-raw" data-k="raw" ${(J2.duties||[]).length?"":"open"}><summary>${(J2.duties||[]).length?"전문 펼치기 · 접기":"전문 접기 · 펼치기"}</summary><pre>${esc(raw)}${cut?"…":""}</pre>${showK?`<p class="g-p sub">기계 번역입니다. 정확한 내용은 원문을 확인하세요.</p>`:""}${cut?`<p class="g-p sub">앞부분만 보입니다. 전체는 <a href="${esc(j.url)}" target="_blank" rel="noopener">원문 사이트</a>에서 보세요.</p>`:""}</details></section>`
+        :pb===undefined?`<section class="g-ds"><p class="g-p sub">공고 내용을 불러오는 중…</p></section>`:!hasBody&&!imgs.length?`<section class="g-ds">${gH("공고 전문","Full text")}<p class="g-p sub">이 공고는 본문을 가져오지 못했습니다. 아래 <b>원문 보기</b>로 사이트에서 확인하세요.</p></section>`:""}
+      ${imgFirst?"":imgSec}
       ${miss.length?`<section class="g-ds">${gH("부족한 조건","Check")}<ul class="g-ul">${miss.map(r=>`<li class="red">${esc(r.text)}</li>`).join("")}</ul></section>`:""}
       ${ask.length?`<section class="g-ds">${gH("답할 질문","Question")}${ask.map(r=>`<p class="g-askq">${esc(r.text)}</p>${ansBtns(r)}`).join("")}</section>`:""}
       <p class="g-src">출처 ${esc(j.source||"")} · 확인 ${esc(j.checked||"")}</p>
@@ -225,6 +230,11 @@ function gJob(inPane){
   <div class="g-act"><button class="g-btn2 ${st?"on":""}" id="saveBtn" aria-pressed="${!!st}">${gIco("saved")}<span>${st?"관심 저장됨":"관심"}</span></button><a class="g-btn1" href="${esc(j.url)}" target="_blank" rel="noopener"><span>원문 보기</span>${gIco("link")}</a></div>
   ${inPane?"":gNav()}${S.comodal?gCoModal():""}</div>`;
 }
+// phone app: the full posting (text, Korean translation, images) lives in data/body/<id>.json, fetched when opened.
+// undefined = not loaded yet, null = none. The claude.ai app keeps using the DB bodypacks.
+function gBody(id){ if(!window.__JR_PWA) return null; S.pbody=S.pbody||{}; if(id in S.pbody) return S.pbody[id];
+  S.pbody[id]=undefined; fetch("data/body/"+encodeURIComponent(id)+".json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{ S.pbody[id]=d||null; if(S.param===id) scheduleRender(); });
+  return undefined; }
 function gNavPN(){ const nv=navInfo(); if(!nv) return ""; return `<div class="g-pn"><button data-nav="-1" ${nv.prev?"":"disabled"} aria-label="이전 공고">‹</button><span>${gNum(nv.i+1)}<small> / ${nv.n}</small></span><button data-nav="1" ${nv.next?"":"disabled"} aria-label="다음 공고">›</button></div>`; }
 
 /* ---------- company popup ---------- */
@@ -327,6 +337,7 @@ document.addEventListener("click",e=>{
   if(d.btab){ S.btab=d.btab; S.blimit=20; render(); window.scrollTo(0,0); return; }
   if(d.bfilter!==undefined){ e.stopPropagation(); S.bfilter=!S.bfilter; render(); return; }
   if(d.ttab){ S.ttab=d.ttab; render(); return; }
+  if(d.rawlang){ S.rawLang=d.rawlang; render(); return; }
   if(d.setst&&S.param){ e.stopPropagation(); setStatus(S.param,d.setst); return; }
 },true);
 document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(S.comodal){ S.comodal=""; render(); } else if(S.bfilter){ S.bfilter=false; render(); } });
