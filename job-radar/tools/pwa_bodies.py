@@ -181,7 +181,12 @@ def mt(text):
 
 # MT slips in recruiting phrases: "非母语者TOPIK 5级" means non-native speakers need TOPIK 5, not "non-native wanted"
 FIXES = [(re.compile(r"\(TOPIK ?(\d)급 ?이상, ?비원어민\)"), r"(비원어민은 TOPIK \1급 이상)"),
-         (re.compile(r"비원어민(?:의 경우)? ?TOPIK ?(\d)급"), r"비원어민은 TOPIK \1급")]
+         (re.compile(r"비원어민(?:의 경우)? ?TOPIK ?(\d)급"), r"비원어민은 TOPIK \1급"),
+         # glossary: industry terms the free MT gets wrong or spells inconsistently
+         (re.compile(r"2차원(?= ?(게임|IP|문화|장르|콘텐츠|유저|시장|분야|애니))"), "서브컬처"), (re.compile(r"이차원(?= ?(게임|IP|문화|장르|콘텐츠))"), "서브컬처"),
+         (re.compile(r"비즈니스 ?PM"), "사업PM"), (re.compile(r"비즈니스 개발(?! ?\()"), "사업개발(BD)"),
+         (re.compile(r"라이브 방송 운영(?= ?(게임|버전))"), "라이브 서비스 운영"), (re.compile(r"상업화"), "수익화(BM)"),
+         (re.compile(r"플레이어 커뮤니티"), "유저 커뮤니티")]
 
 
 def fix_ko(t):
@@ -244,6 +249,43 @@ def build_titles():
     print("titles", len(have), "new", len(need), file=sys.stderr)
 
 
+def ocr_images(ids=None):
+    """image-only postings: OCR the first images, keep them, store the text as raw (+ Korean translation)"""
+    import shutil, tempfile, hashlib
+    if not shutil.which("tesseract"):
+        print("tesseract not installed: skip OCR", file=sys.stderr); return
+    done = 0
+    for f in sorted(OUT.glob("*.json")):
+        if ids and f.stem not in ids:
+            continue
+        d = json.loads(f.read_text("utf-8"))
+        if d.get("ocr_done") or not d.get("images") or len((d.get("raw") or "").strip()) >= 300:
+            continue
+        texts = []
+        with tempfile.TemporaryDirectory() as td:
+            for u in d["images"][:4]:
+                img = os.path.join(td, hashlib.md5(u.encode()).hexdigest())
+                subprocess.run(["curl", "-sL", "-m", "30", "-A", "Mozilla/5.0", "-o", img, u])
+                if not os.path.exists(img) or os.path.getsize(img) < 2000:
+                    continue
+                r = subprocess.run(["tesseract", img, "-", "-l", "kor+jpn+chi_sim+eng", "--psm", "4"], capture_output=True, text=True, timeout=180)
+                t = "\n".join(l.strip() for l in r.stdout.splitlines() if len(l.strip()) > 1)
+                if t:
+                    texts.append(t)
+        txt = clean("\n".join(texts)) if texts else ""
+        d["ocr_done"] = True
+        if len(txt) >= 60:
+            d["raw"] = ((d.get("raw") or "").strip() + "\n" + txt).strip()[:12000]; d["ocr"] = True
+            d["lang"] = "ko" if is_ko(d["raw"]) else "xx"
+            if d["lang"] != "ko":
+                rk = mt(d["raw"])
+                if rk:
+                    d["raw_ko"] = rk
+            done += 1
+        f.write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), "utf-8")
+    print("ocr", done, file=sys.stderr)
+
+
 def is_ko(t):
     t = (t or "")[:1500]
     return len(KO.findall(t)) > max(30, len(t) * 0.15)
@@ -255,7 +297,10 @@ def main():
     a.add_argument("--no-fetch", action="store_true"); a.add_argument("--no-mt", action="store_true")
     a.add_argument("--translate-missing", action="store_true", help="only add translations to existing files")
     a.add_argument("--titles", action="store_true", help="only build data/titles_ko.json (Korean titles for non-Korean postings)")
+    a.add_argument("--ocr", action="store_true", help="read the text of image-only postings with tesseract (kor+jpn+chi_sim+eng), then translate")
     a = a.parse_args()
+    if a.ocr:
+        return ocr_images(set(a.ids.split(",")) if a.ids else None)
     if a.titles:
         return build_titles()
     if a.translate_missing:

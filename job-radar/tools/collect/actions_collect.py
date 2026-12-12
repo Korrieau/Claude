@@ -239,6 +239,10 @@ def main():
         r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "pwa_bodies.py"), "--ids", ",".join(j["id"] for j in added)],
                            cwd=ROOT, capture_output=True, text=True, timeout=2400)
         print("bodies:", (r.stderr or "").strip()[-300:])
+        # image-only postings: OCR their text (tesseract, installed by the workflow) and translate
+        r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "pwa_bodies.py"), "--ocr", "--ids", ",".join(j["id"] for j in added)],
+                           cwd=ROOT, capture_output=True, text=True, timeout=1800)
+        print("ocr:", (r.stderr or "").strip()[-200:])
         # language requirements from the full text (data/jobs.json reqs, auto:true)
         r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "lang_reqs.py"), "--ids", ",".join(j["id"] for j in added)],
                            cwd=ROOT, capture_output=True, text=True, timeout=600)

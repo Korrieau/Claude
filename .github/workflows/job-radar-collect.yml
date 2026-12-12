@@ -25,6 +25,7 @@ jobs:
       - name: Install
         run: |
           pip install -q requests
+          sudo apt-get install -y -q tesseract-ocr tesseract-ocr-kor tesseract-ocr-jpn tesseract-ocr-chi-sim >/dev/null
           cd job-radar/tools/collect && npm init -y >/dev/null && npm i -q playwright@1.49.1 && npx playwright install --with-deps chromium
       - name: Collect
         run: python job-radar/tools/collect/actions_collect.py
