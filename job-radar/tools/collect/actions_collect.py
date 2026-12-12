@@ -34,7 +34,7 @@ LANG_OF = {"JP": "ja", "CN": "zh", "TW": "zh", "US": "en", "SG": "en", "UK": "en
 
 
 # rule-based scope filter: drop non-business roles that run.py lets through
-NOT_RE = re.compile(r"매장직|게임매장|매장\(|매장 ?(매니저|직원|운영|관리|스태프)|바리스타|파티[셰쉐]|제과|생산직|판매직|캐셔|카페 .{0,10}(점|매장)|Accounting|Accountant|FP&A|Financ|\bTax\b|Payroll|Treasury|Audit|People (?:Ops|Partner|Business)|(?-i:\bHR\b)|Talent Acq|Recruiter|Recruiting|HRBP|Legal|Counsel|Compliance|"
+NOT_RE = re.compile(r"NHN ?(Cloud|Enterprise|KCP|PAYCO|AD|SERVICE|Service)|엔에이치엔(클라우드|케이씨피|페이코|애드|엔터프라이즈|서비스)|IDC ?운영|데이터센터|모의해킹|매장직|게임매장|매장\(|매장 ?(매니저|직원|운영|관리|스태프)|바리스타|파티[셰쉐]|제과|생산직|판매직|캐셔|카페 .{0,10}(점|매장)|Accounting|Accountant|FP&A|Financ|\bTax\b|Payroll|Treasury|Audit|People (?:Ops|Partner|Business)|(?-i:\bHR\b)|Talent Acq|Recruiter|Recruiting|HRBP|Legal|Counsel|Compliance|"
                     r"Engineer|Software|Developer|Data Scien|Security|(?-i:\bIT\b)|Corporate Develop|Facilit|Office Manager|Administrat|Executive Assist|"
                     r"특허|상표|지식재산|회계|재무|세무|인사 ?(?:팀|담당|기획|총무|노무|관리|운영|제도|HR)|채용 ?담당|리크루터|법무|총무|경리|엔지니어|개발자|"
                     r"会計|経理|財務|(?<!法)人事|採用担当|法務|総務|(?<![(（])エンジニア|财务|会计|人力资源|招聘专员|法务|行政|开发工程师|(?<!管理)工程师", re.I)
@@ -48,7 +48,7 @@ REL_RE = re.compile(r"게임|게이밍|game|gaming|ゲーム|游戏|e-?sports|e�
 
 
 # game / IP companies whose names carry no game word (checked against company + listing card)
-GAME_CO_RE = re.compile(r"반다이 ?남코|세가 ?퍼블리싱|(?<!다이스)세가(?!사미|지)|코에이 ?테크모|KOEI|스퀘어 ?에닉스|캡콤|닌텐도|Nintendo|소니 ?인터랙티브|Sony Interactive|유비소프트|Ubisoft|블리자드|사이게임즈|Cygames|애니메이트|무빅|Movic|굿스마일|Good ?Smile|대원 ?(미디어|씨아이)|학산문화사|서울미디어코믹스|디앤씨미디어|애니플렉스|크런치롤|엔픽셀|플레이위드|펄어비스|컴투스|위메이드|엔씨소프트|NHN|데브시스터즈|라인게임즈|님블뉴런|조이시티|쿡앱스|하이브 ?IM|이엔피게임즈|나딕게임즈|스튜디오 ?비사이드|라프텔|애니맥스|투니버스|카카오엔터|네이버웹툰|원스토어|코그노스피어|Cognosphere|호요버스|HoYoverse|미호요|miHoYo|그리프라인|GRYPHLINE|하이퍼그리프|Hypergryph|엘리멘타|Elementa|페이퍼게임즈|Papergames|인폴드|Infold|쿠로게임즈|Kuro ?Games|빌리빌리|bilibili|넷이즈|NetEase|요스타|Yostar|선본|Sunborn|릴리스 ?게임즈|Lilith|퍼펙트 ?월드|Perfect World|텐센트|Tencent|레벨 ?인피니트|Level Infinite|37 ?게임즈|37GAMES|4399|엑스디 ?글로벌|X\.?D\. ?Global|즈롱|Zlongame|펀플러스|FunPlus|블루포치|Bluepoch|문톤|Moonton|하오플레이|룽청|클로버게임즈|만쥬|Manjuu|"
+GAME_CO_RE = re.compile(r"반다이 ?남코|세가 ?퍼블리싱|(?<!다이스)세가(?!사미|지)|코에이 ?테크모|KOEI|스퀘어 ?에닉스|캡콤|닌텐도|Nintendo|소니 ?인터랙티브|Sony Interactive|유비소프트|Ubisoft|블리자드|사이게임즈|Cygames|애니메이트|무빅|Movic|굿스마일|Good ?Smile|대원 ?(미디어|씨아이)|학산문화사|서울미디어코믹스|디앤씨미디어|애니플렉스|크런치롤|엔픽셀|플레이위드|펄어비스|컴투스|위메이드|엔씨소프트|NHN ?(Link|comico|코미코|게임|Games|빅풋|Bugs)|엔에이치엔링크|엔에이치엔벅스|코미코|데브시스터즈|라인게임즈|님블뉴런|조이시티|쿡앱스|하이브 ?IM|이엔피게임즈|나딕게임즈|스튜디오 ?비사이드|라프텔|애니맥스|투니버스|카카오엔터|네이버웹툰|원스토어|코그노스피어|Cognosphere|호요버스|HoYoverse|미호요|miHoYo|그리프라인|GRYPHLINE|하이퍼그리프|Hypergryph|엘리멘타|Elementa|페이퍼게임즈|Papergames|인폴드|Infold|쿠로게임즈|Kuro ?Games|빌리빌리|bilibili|넷이즈|NetEase|요스타|Yostar|선본|Sunborn|릴리스 ?게임즈|Lilith|퍼펙트 ?월드|Perfect World|텐센트|Tencent|레벨 ?인피니트|Level Infinite|37 ?게임즈|37GAMES|4399|엑스디 ?글로벌|X\.?D\. ?Global|즈롱|Zlongame|펀플러스|FunPlus|블루포치|Bluepoch|문톤|Moonton|하오플레이|룽청|클로버게임즈|만쥬|Manjuu|"
                         r"넥슨(?:게임즈|코리아)|NEXON|네오플|엔씨소프트|NCSOFT|넷마블|크래프톤|Krafton|스마일게이트|펄어비스|카카오게임즈|컴투스|위메이드|데브시스터즈|시프트업|"
                         r"네오위즈|그라비티|웹젠|라이엇|Riot|블리자드|Blizzard|Electronic Arts|EA Korea|111퍼센트|슈퍼센트|넵튠|베이글코드|드림에이지|하이브|HYBE|위버스|"
                         r"SM엔터|JYP|YG엔터|CJ ENM|씨제이이엔엠|라프텔|Laftel|리디|RIDI|태피툰|Tappytoon|콘텐츠퍼스트|키다리|레진|Lezhin|모드하우스|메이크스타|"
