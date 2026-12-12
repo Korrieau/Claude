@@ -1788,6 +1788,10 @@ div.g-warn li{display:flex;flex-direction:column;gap:2px}div.g-warn li span{font
 .g-mn .g-keyin input{flex:1;height:40px;box-sizing:border-box}
 .g-mn .g-keyin button{flex:none;width:auto;height:40px;min-height:0;padding:0 18px;border-radius:20px}
 
+/* no rubber-band past the top or bottom (phone and PC) */
+html,body{overscroll-behavior:none}
+.g-pop-b,#pane,.g-mn,#menu{overscroll-behavior:contain}
+
 /*/GK-UI-CSS*/
 </style>
 
@@ -3308,7 +3312,11 @@ function gHome(){
   const nToday=open.filter(j=>(j.added||"")>=t).length, newL=bPool("new"), soonL=bPool("soon").filter(x=>daysLeft(x.j.deadline_date)<=7);
   const savedL=bPool("saved"), qs=openQuestions().length, nTest=S.tests.filter(x=>{const d=daysLeft(x.end);return d===null||d>=0;}).length;
   const rec=bPool("rec"), lastDay=rec.reduce((m,x)=>(x.j.added||"")>m?(x.j.added||"").slice(0,10):m,""), pickDay=rec.some(x=>(x.j.added||"")>=t)?t:lastDay,
-    picks=(()=>{ const seen=new Set(); return rec.filter(x=>{ if((x.j.added||"").slice(0,10)<pickDay) return false; const k=shortName(x.j.company)+"|"+x.j.title; if(seen.has(k)) return false; seen.add(k); return true; }).sort((a,b)=>(artOf(b.j)?1:0)-(artOf(a.j)?1:0)).slice(0,5); })();
+    picks=(()=>{ const seen=new Set(), wk=new Date(Date.now()-6*864e5).toISOString().slice(0,10),
+      ok=x=>!x.j.closed&&isSubIP(x.j)&&artOf(x.j)&&(()=>{ const k=shortName(x.j.company)+"|"+String(x.j.title||"").replace(/\(.*?\)|\[.*?\]|\s/g,"").replace(/쳐/g,"처"); if(seen.has(k)) return false; seen.add(k); return true; })();
+      const by=a=>a.sort((p,q)=>q.sc.total-p.sc.total);
+      const recent=by(rec.filter(x=>(x.j.added||"").slice(0,10)>=wk&&x.sc.total>=70)).filter(ok);
+      return by([...recent,...by(rec.slice()).filter(x=>x.sc.total>=70).filter(ok)]).slice(0,5); })();
   const bi=Math.min(S.hbi||0,Math.max(picks.length-1,0)), bn=picks[bi], dt=today().replace(/-/g,".");
   const stat=(attr,n,l,c)=>`<${attr.startsWith("href")?"a":"button"} ${attr} class="g-stat ${c||""}"><b class="g-n">${n}</b><span>${l}</span></${attr.startsWith("href")?"a":"button"}>`;
   const card=(attr,ko,en,n)=>`<${attr.startsWith("href")?"a":"button"} ${attr} class="g-sc"><span class="g-sc-l">${ko}</span><span class="g-sc-en" aria-hidden="true">${en}</span><small>${n}</small></${attr.startsWith("href")?"a":"button"}>`;
@@ -3316,7 +3324,7 @@ function gHome(){
     <section class="g-cover" ${gArt(bn?artInfo(bn.j).src:"")}>
       <div class="g-cv-top"><span>GAME JOB RADAR<br>${dt} · 서브컬처·게임 사업 공고</span><b>${appName()}</b></div>
       <span class="g-cv-word" aria-hidden="true">${appName()}</span>
-      ${bn?`<a class="g-cv-pick" href="#job-${esc(bn.j.id)}"><span class="g-cv-ttl">오늘의 추천 ${bi+1}/${picks.length}</span><span class="g-cv-sub">${pickDay===t?"오늘":gMD(pickDay)} 새 공고 중 · 적합도 ${bn.sc.total}</span>
+      ${bn?`<a class="g-cv-pick" href="#job-${esc(bn.j.id)}"><span class="g-cv-ttl">추천 공고 ${bi+1}/${picks.length}</span><span class="g-cv-sub">서브컬처 공고 중 적합도 높은 순 · ${bn.sc.total}점</span>
         <span class="g-cv-job">${gLogo(bn.j.company_id,bn.j.company,"sm")}${esc(shortName(bn.j.company))} · ${esc(bn.j.title)}</span></a>
       ${picks.length>1?`<div class="g-dots">${picks.map((_,i)=>`<button data-hbi="${i}" aria-label="${i+1}번 추천" aria-pressed="${i===bi}"></button>`).join("")}</div>`:""}`
       :`<p class="g-cv-pick"><span class="g-cv-ttl">오늘의 공고</span><span class="g-cv-sub">${S.ready?"오늘 새 공고 없음":"불러오는 중"}</span></p>`}
