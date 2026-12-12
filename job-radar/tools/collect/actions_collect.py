@@ -239,6 +239,10 @@ def main():
         r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "pwa_bodies.py"), "--ids", ",".join(j["id"] for j in added)],
                            cwd=ROOT, capture_output=True, text=True, timeout=2400)
         print("bodies:", (r.stderr or "").strip()[-300:])
+        # language requirements from the full text (data/jobs.json reqs, auto:true)
+        r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "lang_reqs.py"), "--ids", ",".join(j["id"] for j in added)],
+                           cwd=ROOT, capture_output=True, text=True, timeout=600)
+        print("lang:", (r.stdout or "").strip()[-200:])
     # Korean titles for non-Korean postings (data/titles_ko.json), free MT
     r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "pwa_bodies.py"), "--titles"], cwd=ROOT, capture_output=True, text=True, timeout=900)
     print("titles:", (r.stderr or "").strip()[-200:])
