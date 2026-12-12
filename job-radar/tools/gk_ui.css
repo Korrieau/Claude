@@ -531,3 +531,33 @@ div.g-warn li{display:flex;flex-direction:column;gap:2px}div.g-warn li span{font
 .g-sortsw button{height:28px;padding:0 11px;border-radius:999px;font:500 12.5px/1 var(--f);color:var(--sub)}
 .g-sortsw button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .g-count{display:flex;align-items:center;gap:8px}
+
+/* compact list card: small thumb left, 4-5 cards per phone screen */
+.g-list{gap:8px}
+.g-post{padding:10px 12px}
+.g-ph{padding-right:76px;gap:8px}
+.g-ph .g-logo{width:24px;height:24px}
+.g-pm{flex-direction:row;align-items:center;gap:6px;flex:1;min-width:0}
+.g-pm b{flex:0 1 auto;min-width:0;font-size:14px}
+.g-pm small{flex:1 1 0;min-width:0;font-size:12px}
+.g-dd{flex:none;font-style:normal;font:700 11.5px/1 var(--f);padding:3px 6px;border-radius:8px;background:var(--card2);color:var(--sub)}
+.g-dd.hot{background:var(--red);color:#fff}.g-dd.soon{background:var(--blue-f);color:#fff}.g-dd.end{color:var(--mute)}
+.g-bd{display:flex;gap:10px;margin-top:8px;align-items:flex-start}
+.g-bd .g-pic{flex:none;width:88px;height:66px;aspect-ratio:auto;border-radius:8px;background-position:center;background-size:cover}
+.g-bd .g-pic.noart{aspect-ratio:auto}
+.g-bd .g-pic.noart .g-logo{width:36px;height:36px}
+.g-bd .g-new{right:3px;top:3px;padding:2px 5px;border-radius:6px;font-size:11px}
+.g-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.g-tr{display:flex;gap:6px;align-items:flex-start}
+.g-tr .g-pt{flex:1;min-width:0;margin:0;font-size:15px;line-height:1.3}
+.g-tr .g-ft{position:static;flex:none;padding:3px 7px 2px;border-radius:10px;gap:3px;background:var(--card2);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none}
+.g-tr .g-ft small{color:var(--sub);font-size:10px}
+.g-tr .g-ft b{font-size:17px}
+.g-tr .g-ft.ga b{color:var(--blue-t)}
+.g-fx{display:block;margin:0;font:500 12px/1.4 var(--f);color:var(--sub)}
+.g-fx b{display:inline;white-space:normal;overflow:visible;text-overflow:clip;font:600 12px/1.4 var(--f);color:var(--ink)}
+.g-fx .g-sp{margin:0 4px;color:var(--mute);font-style:normal}
+.g-fx .g-lm{font-style:normal;color:var(--blue-t)}
+.g-star{right:38px;top:0;width:36px;height:36px}
+.g-more{right:2px;top:0;width:36px;height:36px}
+

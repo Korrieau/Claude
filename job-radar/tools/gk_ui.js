@@ -106,11 +106,13 @@ function menuHtml(){
 function gDl(j){ const d=daysLeft(j.deadline_date), gone=j.closed||(d!==null&&d<0);
   return gone?{c:"end",b:"마감",s:""}:d===null?{c:"",b:dLabel(j),s:""}:{c:d<=3?"hot":d<=7?"soon":"",b:d===0?"오늘":"D-"+d,s:gMD(j.deadline_date)+" 마감"}; }
 function gArt(a){ return a?`style="--art:url('${esc(a)}')"`:""; }
+function gLangHtml(j){ const it=langItems(j).map(x=>gLangT(x.t)+(x.must?" 필수":"")), n=it.length;
+  return n?esc(it.slice(0,2).join(" · "))+(n>2?` <i class="g-lm">+${n-2}</i>`:""):"언어 조건 없음"; }
 function gPost(j,sc){ const posted=j.added||j.posted, lk=gLangOk(j), D=gDl(j), a=artInfo(j).src, yr=gYears(j).replace(/^경력\s*/,"")||"무관", w=S.watch.find(x=>x.id===j.company_id);
-  return `<header class="g-ph">${gLogo(j.company_id,j.company)}<span class="g-pm"><b><span>${esc(shortName(j.company)||"회사 미상")}</span>${w?'<i class="g-ver" aria-label="관심 회사"></i>':""}</b><small>${esc(gLoc(j))}${posted?` · ${gMD(posted)} 등록`:""}</small></span></header>
-    <h3 class="g-pt">${esc(j.title)}</h3>
-    <span class="g-pic ${a?"":"noart"}" ${gArt(a)}>${a?"":gLogo(j.company_id,j.company)}<span class="g-dl ${D.c}"><b ${/^(D-|\d)/.test(D.b)?"data-n":""}>${esc(D.b)}</b>${D.s?`<small>${esc(D.s)}</small>`:""}</span><span class="g-ft ${sc.total>=80?"ga":""}" aria-label="적합도 ${sc.total}점"><small>적합</small><b>${sc.total}</b></span>${isNew(j)?`<em class="g-new">NEW</em>`:""}</span>
-    <span class="g-fx"><span><small>언어</small><b class="${lk}">${esc(langTexts(j).length?gLang(j):"조건 없음")}</b></span><span><small>경력</small><b>${esc(yr)}</b></span><span><small>직군</small><b>${esc(typeOf(j).label)}</b></span></span>`; }
+  return `<header class="g-ph">${gLogo(j.company_id,j.company,"sm")}<span class="g-pm"><b><span>${esc(shortName(j.company)||"회사 미상")}</span>${w?'<i class="g-ver" aria-label="관심 회사"></i>':""}</b><small>${esc(gLoc(j))}${posted?` · ${gMD(posted)} 등록`:""}</small><em class="g-dd ${D.c}">${esc(D.b)}</em></span></header>
+    <span class="g-bd"><span class="g-pic ${a?"":"noart"}" ${gArt(a)}>${a?"":gLogo(j.company_id,j.company)}${isNew(j)?`<em class="g-new">NEW</em>`:""}</span>
+    <span class="g-tx"><span class="g-tr"><h3 class="g-pt">${esc(j.title)}</h3><span class="g-ft ${sc.total>=80?"ga":""}" aria-label="적합도 ${sc.total}점"><small>적합</small><b>${sc.total}</b></span></span>
+    <span class="g-fx"><b class="g-lg ${lk}">${gLangHtml(j)}</b><i class="g-sp">·</i><b>경력 ${esc(yr)}</b><i class="g-sp">·</i><b>${esc(typeOf(j).label)}</b></span></span></span>`; }
 function gRow(x){ const j=x.j, st=S.status[j.id]?.status;
   return `<li class="g-row ${j.closed?"closed":""} ${READ.has(j.id)?"read":""}"><a class="g-post" href="#job-${esc(j.id)}">${gPost(j,x.sc)}</a>
     <button class="g-star ${st?"on":""}" data-star="${esc(j.id)}" aria-pressed="${!!st}" aria-label="${st?"관심 해제":"관심 저장"}">${gIco("saved")}</button>
