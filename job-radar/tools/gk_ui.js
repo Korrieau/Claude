@@ -109,11 +109,12 @@ function gArt(a){ return a?`style="--art:url('${esc(a)}')"`:""; }
 function gPost(j,sc){ const posted=j.added||j.posted, lk=gLangOk(j), D=gDl(j), a=artInfo(j).src, yr=gYears(j).replace(/^경력\s*/,"")||"무관", w=S.watch.find(x=>x.id===j.company_id);
   return `<header class="g-ph">${gLogo(j.company_id,j.company)}<span class="g-pm"><b><span>${esc(shortName(j.company)||"회사 미상")}</span>${w?'<i class="g-ver" aria-label="관심 회사"></i>':""}</b><small>${esc(gLoc(j))}${posted?` · ${gMD(posted)} 등록`:""}</small></span></header>
     <h3 class="g-pt">${esc(j.title)}</h3>
-    <span class="g-pic ${a?"":"noart"}" ${gArt(a)}>${a?"":gLogo(j.company_id,j.company)}<span class="g-dl ${D.c}"><b>${esc(D.b)}</b>${D.s?`<small>${esc(D.s)}</small>`:""}</span><span class="g-ft ${sc.total>=80?"ga":""}" aria-label="적합도 ${sc.total}점"><small>적합</small><b>${sc.total}</b></span>${isNew(j)?`<em class="g-new">NEW</em>`:""}</span>
+    <span class="g-pic ${a?"":"noart"}" ${gArt(a)}>${a?"":gLogo(j.company_id,j.company)}<span class="g-dl ${D.c}"><b ${/^(D-|\d)/.test(D.b)?"data-n":""}>${esc(D.b)}</b>${D.s?`<small>${esc(D.s)}</small>`:""}</span><span class="g-ft ${sc.total>=80?"ga":""}" aria-label="적합도 ${sc.total}점"><small>적합</small><b>${sc.total}</b></span>${isNew(j)?`<em class="g-new">NEW</em>`:""}</span>
     <span class="g-fx"><span><small>언어</small><b class="${lk}">${esc(langTexts(j).length?gLang(j):"조건 없음")}</b></span><span><small>경력</small><b>${esc(yr)}</b></span><span><small>직군</small><b>${esc(typeOf(j).label)}</b></span></span>`; }
 function gRow(x){ const j=x.j, st=S.status[j.id]?.status;
   return `<li class="g-row ${j.closed?"closed":""} ${READ.has(j.id)?"read":""}"><a class="g-post" href="#job-${esc(j.id)}">${gPost(j,x.sc)}</a>
-    <button class="g-star ${st?"on":""}" data-star="${esc(j.id)}" aria-pressed="${!!st}" aria-label="${st?"관심 해제":"관심 저장"}">${gIco("saved")}</button></li>`; }
+    <button class="g-star ${st?"on":""}" data-star="${esc(j.id)}" aria-pressed="${!!st}" aria-label="${st?"관심 해제":"관심 저장"}">${gIco("saved")}</button>
+    <button class="g-more" data-x="${esc(j.id)}" aria-label="이 공고·회사 제외"><i></i><i></i><i></i></button></li>`; }
 function gPop(title,body,foot,close){ return `<div class="g-pop" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="g-pop-bg" ${close}></div><div class="g-pop-in">
     <div class="g-pop-h"><h2>${esc(title)}</h2><button class="g-x" ${close} aria-label="닫기"></button></div><div class="g-pop-b">${body}</div>${foot?`<div class="g-pop-f">${foot}</div>`:""}
   </div></div>`; }
@@ -144,9 +145,9 @@ function gHome(){
         <span class="g-cv-job">${gLogo(bn.j.company_id,bn.j.company,"sm")}${esc(shortName(bn.j.company))} · ${esc(bn.j.title)}</span></a>
       ${picks.length>1?`<div class="g-dots">${picks.map((_,i)=>`<button data-hbi="${i}" aria-label="${i+1}번 추천" aria-pressed="${i===bi}"></button>`).join("")}</div>`:""}`
       :`<p class="g-cv-pick"><span class="g-cv-ttl">오늘의 공고</span><span class="g-cv-sub">${S.ready?"추천 공고 없음":"불러오는 중"}</span></p>`}
-      <span class="g-barcode" aria-hidden="true"><i></i>${appName()}</span>
     </section>
     <main class="g-main">${stateNote()}
+    ${window.JRSPEC&&!window.JRSPEC.has()?`<p class="g-keyw"><b>내 데이터가 연결되지 않았습니다.</b> 관심 공고·제외 목록·스펙은 처음 받은 <b>#k= 링크</b>로 한 번 열어야 이 기기에 들어옵니다. 홈 화면 앱을 새로 설치했다면 그 링크로 다시 열어 주세요.</p>`:""}
     <section class="g-stats">${stat('data-btabgo="new"',newL.length,"이번 주 새 공고","bl")}${stat('data-btabgo="soon"',soonL.length,"7일 안 마감",soonL.length?"hot":"")}${stat('data-btabgo="saved"',savedL.length,"관심 공고")}${stat('href="#spec"',qs,"답할 질문",qs?"hot":"")}</section>
     <section>${gH("추천 공고","PICK UP",nToday?`<em class="g-h-tag">오늘 +${nToday}</em>`:"")}
       ${rec.length?`<ul class="g-list">${rec.filter(x=>x!==bn).slice(0,5).map(gRow).join("")}</ul><button class="g-more-b" data-btabgo="rec">추천 공고 모두 보기</button>`:`<p class="g-empty">${S.ready?"추천할 공고가 없습니다":""}</p>`}</section>
@@ -202,11 +203,11 @@ function gJob(inPane){
   <main class="g-main">
     <section class="g-dh ${art?"":"noart"}" ${gArt(art)} aria-hidden="true"></section>
     <section class="g-dt">
-      <p class="g-co" ${w?`data-comodal="${esc(w.id)}" role="button" tabindex="0" aria-label="회사 정보"`:""}>${gLogo(j.company_id,j.company,"md")}<b>${esc(j.company)}</b>${w?'<i class="g-ver"></i>':""}${w?`<span class="g-co-i">회사 정보 ›</span>`:""}</p>
+      <p class="g-co" ${w?`data-comodal="${esc(w.id)}" role="button" tabindex="0" aria-label="회사 정보"`:""}>${gLogo(j.company_id,j.company,"md")}<b>${esc(shortName(j.company))}</b>${w?'<i class="g-ver"></i>':""}${w?`<span class="g-co-i">회사 정보 ›</span>`:""}</p>
       <h2 class="g-jt">${(m=>m?`${esc(m[1])}<br><span>${esc(m[2])}</span>`:esc(j.title))(String(j.title).match(/^(.{6,}?)\s*([(\[（【].+[)\]）】])$/))}</h2>
     </section>
     <dl class="g-facts">
-      ${(D=>fact("마감",esc(D.b)+(D.s?`<small>${esc(D.s)}</small>`:""),`big ${D.c==="hot"?"hot":""}`))(gDl(j))}
+      ${(D=>fact("마감",esc(D.b)+(D.s?`<small>${esc(D.s)}</small>`:""),`big ${D.c==="hot"?"hot":""} ${/^(D-|\d)/.test(D.b)?"":"ko"}`))(gDl(j))}
       ${fact("적합도",String(sc.total),"big fit")}
       ${fact("등록",posted?gMD(posted):"-","big")}
       ${fact("근무지",esc(j.location||locText(j)))}
@@ -215,7 +216,6 @@ function gJob(inPane){
       ${fact("직군",esc(t.label),"wide")}
     </dl>
     ${miss.length?`<p class="g-warn">필수 조건 ${miss.length}개가 부족합니다</p>`:""}
-    <div class="g-step" role="group" aria-label="지원 단계">${steps.map((s,i)=>`<button data-setst="${s}" class="${i<=si?"on":""} ${i===si?"cur":""}" aria-pressed="${i===si}"><b>${i+1}</b><span>${s}</span></button>`).join("")}</div>
     <article class="g-doc">
       ${needTr&&!tr?`<p><button class="g-btn2 sm" id="trBtn" data-id="${esc(j.id)}" ${S.trBusy===j.id?"disabled":""}>${S.trBusy===j.id?"번역 중…":"한국어로 번역"}</button></p>`:""}
       ${sec("담당 업무","Job",J2.duties)}${sec("지원 자격","Requirements",J2.quals)}${sec("우대 사항","Preferred",J2.prefs)}${sec("근무 조건","Conditions",j.conditions)}
@@ -270,7 +270,8 @@ function gCo(){
 
 /* ---------- spec ---------- */
 function gSpec(){
-  const full=viewSpec(), cut=full.indexOf("<main"); let h=full.slice(cut);
+  let full=viewSpec(); full=full.replace(/(<b class="w">CAREER<\/b><span>[^<]*<\/span><\/div>)[\s\S]*?(<\/section>)/,(m,a,b)=>a+gCareerEd()+b);
+  const cut=full.indexOf("<main"); let h=full.slice(cut);
   h=h.replace(/<main class="pad">/,'<main class="g-main g-spec">');
   const KO={LANGUAGE:"언어",PRIORITY:"회사 우선순위",CONDITIONS:"근무 조건",CAREER:"게임 경력",NOTES:"이력 메모",THEME:"화면 테마",PWA:"폰 앱"};
   h=h.replace(/<section class="grp">\s*<div class="gh"><b class="w">([^<]*)<\/b><span>([^<]*)<\/span><\/div>/g,(m,a,b)=>{ const sub=b.replace(/^\/\/\s*/,""); return `<details class="g-sec" data-k="spec-${a}" ${a==="LANGUAGE"?"open":""}><summary class="g-band"><span>${KO[a]||sub}</span><small>${a.charAt(0)+a.slice(1).toLowerCase()}</small><i class="g-chev"></i></summary><div class="g-panel">`; });
@@ -352,3 +353,27 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(S.comod
 (function(){ const tips=["공고의 ☆를 누르면 관심 공고로 모입니다.","내 스펙에서 언어 수준을 바꾸면 적합도가 다시 계산됩니다.","공고 목록은 내리면 계속 나옵니다.","공고 화면 위의 ‹ › 로 다음 공고로 넘어갑니다.","공고는 매일 아침 자동으로 새로 모입니다."];
   const el=document.getElementById("bootTip"); if(el) el.textContent=tips[Math.floor(Math.random()*tips.length)];
   const lg=document.querySelector(".x-boot .lg b"); if(lg) lg.textContent=appName(); })();
+
+/* Company names in Korean (Korean market usage). Keyed by the stripped original name. */
+const KO_CO={"netease games":"넷이즈 게임즈","netease":"넷이즈","hypergryph / gryphline":"하이퍼그리프","hypergryph":"하이퍼그리프","gryphline":"그리프라인","brave group":"브레이브 그룹","mihoyo":"미호요","hoyoverse":"호요버스","bilibili":"빌리빌리","papergames / infold":"페이퍼게임즈","infold":"인폴드","anycolor":"애니컬러","cover":"커버","level infinite":"레벨 인피니트","kadokawa":"카도카와","crunchyroll":"크런치롤","donuts":"도넛츠","cygames":"사이게임즈","散爆网络":"산바오 네트워크","colorful palette":"컬러풀 팔레트","colorful palette encore":"컬러풀 팔레트","coly":"코리","コリー":"코리","aiming":"에이밍","グッドスマイルカンパニー":"굿스마일 컴퍼니","アニメイト":"애니메이트","スクウェア・エニックス":"스퀘어 에닉스","セガ":"세가","2k games":"2K 게임즈","東宝":"토호","exnoa":"EXNOA (DMM 게임즈)","mixi":"믹시","悠星网络":"요스타","yostar":"요스타","klab":"KLab","アトラス":"아틀러스","nextninja":"넥스트닌자","plott":"플롯","コロプラ":"콜로프라","蛮啾网络":"만쥬 네트워크","gloe":"글로우","soop":"SOOP","happy elements":"해피 엘리먼츠","ポノス":"포노스","mydearest":"마이디어리스트","nexon america":"넥슨 아메리카","kamitsubaki studio":"카미츠바키 스튜디오","qualiarts":"퀄리아츠","xd":"XD (심동)","heartbeats":"하트비츠","reality studios":"리얼리티 스튜디오","sega of america":"세가 오브 아메리카","hike":"하이크","activ8":"액티브8","ルーデル":"루델","バンダイナムコエンターテインメント":"반다이남코 엔터테인먼트","ensapia tokyo":"엔사피아 도쿄","アクアスター":"아쿠아스타","viz media":"VIZ 미디어","ムービック":"무비크","lilith games":"릴리스 게임즈","cam":"CAM (사이버에이전트)","nc america":"엔씨 아메리카","nc":"엔씨소프트","ドリコム":"드리컴","サーティースリー":"서티스리","ソラジマ":"소라지마","灯白社":"등백사","plaion":"플레이온","dena":"디엔에이(DeNA)","shift":"시프트","abema":"아베마","iriam":"이리암","sumzap":"섬잽","gotcha gotcha games":"갓챠갓챠게임즈","ナウプロダクション":"나우 프로덕션","ポケットペア":"포켓페어","ゲームフリーク":"게임프리크","マーベラス":"마벨러스","アニプレックス":"애니플렉스","アイディス":"아이디스","bandai namco ent. america":"반다이남코 아메리카","bandainamcostudios":"반다이남코 스튜디오","gree":"그리","line digital frontier":"라인 디지털 프론티어","クリーク・アンド・リバー社":"크리크 앤 리버","バイドゥ":"바이두","lowiro":"로위로","アピリッツ":"아피리츠","ＭＵＧＥＮＵＰ":"무겐업","mutan":"무탄","the first":"더 퍼스트","ctw":"CTW","gremory":"그레모리","thecoo":"더쿠","マイナビ":"마이나비","ギークリー":"기크리","フィールズ":"필즈","テレビ東京コミュニケーションズ":"TV도쿄 커뮤니케이션즈","ロッキング・オン・ホールディングス":"록킹온","イープラス":"이플러스","aghanim":"아가님","hello82":"헬로82","cllenn":"클렌","amazia":"아마지아","alche":"알케","pixyda":"픽시다","smarprise":"스마프라이즈","ptsgi":"PTSGI","ca soa":"CA Soa","ipx":"IPX","minto":"민토","thruster":"스러스터","cinemaleap":"시네마립","anima group":"아니마 그룹","naxa":"낙사","まさめや":"마사메야","フェニシス":"페니시스","エクスクリエ":"엑스크리에","イメージ・マジック":"이미지 매직","スマートゲート":"스마트게이트","ゲーミンキャット":"게이민캣","ＤＹＭ":"DYM","indi":"인디","indent":"인덴트","taskey":"태스키","grabss":"그랩스","lib":"LiB","テクロス":"테크로스","シンフィールド":"신필드","ウェイブ":"웨이브","マトリックス":"매트릭스","nhn":"NHN","wfs":"WFS"};
+function shortName(name){ let n=(name||"?").replace(/^헤드헌팅.*/,"헤드헌팅").replace(/\(.*?\)|（.*?）|㈜|\(주\)|주식회사|株式会社|合同会社|\s+Inc\.?|\s+Co\.,?\s*Ltd\.?/g,"").trim();
+  const k=KO_CO[n.toLowerCase()]||KO_CO[n]; if(k) return k;
+  const m=/[가-힣]/.test(name||"")?null:(name||"").match(/[（(]([^)）]*[가-힣][^)）]*)[)）]/); return m?m[1].trim():(n||name||"?"); }
+
+/* Career editor: the user writes their own history; saved to the profile (phone: local + sync). */
+function gCareerEd(){ const L=(prof().career||[]);
+  const row=(c,i)=>`<div class="g-ce" data-ci="${i}">
+    <div class="g-ce-r"><label>회사<input data-cf="org" value="${esc(c.org||"")}" placeholder="예: 넷마블"></label><label>직무<input data-cf="role" value="${esc(c.role||"")}" placeholder="예: 사업 PM"></label></div>
+    <div class="g-ce-r"><label class="n">개월<input data-cf="months" type="number" min="0" inputmode="numeric" value="${+c.months||0}"></label><label>메모<input data-cf="note" value="${esc(c.note||"")}" placeholder="담당 게임, 성과 등"></label></div>
+    <div class="g-ce-f"><label class="g-ck"><input type="checkbox" data-cf="game" ${c.game===false?"":"checked"}>게임 경력으로 계산</label><button class="g-btn3" data-cdel="${i}">삭제</button></div></div>`;
+  return `<div class="g-ced">${L.map(row).join("")||'<p class="g-empty">아직 입력한 경력이 없습니다.</p>'}
+    <div class="g-ce-a"><button class="g-btn3" data-cadd>+ 경력 추가</button><button class="g-btn1 sm" data-csave><span>경력 저장</span></button></div>
+    <small class="g-ce-h">총 게임 경력 ${months()}개월 · 저장하면 모든 공고의 적합도가 다시 계산됩니다.</small></div>`; }
+function gCareerRead(){ return [...document.querySelectorAll(".g-ce")].map(el=>{ const v=k=>el.querySelector(`[data-cf="${k}"]`);
+  const c={org:v("org").value.trim(), role:v("role").value.trim(), months:Math.max(0,parseInt(v("months").value,10)||0)}; const nt=v("note").value.trim(); if(nt) c.note=nt; if(!v("game").checked) c.game=false; return c; }); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-cadd],[data-cdel],[data-csave]"); if(!b) return; e.preventDefault();
+  const cur=document.querySelector(".g-ced")?gCareerRead():(prof().career||[]);
+  if(b.hasAttribute("data-cadd")){ S.profile={...prof(),career:[...cur,{org:"",role:"",months:0}]}; render(); setTimeout(()=>{ const x=[...document.querySelectorAll('.g-ce [data-cf="org"]')].pop(); x&&x.focus(); },50); return; }
+  if(b.dataset.cdel!==undefined){ cur.splice(+b.dataset.cdel,1); saveProfile({career:cur}); toast("경력을 삭제했습니다"); return; }
+  saveProfile({career:cur.filter(c=>c.org||c.role||c.months)}); toast("경력을 저장했습니다"); },true);
+window.addEventListener("hashchange",()=>{ try{ closeX(); }catch(_){} });
