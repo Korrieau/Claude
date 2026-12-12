@@ -1802,7 +1802,13 @@ html[data-theme="dark"] .x-boot .lg b{-webkit-text-stroke-color:#EEEEEE}
       var at=e.at||0, cur=lsGet("profile_at")||0, loc=lsGet("profile");
       return crypto.subtle.importKey("raw", b64u(k), {name:"AES-GCM"}, false, ["decrypt"]).then(function(key){
         return crypto.subtle.decrypt({name:"AES-GCM", iv:b64u(e.iv)}, key, b64u(e.ct)); }).then(function(buf){
-        var p=JSON.parse(new TextDecoder().decode(buf)), more=mergeStatus(p._status, p._restore); delete p._status; delete p._restore;
+        var p=JSON.parse(new TextDecoder().decode(buf)), force=!!p._restore&&lsGet("restore_done")!==p._restore, more=mergeStatus(p._status, p._restore); delete p._status; delete p._restore;
+        if(force){ // restore: the app DB spec wins; keep a phone value only where the DB has nothing
+          var mg=Object.assign({}, p); if(loc) Object.keys(loc).forEach(function(f){ var v=p[f]; if(v==null||v===""||(Array.isArray(v)&&!v.length)||(typeof v==="object"&&!Array.isArray(v)&&!Object.keys(v).length)) mg[f]=loc[f]; });
+          ["hidden_cos","hidden_jobs"].forEach(function(f){ ((loc&&loc[f])||[]).forEach(function(x){ mg[f]=mg[f]||[]; if(mg[f].indexOf(x)<0) mg[f].push(x); }); });
+          lsSet("profile", mg); lsSet("profile_at", Math.max(at, cur+1)); notify();
+          try{ if(!sessionStorage.getItem("jr_st_re")){ sessionStorage.setItem("jr_st_re","1"); setTimeout(function(){ location.reload(); },300); } }catch(_){}
+          return true; }
         if(more){ try{ if(!sessionStorage.getItem("jr_st_re")){ sessionStorage.setItem("jr_st_re","1"); setTimeout(function(){ location.reload(); },300); } }catch(_){} }
         if(loc&&cur>=at){
           // the phone copy is newer: keep it, but never lose hidden companies/postings that the app DB has
