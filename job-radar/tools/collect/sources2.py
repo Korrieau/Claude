@@ -20,7 +20,24 @@ def _c(src, cid, company, title, url, country, key=None, raw="", **extra):
 
 GH = {"crunchyroll": ("crunchyroll", "Crunchyroll", "US"), "ncamerica": ("ncamerica", "NC America", "US"),
       "neteasegames": ("netease", "NetEase Games", "US"), "vizmedia": ("viz", "VIZ Media", "US"),
-      "bandainamco": ("c-bnea", "Bandai Namco Entertainment America", "US")}
+      "bandainamco": ("c-bnea", "Bandai Namco Entertainment America", "US"),
+      # added 2026-12-12: companies already in the DB whose postings had been collected by hand only
+      "riotgames": ("riotgames", "라이엇 게임즈 (Riot Games)", "US"), "scopely": ("scopely", "스코플리 (Scopely)", "US"),
+      "hasbro": ("hasbro", "해즈브로 (Hasbro)", "US"), "2k": ("2k", "2K Games", "US"), "krafton": ("krafton", "크래프톤", "KR"),
+      "epicgames": ("epicgames", "에픽게임즈 (Epic Games)", "US"), "roblox": ("roblox", "로블록스 (Roblox)", "US"),
+      "bungie": ("bungie", "번지 (Bungie)", "US"), "twitch": ("twitch", "트위치 (Twitch)", "US")}
+# multinational boards: country from the posting's location, the board default otherwise
+PLACE_CC = [(r"Seoul|Korea|서울|판교|Pangyo|Seongnam", "KR"), (r"Tokyo|Japan|Osaka|東京|日本", "JP"), (r"Shanghai|Beijing|Shenzhen|Guangzhou|Hangzhou|China|中国", "CN"),
+            (r"Singapore", "SG"), (r"Taipei|Taiwan", "TW"), (r"Hong Kong", "HK"), (r"London|United Kingdom|\bUK\b|Guildford|Brighton|Leamington", "UK"),
+            (r"Dublin|Ireland", "IE"), (r"Berlin|Germany|Hamburg|Munich", "DE"), (r"Paris|France", "FR"), (r"Canada|Vancouver|Toronto|Montreal", "CA"),
+            (r"Barcelona|Madrid|Spain", "ES"), (r"Mexico", "MX"), (r"Brazil|São Paulo", "BR"), (r"India|Bangalore|Bengaluru", "IN")]
+
+
+def place_cc(place, default):
+    for rx, cc in PLACE_CC:
+        if re.search(rx, place or "", re.I):
+            return cc
+    return default
 
 
 def greenhouse(boards=None):
@@ -29,8 +46,9 @@ def greenhouse(boards=None):
         cid, name, cc = GH[b]
         d = json.loads(_get(f"https://boards-api.greenhouse.io/v1/boards/{b}/jobs?content=true") or "{}")
         for j in d.get("jobs", []):
-            out.append(_c("Greenhouse", cid, name, j["title"], j["absolute_url"], cc, key=str(j["id"]),
-                          raw=html_text(html.unescape(j.get("content") or "")), place=(j.get("location") or {}).get("name")))
+            place = (j.get("location") or {}).get("name")
+            out.append(_c("Greenhouse", cid, name, j["title"], j["absolute_url"], place_cc(place, cc), key=str(j["id"]),
+                          raw=html_text(html.unescape(j.get("content") or "")), place=place))
     return out
 
 

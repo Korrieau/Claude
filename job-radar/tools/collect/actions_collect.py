@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DATA = ROOT / "job-radar" / "pwa" / "data"
 HERE = Path(__file__).resolve().parent
-MAX_NEW = int(os.environ.get("JR_MAX_NEW", "80"))
+MAX_NEW = int(os.environ.get("JR_MAX_NEW", "1500"))   # was 80: 500+ in-scope candidates a day were dropped
 KST = datetime.timezone(datetime.timedelta(hours=9))
 NOW = datetime.datetime.now(datetime.timezone.utc)
 TODAY = NOW.astimezone(KST).date().isoformat()
@@ -23,7 +23,7 @@ TODAY = NOW.astimezone(KST).date().isoformat()
 PREFIX = {"gamejob": "gj", "jobkorea": "jk", "saramin": "sr", "hrmos": "hr", "netease": "ne", "tencent": "tc", "famitsu": "fm",
           "hoyoverse": "hoyo", "greenhouse": "gh", "lever": "lv", "shiftup": "su", "smilegate": "sg", "greeting": "gt", "greenjp": "gj-jp",
           "levelinfinite": "li", "level5": "l5", "atlus": "at", "axol": "ax", "herp": "hp", "jobcan": "jc", "wantedly": "wt",
-          "mihoyo": "mhy", "ninehire": "nh", "anycolor": "ac"}
+          "mihoyo": "mhy", "ninehire": "nh", "anycolor": "ac", "wanted": "wt"}
 JT = [("local", r"현지화|로컬라이|ローカライズ|本地化|Locali[sz]"), ("ip", r"(?-i:\bIP\b)|라이선|ライセンス|版権|授权|Licens|굿즈|グッズ|周边|Merch|(?-i:\bMD\b)|콜라보|コラボ"),
       ("mkt", r"마케팅|마케터|홍보|(?-i:\bPR\b)|브랜드|マーケ|宣伝|広報|プロモ|市场|营销|品牌|Marketing|Brand|Community|커뮤니티|コミュニティ|社区"),
       ("publish", r"퍼블리싱|パブリッシ|发行|Publishing"), ("devpm", r"개발 ?PM|プロジェクトマネ|项目经理|Project Manager|Producer|프로듀서|プロデュー"),
@@ -34,9 +34,34 @@ LANG_OF = {"JP": "ja", "CN": "zh", "TW": "zh", "US": "en", "SG": "en", "UK": "en
 
 
 # rule-based scope filter: drop non-business roles that run.py lets through
-NOT_RE = re.compile(r"Account|FP&A|Financ|Tax|Payroll|Treasury|Audit|People|Talent Acq|Recruit|\bHR\b|Legal|Counsel|Compliance|Technical|Technology|"
-                    r"Enterprise|Engineer|Software|Data Scien|Security|IT\b|Corporate Develop|T&E|Facilit|Office|Administrat|Executive Assist|"
-                    r"회계|재무|세무|인사|채용|법무|총무|경리|기술|엔지니어|会計|経理|財務|人事|法務|総務|技術|财务|会计|人力|法务|行政|技术", re.I)
+NOT_RE = re.compile(r"Accounting|Accountant|FP&A|Financ|\bTax\b|Payroll|Treasury|Audit|People (?:Ops|Partner|Business)|(?-i:\bHR\b)|Talent Acq|Recruiter|Recruiting|HRBP|Legal|Counsel|Compliance|"
+                    r"Engineer|Software|Developer|Data Scien|Security|(?-i:\bIT\b)|Corporate Develop|Facilit|Office Manager|Administrat|Executive Assist|"
+                    r"특허|상표|지식재산|회계|재무|세무|인사(?:팀|담당|기획|총무|노무|관리|운영|제도|HR)|채용 ?담당|리크루터|법무|총무|경리|엔지니어|개발자|"
+                    r"会計|経理|財務|(?<!法)人事|採用担当|法務|総務|(?<![(（])エンジニア|财务|会计|人力资源|招聘专员|法务|行政|开发工程师|(?<!管理)工程师", re.I)
+
+# general job boards (keyword search) return unrelated postings ("넥슨" -> 넥슨 사내카페, IPX 아르바이트 …):
+# keep a candidate from these only when its title, company or listing card (ctx: company + industry) is game/entertainment related
+GENERAL = {"JobKorea", "Saramin", "GreenJP"}
+REL_RE = re.compile(r"게임|게이밍|game|gaming|ゲーム|游戏|e-?sports|e스포츠|엔터|entertain|エンタメ|娱乐|(?<![A-Za-z])IP(?![A-Za-z])|라이선|ライセンス|애니|アニメ|动漫|"
+                    r"버추얼|VTuber|버튜버|웹툰|webtoon|만화|マンガ|漫画|캐릭터|キャラクター|굿즈|グッズ|피규어|フィギュア|아이돌|アイドル|K-?POP|음반|음악|공연|"
+                    r"퍼블리싱|パブリッシ|현지화|로컬라이|ローカライズ|locali[sz]|라이브 ?서비스|스트리머|MCN|메타버스|언리얼|unreal|유니티|unity", re.I)
+
+
+# game / IP companies whose names carry no game word (checked against company + listing card)
+GAME_CO_RE = re.compile(r"넥슨(?:게임즈|코리아)|NEXON|네오플|엔씨소프트|NCSOFT|넷마블|크래프톤|Krafton|스마일게이트|펄어비스|카카오게임즈|컴투스|위메이드|데브시스터즈|시프트업|"
+                        r"네오위즈|그라비티|웹젠|라이엇|Riot|블리자드|Blizzard|Electronic Arts|EA Korea|111퍼센트|슈퍼센트|넵튠|베이글코드|드림에이지|하이브|HYBE|위버스|"
+                        r"SM엔터|JYP|YG엔터|CJ ENM|씨제이이엔엠|라프텔|Laftel|리디|RIDI|태피툰|Tappytoon|콘텐츠퍼스트|키다리|레진|Lezhin|모드하우스|메이크스타|"
+                        r"サイバーエージェント|CyberAgent|バンダイ|BANDAI|セガ|SEGA|コナミ|KONAMI|スクウェア|SQUARE ENIX|カプコン|CAPCOM|KADOKAWA|アニプレックス|Aniplex|"
+                        r"ANYCOLOR|にじさんじ|COVER|ホロライブ|hololive|DMM|Cygames|ミクシィ|MIXI|DeNA|グリー|GREE|KLab|Aiming|Yostar|HoYoverse|miHoYo|NetEase|Tencent", re.I)
+
+
+def in_scope(c):
+    if c.get("src") == "Wanted" and (c.get("q") or "") in ("게임", "서브컬처"):
+        return True   # Wanted's own search matches these against the company's industry too
+    if c.get("src") not in GENERAL | {"Wanted"}:
+        return True
+    t = " ".join(str(c.get(k) or "") for k in ("title_original", "company", "ctx", "raw"))
+    return bool(REL_RE.search(t) or GAME_CO_RE.search(" ".join(str(c.get(k) or "") for k in ("company", "ctx"))))
 
 
 def jtype(t):
@@ -119,8 +144,12 @@ def main():
         d = json.loads(f.read_text())
         byid[f.stem].update(closed=True, deadline=d.get("deadline"), checked=TODAY); closed += 1
 
+    n0 = len(cands)
+    cands = [c for c in cands if not NOT_RE.search(c.get("title_original") or "") and in_scope(c)]
+    print(f"scope filter: {n0} -> {len(cands)}")
+    if len(cands) > MAX_NEW:
+        print(f"WARNING: {len(cands)} candidates, only {MAX_NEW} kept (JR_MAX_NEW)")
     cands = sorted(cands, key=lambda c: not c.get("ko"))[:MAX_NEW]
-    cands = [c for c in cands if not NOT_RE.search(c.get("title_original") or "")]
     for c, t in zip(cands, mt([c.get("title_original") or "" for c in cands])):
         c["_mt"] = t
     added = []

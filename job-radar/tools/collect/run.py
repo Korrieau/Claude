@@ -14,6 +14,7 @@ from common import Index, in_scope, EXCL_CO, KO_RE, OUT_RE, strip_tags
 import sources, sources2, sources3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+WANTED_QUERIES = ["게임", "게임 사업", "게임 마케팅", "게임 운영", "퍼블리싱", "서브컬처", "현지화", "로컬라이제이션", "라이브 서비스", "버추얼", "IP 라이선스", "애니메이션"]
 JK_QUERIES = ["넥슨", "넥슨게임즈", "네오플", "서브컬처 게임", "게임 사업PM", "게임 마케팅 인턴", "게임 운영 신입", "일본어 게임 사업",
               "중국어 게임 사업", "스마일게이트", "시프트업", "카카오게임즈", "쿠로게임즈", "호요버스", "요스타", "빌리빌리", "하이퍼그리프",
               "레벨인피니트", "에피드게임즈", "디나미스원", "컨트롤나인", "빅게임스튜디오", "슈퍼크리에이티브", "라이온하트"]
@@ -52,7 +53,7 @@ def main():
     C = []
     steps = [("hrmos", lambda: sources.hrmos()), ("netease", sources.netease), ("tencent", sources.tencent),
              ("famitsu", sources.famitsu), ("hoyoverse", sources.ashby_hoyoverse),
-             ("gamejob", lambda: pw("gamejob")), ("jobkorea", lambda: pw("jobkorea", *JK_QUERIES))]
+             ("gamejob", lambda: pw("gamejob")), ("jobkorea", lambda: pw("jobkorea", *JK_QUERIES)), ("wanted", lambda: pw("wanted", *WANTED_QUERIES))]
     steps += [("greenhouse", sources2.greenhouse), ("lever", sources2.lever_neowiz), ("shiftup", sources2.shiftup),
               ("smilegate", sources2.smilegate), ("greeting", sources2.greeting), ("saramin", sources2.saramin),
               ("greenjp", sources2.green_japan), ("levelinfinite", sources2.levelinfinite), ("level5", sources2.level5),

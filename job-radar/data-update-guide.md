@@ -389,3 +389,9 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - `profile.enc`에 DB `status`(관심 공고)도 같이 넣을 수 있음: `encrypt_profile.py <me.json> <status 폴더>` → 암호화된 `_status`. 폰 앱은 폰에 없는 관심 공고만 추가하고, 폰에서 더 늦게 지운 것은 다시 넣지 않음.
 - 폰 앱은 폰 쪽 스펙이 더 새것이어도 `profile.enc`의 숨긴 회사·공고(hidden_cos·hidden_jobs)는 항상 합침 → 제외 기록이 사라지지 않음. (폰에서 제외를 풀어도 DB에 남아 있으면 다시 숨겨짐: 제외 해제는 claude.ai 앱에서.)
 - 2026-12-12 매일 작업(09:31)은 `Korrieau/Claude` 쓰기 권한이 없어 profile.enc를 push하지 못함(403). 동기화 저장소 job-radar-sync도 없음.
+
+## 자동 수집 범위 보강 (2026-12-12)
+- **하루 80건 상한 제거** (`JR_MAX_NEW` 기본 1500): 그전에는 후보 600건 중 한국어 공고 우선 80건만 넣고 나머지를 버려서 해외 공고가 계속 밀렸음.
+- **제외 필터(NOT_RE) 정밀화**: '채용', '인사이트', 'Campus Recruitment', 'Unit'까지 걸던 규칙을 직무 단어(회계·재무·인사팀·엔지니어·개발자·특허 등)로 좁힘. 项目管理工程师·制作進行(エンジニア) 같은 PM 직무는 통과.
+- **일반 구인 사이트 게임·엔터 확인** (`in_scope`): 잡코리아·사람인·Green·원티드는 검색어가 넓어서(예: 잡코리아 "넥슨" → 넥슨 사내카페, IPX 아르바이트) 제목·회사·목록 카드(업종)에 게임/IP/애니/버튜버/현지화 등 단어나 주요 게임·IP 회사 이름(`GAME_CO_RE`)이 있을 때만 넣음. 원티드 "게임"·"서브컬처" 검색 결과는 그대로 넣음.
+- **새 소스**: 원티드(`pw.js wanted`, 브라우저 안 API. 직접 호출은 CDN이 막음, `wanted-user-*` 헤더 필요, 한 번에 20건) — 검색어 `WANTED_QUERIES`. Greenhouse 보드 추가: riotgames·scopely·hasbro·2k·krafton·epicgames·roblox·bungie·twitch (예전엔 손으로만 수집). Greenhouse 공고 나라는 근무지로 정함(`place_cc`).
