@@ -75,7 +75,7 @@ function gLangT(l){ return String(l||"").replace(/^(\S+)\s+\1/,"$1"); }
 function gLang(j){ const l=langTexts(j)[0]; return l?gLangT(l):"언어 조건 없음"; }
 function gLangOk(j){ const sc=score(j); const r=sc.reqs.find(r=>r.rule&&r.rule.type==="lang"&&r.kind==="must"); return r?(r.status==="no"?"no":r.status==="ok"?"ok":""):""; }
 function gLoc(j){ const y=cityOf(j), n=CNAME[j.country]; if(j.country==="KR") return y||"한국"; if(!y) return n||j.country||""; return n&&n!=="기타"&&!y.includes(n)?`${n} · ${y}`:y; }
-function gH(ko,en,extra){ return `<h2 class="g-h"><span class="g-h-en" aria-hidden="true">${en}</span><span class="g-h-ko">${ko}</span>${extra||""}</h2>`; }
+function gH(ko,en,extra){ return `<h2 class="g-h"><span class="g-h-ko">${ko}</span><span class="g-h-en" aria-hidden="true">${en}</span>${extra||""}</h2>`; }
 
 /* ---------- shell ---------- */
 function gCur(){ const r=S.route==="job"&&isDk()?routeOf(_baseHash):S.route; return (r==="jobs"||r==="job")&&S.btab==="saved"?"saved":r==="job"?"jobs":r; }
@@ -101,15 +101,22 @@ function menuHtml(){
 }
 
 /* ---------- list row: every fact on one card ---------- */
-function gRow(x){ const j=x.j, sc=x.sc, st=S.status[j.id]?.status, a=artInfo(j).src, posted=j.added||j.posted, lk=gLangOk(j);
-  return `<li class="g-row ${j.closed?"closed":""} ${READ.has(j.id)?"read":""}"><a href="#job-${esc(j.id)}">
-    <span class="g-th ${a?"":"no"}">${a?`<img src="${a}" alt="" loading="lazy" decoding="async">`:gLogo(j.company_id,j.company,"lg")}${isNew(j)?`<em class="g-new">NEW</em>`:""}</span>
+// list card (Platform 111 style): fixed slots — deadline block | company · title · 4 fact columns | fit tile.
+// Key art sits behind the card; the text side is blurred and darkened so the type stays readable.
+function gDl(j){ const d=daysLeft(j.deadline_date), gone=j.closed||(d!==null&&d<0);
+  return gone?{c:"end",b:"마감",s:""}:d===null?{c:"",b:dLabel(j),s:"마감일 없음"}:{c:d<=3?"hot":d<=7?"soon":"",b:d===0?"오늘":"D-"+d,s:gMD(j.deadline_date)+" 마감"}; }
+function gArt(a){ return a?`style="--art:url('${esc(a)}')"`:""; }
+function gCardIn(j,sc,big){ const posted=j.added||j.posted, lk=gLangOk(j), D=gDl(j), g=sc.total>=80?"a":sc.total>=60?"b":"c", yr=gYears(j).replace(/^경력\s*/,"")||"무관";
+  return `<span class="g-bg" aria-hidden="true"></span><span class="g-bg2" aria-hidden="true"></span><span class="g-scr" aria-hidden="true"></span>
+    <span class="g-dl ${D.c}"><b>${esc(D.b)}</b>${D.s?`<small>${esc(D.s)}</small>`:""}${posted?`<i>등록 ${gMD(posted)}</i>`:""}</span>
     <span class="g-bd">
-      <span class="g-co">${a?gLogo(j.company_id,j.company,"sm"):""}<b>${esc(shortName(j.company))}</b><span class="g-loc">${esc(gLoc(j))}</span></span>
+      <span class="g-co">${gLogo(j.company_id,j.company,"sm")}<b>${esc(shortName(j.company)||"회사 미상")}</b><span class="g-loc">${esc(gLoc(j))}</span></span>
       <span class="g-tt">${esc(j.title)}</span>
-      <span class="g-mt">${gDD(j)}${posted?`<span class="g-date">등록 ${gMD(posted)}</span>`:""}<span class="g-fit" aria-label="적합도 ${sc.total}점"><small>적합</small>${sc.total}</span></span>
-      <span class="g-tags"><span class="g-t lang ${lk} ${langTexts(j).length?"":"none"}">${esc(gLang(j))}</span><span class="g-t">${esc(gYears(j))}</span><span class="g-t type">${esc(typeOf(j).label)}</span></span>
-    </span></a>
+      <span class="g-fx"><span class="l"><small>언어</small><b class="${lk}">${esc(langTexts(j).length?gLang(j):"조건 없음")}</b></span><span><small>경력</small><b>${esc(yr)}</b></span><span><small>직군</small><b>${esc(typeOf(j).label)}</b></span></span>
+    </span>
+    <span class="g-ft g${g}" aria-label="적합도 ${sc.total}점"><small>적합</small><b>${sc.total}</b></span>${isNew(j)?`<em class="g-new">NEW</em>`:""}`; }
+function gRow(x){ const j=x.j, st=S.status[j.id]?.status, a=artInfo(j).src;
+  return `<li class="g-row ${j.closed?"closed":""} ${READ.has(j.id)?"read":""}"><a class="g-card ${a?"art":"noart"}" href="#job-${esc(j.id)}" ${gArt(a)}>${gCardIn(j,x.sc)}</a>
     <button class="g-star ${st?"on":""}" data-star="${esc(j.id)}" aria-pressed="${!!st}" aria-label="${st?"관심 해제":"관심 저장"}">${gIco("saved")}</button></li>`; }
 function gPop(title,body,foot,close){ return `<div class="g-pop" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="g-pop-bg" ${close}></div><div class="g-pop-in">
     <div class="g-pop-h"><h2>${esc(title)}</h2><button class="g-x" ${close} aria-label="닫기"></button></div><div class="g-pop-b">${body}</div>${foot?`<div class="g-pop-f">${foot}</div>`:""}
@@ -135,9 +142,7 @@ function gHome(){
   const card=(attr,ko,en,n)=>`<${attr.startsWith("href")?"a":"button"} ${attr} class="g-sc"><span class="g-sc-l">${ko}</span><small>${n}</small><span class="g-sc-en" aria-hidden="true">${en}</span></${attr.startsWith("href")?"a":"button"}>`;
   return `<div class="g-root g-home">${gTop("홈","Home")}<main class="g-main">${stateNote()}
     ${bn?`<section class="g-kv">
-      <a class="g-kv-f" href="#job-${esc(bn.j.id)}"><span class="g-kv-img"><img src="${artInfo(bn.j).src}" alt=""></span>
-        <span class="g-kv-c"><span class="g-kv-tag">PICK UP</span><span class="g-co">${gLogo(bn.j.company_id,bn.j.company,"sm")}<b>${esc(shortName(bn.j.company))}</b><span class="g-loc">${esc(gLoc(bn.j))}</span></span>
-        <span class="g-tt">${esc(bn.j.title)}</span><span class="g-mt">${gDD(bn.j)}<span class="g-t lang">${esc(gLang(bn.j))}</span><span class="g-fit"><small>적합</small>${bn.sc.total}</span></span></span></a>
+      <a class="g-card big art" href="#job-${esc(bn.j.id)}" ${gArt(artInfo(bn.j).src)}><span class="g-pick">PICK UP</span>${gCardIn(bn.j,bn.sc,true)}</a>
       ${picks.length>1?`<div class="g-dots">${picks.map((_,i)=>`<button data-hbi="${i}" aria-label="${i+1}번 추천" aria-pressed="${i===bi}"></button>`).join("")}</div>`:""}</section>`:""}
     <section class="g-stats">${stat('data-btabgo="new"',newL.length,"이번 주 새 공고")}${stat('data-btabgo="soon"',soonL.length,"7일 안 마감",soonL.length>0)}${stat('data-btabgo="saved"',savedL.length,"관심 공고")}${stat('href="#spec"',qs,"답할 질문",qs>0)}</section>
     <section class="g-sec2">${gH("추천 공고","Pick Up",nToday?`<em class="g-h-tag">오늘 +${nToday}</em>`:"")}
@@ -187,12 +192,13 @@ function gJob(inPane){
   const fact=(l,v,cls)=>`<div class="g-f ${cls||""}"><dt>${l}</dt><dd>${v}</dd></div>`;
   return `<div class="g-root g-jobv">${inPane?"":gTop("공고","Recruit")}${bar}
   <main class="g-main">
-    ${art?`<div class="g-hero"><img src="${art}" alt=""></div>`:""}
-    <section class="g-head">
-      <p class="g-co" ${w?`data-comodal="${esc(w.id)}" role="button" tabindex="0" aria-label="회사 정보"`:""}>${gLogo(j.company_id,j.company,"md")}<b>${esc(j.company)}</b>${w?`<span class="g-co-i">회사 정보 ›</span>`:""}</p>
-      <h2 class="g-jt">${esc(j.title)}</h2>
-      ${j.title_original&&j.title_original!==j.title?`<p class="g-jo">${esc(j.title_original)}</p>`:""}
-      <div class="g-badges">${gDD(j)}${isNew(j)?`<span class="g-new">NEW</span>`:""}<span class="g-fit big"><small>적합도</small>${sc.total}</span></div>
+    <section class="g-dh ${art?"art":"noart"}" ${gArt(art)}><span class="g-bg" aria-hidden="true"></span><span class="g-bg2" aria-hidden="true"></span><span class="g-scr" aria-hidden="true"></span>
+      <div class="g-dh-in">
+        <p class="g-co" ${w?`data-comodal="${esc(w.id)}" role="button" tabindex="0" aria-label="회사 정보"`:""}>${gLogo(j.company_id,j.company,"md")}<b>${esc(j.company)}</b>${w?`<span class="g-co-i">회사 정보 ›</span>`:""}</p>
+        <h2 class="g-jt">${esc(j.title)}</h2>
+        ${j.title_original&&j.title_original!==j.title?`<p class="g-jo">${esc(j.title_original)}</p>`:""}
+        <div class="g-badges">${(D=>`<span class="g-dl ${D.c}"><b>${esc(D.b)}</b>${D.s?`<small>${esc(D.s)}</small>`:""}</span>`)(gDl(j))}${isNew(j)?`<span class="g-new">NEW</span>`:""}<span class="g-ft ${sc.total>=80?"ga":sc.total>=60?"gb":"gc"}"><small>적합도</small><b>${sc.total}</b></span></div>
+      </div>
     </section>
     <dl class="g-facts">
       ${fact("등록일",posted?gMD(posted):"-")}
@@ -244,7 +250,7 @@ function gCo(){
   <nav class="g-tabs" aria-label="분류">${WCAT.map(([k,l])=>`<button data-wcat="${k}" aria-pressed="${(S.wcat||"all")===k}">${l}</button>`).join("")}</nav>
   <main class="g-main">${stateNote()}<p class="g-count">${gNum(list.length,"곳")}<span>열린 공고 많은 순</span></p>
     ${list.length?`<div class="g-cgrid">${list.slice(0,lim).map(w=>{ const n=cnt[w.id]||0, hq=coI(w).hq?.city;
-      return `<button class="g-cc" data-comodal="${esc(w.id)}">${gLogo(w.id,w.name,"md")}<span class="g-cc-b"><b>${esc(shortName(w.name))}</b><small>${esc([CNAME[w.country]||w.country,hq].filter(Boolean).join(" · "))}</small></span><span class="g-cc-n ${n?"":"z"}">${n?gNum(n,"건"):"공고 없음"}</span></button>`; }).join("")}</div>
+      return `<button class="g-cc" data-comodal="${esc(w.id)}">${gLogo(w.id,w.name,"md")}<span class="g-cc-b"><b>${esc(shortName(w.name))}</b><small>${esc((n=>hq&&n&&hq.includes(n)?hq:[n,hq].filter(Boolean).join(" · "))(CNAME[w.country]||w.country))}</small></span><span class="g-cc-n ${n?"":"z"}">${n?gNum(n,"건"):"공고 없음"}</span></button>`; }).join("")}</div>
       ${list.length>lim?`<button id="wMore" class="g-more-b">MORE<i></i></button>`:""}`:`<p class="g-empty">조건에 맞는 회사가 없습니다</p>`}
   </main>${S.comodal?gCoModal():""}${gNav()}</div>`;
 }
