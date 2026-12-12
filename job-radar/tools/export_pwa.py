@@ -123,6 +123,8 @@ def main():
         meta.pop(k, None)
     meta["exported_at"] = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
+    import pwa_slim  # same folder: drop text the phone app already has in data/body
+    print("slim", pwa_slim.slim(jobs, out / "body"))
     for name, val in (("jobs", jobs), ("watch", watch), ("news", news), ("companies", companies), ("meta", meta)):
         (out / f"{name}.json").write_text(json.dumps(val, ensure_ascii=False, separators=(",", ":")), "utf-8")
         print(name, len(val) if isinstance(val, list) else 1, (out / f"{name}.json").stat().st_size // 1024, "KB")

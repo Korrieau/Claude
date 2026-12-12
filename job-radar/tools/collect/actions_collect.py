@@ -250,6 +250,9 @@ def main():
     # Korean titles for non-Korean postings (data/titles_ko.json), free MT
     r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "pwa_bodies.py"), "--titles"], cwd=ROOT, capture_output=True, text=True, timeout=900)
     print("titles:", (r.stderr or "").strip()[-200:])
+    # keep jobs.json small: posting text the phone app already has in data/body/ (tools/pwa_slim.py)
+    r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "pwa_slim.py")], cwd=ROOT, capture_output=True, text=True, timeout=300)
+    print("slim:", (r.stdout or r.stderr or "").strip()[-200:])
     # CBT / beta-test sign-ups from KR + JP game news (data/tests.json), MMORPGs skipped
     r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "collect" / "tests_collect.py")], cwd=ROOT, capture_output=True, text=True, timeout=300)
     print("tests:", (r.stderr or "").strip()[-200:])

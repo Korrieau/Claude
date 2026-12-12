@@ -424,3 +424,10 @@ lang(en, ko, ja, zh: 못 함 / 학습 중 / 기초 / 일상 회화 / 비즈니�
 - CBT 모집: 매일 08:43 수집 때 `tools/collect/tests_collect.py`가 한국·일본 게임 뉴스(구글 뉴스 RSS)에서 CBT·베타 테스터 모집을 찾아 `pwa/data/tests.json`에 추가(게임별 1건, MMORPG 제외, 30일 뒤 자동 삭제). 09:31 루틴이 앱 DB `tests`에도 넣음. 같은 게임의 다른 이름은 `aliases`에 적어 두면 중복으로 안 들어옴.
 - 린라·MMORPG: 앱(LINLIKE_RE, gk_ui.js)과 수집(MMO_RE, actions_collect.py)에서 항상 제외.
 - 폰 복구: `JR_RESTORE=<새 값> JR_SPEC_KEY=… encrypt_profile.py profile.json STATUS_DIR` → 폰이 다음 실행 때 관심 공고·스펙을 앱 DB 기준으로 한 번 되살림(값이 바뀔 때마다 1회).
+
+## 장기 사용 정리 (2026-12-12)
+- **아티팩트 파일 한도(511개)**: 회사 배너(`art/c`)·사무실 사진(`art/office`)은 아티팩트에 낱개로 올리지 않고 `python3 job-radar/tools/art_pack.py`로 `artpack/aNN.json`(약 0.9MB씩) + `artpack/index.json`으로 묶어서 올림. 앱(gk_ui.js, 아티팩트에서만)이 화면의 `art/c/…`·`art/office/…` 주소를 묶음 안의 이미지로 바꿔 보여줌. 폰 앱(PWA)은 낱개 파일 그대로.
+  - 새 배너·사진을 넣은 뒤: art_pack.py 실행 → 아티팩트 publish `files`에 `artpack/*` 전부(바뀐 것만이 아니라 index.json 포함). 게임 키아트(`art/*.webp`)는 낱개 유지.
+- **폰 앱 jobs.json 줄이기** `tools/pwa_slim.py`: 공고 본문 파일(`pwa/data/body/<id>.json`)이 있는 공고는 `bx`를 빼고, 마감 30일 지난 공고는 raw·업무·자격·우대도 뺌(본문은 공고를 열 때 body 파일에서 읽음). 공고 자체는 지우지 않음(관심 공고 유지). 매일 수집(actions_collect.py)과 export_pwa.py가 자동 실행. 2026-12-12 기준 11.3MB → 7.6MB.
+- **jobcan 수집**: `sources2.JOBCAN` 목록(Donuts, 아크시스템웍스 `arcsy`)에 회사 추가만 하면 됨.
+- 부시로드(`bushiroad`, HRMOS)·QualiArts(`qualiarts`, 사이버에이전트 그룹 HRMOS)는 이미 추적 중. `data/watch/bushiroad.json`·`qualiarts.json`은 예전 내보내기의 빈 파일이라 무시(실제 값은 DB watch·`pwa/data/watch.json`).

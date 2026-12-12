@@ -571,3 +571,12 @@ div.g-warn li{display:flex;flex-direction:column;gap:2px}div.g-warn li span{font
 /* no rubber-band past the top or bottom (phone and PC) */
 html,body{overscroll-behavior:none}
 .g-pop-b,#pane,.g-mn,#menu{overscroll-behavior:contain}
+
+/* card header: date and D-n never cut; the place shortens first */
+.g-ph .g-pm b{flex:0 1 auto;max-width:46%}
+.g-ph .g-pm small{display:flex;align-items:center;gap:4px;overflow:hidden}
+.g-ph .g-pm small .g-lc{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.g-ph .g-pm small .g-pd{flex:none;white-space:nowrap}
+.g-ph .g-pm small .g-pd::before{content:"·";margin-right:4px}
+.g-ph .g-pm small .g-lc:empty+.g-pd::before{content:none}
+

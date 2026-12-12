@@ -222,21 +222,27 @@ def herp(slugs=(("goodsmile", "goodsmile", "굿스마일 컴퍼니"), ("mixigrou
     return out
 
 
+JOBCAN = [("donuts", "donuts", "Donuts"), ("arcsy", "arcsystemworks", "アークシステムワークス (Arc System Works)")]
+
+
 def jobcan_donuts(pages=6):
-    out, seen = [], set()
-    for pg in range(1, pages + 1):
-        h = _get(f"https://recruit.jobcan.jp/donuts/list/all/all/{pg}")
-        n = 0
-        for blk in h.split('class="job-offer-box"')[1:]:
-            m = re.search(r'href="(/donuts/job_offers/(\d+))', blk)
-            t = re.search(r'class="job-offer-title"[^>]*>(.*?)</h2>', blk, re.S)
-            if not m or not t or m.group(2) in seen:
-                continue
-            seen.add(m.group(2)); n += 1
-            out.append(_c("Jobcan", "donuts", "Donuts", html_text(t.group(1)), "https://recruit.jobcan.jp" + m.group(1), "JP",
-                          key=f"jc-{m.group(2)}", raw=html_text(blk)[:1500]))
-        if not n:
-            break
+    """All jobcan boards in JOBCAN (name kept for run.py)."""
+    out = []
+    for slug, cid, name in JOBCAN:
+        seen = set()
+        for pg in range(1, pages + 1):
+            h = _get(f"https://recruit.jobcan.jp/{slug}/list/all/all/{pg}")
+            n = 0
+            for blk in h.split('class="job-offer-box"')[1:]:
+                m = re.search(r'href="(/%s/job_offers/(\d+))' % re.escape(slug), blk)
+                t = re.search(r'class="job-offer-title"[^>]*>(.*?)</h2>', blk, re.S)
+                if not m or not t or m.group(2) in seen:
+                    continue
+                seen.add(m.group(2)); n += 1
+                out.append(_c("Jobcan", cid, name, html_text(t.group(1)), "https://recruit.jobcan.jp" + m.group(1), "JP",
+                              key=f"jc-{m.group(2)}", raw=html_text(blk)[:1500]))
+            if not n:
+                break
     return out
 
 
