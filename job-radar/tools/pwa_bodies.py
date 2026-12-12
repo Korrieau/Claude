@@ -15,7 +15,7 @@ from pathlib import Path
 
 R = Path(__file__).resolve().parent.parent
 DATA = R / "pwa" / "data"
-OUT = DATA / "body"
+OUT = Path(os.environ.get("JR_BODY_OUT") or DATA / "body")  # JR_BODY_OUT: build somewhere else, copy in later
 COLLECT = R / "tools" / "collect"
 RAW_MAX = 12000
 KO = re.compile(r"[가-힣]")
