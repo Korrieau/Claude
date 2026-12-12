@@ -2048,6 +2048,8 @@ const today = () => new Date().toISOString().slice(0,10);
 function toast(msg){const t=$("#toast");t.textContent=msg;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2200)}
 const prof = () => S.profile || DEFAULT_PROFILE;
 const months = () => (prof().career||[]).filter(c=>c.game!==false).reduce((a,c)=>a+(+c.months||0),0);
+/* scoring floor: count at least 1 year of experience (user decision 2026-12-12); the spec screen still shows the real months */
+const monthsFit = () => Math.max(12, months());
 function daysLeft(d){ if(!d) return null; const t0=new Date(); t0.setHours(0,0,0,0); const x=new Date(d+"T00:00:00"); if(isNaN(x)) return null; return Math.round((x-t0)/864e5); }
 
 /* ---------- scoring ----------
@@ -2158,7 +2160,7 @@ function score(j){
   const mw = musts.length?M/musts.length:0, pw = pluses.length?P/pluses.length:0;
   const pts = (r,w)=> r.status==="ok"?w : r.status==="part"?w/2 : 0;
   reqs.forEach(r=>{ const w=r.kind==="must"?mw:pw; r.max=Math.round(w); r.pts=Math.round(pts(r,w)); });
-  const nm=needMonths(j), minM=nm.m, my=months(), careerOk = my>=minM;
+  const nm=needMonths(j), minM=nm.m, my=monthsFit(), careerOk = my>=minM;
   const srcTxt = nm.src==="title"?" (직급으로 추정)":nm.src==="text"?" (본문 기준)":"";
   const career = {kind:"career", text:`경력 조건: ${j.career_req||(minM?`${Math.round(minM/12)}년 이상${srcTxt}`:"무관")}`, status:careerOk?"ok":"no",
     reason: minM?`필요 약 ${Math.round(minM/12)}년${srcTxt}`:"신입 지원 가능", max:10, pts:careerOk?10:0};
@@ -2669,10 +2671,10 @@ function reqTags(j,max){
   const unknown=!cr||/명시 없음|미기재/.test(cr);
   let yl, cls;
   const nm=needMonths(j);
-  if(m>0){ yl=m%12===0?`${m/12}년+`:`${m}개월+`; cls=months()<m?"no":"ok"; }
-  else if(nm.m>0&&nm.src==="text"){ yl=`${nm.m/12}년+`; cls=months()<nm.m?"no":"ok"; }
+  if(m>0){ yl=m%12===0?`${m/12}년+`:`${m}개월+`; cls=monthsFit()<m?"no":"ok"; }
+  else if(nm.m>0&&nm.src==="text"){ yl=`${nm.m/12}년+`; cls=monthsFit()<nm.m?"no":"ok"; }
   else if(/신입/.test(cr)){ yl="신입 가능"; cls="ok"; }
-  else if(unknown&&senior){ yl="시니어급"; cls=months()<36?"no":"ok"; }
+  else if(unknown&&senior){ yl="시니어급"; cls=monthsFit()<36?"no":"ok"; }
   else if(unknown){ yl="연차 미기재"; cls="soft"; }
   else { yl="경력무관"; cls="ok"; }
   out.push(`<span class="rq yr ${cls}">${yl}</span>`);

@@ -203,6 +203,12 @@ def main():
     cands = [c for c in cands if not NOT_RE.search(c.get("title_original") or "") and in_scope(c)]
     # Lineage-style games and MMORPGs: never collected (same list as LINLIKE_RE in tools/gk_ui.js)
     cands = [c for c in cands if not MMO_RE.search(" ".join(str(c.get(k) or "") for k in ("title_original", "title", "game")))]
+    # postings that can never score well (tools/pwa_prune.py): far work places are skipped right here,
+    # native-language and 5+ year postings after their text is read (prune below)
+    sys.path.insert(0, str(ROOT / "job-radar" / "tools"))
+    import pwa_prune
+    nf = len(cands); cands = [c for c in cands if not pwa_prune.is_far(c)]
+    print(f"far work place: {nf} -> {len(cands)}")
     print(f"scope filter: {n0} -> {len(cands)}")
     if len(cands) > MAX_NEW:
         print(f"WARNING: {len(cands)} candidates, only {MAX_NEW} kept (JR_MAX_NEW)")
@@ -250,6 +256,7 @@ def main():
     # Korean titles for non-Korean postings (data/titles_ko.json), free MT
     r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "pwa_bodies.py"), "--titles"], cwd=ROOT, capture_output=True, text=True, timeout=900)
     print("titles:", (r.stderr or "").strip()[-200:])
+    print("prune:", pwa_prune.prune())
     # keep jobs.json small: posting text the phone app already has in data/body/ (tools/pwa_slim.py)
     r = subprocess.run([sys.executable, str(ROOT / "job-radar" / "tools" / "pwa_slim.py")], cwd=ROOT, capture_output=True, text=True, timeout=300)
     print("slim:", (r.stdout or r.stderr or "").strip()[-200:])
