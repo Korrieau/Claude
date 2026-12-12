@@ -41,7 +41,7 @@ function bPool(tab){
   if(tab==="saved"){ const gone=j=>!!j.closed||(daysLeft(j.deadline_date)??0)<0; return (S.allJobs||S.jobs).filter(j=>S.status[j.id]).map(j=>({j,sc:score(j)})).sort((a,b)=>(gone(a.j)-gone(b.j))||(a.j.deadline_date||"9999").localeCompare(b.j.deadline_date||"9999")); }
   if(tab==="soon") return open.filter(x=>{const d=daysLeft(x.j.deadline_date);return d!==null&&d>=0&&d<=21}).sort((a,b)=>a.j.deadline_date.localeCompare(b.j.deadline_date)||b.sc.total-a.sc.total);
   if(tab==="new") return open.filter(x=>(x.j.added||"")>=weekAgo).sort((a,b)=>(b.j.added||"").localeCompare(a.j.added||"")||b.sc.total-a.sc.total);
-  if(tab==="rec") return open.filter(x=>x.sc.mustNo===0&&S.status[x.j.id]?.status!=="종료").sort((a,b)=>b.sc.total-a.sc.total);
+  if(tab==="rec") return open.filter(x=>(x.sc.mustNo===0||(x.sc.total>=60&&x.sc.reqs.every(r=>!(r.kind==="must"&&r.status==="no")||(r.rule&&r.rule.type==="lang"&&(r.rule.min||"원어민")!=="원어민"))))&&!x.sc.far&&S.status[x.j.id]?.status!=="종료").sort((a,b)=>b.sc.total-a.sc.total);
   const s=S.sort||"fit";
   return base.sort(s==="new"?(a,b)=>(!!a.j.closed-!!b.j.closed)||(b.j.added||"").localeCompare(a.j.added||"")
     :s==="deadline"?(a,b)=>(!!a.j.closed-!!b.j.closed)||(a.j.deadline_date||"9999").localeCompare(b.j.deadline_date||"9999")
@@ -126,7 +126,7 @@ function gFilter(tab){ const opt=(attr,val,on,l)=>`<button ${attr}="${val}" aria
       <p class="g-pl">검색</p><div class="g-srch"><input id="qInput" type="search" placeholder="회사 · 게임 · 제목" value="${esc(S.q||"")}" autocomplete="off">${sugHtml()}</div>
       <p class="g-pl">국가</p><div class="g-opts">${COUNTRIES.map(([c,l])=>opt("data-country",c,(S.country||"all")===c,l)).join("")}</div>
       <p class="g-pl">직군</p><div class="g-opts">${[["","전체"],...Object.entries(TYPES).filter(([k])=>k!=="design").map(([k,v])=>[k,v.label])].map(([k,l])=>opt("data-gotype",k,(S.jtype||"")===k,l)).join("")}</div>
-      <p class="g-pl">포함</p><div class="g-opts"><button data-ko aria-pressed="${!!S.ko}">한국어 공고만</button>${S.internCount?`<button data-intern aria-pressed="${!!S.showIntern}">인턴</button>`:""}${S.contractCount?`<button data-contract aria-pressed="${!!S.showContract}">계약직·프리랜서</button>`:""}${S.nonSubCount?`<button data-nonsub aria-pressed="${!!S.showNonSub}">서브컬처 외</button>`:""}${S.minorCount?`<button data-minor aria-pressed="${!!S.showMinor}">소규모 회사</button>`:""}</div>
+      <p class="g-pl">포함</p><div class="g-opts"><button data-ko aria-pressed="${!!S.ko}">한국어 공고만</button>${S.internCount?`<button data-intern aria-pressed="${!!S.showIntern}">인턴</button>`:""}<button data-farset aria-pressed="${prof().hide_far===false}">미국·유럽 근무</button>${S.contractCount?`<button data-contract aria-pressed="${!!S.showContract}">계약직·프리랜서</button>`:""}${S.nonSubCount?`<button data-nonsub aria-pressed="${!!S.showNonSub}">서브컬처 외</button>`:""}${S.minorCount?`<button data-minor aria-pressed="${!!S.showMinor}">소규모 회사</button>`:""}</div>
       ${tab==="all"?`<p class="g-pl">정렬</p><div class="g-opts">${[["fit","적합도"],["new","최신순"],["deadline","마감순"]].map(([k,l])=>opt("data-sort",k,(S.sort||"fit")===k,l)).join("")}</div>`:""}`,
     `${nf?`<button class="g-btn2" data-fsreset>초기화</button>`:""}<button class="g-btn1" data-bfilter><span>${S.listIds.length}건 보기</span></button>`,"data-bfilter"); }
 
@@ -392,17 +392,23 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-cadd],[da
 window.addEventListener("hashchange",()=>{ try{ closeX(); }catch(_){} });
 /* postings with no company id get one from the Korean company name, so "이 회사 제외" works for them too */
 const FAR_CC=new Set(["US","CA","MX","BR","AR","CL","CO","PE","UK","GB","IE","FR","DE","ES","PT","IT","NL","BE","LU","CH","AT","SE","NO","DK","FI","PL","CZ","HU","RO","GR","UA","IS","EE","LV","LT"]);
+/* far work place: Americas / Europe by country code, or by place name when the country is unknown ("etc");
+   Korea-based or Korea-office postings are never far */
+const FAR_LOC_RE=/미국|캐나다|멕시코|브라질|유럽|영국|런던|아일랜드|프랑스|파리|독일|베를린|뮌헨|네덜란드|암스테르담|벨기에|스위스|오스트리아|스페인|포르투갈|이탈리아|스웨덴|노르웨이|덴마크|핀란드|폴란드|체코|튀르키예|터키|USA|United States|Canada|Europe|London|Berlin|Munich|Amsterdam|Paris|Madrid|Stockholm|Istanbul/i;
+const KO_BASE_RE=/한국|서울|판교|Korea|Seoul|韩国|韓国/i;
+const isFar=j=>{ const t=(j.location||"")+" "+(j.title||"")+" "+(j.title_original||""); if(KO_BASE_RE.test(t)) return false;
+  return FAR_CC.has(j.country)||(!["KR","JP","CN","SG","TW","HK"].includes(j.country)&&FAR_LOC_RE.test(t)); };
 const WEBTOON_RE=/웹툰|Webtoon|WEBTOON|웹소설|세로 ?만화|タテヨミ|縦読み|ウェブトゥーン|네이버 ?웹툰|NAVER ?WEBTOON|카카오페이지|카카오 ?엔터|레진|Lezhin|태피툰|Tappytoon|코미코|comico|키다리|LINE ?マンガ|라인 ?망가|ピッコマ|piccoma|(?<![가-힣])리디(?![가-힣])|RIDI|투믹스|봄툰|만화경|미스터블루|탑툰/i;
 const LINLIKE_RE=/\bMMO|오딘|ODIN|발할라|리니지|Lineage|아키에이지|ArcheAge|アーキエイジ|나이트 ?크로우|Night ?Crows|로한|ROHAN|(?<![가-힣A-Za-z])롬(?![가-힣])|뮤 ?(오리진|온라인|모나크)|MU ?(Origin|Online|Monarch)|R2M|에오스|히트 ?2|HIT ?2|아레스|미르 ?(4|M)|MIR ?(4|M)|레이븐 ?2|프라시아|아이온|AION|쓰론 ?앤 ?리버티|THRONE AND LIBERTY|TL ?(사업|운영|라이브)|로스트 ?아크|Lost ?Ark|검은 ?사막|Black ?Desert|이미르|Ymir|라그나로크|Ragnarok|ラグナロク|메이플 ?스토리|MapleStory|바람의 ?나라|데카론|엘리온|블레스 ?언리쉬드|아스달|RF 온라인|던전앤파이터 ?모바일 ?MMO/i;
 { const _ah=applyHide; applyHide=function(){ const TK=window.__JR_TK; if(TK) (S.allJobs||[]).forEach(j=>{ const k=TK[j.id]; if(k&&j.title!==k){ if(!j.title_original) j.title_original=j.title; j.title=k; } }); (S.allJobs||[]).forEach(j=>{ if(!j.company_id&&j.company){ const n=shortName(j.company); if(n&&n!=="?") j.company_id="n-"+n.replace(/\s+/g,""); } }); const r=_ah.apply(this,arguments);
   /* Lineage-style MMORPGs are not subculture: hidden like other non-subculture postings unless "비서브컬처 보기" is on */
   /* far regions (Americas, Europe): hidden unless 내 스펙 › 근무 조건 says otherwise */
-  if(S.jobs&&prof().hide_far!==false){ const n0=S.jobs.length; S.jobs=S.jobs.filter(j=>!FAR_CC.has(j.country)); S.farCount=n0-S.jobs.length; } else S.farCount=0;
+  if(S.jobs&&prof().hide_far!==false){ const n0=S.jobs.length; S.jobs=S.jobs.filter(j=>!isFar(j)); S.farCount=n0-S.jobs.length; } else S.farCount=0;
   if(S.jobs){ S.jobs=S.jobs.filter(j=>!WEBTOON_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.company||"")+" "+(j.game||""))); }
   if(S.jobs){ const n0=S.jobs.length; S.jobs=S.jobs.filter(j=>!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))); S.nonSubCount=(S.nonSubCount||0)+(n0-S.jobs.length); }
   /* never miss a good fit: postings from non-subculture companies come back when they score 60+ for me */
   if(S.jobs&&!S.showNonSub&&typeof isSub==="function"){ const p=prof(), hj=new Set(p.hidden_jobs||[]), hc=new Set(p.hidden_cos||[]), have=new Set(S.jobs.map(j=>j.id));
-    const back=(S.allJobs||[]).filter(j=>!j.closed&&!have.has(j.id)&&!hj.has(j.id)&&!hc.has(j.company_id)&&!HIDE_CO.has(j.company_id)&&!isTrans(j)&&!isNonGame(j)&&!isOut(j)&&!isKpop(j)&&(S.showContract||!isContract(j))&&(S.showIntern||!isIntern(j))&&!isSub(j)&&!WEBTOON_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.company||""))&&!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))&&!(p.hide_far!==false&&FAR_CC.has(j.country))&&score(j).total>=60);
+    const back=(S.allJobs||[]).filter(j=>!j.closed&&!have.has(j.id)&&!hj.has(j.id)&&!hc.has(j.company_id)&&!HIDE_CO.has(j.company_id)&&!isTrans(j)&&!isNonGame(j)&&!isOut(j)&&!isKpop(j)&&(S.showContract||!isContract(j))&&(S.showIntern||!isIntern(j))&&!isSub(j)&&!WEBTOON_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.company||""))&&!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))&&!(p.hide_far!==false&&isFar(j))&&score(j).total>=60);
     if(back.length){ S.jobs=S.jobs.concat(back); S.fitBack=back.length; } }
   return r; }; }
 
