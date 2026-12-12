@@ -31,6 +31,8 @@ def main():
             if d.get("status"):
                 st[f.stem] = {"status": d["status"], "updated": d.get("updated", "")}
         prof = {**prof, "_status": st}
+    if os.environ.get("JR_RESTORE"):  # one-time forced restore of saved posts on the phone (ignores local removals)
+        prof = {**prof, "_restore": os.environ["JR_RESTORE"]}
     at = int(prof.get("updated_at") or time.time() * 1000)
     iv = os.urandom(12)
     ct = AESGCM(key).encrypt(iv, json.dumps(prof, ensure_ascii=False).encode("utf-8"), None)

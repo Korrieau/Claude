@@ -75,7 +75,7 @@
       var at=e.at||0, cur=lsGet("profile_at")||0, loc=lsGet("profile");
       return crypto.subtle.importKey("raw", b64u(k), {name:"AES-GCM"}, false, ["decrypt"]).then(function(key){
         return crypto.subtle.decrypt({name:"AES-GCM", iv:b64u(e.iv)}, key, b64u(e.ct)); }).then(function(buf){
-        var p=JSON.parse(new TextDecoder().decode(buf)), more=mergeStatus(p._status); delete p._status;
+        var p=JSON.parse(new TextDecoder().decode(buf)), more=mergeStatus(p._status, p._restore); delete p._status; delete p._restore;
         if(more){ try{ if(!sessionStorage.getItem("jr_st_re")){ sessionStorage.setItem("jr_st_re","1"); setTimeout(function(){ location.reload(); },300); } }catch(_){} }
         if(loc&&cur>=at){
           // the phone copy is newer: keep it, but never lose hidden companies/postings that the app DB has
@@ -86,10 +86,13 @@
     }).catch(function(err){ try{ console.warn("spec:", String(err)); }catch(_){} return false; });
   }
   // saved posts from the app DB (profile.enc "_status"): add the ones this phone lacks; a newer local removal wins
-  function mergeStatus(ds){ if(!ds) return false; var st=lsGet("c_status")||{}, tb=lsGet("tomb_status")||{}, add=false;
-    Object.keys(ds).forEach(function(k){ var v=ds[k]||{}, t=Date.parse(v.updated||"")||0; if(st[k]||!v.status) return; if(tb[k]&&tb[k]>=t) return;
-      st[k]={status:v.status, updated:v.updated, at:t}; add=true; });
-    if(add) lsSet("c_status", st); return add; }
+  // restore (profile.enc "_restore" id, applied once per id): bring every DB saved post back even if this phone removed it
+  function mergeStatus(ds, restore){ if(!ds) return false; var st=lsGet("c_status")||{}, tb=lsGet("tomb_status")||{}, add=false;
+    var force=!!restore&&lsGet("restore_done")!==restore;
+    Object.keys(ds).forEach(function(k){ var v=ds[k]||{}, t=Date.parse(v.updated||"")||0; if(st[k]||!v.status) return; if(!force&&tb[k]&&tb[k]>=t) return;
+      st[k]={status:v.status, updated:v.updated, at:force?Date.now():t}; delete tb[k]; add=true; });
+    if(force) lsSet("restore_done", restore);
+    if(add){ lsSet("c_status", st); lsSet("tomb_status", tb); } return add; }
   window.JRSPEC={load:loadSpec, has:function(){ return !!specKey(); }};
   loadSpec();
 
