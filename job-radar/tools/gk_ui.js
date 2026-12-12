@@ -411,7 +411,11 @@ function gKeyBox(){ return `<div class="g-keyw"><b>내 데이터 연결</b> — 
 function gLv(s){ s=String(s||""); if(LANG_LV.includes(s)) return s; if(/원어민|native|ネイティブ|母語|母语/i.test(s)) return "원어민";
   if(/일상|회화|conversation|会話|会话/i.test(s)) return "일상 회화"; if(/기초|basic|基礎|基础/i.test(s)) return "기초"; return "비즈니스"; }
 { const _er=evalReq; evalReq=function(r){ if(r&&r.rule&&r.rule.type==="lang"&&!LANG_LV.includes(r.rule.min||"원어민")) r={...r,rule:{...r.rule,min:gLv(r.rule.min)}}; return _er(r); }; }
-{ const _nm=needMonths; needMonths=function(j){ const v=_nm(j); if(v.m) return v;
+{ const _nm=needMonths; needMonths=function(j){ let v=_nm(j);
+    /* a founding year ("2015年に設立") once read as "15 years": drop it when the text has 20yy年 but no "yy年以上" */
+    if(v.m>=84&&v.src==="data"){ const yy=String(Math.round(v.m/12)).padStart(2,"0"), t=rawOf(j)+" "+(S.bodies?.[j.id]?.raw||"");
+      if(t&&new RegExp("20"+yy+"\\s*[年년]").test(t)&&!new RegExp("(?<!\\d)"+(+yy)+"\\s*(年以上|년\\s*이상|\\+?\\s*years)").test(t)) v={m:0,src:""}; }
+    if(v.m) return v;
     const cr=j.career_req||"", tt=(j.title_original||"")+" "+(j.title||"");
     if(/신입|未経験|entry|no experience|무관|不問|不限|新卒|인턴|intern|インターン|实习/i.test(cr+" "+tt)) return v;
     if(/assistant|어시스턴트|アシスタント|\bAP\b|주니어|junior|ジュニア|助理/i.test(tt)) return v;
