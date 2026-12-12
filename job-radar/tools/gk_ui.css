@@ -561,3 +561,9 @@ div.g-warn li{display:flex;flex-direction:column;gap:2px}div.g-warn li span{font
 .g-star{right:38px;top:0;width:36px;height:36px}
 .g-more{right:2px;top:0;width:36px;height:36px}
 
+
+/* data-link box lives in the menu now */
+.g-mn .g-keyw{margin:6px 0 0}
+.g-mn .g-keyin{flex-direction:row;align-items:center}
+.g-mn .g-keyin input{flex:1;height:40px;box-sizing:border-box}
+.g-mn .g-keyin button{flex:none;width:auto;height:40px;min-height:0;padding:0 18px;border-radius:20px}

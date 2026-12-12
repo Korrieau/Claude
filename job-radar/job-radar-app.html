@@ -1782,6 +1782,12 @@ div.g-warn li{display:flex;flex-direction:column;gap:2px}div.g-warn li span{font
 .g-more{right:2px;top:0;width:36px;height:36px}
 
 
+/* data-link box lives in the menu now */
+.g-mn .g-keyw{margin:6px 0 0}
+.g-mn .g-keyin{flex-direction:row;align-items:center}
+.g-mn .g-keyin input{flex:1;height:40px;box-sizing:border-box}
+.g-mn .g-keyin button{flex:none;width:auto;height:40px;min-height:0;padding:0 18px;border-radius:20px}
+
 /*/GK-UI-CSS*/
 </style>
 
@@ -3058,7 +3064,7 @@ function gNav(){ const cur=gCur(), qs=openQuestions().length;
     const at=`class="g-nav-i ${cur===id?"on":""}" ${cur===id?'aria-current="page"':""}`, inner=`${gIco(ic)}<span>${l}</span>${id==="spec"&&qs?`<em>${qs}</em>`:""}`;
     return id==="saved"?`<button data-btabgo="saved" ${at}>${inner}</button>`:id==="jobs"?`<a href="#jobs" data-btabgo="rec" ${at}>${inner}</a>`:`<a href="#${id}" ${at}>${inner}</a>`; }).join("");
   const sub=[["#tests","beta","CBT 모집","tests"],["#install","install","홈 화면에 추가","install"],["#hidden","hide","제외 목록","hidden"]]
-    .map(([h,ic,l,id])=>`<a href="${h}" class="g-nav-s ${cur===id?"on":""}" ${cur===id?'aria-current="page"':""}>${gIco(ic)}<span>${l}</span></a>`).join("")+`<button class="g-nav-s" id="menuCsv">${gIco("csv")}<span>CSV 내보내기</span></button>`;
+    .map(([h,ic,l,id])=>`<a href="${h}" class="g-nav-s ${cur===id?"on":""}" ${cur===id?'aria-current="page"':""}>${gIco(ic)}<span>${l}</span></a>`).join("")+`<button class="g-nav-s" id="menuCsv">${gIco("csv")}<span>CSV 내보내기</span></button>`+(window.JRSPEC?`<button class="g-nav-s" id="navKey">${gIco("spec")}<span>내 데이터 연결</span></button>`:"");
   return `<nav class="g-nav" aria-label="화면"><a class="g-brand" href="#home"><b>${appName()}</b><small>JOB RADAR</small></a><div class="g-nav-m">${main}</div><div class="g-nav-x">${sub}<div class="g-nav-c">${collectBtn().replace('id="collectBtn"','id="collectBtnS"')}</div></div></nav>`; }
 /* base views (spec, install, hidden) still call these */
 function topbar(){ const T={install:"홈 화면에 추가",hidden:"제외 목록",spec:"내 스펙",tests:"CBT 모집"}[S.route]||appName(); return gTop(T,G_EN[S.route]); }
@@ -3067,7 +3073,7 @@ function tabbar(){ return ""; }
 function baFoot(){ return ""; }
 function menuHtml(){
   const it=[["#tests","beta","CBT 모집","베타 테스트 신청"],["#install","install","홈 화면에 추가","앱처럼 쓰기"],["#hidden","hide","제외 목록","숨긴 공고 · 회사"]];
-  return `<div class="g-mn"><p class="g-mn-h">메뉴</p><ul>${it.map(([h,ic,l,s])=>`<li><a href="${h}">${gIco(ic)}<span>${l}<small>${s}</small></span></a></li>`).join("")}<li><button id="menuCsv">${gIco("csv")}<span>CSV 내보내기<small>공고 목록 저장</small></span></button></li></ul></div>`;
+  return `<div class="g-mn"><p class="g-mn-h">메뉴</p><ul>${it.map(([h,ic,l,s])=>`<li><a href="${h}">${gIco(ic)}<span>${l}<small>${s}</small></span></a></li>`).join("")}<li><button id="menuCsv">${gIco("csv")}<span>CSV 내보내기<small>공고 목록 저장</small></span></button></li></ul>${window.JRSPEC?gKeyBox():""}</div>`;
 }
 
 /* ---------- post card: Scope post layout with Platform 111 fixed slots ----------
@@ -3105,7 +3111,7 @@ function gHome(){
   const nToday=open.filter(j=>(j.added||"")>=t).length, newL=bPool("new"), soonL=bPool("soon").filter(x=>daysLeft(x.j.deadline_date)<=7);
   const savedL=bPool("saved"), qs=openQuestions().length, nTest=S.tests.filter(x=>{const d=daysLeft(x.end);return d===null||d>=0;}).length;
   const rec=bPool("rec"), lastDay=rec.reduce((m,x)=>(x.j.added||"")>m?(x.j.added||"").slice(0,10):m,""), pickDay=rec.some(x=>(x.j.added||"")>=t)?t:lastDay,
-    picks=(()=>{ const seen=new Set(); return rec.filter(x=>{ if((x.j.added||"").slice(0,10)<pickDay) return false; const k=shortName(x.j.company)+"|"+x.j.title; if(seen.has(k)) return false; seen.add(k); return true; }).slice(0,5); })();
+    picks=(()=>{ const seen=new Set(); return rec.filter(x=>{ if((x.j.added||"").slice(0,10)<pickDay) return false; const k=shortName(x.j.company)+"|"+x.j.title; if(seen.has(k)) return false; seen.add(k); return true; }).sort((a,b)=>(artOf(b.j)?1:0)-(artOf(a.j)?1:0)).slice(0,5); })();
   const bi=Math.min(S.hbi||0,Math.max(picks.length-1,0)), bn=picks[bi], dt=today().replace(/-/g,".");
   const stat=(attr,n,l,c)=>`<${attr.startsWith("href")?"a":"button"} ${attr} class="g-stat ${c||""}"><b class="g-n">${n}</b><span>${l}</span></${attr.startsWith("href")?"a":"button"}>`;
   const card=(attr,ko,en,n)=>`<${attr.startsWith("href")?"a":"button"} ${attr} class="g-sc"><span class="g-sc-l">${ko}</span><span class="g-sc-en" aria-hidden="true">${en}</span><small>${n}</small></${attr.startsWith("href")?"a":"button"}>`;
@@ -3119,7 +3125,6 @@ function gHome(){
       :`<p class="g-cv-pick"><span class="g-cv-ttl">오늘의 공고</span><span class="g-cv-sub">${S.ready?"오늘 새 공고 없음":"불러오는 중"}</span></p>`}
     </section>
     <main class="g-main">${stateNote()}
-    ${window.JRSPEC&&(!window.JRSPEC.has()||!Object.keys(S.status||{}).length||!(prof().career||[]).length||!Object.keys(prof().answers||{}).length)?gKeyBox():""}
     <section class="g-stats">${stat('data-btabgo="new"',newL.length,"이번 주 새 공고","bl")}${stat('data-btabgo="soon"',soonL.length,"7일 안 마감",soonL.length?"hot":"")}${stat('data-btabgo="saved"',savedL.length,"관심 공고")}${stat('href="#spec"',qs,"답할 질문",qs?"hot":"")}</section>
     <section>${gH("추천 공고","PICK UP",nToday?`<em class="g-h-tag">오늘 +${nToday}</em>`:"")}
       ${rec.length?`<ul class="g-list">${rec.filter(x=>x!==bn).slice(0,5).map(gRow).join("")}</ul><button class="g-more-b" data-btabgo="rec">추천 공고 모두 보기</button>`:`<p class="g-empty">${S.ready?"추천할 공고가 없습니다":""}</p>`}</section>
@@ -3254,7 +3259,6 @@ function gSpec(){
   h=h.replace(/<details( open)?><summary class="gh"[^>]*>[\s\S]*?<\/summary>/,'<div class="g-sync">').replace(/<\/details>\s*<\/section>/,'</div></section>');
   h=h.replace(/<section class="grp">/g,'<details class="g-sec" data-k="spec-sync"><summary class="g-band"><span>동기화</span><small>Sync</small><i class="g-chev"></i></summary><div class="g-panel">');
   h=h.replace(/<\/section>/g,'</div></details>');
-  if(window.JRSPEC) h=h.replace(/<main class="g-main g-spec">/,m=>m+gKeyBox());
   h=h.replace(/(data-k="spec-CONDITIONS"[\s\S]*?<div class="g-panel">)/,(m)=>m+`<div class="g-far"><span>미국·유럽 근무 공고 숨기기<small>북미·중남미·유럽 근무지 ${S.farCount?S.farCount+"건 숨김":""}</small></span><button data-farset aria-pressed="${prof().hide_far!==false}">${prof().hide_far!==false?"숨김":"보임"}</button></div>`);
   return `<div class="g-root">${gTop("내 스펙","Profile")}${h}${gNav()}</div>`;
 }
@@ -3376,6 +3380,7 @@ const LINLIKE_RE=/\bMMO|오딘|ODIN|발할라|리니지|Lineage|아키에이지|
 /* PWA: Korean titles for postings written in other languages (data/titles_ko.json, free MT) */
 if(window.__JR_PWA) fetch("data/titles_ko.json",{cache:"no-cache"}).then(r=>r.ok?r.json():null).then(d=>{ if(!d) return; window.__JR_TK=d; try{ applyHide(); render(); }catch(_){} }).catch(()=>{});
 
+document.addEventListener("click",e=>{ if(e.target.closest("#navKey")){ e.preventDefault(); openMenu(); } });
 /* PWA: paste the #k= link (or the bare key) to connect this install; the home-screen app always starts without the key */
 document.addEventListener("click",e=>{ const b=e.target.closest("#gKeyGo"); if(!b) return; e.preventDefault();
   const v=(document.getElementById("gKeyIn")||{}).value||"", m=v.match(/(?:k=)?([A-Za-z0-9_-]{40,})/);
