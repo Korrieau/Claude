@@ -394,6 +394,10 @@ const LINLIKE_RE=/\bMMO|오딘|ODIN|발할라|리니지|Lineage|아키에이지|
   /* far regions (Americas, Europe): hidden unless 내 스펙 › 근무 조건 says otherwise */
   if(S.jobs&&prof().hide_far!==false){ const n0=S.jobs.length; S.jobs=S.jobs.filter(j=>!FAR_CC.has(j.country)); S.farCount=n0-S.jobs.length; } else S.farCount=0;
   if(S.jobs){ const n0=S.jobs.length; S.jobs=S.jobs.filter(j=>!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))); S.nonSubCount=(S.nonSubCount||0)+(n0-S.jobs.length); }
+  /* never miss a good fit: postings from non-subculture companies come back when they score 60+ for me */
+  if(S.jobs&&!S.showNonSub&&typeof isSub==="function"){ const p=prof(), hj=new Set(p.hidden_jobs||[]), hc=new Set(p.hidden_cos||[]), have=new Set(S.jobs.map(j=>j.id));
+    const back=(S.allJobs||[]).filter(j=>!j.closed&&!have.has(j.id)&&!hj.has(j.id)&&!hc.has(j.company_id)&&!isSub(j)&&!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))&&!(p.hide_far!==false&&FAR_CC.has(j.country))&&score(j).total>=60);
+    if(back.length){ S.jobs=S.jobs.concat(back); S.fitBack=back.length; } }
   return r; }; }
 
 /* PWA: Korean titles for postings written in other languages (data/titles_ko.json, free MT) */
