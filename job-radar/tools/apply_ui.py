@@ -19,8 +19,8 @@ s = s[:style_end] + "/*GK-UI-CSS*/\n" + css + "\n/*/GK-UI-CSS*/\n" + s[style_end
 start = s.index("<script>\n/* ---------- constants")
 end = s.index("</script>", start)
 s = s[:end] + "/*GK-UI-JS*/\n" + js + "\n/*/GK-UI-JS*/\n" + s[end:]
-link = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap">'
-s = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2\?family=(?:Outfit|IBM\+Plex)[^"]*">\n?', "", s)
+link = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Bebas+Neue&display=swap">'
+s = re.sub(r'<link rel="stylesheet" href="https://fonts.googleapis.com/css2\?family=(?:Outfit|IBM\+Plex|Noto\+Sans\+KR:wght@400;500;700;900)[^"]*">\n?', "", s)
 s = s.replace('<meta name="claude:viewport-fit-sides" content="cover">', '<meta name="claude:viewport-fit-sides" content="cover">\n' + link, 1)
 p.write_text(s, "utf-8")
 print("ok", len(s) // 1024, "KB")
