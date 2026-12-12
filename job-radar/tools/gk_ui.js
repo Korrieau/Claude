@@ -377,3 +377,5 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-cadd],[da
   if(b.dataset.cdel!==undefined){ cur.splice(+b.dataset.cdel,1); saveProfile({career:cur}); toast("경력을 삭제했습니다"); return; }
   saveProfile({career:cur.filter(c=>c.org||c.role||c.months)}); toast("경력을 저장했습니다"); },true);
 window.addEventListener("hashchange",()=>{ try{ closeX(); }catch(_){} });
+/* postings with no company id get one from the Korean company name, so "이 회사 제외" works for them too */
+{ const _ah=applyHide; applyHide=function(){ (S.allJobs||[]).forEach(j=>{ if(!j.company_id&&j.company){ const n=shortName(j.company); if(n&&n!=="?") j.company_id="n-"+n.replace(/\s+/g,""); } }); return _ah.apply(this,arguments); }; }
