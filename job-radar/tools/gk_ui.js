@@ -283,6 +283,7 @@ function gSpec(){
   h=h.replace(/<section class="grp">/g,'<details class="g-sec" data-k="spec-sync"><summary class="g-band"><span>동기화</span><small>Sync</small><i class="g-chev"></i></summary><div class="g-panel">');
   h=h.replace(/<\/section>/g,'</div></details>');
   if(window.JRSPEC) h=h.replace(/<main class="g-main g-spec">/,m=>m+gKeyBox());
+  h=h.replace(/(data-k="spec-CONDITIONS"[\s\S]*?<div class="g-panel">)/,(m)=>m+`<div class="g-far"><span>미국·유럽 근무 공고 숨기기<small>북미·중남미·유럽 근무지 ${S.farCount?S.farCount+"건 숨김":""}</small></span><button data-farset aria-pressed="${prof().hide_far!==false}">${prof().hide_far!==false?"숨김":"보임"}</button></div>`);
   return `<div class="g-root">${gTop("내 스펙","Profile")}${h}${gNav()}</div>`;
 }
 
@@ -383,9 +384,12 @@ document.addEventListener("click",e=>{ const b=e.target.closest("[data-cadd],[da
   saveProfile({career:cur.filter(c=>c.org||c.role||c.months)}); toast("경력을 저장했습니다"); },true);
 window.addEventListener("hashchange",()=>{ try{ closeX(); }catch(_){} });
 /* postings with no company id get one from the Korean company name, so "이 회사 제외" works for them too */
+const FAR_CC=new Set(["US","CA","MX","BR","AR","CL","CO","PE","UK","GB","IE","FR","DE","ES","PT","IT","NL","BE","LU","CH","AT","SE","NO","DK","FI","PL","CZ","HU","RO","GR","UA","IS","EE","LV","LT"]);
 const LINLIKE_RE=/\bMMO|오딘|ODIN|발할라|리니지|Lineage|아키에이지|ArcheAge|アーキエイジ|나이트 ?크로우|Night ?Crows|로한|ROHAN|(?<![가-힣A-Za-z])롬(?![가-힣])|뮤 ?(오리진|온라인|모나크)|MU ?(Origin|Online|Monarch)|R2M|에오스|히트 ?2|HIT ?2|아레스|미르 ?(4|M)|MIR ?(4|M)|레이븐 ?2|프라시아|아이온|AION|쓰론 ?앤 ?리버티|THRONE AND LIBERTY|TL ?(사업|운영|라이브)|로스트 ?아크|Lost ?Ark|검은 ?사막|Black ?Desert|이미르|Ymir|라그나로크|Ragnarok|ラグナロク|메이플 ?스토리|MapleStory|바람의 ?나라|데카론|엘리온|블레스 ?언리쉬드|아스달|RF 온라인|던전앤파이터 ?모바일 ?MMO/i;
 { const _ah=applyHide; applyHide=function(){ const TK=window.__JR_TK; if(TK) (S.allJobs||[]).forEach(j=>{ const k=TK[j.id]; if(k&&j.title!==k){ if(!j.title_original) j.title_original=j.title; j.title=k; } }); (S.allJobs||[]).forEach(j=>{ if(!j.company_id&&j.company){ const n=shortName(j.company); if(n&&n!=="?") j.company_id="n-"+n.replace(/\s+/g,""); } }); const r=_ah.apply(this,arguments);
   /* Lineage-style MMORPGs are not subculture: hidden like other non-subculture postings unless "비서브컬처 보기" is on */
+  /* far regions (Americas, Europe): hidden unless 내 스펙 › 근무 조건 says otherwise */
+  if(S.jobs&&prof().hide_far!==false){ const n0=S.jobs.length; S.jobs=S.jobs.filter(j=>!FAR_CC.has(j.country)); S.farCount=n0-S.jobs.length; } else S.farCount=0;
   if(S.jobs){ const n0=S.jobs.length; S.jobs=S.jobs.filter(j=>!LINLIKE_RE.test((j.title||"")+" "+(j.title_original||"")+" "+(j.game||""))); S.nonSubCount=(S.nonSubCount||0)+(n0-S.jobs.length); }
   return r; }; }
 
@@ -414,3 +418,6 @@ function gLv(s){ s=String(s||""); if(LANG_LV.includes(s)) return s; if(/원어�
     if(/(?<!어시스턴트 ?)프로듀서|(?<!assistant )producer|(?<!アシスタント)プロデューサー|制作人|PD(?![a-z])|프로듀서급/i.test(tt+" "+cr)) return {m:36,src:"title"};
     if(/^경력|경력\s*\(|경력직|中途|経験者|experienced/i.test(cr)) return {m:24,src:"career"};
     return v; }; }
+
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-farset]"); if(!b) return; e.preventDefault();
+  saveProfile({hide_far:prof().hide_far===false}); applyHide(); render(); toast(prof().hide_far!==false?"미국·유럽 근무 공고를 숨깁니다":"미국·유럽 근무 공고도 보여줍니다"); },true);
