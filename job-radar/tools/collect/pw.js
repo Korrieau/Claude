@@ -4,6 +4,7 @@
 //   moka <url#/jobs> <kw...>     Moka board keyword search (links)
 //   feishu <host>                every posting of a Feishu board (pages of 100, response capture)
 //   anycolor                     ANYCOLOR career list (response capture)
+//   wanted <query...>            Wanted (wanted.co.kr) position search, all pages (in-page API; direct calls are blocked)
 //   page <url...>                body text of pages (for details)
 const { chromium } = require('playwright');
 const [mode, ...args] = process.argv.slice(2);
@@ -22,6 +23,21 @@ const [mode, ...args] = process.argv.slice(2);
         }, page);
         let n = 0; for (const r of rows) if (r.id && !seen.has(r.id)) { seen.add(r.id); n++; out.push({ src: 'GameJob', title_original: r.t, url: `https://www.gamejob.co.kr/Recruit/GI_Read/View?GI_No=${r.id}`, key: 'gj-' + r.id, ctx: r.ctx, country: 'KR' }); }
         if (!n) break;
+      }
+    } else if (mode === 'wanted') {
+      await p.setExtraHTTPHeaders({ 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36' });  // the CDN refuses HeadlessChrome
+      await p.goto('https://www.wanted.co.kr/search?query=%EA%B2%8C%EC%9E%84&tab=position', { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => { }); await wait(3000);
+      const seen = new Set();
+      for (const q of args) for (let off = 0; off < 1000; off += 20) {
+        const d = await p.evaluate(async ([q, off]) => { try { const r = await fetch(`/api/chaos/search/v1/position?${Date.now()}=&query=${encodeURIComponent(q)}&country=all&years=-1&sort=job.latest_order&limit=20&offset=${off}`,
+          { headers: { 'wanted-user-agent': 'user-web', 'wanted-user-language': 'ko', 'wanted-user-country': 'KR', accept: 'application/json, text/plain, */*' } }); return r.ok ? await r.json() : null; } catch (e) { return null; } }, [q, off]);
+        const rows = (d && d.data) || []; let n = 0;
+        for (const j of rows) { if (!j.id || seen.has(j.id)) continue; seen.add(j.id); n++;
+          const loc = j.address || {}, co = j.company || {};
+          out.push({ src: 'Wanted', q, title_original: j.position || j.title || '', url: `https://www.wanted.co.kr/wd/${j.id}`, key: String(j.id), company: co.name || '',
+            ctx: [co.name, co.industry_name, loc.location, loc.district].filter(Boolean).join(' '), country: (loc.country || 'KR').toUpperCase().slice(0, 2),
+            place: [loc.location, loc.district].filter(Boolean).join(' '), deadline_date: j.due_time || null }); }
+        if (!n || rows.length < 20) break; await wait(300);
       }
     } else if (mode === 'jobkorea') {
       const seen = new Set();
