@@ -2151,6 +2151,25 @@ function prefOf(j){
   const pts = Math.min(100,(PREF_PTS[rank]??15)+(big?BIG_BONUS:0)+(tracked?TRACK_BONUS:0));
   return {g,label:PREF_GROUPS[g],rank:rank+1,base:PREF_PTS[rank]??15,big,tracked,pts,w:+P.w};
 }
+/* ---- user goals (2026-12-13, see data-update-guide "사용자 목표") ---- */
+const TIER_S=new Set(["hoyoverse","mihoyo","kuro","hypergryph","netease","shiftup","nexon","nexongames","nexonjp","epid","projectmoon","cover"]);
+const TIER_A=new Set(["cygames","yostar","yostarjp","yostarcn","bilibili","sunborn","manjuu","levelinfinite","qualiarts","c-93f0258b","lasengle","aniplex",
+  "mixi","happyelements","xd","c-bluepoch","supercreative","c-supercreative","bandainamcoent","c-f5a29c45","squareenix","sega","c-a6eb0891","koeitecmo",
+  "c-735b5efc","gamefreak","pokemonkr","pokemoncenter","papergames"]);
+const TIER_C_RE=/라스트 ?오리진|Last ?Origin|브라운 ?더스트|Brown ?Dust|로스트 ?소드|Lost ?Sword/i;
+function coTier(j){ const t=[j.title,j.title_original,j.game].join(" ");
+  if(TIER_C_RE.test(t)) return -10;
+  if(TIER_S.has(j.company_id)) return 16;
+  if(TIER_A.has(j.company_id)) return 9;
+  if(SUB_CO.has(j.company_id)||SUBGAME_CO.has(j.company_id)) return (typeof isMinorCo==="function"&&isMinorCo(j))?-10:3;
+  return 0; }
+/* role penalty: 0 core (사업PM·서비스/라이브 PM·IP·라이선스·콜라보·퍼블리싱), 5 마케팅·커뮤니티, 10 other in-scope roles */
+const LIVEPM_RE=/라이브 ?(서비스 ?)?(PM|기획|운영 ?PM)|서비스 ?PM|Live ?(Ops|Service|Operations) ?(PM|Manager|Producer)|ライブ ?サービス|運営 ?(PM|プロデューサー|ディレクター)|运营 ?(经理|制作人)|发行 ?(经理|制作人)/i;
+const COMMU_RE=/커뮤니티|Community|コミュニティ|社区|社群/i;
+function roleTier(j){ const t=[j.title,j.title_original].join(" ");
+  if(["bizpm","publish","ip","bd"].includes(j.job_type)||LIVEPM_RE.test(t)) return 0;
+  if(j.job_type==="mkt"||COMMU_RE.test(t)) return 5;
+  return 10; }
 function score(j){
   const il=impliedLang(j), ol=otherLang(j);
   const olReq = ol ? {kind:"must",implied:true,text:`${ol} 원어민급 (직무 언어)`,rule:{type:"lang",any:["xx"],min:"원어민",label:ol}} : null;
@@ -2184,19 +2203,24 @@ function score(j){
     /韩语|韓国語|韓国向け|韓国市場|韩国市场|韩服|Korean|한국어|한국 ?시장|한국 ?지역|한국향|Korea(?:n)? market|K-?market/i.test([j.title,j.title_original,rawOf(j).slice(0,2500),(S.bodies?.[j.id]?.raw||"").slice(0,2500)].join(" "));
   const koTitle = /한국|韩国|韩语|韓国|Korea|Korean|\(韩\)|韩服/i.test([j.title,j.title_original].join(" "));
   const KO_LIFT = koTitle ? 30 : 20;
-  langMiss.forEach(r=>{ const other=(r.rule.any||[]).includes("xx"); cap=Math.min(cap, (LANG_CAP[r.rule.min||"원어민"]??45)+(koWanted&&!other?KO_LIFT:0)); });
+  /* user goals 2026-12-13: studying Japanese -> Japanese business caps at 80, conversational and below no cap; Chinese business stays 70 */
+  const langCap=r=>{ const any=r.rule.any||[], mn=r.rule.min||"원어민"; if(any.includes("ja")&&!any.includes("zh")&&mn!=="원어민") return mn==="비즈니스"?80:100; return LANG_CAP[mn]??45; };
+  langMiss.forEach(r=>{ const other=(r.rule.any||[]).includes("xx"); cap=Math.min(cap, langCap(r)+(koWanted&&!other?KO_LIFT:0)); });
   if(gap>0) cap=Math.min(cap, gap<=6?75: gap<=18?55: gap<=30?40: 25);
   if(langNo&&gap>0) cap-=5;
   /* bonuses added after the caps (so they also reorder capped postings): Korean asked or welcome (the user's native language),
      subculture game companies first. Not for far work places. */
-  const bonus0=(koWanted?(langNo?15:12):0)+(SUBGAME_CO.has(j.company_id)?14:SUB_CO.has(j.company_id)?5:0);
+  const bonus0=(koWanted?(langNo?15:12):0)+coTier(j);
   /* far work places (Americas, Europe): unless Korea-based */
   const far=typeof isFar==="function"&&isFar(j); if(far) cap=Math.min(cap,30);
   /* role fit (user, 2026-12-12): 사업PM·퍼블리싱·IP·BD·마케팅 are the targets; other roles −10 and half bonus */
-  const core=["bizpm","publish","ip","bd","mkt"].includes(j.job_type);
-  const bonus=far?0:core?bonus0:bonus0/2, rolePen=core?0:10;
+  const role=roleTier(j), core=role===0;
+  const bonus=far?0:role<10?bonus0:bonus0/2, rolePen=role;
   /* experience after the bonuses (counted as 1 year): 2 years small minus, 3-4 years at most 70 */
   const expCap=minM>=36?70:100, expPen=minM>=24&&minM<36?5:0;
+  /* above 90 the scale is compressed so strong postings keep their order instead of all reading 100 */
+  const soft=v=>v<=90?v:Math.min(100,90+(v-90)*0.3);
+  const fin=v=>Math.round(Math.max(0,Math.min(expCap,soft(v+bonus-rolePen-expPen))));
   const radj=roleAdj(j); total=Math.max(0,total+radj);
   const capped = total>cap; total=Math.min(total,cap);
   const askGain = conf*reqs.filter(r=>r.status==="ask").reduce((a,r)=>a+(r.kind==="must"?mw:pw),0);
@@ -2204,7 +2228,7 @@ function score(j){
   const pref=prefOf(j), fit=Math.round(total);
   const mix=v=>Math.min(cap,(1-pref.w)*v+pref.w*pref.pts);
   const maxFit=thin?Math.min(70,total+askGain):total+askGain;
-  return {reqs, career, conf, fit, pref, total:Math.round(Math.max(0,Math.min(expCap,100,mix(total)+bonus-rolePen-expPen))), max:Math.round(Math.max(0,Math.min(expCap,100,Math.max(mix(total),mix(maxFit))+bonus-rolePen-expPen))), bonus, core, mustNo, ask, thin, cap:capped?cap:null, langNo, gap, koWanted, radj, far};
+  return {reqs, career, conf, fit, pref, total:fin(mix(total)), max:fin(Math.max(mix(total),mix(maxFit))), bonus, core, mustNo, ask, thin, cap:capped?cap:null, langNo, gap, koWanted, radj, far};
 }
 
 /* ---------- db ---------- */
