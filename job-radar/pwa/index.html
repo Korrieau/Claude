@@ -2160,12 +2160,16 @@ function coTier(j){ const t=[j.title,j.title_original,j.game].join(" ");
   const ut=COMPANY_TIERS[j.company_id]; if(ut) return TIER_PTS[ut]??0;   /* user tiers: tools/company_tiers.json */
   if(SUB_CO.has(j.company_id)||SUBGAME_CO.has(j.company_id)) return (typeof isMinorCo==="function"&&isMinorCo(j))?-10:3;
   return 0; }
-/* role penalty: 0 core (사업PM·서비스/라이브 PM·IP·라이선스·콜라보·퍼블리싱), 5 마케팅·커뮤니티, 10 other in-scope roles */
-const LIVEPM_RE=/라이브 ?(서비스 ?)?(PM|기획|운영 ?PM)|서비스 ?PM|Live ?(Ops|Service|Operations) ?(PM|Manager|Producer)|ライブ ?サービス|運営 ?(PM|プロデューサー|ディレクター)|运营 ?(经理|制作人)|发行 ?(经理|制作人)/i;
+/* role penalty: 0 core (사업PM·서비스/라이브/운영 PM·IP·라이선스·콜라보·퍼블리싱), 8 마케팅, 18 운영·커뮤니티·SNS·CS·굿즈 운영 (by title too), 10 other roles */
+const LIVEPM_RE=/라이브 ?(서비스 ?)?(PM|기획|운영 ?PM)|서비스 ?PM|운영 ?PM|運営 ?PM|Live ?(Ops|Service|Operations) ?(PM|Manager|Producer)|ライブ ?サービス|運営 ?(PM|プロデューサー|ディレクター)|运营 ?(经理|制作人)|发行 ?(经理|制作人)/i;
 const COMMU_RE=/커뮤니티|Community|コミュニティ|社区|社群/i;
+const OPS_RE=/운영|运营|運営|運用|コミュニティ|社区|社群|SNS|社媒|소셜 ?미디어|커뮤니티|community|operations?\b|\bCS\b|고객 ?(지원|상담|서비스)|カスタマー|サポート|客服|player support|customer/i;
 function roleTier(j){ const t=[j.title,j.title_original].join(" ");
-  if(["bizpm","publish","ip","bd"].includes(j.job_type)||LIVEPM_RE.test(t)) return 0;
-  if(j.job_type==="mkt"||COMMU_RE.test(t)) return 5;
+  if(LIVEPM_RE.test(t)) return 0;                       /* 서비스·라이브·운영 PM */
+  if(OPS_RE.test(t)) return 18;                         /* 운영·커뮤니티·SNS·CS·굿즈 운영 */
+  if(["bizpm","publish","ip","bd"].includes(j.job_type)) return 0;
+  if(j.job_type==="mkt"||/마케팅|マーケ|市场|营销|marketing/i.test(t)) return 8;
+  if(j.job_type==="service"||j.job_type==="ops") return 18;
   return 10; }
 function score(j){
   const il=impliedLang(j), ol=otherLang(j);
