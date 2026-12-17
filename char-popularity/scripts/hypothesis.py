@@ -23,7 +23,7 @@ from scipy import stats
 
 sys.path.insert(0, os.path.dirname(__file__))
 import build_outputs as bo  # noqa: E402
-from common import CSV, RAW, save_json  # noqa: E402
+from common import CSV, RAW, load_json, save_json  # noqa: E402
 
 M, MI, DM = bo.M, bo.MI, bo.DM
 W = 24            # follow-up window (months)
@@ -218,11 +218,20 @@ if len(pav) >= 48:
     yearly += [x for x in y if x["band"] in ("1-50", "51-200")]
 # Pixiv search counts for Pixiv's own top characters (needs enough months with 200 characters)
 ork, oav = pixiv_ranking_ranks("pixiv_own")
-oav = [i for i in oav if len(bo.src["pixiv_own"].get(bo.M[i] if hasattr(bo, "M") else M[i], {})) >= 150]
+oav = [i for i in oav if len(bo.src["pixiv_own"].get(M[i], {})) >= 90]   # own top 100 collected
 if len(oav) >= 48:
     t, y = analyze("pixiv_search_own", ork, sorted(oav))
-    tests += [x for x in t if x["band"] in ("1-50", "51-200")]
-    yearly += [x for x in y if x["band"] in ("1-50", "51-200")]
+    tests += [x for x in t if x["band"] == "1-50"]
+    yearly += [x for x in y if x["band"] == "1-50"]
+# Other sources' own rankings (build_native.py), independent of Danbooru
+for label, fn, min_chars, bands in (("nico_native", "nico_native_rank.json", 200, ("1-50", "51-200")),
+                                    ("reddit_native", "reddit_native_rank.json", 50, ("1-50",))):
+    nat = load_json(os.path.join(RAW, fn), {})
+    rows = {m: [r[0] for r in v] for m, v in nat.items() if m in MI and len(v) >= min_chars}
+    if len(rows) >= 48:
+        t, y = analyze(label, ranks_from(rows), sorted(MI[m] for m in rows))
+        tests += [x for x in t if x["band"] in bands]
+        yearly += [x for x in y if x["band"] in bands]
 
 
 def write(name, rows):
