@@ -391,7 +391,7 @@ function renderIP(){const k=$('ipq').value,d=D.ip[k]||{};[['danbooru','ip1'],['d
 // hypothesis (precomputed with fixed 24-month follow-up)
 const HY=D.hyp||{tests:[],yearly:[]};
 const VK={'roughly constant':'거의 일정 (변동 15% 이하)','moderate variation':'보통 변동 (15~30%)','large variation':'큰 변동 (30% 초과)','trend up':'증가 추세','trend down':'감소 추세','same mix every year':'구성비 같음','mix differs between years':'구성비 다름'};
-const SK={'entrants':'신규 진입 수','mid':'중기 (3~11개월)','mix short/mid/long':'단기·중기·장기 구성비','month-to-month retention':'다음 달 잔류율','Dec-to-Dec overlap':'12월→다음 12월 겹침','posts share of settled chars':'장기 체류 캐릭터의 투고 점유율','stock: in band < 3 months so far':'월평균 재고: 체류 3개월 미만','stock: in band >= 12 months so far':'월평균 재고: 체류 12개월 이상'};
+const SK={'entrants':'신규 진입 수','mid':'중기 (3~11개월)','mix short/mid/long':'단기·중기·장기 구성비','tenure distribution vs other years (KS)':'체류 개월 분포 (해당 연도 vs 나머지, KS 검정)','first-spell survival vs other years (log-rank)':'첫 연속 체류 생존곡선 (log-rank 검정)','month-to-month retention':'다음 달 잔류율','Dec-to-Dec overlap':'12월→다음 12월 겹침','posts share of settled chars':'장기 체류 캐릭터의 투고 점유율','stock: in band < 3 months so far':'월평균 재고: 체류 3개월 미만','stock: in band >= 12 months so far':'월평균 재고: 체류 12개월 이상'};
 const BL={'danbooru':'Danbooru (기본)','danbooru_gap1':'Danbooru · 1개월 공백 허용','danbooru_safe_only':'Danbooru · 전연령만','pixiv_daily_ranking':'Pixiv 일간 랭킹 (1~50위)'};
 const sk=s=>SK[s]||s.replace(/^short\(<= (\d+) of first (\d+)m\)$/,'단기 (진입 후 $2개월 중 $1개월 이하)').replace(/^long\(>= (\d+) of first (\d+)m\)$/,'장기 (진입 후 $2개월 중 $1개월 이상)').replace(/^long first spell\(>= (\d+)m\)$/,'첫 연속 체류 $1개월 이상');
 [...new Set(HY.tests.map(t=>t.basis))].forEach(b=>{const o=h('option',BL[b]||b,$('hypBasis'));o.value=b});$('hypBasis').onchange=renderHyp;
@@ -402,7 +402,7 @@ function renderHyp(){const b=$('hypBasis').value;
     if(!rows.length){c.textContent='데이터 부족';return}const ys=rows.map(r=>r.year);
     lineChart(c,vis('hyp',cl.map(([n,v,k])=>({n,c:css(v),v:rows.map(r=>+r[k])}))),{xs:ys,xl:i=>ys[i]+'년 진입',xt:x=>ys.map((y,i)=>[x(i),"'"+y.slice(2)]),h:220,min:0})});
   legend('hypLeg',cl.map(([n,v])=>[n,css(v)]),true,'hyp',renderHyp);
-  const rows=HY.tests.filter(t=>t.basis===b).map(t=>[t.band.replace('-','~')+'위',t.approach.startsWith('A')?'A 진입 코호트':'B~D 연도별 재고·회전',sk(t.series),t.years,t.mean??'',t.cv!=null?{v:t.cv,t:pct(t.cv)}:'',t.p_constant_rate??'',t.slope_pct_of_mean!=null?{v:t.slope_pct_of_mean,t:(t.slope_pct_of_mean>0?'+':'')+t.slope_pct_of_mean+'%'}:'',t.p_trend??'',{v:t.verdict,t:VK[t.verdict]||t.verdict,cls:/constant|same/.test(t.verdict)?'up':/large|differs|trend/.test(t.verdict)?'dn':''}]);
+  const rows=HY.tests.filter(t=>t.basis===b).map(t=>[t.band.replace('-','~')+'위',t.approach.startsWith('A')?'A 진입 코호트':t.approach.startsWith('E')?'E/F 분포 비교':'B~D 연도별 재고·회전',sk(t.series),t.years,t.mean??'',t.cv!=null?{v:t.cv,t:pct(t.cv)}:'',t.p_constant_rate??'',t.slope_pct_of_mean!=null?{v:t.slope_pct_of_mean,t:(t.slope_pct_of_mean>0?'+':'')+t.slope_pct_of_mean+'%'}:'',t.p_trend??'',{v:t.verdict,t:VK[t.verdict]||(t.verdict==='same every year'?'모든 연도 같음':t.verdict.startsWith('differs')?'다른 연도: '+t.verdict.slice(9):t.verdict),cls:/constant|same/.test(t.verdict)?'up':/large|differs|trend/.test(t.verdict)?'dn':''}]);
   table($('hypTbl'),'hyp',['구간','접근','지표','기간','평균','변동계수','일정성 p','추세 (연, 평균 대비)','추세 p','판정'],rows,[0,0,0,0,1,1,1,1,1,0])}
 renderHyp();
 recompute();

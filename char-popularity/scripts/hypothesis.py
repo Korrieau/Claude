@@ -77,6 +77,8 @@ def analyze(label, rk, months_avail, gap=0):
         # ---- A. cohorts, fixed window
         coh = collections.defaultdict(lambda: collections.Counter())
         coh_first = collections.defaultdict(lambda: collections.Counter())
+        dist = collections.defaultdict(list)
+        spl = collections.defaultdict(list)
         for c, idx in inb.items():
             e = idx[0]
             if e < first + 12 or e + W - 1 > last:  # skip left-censored first year and incomplete follow-up
@@ -91,6 +93,8 @@ def analyze(label, rk, months_avail, gap=0):
                 else:
                     break
             y = M[e][:4]
+            dist[y].append(t)
+            spl[y].append((min(L, W), L < W))  # (duration, event observed within window)
             coh[y]["n"] += 1
             coh[y]["short" if t <= SHORT else "long" if t >= LONG else "mid"] += 1
             coh_first[y]["long_first_spell"] += L >= LONG
@@ -108,6 +112,22 @@ def analyze(label, rk, months_avail, gap=0):
                               "years": f"{ys[0]}-{ys[-1]}", "n_years": len(ys), "p_constant_rate": round(p, 4),
                               "verdict": "same mix every year" if p >= 0.05 else "mix differs between years",
                               "chi2": round(chi2, 1)})
+            # E. distribution shape: each cohort's months-in-band distribution vs all other cohorts (KS),
+            # F. survival of the first spell: each cohort vs all others (log-rank)
+            ks_p, lr_p = [], []
+            for y in ys:
+                rest = [v for z in ys if z != y for v in dist[z]]
+                ks_p.append(stats.ks_2samp(dist[y], rest).pvalue)
+                a = stats.CensoredData(uncensored=[d for d, ev in spl[y] if ev], right=[d for d, ev in spl[y] if not ev])
+                b = stats.CensoredData(uncensored=[d for z in ys if z != y for d, ev in spl[z] if ev],
+                                       right=[d for z in ys if z != y for d, ev in spl[z] if not ev])
+                lr_p.append(stats.logrank(a, b).pvalue)
+            nyrs = len(ys)
+            for nm, ps in (("tenure distribution vs other years (KS)", ks_p), ("first-spell survival vs other years (log-rank)", lr_p)):
+                bad = [y for y, p in zip(ys, ps) if p < 0.05 / nyrs]
+                out_tests.append({"basis": label, "band": band, "approach": "E/F distribution", "series": nm,
+                                  "years": f"{ys[0]}-{ys[-1]}", "n_years": nyrs, "p_constant_rate": round(min(ps), 4),
+                                  "verdict": "same every year" if not bad else "differs: " + ",".join(bad)})
             for y in ys:
                 out_year.append({"basis": label, "band": band, "approach": "A cohort", "year": y, "entrants": coh[y]["n"],
                                  "short": coh[y]["short"], "mid": coh[y]["mid"], "long": coh[y]["long"],
