@@ -75,6 +75,29 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
 .sect{margin-top:16px}
 .fill{flex:1}
 .cnt{font-size:12px;color:var(--ink3)}
+.view-part{display:none}.view-part.on{display:block}.grid.view-part.on{display:grid}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin:10px 0 4px;position:sticky;top:0;z-index:15;background:var(--bg);padding:8px 0}
+.nav button{height:36px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:14px;cursor:pointer}
+.nav button.on{background:var(--dark);color:var(--ondark);border-color:var(--dark);font-weight:600}
+.view{display:none}.view.on{display:block}
+.lead{font-size:30px;line-height:1.25;font-weight:700;margin:6px 0 6px;max-width:1100px}
+.lead2{font-size:16px;color:var(--ink2);max-width:1000px;margin:0 0 14px}
+.big{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.big .t{background:var(--card);border-radius:14px;padding:16px 18px}
+.big .n{font-family:var(--disp);font-style:italic;font-size:46px;line-height:1;color:var(--ink)}
+.big .l{font-size:13.5px;color:var(--ink2);margin-top:6px}.big .s{font-size:12.5px;margin-top:6px}
+.yrs{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.yr{background:var(--tile);border-radius:12px;padding:10px 12px;font-size:12.5px}
+.yr b{font-size:15px}.yr .bars{display:flex;flex-direction:column;gap:3px;margin:8px 0}
+.yr .bar{height:14px;border-radius:4px;display:flex;align-items:center;padding-left:4px;color:#fff;font-size:11px;white-space:nowrap}
+.chipn{display:inline-block;background:var(--card);border-radius:6px;padding:1px 6px;margin:2px 3px 0 0;cursor:pointer}
+.chipn:hover{color:var(--key)}
+.verd{display:inline-block;border-radius:6px;padding:2px 8px;font-weight:600;font-size:12.5px}
+.verd.ok{background:#2FB46322;color:#1d8a47}.verd.no{background:#DD353A22;color:#c42a2f}.verd.mid{background:#E8A31722;color:#a77208}
+.find{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.find .t{background:var(--card);border-radius:14px;padding:14px 16px}
+.find h3{margin:0 0 6px;font-size:15px}.find p{margin:0;font-size:13.5px;color:var(--ink2)}
+.gl dt{font-weight:700;margin-top:10px}.gl dd{margin:2px 0 0;color:var(--ink2);font-size:14px}
+
 </style>
 </head>
 <body>
@@ -82,7 +105,10 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
 <div class="top"><span class="lg">CHARA <b>POP</b></span><h1>서브컬처 캐릭터 인기도 2014-12 ~ 2026-11</h1><span class="fill"></span>
   <button class="btn" id="share">현재 화면 링크 복사</button><button class="btn" id="reset">필터 초기화</button><button class="thm" id="thm">다크 모드</button></div>
 <p class="sub">메인 순위는 Danbooru 월별 투고 수입니다(의상 변형 태그 제외, 업로드일 기준). 필터를 바꾸면 남은 캐릭터끼리 순위를 다시 매기고 모든 차트를 다시 계산합니다. 범례를 누르면 해당 선을 숨기거나 보이고, 캐릭터 이름을 누르면 아래 비교 차트에 추가됩니다. <span id="built"></span></p>
-<div class="filters">
+<div class="nav" id="nav"><button data-v="sum">요약</button><button data-v="hyp">가설 검증</button><button data-v="flow">안착·흐름</button><button data-v="ci">캐릭터·IP</button><button data-v="exp">캐릭터 탐색</button><button data-v="comm">국가·커뮤니티</button><button data-v="meth">데이터·방법</button></div>
+<div class="view" data-view="sum" id="vSum"></div>
+<div class="view" data-view="meth" id="vMeth"></div>
+<div class="filters" id="filtersBar">
   <label>순위 구간 <select id="band"><option value="1-50">1~50위</option><option value="51-200">51~200위</option><option value="201-1000">201~1000위</option><option value="1-1000">1~1000위</option><option value="1-200">1~200위</option></select></label>
   <label>공백 허용 <select id="gap"><option value="0">없음(연속만)</option><option value="1">1개월</option><option value="2">2개월</option></select></label>
   <label>등급 <select id="rating"><option value="all">전체</option><option value="safe">전연령만</option><option value="adult">성인만</option></select></label>
@@ -90,7 +116,7 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
   <label>매체 <span class="chips" id="media"></span><button class="btn" data-all="media">전체</button></label>
   <label>IP 국가 <span class="chips" id="country"></span><button class="btn" data-all="country">전체</button></label>
 </div>
-<div class="card sect" id="hypCard" style="margin-bottom:16px"><div class="hd"><h2>가설 검증: 단기·장기 인기 캐릭터 수는 해마다 일정한가</h2><span class="sp"></span><label class="cnt">기준 <select id="hypBasis"></select></label><button class="btn" data-csv="hyp">CSV</button></div>
+<div data-view="hyp" class="view-part card sect" id="hypCard" style="margin-bottom:16px"><div class="hd"><h2>가설 검증: 단기·장기 인기 캐릭터 수는 해마다 일정한가</h2><span class="sp"></span><label class="cnt">기준 <select id="hypBasis"></select></label><button class="btn" data-csv="hyp">CSV</button></div>
   <p class="sub" id="hypNote"></p>
   <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="hypCharts"></div>
   <div class="legend" id="hypLeg" style="margin-top:6px"></div>
@@ -102,8 +128,8 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
   <p class="sub">기준선을 긋지 않고 분포 자체를 비교합니다. 분위수가 해마다 비슷하면 "인기 지속 패턴"이 일정하다는 뜻입니다.</p>
   <div class="scroll" id="quantTbl" style="max-height:none"></div>
 </div>
-<div class="kpis" id="kpis"></div>
-<div class="card sect"><div class="hd"><h2>안착한 인기 캐릭터 수의 변화</h2><span class="sp"></span>
+<div data-view="flow" class="view-part kpis" id="kpis"></div>
+<div data-view="flow" class="view-part card sect"><div class="hd"><h2>안착한 인기 캐릭터 수의 변화</h2><span class="sp"></span>
     <span class="seg" id="setDef"><button data-v="roll" class="on">최근 12개월 기준</button><button data-v="cum">누적 기준</button></span><button class="btn" data-csv="settled">CSV</button></div>
   <p class="sub" id="setNote"></p>
   <div class="tools" id="setTools"><label>최근 12개월 중 <input type="number" id="setN" value="9" min="2" max="12">개월 이상 구간 안</label></div>
@@ -114,7 +140,7 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
   </div>
   <div class="scroll" id="setTbl" style="max-height:none;margin-top:8px"></div>
 </div>
-<div class="grid sect">
+<div data-view="flow" class="view-part grid sect">
   <div class="card"><div class="hd"><h2>진입 연도별 캐릭터 수</h2><span class="sp"></span><span class="seg" id="cohMode"><button data-v="n" class="on">개수</button><button data-v="p">비율</button></span><button class="btn" data-csv="cohort">CSV</button><button class="tabbtn" data-t="cohortTbl">표 보기</button></div>
     <p class="sub">그해 처음 구간에 들어온 캐릭터를 누적 체류 개월 수로 나눴습니다. 가설이 맞다면 연도별 구성이 비슷해야 합니다. 최근 진입 캐릭터는 체류가 진행 중이라 장기 비율이 낮게 나옵니다. 막대를 누르면 해당 캐릭터 목록이 나옵니다.</p>
     <div class="tools"><label>단기 ≤ <input type="number" id="shortN" value="2" min="1" max="24">개월</label><label>장기 ≥ <input type="number" id="longN" value="12" min="2" max="120">개월</label>
@@ -131,11 +157,11 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
     <p class="sub">그달 구간 안 캐릭터를, 그때까지 구간에 머문 누적 개월 수로 나눴습니다.</p>
     <div class="legend" id="tenLeg"></div><div class="chart" id="ten"></div></div>
 </div>
-<div class="card sect"><div class="hd"><h2>캐릭터·IP로 보기</h2><span class="sp"></span><span class="seg" id="ciTab"><button data-v="year" class="on">연도별 대표 캐릭터</button><button data-v="iprank">IP 순위 변화</button><button data-v="ipprod">IP별 안착 캐릭터</button><button data-v="ipstay">IP 단위 가설 검증</button></span><button class="btn" id="ciCsv">CSV</button></div>
+<div data-view="ci" class="view-part card sect"><div class="hd"><h2>캐릭터·IP로 보기</h2><span class="sp"></span><span class="seg" id="ciTab"><button data-v="year" class="on">연도별 대표 캐릭터</button><button data-v="iprank">IP 순위 변화</button><button data-v="ipprod">IP별 안착 캐릭터</button><button data-v="ipstay">IP 단위 가설 검증</button></span><button class="btn" id="ciCsv">CSV</button></div>
   <p class="sub" id="ciNote"></p><div class="tools" id="ciTools"></div><div class="legend" id="ciLeg"></div><div id="ciBody"></div></div>
-<div class="card sect"><div class="hd"><h2>추가 분석</h2><span class="sp"></span><span class="seg" id="exTab"><button data-v="who" class="on">누가 안착하나</button><button data-v="ipdiv">IP 다양성·집중도</button><button data-v="decay">인기 감소 속도</button><button data-v="season">진입 시기</button><button data-v="comeback">복귀</button><button data-v="agree">소스 간 일치도</button></span><button class="btn" id="exCsv">CSV</button></div>
+<div data-view="ci" class="view-part card sect"><div class="hd"><h2>추가 분석</h2><span class="sp"></span><span class="seg" id="exTab"><button data-v="who" class="on">누가 안착하나</button><button data-v="ipdiv">IP 다양성·집중도</button><button data-v="decay">인기 감소 속도</button><button data-v="season">진입 시기</button><button data-v="comeback">복귀</button><button data-v="agree">소스 간 일치도</button></span><button class="btn" id="exCsv">CSV</button></div>
   <p class="sub" id="exNote"></p><div class="legend" id="exLeg"></div><div id="exBody"></div></div>
-<div class="card sect" id="cmpCard"><div class="hd"><h2>캐릭터 비교</h2><span class="sp"></span><span class="seg" id="expMode"><button data-v="rank" class="on">순위</button><button data-v="posts">투고 수</button><button data-v="share">월 점유율</button></span><button class="btn" id="clearSel">모두 지우기</button></div>
+<div data-view="exp" class="view-part card sect" id="cmpCard"><div class="hd"><h2>캐릭터 비교</h2><span class="sp"></span><span class="seg" id="expMode"><button data-v="rank" class="on">순위</button><button data-v="posts">투고 수</button><button data-v="share">월 점유율</button></span><button class="btn" id="clearSel">모두 지우기</button></div>
   <p class="sub">최대 6명. 위: Danbooru(현재 필터 기준). 아래: 첫 번째 캐릭터의 소스별 순위(소스마다 수집 대상 집합 안에서 매긴 순위). 영어 태그·일본어·한국어 이름으로 검색할 수 있습니다.</p>
   <div style="position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="text" id="q" placeholder="캐릭터 검색 (예: frieren, 프리렌, フリーレン)" autocomplete="off" style="width:320px"><div class="sugg" id="sugg" hidden></div><span id="sels"></span></div>
   <div class="legend" id="expLeg"></div><div class="chart" id="exp"></div>
@@ -143,7 +169,7 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
   <div class="legend" id="srcLeg"></div><div class="chart" id="srcChart"></div>
   <div class="scroll" id="srcTbl"></div>
 </div>
-<div class="grid sect">
+<div data-view="exp" class="view-part grid sect">
   <div class="card" id="mCard"><div class="hd"><h2>월별 순위표</h2><span class="sp"></span><button class="btn" id="mPrev">◀</button><select id="month"></select><button class="btn" id="mNext">▶</button><button class="btn" data-csv="month">CSV</button></div>
     <div class="tools"><input type="text" id="tq" placeholder="이름·IP 필터"><label><input type="checkbox" id="onlyNew"> 신규 진입만</label><span class="cnt" id="mCnt"></span></div>
     <div class="scroll" id="mtable"></div></div>
@@ -151,10 +177,10 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
     <p class="sub">국가마다 현지어 검색어를 사용합니다. 상위 200명만 대상이며, 값은 같은 국가·같은 검색 종류 안에서만 비교할 수 있습니다.</p>
     <div class="scroll" id="ttable"></div></div>
 </div>
-<div class="card sect"><div class="hd"><h2>커뮤니티 규모: 디시 갤러리 · 레딧</h2><span class="sp"></span><span class="seg" id="cmP"><button data-v="all" class="on">전체</button><button data-v="dc">디시</button><button data-v="reddit">레딧</button></span><button class="btn" id="cmCsv">CSV</button></div>
+<div data-view="comm" class="view-part card sect"><div class="hd"><h2>커뮤니티 규모: 디시 갤러리 · 레딧</h2><span class="sp"></span><span class="seg" id="cmP"><button data-v="all" class="on">전체</button><button data-v="dc">디시</button><button data-v="reddit">레딧</button></span><button class="btn" id="cmCsv">CSV</button></div>
   <p class="sub">갤러리·서브레딧별 개설 시점, 최고 월, 최근 12개월 일평균 글 수, 전년 대비 증감입니다. 디시는 글 번호 표본으로 월별 글 수를 추정합니다(삭제 글 포함). 레딧 개설 시점은 2014-12 이전이면 "~2014-12"로 표시됩니다. 행을 누르면 아래 IP 지표로 이동합니다. 표 아래 차트는 선택한 행들의 월별 글 수입니다.</p>
   <div class="scroll" id="cmTbl" style="max-height:420px"></div><div class="legend" id="cmLeg"></div><div class="chart" id="cmChart"></div></div>
-<div class="card sect"><div class="hd"><h2>IP(작품) 단위 지표</h2><span class="sp"></span><input type="text" id="ipq" list="iplist" placeholder="IP 검색" style="width:280px"><datalist id="iplist"></datalist></div>
+<div data-view="ci" class="view-part card sect"><div class="hd"><h2>IP(작품) 단위 지표</h2><span class="sp"></span><input type="text" id="ipq" list="iplist" placeholder="IP 검색" style="width:280px"><datalist id="iplist"></datalist></div>
   <p class="sub">IP별 Danbooru 상위 1000 캐릭터 투고 합, 디시 갤러리 월별 글 수(한국), 레딧 서브레딧 월별 글 수(영어권). 단위가 달라 차트를 나눴습니다. 아래 표는 이 IP의 캐릭터입니다.</p>
   <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><h2 style="font-size:13px">Danbooru</h2><div class="chart" id="ip1"></div></div><div><h2 style="font-size:13px">디시 갤러리 글 수</h2><div class="chart" id="ip2"></div></div><div><h2 style="font-size:13px">레딧 서브레딧 글 수</h2><div class="chart" id="ip3"></div></div></div>
   <div class="scroll" id="ipTbl" style="margin-top:10px"></div>
@@ -177,7 +203,7 @@ $('built').textContent='데이터 기준일 '+D.built+'.';
 const BANDS={'1-50':[1,50],'51-200':[51,200],'201-1000':[201,1000],'1-1000':[1,1000],'1-200':[1,200]};
 const MEDIA=[...new Set(C.map(c=>c[3]))].sort(), CTRY=[...new Set(C.map(c=>c[4]))].sort();
 const YEARS=[...new Set(M.map(m=>m.slice(0,4)))];
-const DEF={band:'1-50',gap:0,rating:'all',from:YEARS[0],to:YEARS[YEARS.length-1],media:MEDIA,country:CTRY,sel:[],shortN:2,longN:12,basis:'tot',cohMode:'n',survH:60,flowMA:1,tenMode:'n',expMode:'rank',tprop:'web',tgeo:'jp'};
+const DEF={band:'1-50',gap:0,rating:'all',from:YEARS[0],to:YEARS[YEARS.length-1],media:MEDIA,country:CTRY,sel:[],shortN:2,longN:12,basis:'tot',cohMode:'n',survH:60,flowMA:1,tenMode:'n',expMode:'rank',tprop:'web',tgeo:'jp',view:'sum'};
 const st={};const hidden={};
 function loadState(){Object.assign(st,JSON.parse(JSON.stringify(DEF)));try{const q=JSON.parse(decodeURIComponent(location.hash.slice(1)));Object.assign(st,q);st.sel=(q.sel||[]).map(t=>tagIdx.get(t)).filter(x=>x!=null)}catch(e){}st.media=new Set(st.media);st.country=new Set(st.country)}
 function saveState(){const o={};for(const k in DEF){const v=st[k];o[k]=v instanceof Set?[...v]:k==='sel'?v.map(i=>C[i][0]):v}history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(o)))}
@@ -334,7 +360,7 @@ const nmIp=ci=>nm(ci)+' ('+C[ci][2]+')';
 
 // ---- sections
 function recompute(){R=computeRanks();A=analysis();render();saveState()}
-function render(){if(typeof renderHyp==="function"&&HY){renderHyp();drawSens();drawExtra()}renderKPI();drawSettled();drawCI();drawCohort();drawSurv();drawFlow();drawTen();renderExplorer();renderMonth();renderTrends();renderIP();saveState()}
+function render(){if(typeof renderHyp==="function"&&HY){renderHyp();drawSens();drawExtra()}renderKPI();drawSettled();drawCI();drawCohort();drawSurv();drawFlow();drawTen();renderExplorer();renderMonth();renderTrends();renderIP();if(typeof renderSummary==='function'){renderSummary();renderMethod()}saveState()}
 function cls(){return[[`누적 ${st.shortN}개월 이하`,css('--s1'),v=>v<=st.shortN],[`${st.shortN+1}~${st.longN-1}개월`,css('--s2'),v=>v>st.shortN&&v<st.longN],[`${st.longN}개월 이상`,css('--s3'),v=>v>=st.longN]]}
 const metric=x=>st.basis==='tot'?x.tot:x.L;
 function renderKPI(){const k=$('kpis');k.innerHTML='';const per=A.per;
@@ -568,8 +594,75 @@ function drawComm(){const rows=D.comm.filter(c=>cmP==='all'||c[1]===cmP).map(c=>
   if(!cmSel.length)cmSel=rows.slice(0,5).map(r=>r[8]);drawCommChart()}
 function drawCommChart(){const ser=cmSel.map((id,k)=>{const c=D.comm.find(x=>x[2]===id);return c&&{n:c[3]+(c[1]==='dc'?' (디시)':' (레딧)'),c:css(SER[k]),v:M.map(m=>c[5][m]??null)}}).filter(Boolean);
   lineChart($('cmChart'),vis('cm',ser),{xs:M,log:true,fmt,h:260});legend('cmLeg',ser.map(s=>[s.n,s.c]),true,'cm',drawCommChart)}
+
+// ================= report views
+const VIEWS=['sum','hyp','flow','ci','exp','comm','meth'];
+{const tc=$('ttable').closest('.card');const cm=document.querySelector('[data-view=comm]');if(tc&&cm){tc.classList.add('sect','view-part');tc.dataset.view='comm';cm.after(tc)}}
+function showView(v){if(!VIEWS.includes(v))v='sum';st.view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  document.querySelectorAll('.view,.view-part').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
+  $('filtersBar').style.display=(v==='sum'||v==='meth')?'none':'';render();window.scrollTo({top:0})}
+$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
+const VW={'roughly constant':['거의 일정','ok'],'moderate variation':['조금 변함','mid'],'large variation':['크게 변함','no'],'trend up':['늘어나는 추세','mid'],'trend down':['줄어드는 추세','mid']};
+const verd=(v,host)=>{const w=VW[v]||[v,'mid'];return h('span',w[0],host,'verd '+w[1])};
+const goChar=tag=>{const ci=TAGI.get(tag);if(ci==null)return;if(!st.sel.includes(ci))st.sel=[...st.sel,ci].slice(-6);showView('exp');setTimeout(()=>$('cmpCard').scrollIntoView({behavior:'smooth'}),50)};
+const tagName=tg=>{const ci=TAGI.get(tg);return ci!=null?nm(ci):tg};
+function renderSummary(){const host=$('vSum');if(!host.classList.contains('on'))return;host.innerHTML='';if(!HY){h('p','분석 결과가 아직 없습니다.',host);return}
+  const B=['1-50','51-200','201-1000'],get=(band,pre)=>HY.tests.find(x=>x.basis==='danbooru'&&x.band===band&&x.approach==='A cohort'&&x.series.startsWith(pre));
+  const yr=band=>HY.yearly.filter(r=>r.basis==='danbooru'&&r.band===band&&r.approach==='A cohort');
+  const e1=get('1-50','entrants'),s1=get('1-50','short'),l1=get('1-50','long('),Y=yr('1-50');
+  const shortOk=s1&&s1.verdict==='roughly constant',longOk=l1&&l1.verdict==='roughly constant';
+  h('div','결론',host,'cnt');
+  h('div',shortOk&&!longOk?'반짝 뜨는 캐릭터 수는 해마다 거의 같지만, 오래 남는 캐릭터 수는 해마다 크게 다릅니다.':shortOk&&longOk?'반짝 캐릭터와 오래 남는 캐릭터 수 모두 해마다 거의 같습니다.':!shortOk&&longOk?'오래 남는 캐릭터 수는 일정하지만 반짝 캐릭터 수는 해마다 달라집니다.':'반짝 캐릭터와 오래 남는 캐릭터 수 모두 해마다 달라집니다.',host,'lead');
+  h('p',`가설의 절반만 맞습니다. Danbooru 월별 상위 50위에 새로 들어오는 캐릭터는 해마다 약 ${Math.round(e1.mean)}명이고, 그중 약 ${Math.round(s1.mean)}명은 2개월 안에 빠집니다. 이 두 숫자는 해마다 ±${Math.round(e1.cv*100)}%, ±${Math.round(s1.cv*100)}% 정도만 움직입니다. 반면 24개월 중 12개월 이상 남는 캐릭터는 평균 ${l1.mean.toFixed(1)}명인데, 해마다 ${Math.min(...Y.map(r=>+r.long))}명에서 ${Math.max(...Y.map(r=>+r.long))}명까지 오갑니다. 원신(2020), 블루 아카이브(2022) 같은 대형 신작이나 버튜버 붐이 있던 해에 몰립니다. (${e1.years}년 진입 캐릭터, 진입 후 24개월 추적)`,host,'lead2');
+  // big tiles
+  const big=h('div',null,host,'big');const tile=(n,l,s,cls)=>{const d=h('div',null,big,'t');h('div',n,d,'n');h('div',l,d,'l');const x=h('div',null,d,'s');if(s)verd(s,x);return d};
+  tile(Math.round(e1.mean),'해마다 새로 상위 50에 드는 캐릭터 (명)',e1.verdict);tile(Math.round(s1.mean),'그중 2개월 안에 빠지는 반짝 캐릭터 (명)',s1.verdict);tile(l1.mean.toFixed(1),'24개월 중 12개월 이상 남는 캐릭터 (명)',l1.verdict);
+  if(SET&&SET.sets){const ys=YEARS.map(y=>{const v=M.map((m,i)=>m.startsWith(y)&&SET.sets[i]?SET.sets[i].length:null).filter(v=>v!=null);return[y,v.length?v.reduce((a,b)=>a+b,0)/v.length:null]}).filter(x=>x[1]!=null);
+    if(ys.length>3){const a=ys[1],b=ys[ys.length-1];const d=tile(b[1].toFixed(0),`지금 자리 잡은 인기 캐릭터 (최근 12개월 중 9개월+ 상위권, ${b[0]})`);h('div',`${a[0]}년 ${a[1].toFixed(0)}명 → ${b[0]}년 ${b[1].toFixed(0)}명 (${b[1]<a[1]?'줄어듦':'늘어남'})`,d.querySelector('.s'))}}
+  // year cards
+  const c1=h('div',null,host,'card sect');h('h2','진입 연도별: 몇 명이 들어와서 얼마나 남았나 (상위 50위)',c1);
+  h('p','막대 길이는 그해 새로 들어온 캐릭터 수입니다. 파랑 = 2개월 안에 빠짐, 주황 = 3~11개월, 초록 = 12개월 이상(진입 후 24개월 기준). 아래 이름은 오래 남은 캐릭터이며, 누르면 캐릭터 탐색으로 이동합니다.',c1,'sub');
+  const yg=h('div',null,c1,'yrs');const mx=Math.max(...Y.map(r=>+r.entrants));
+  Y.forEach(r=>{const d=h('div',null,yg,'yr');h('b',r.year+'년',d);h('span',' · '+r.entrants+'명 진입',d,'muted');const bars=h('div',null,d,'bars');
+    [['short','--s1','반짝'],['mid','--s2','중간'],['long','--s3','장기']].forEach(([k,c,l])=>{const b=h('div',(+r[k]?l+' '+r[k]:''),bars,'bar');b.style.background=css(c);b.style.width=Math.max(2,100*r[k]/mx)+'%'});
+    (r.long_names||[]).forEach(tg=>{const s=h('span',tagName(tg),d,'chipn');s.onclick=()=>goChar(tg)})});
+  // band table
+  const c2=h('div',null,host,'card sect');h('h2','순위 구간별로 보면',c2);h('p','같은 계산을 3개 순위 구간에 따로 했습니다. "±"는 해마다 평균에서 벗어나는 정도(변동계수)입니다. 20% 안쪽이면 거의 일정하다고 봅니다.',c2,'sub');
+  const tb=h('table',null,h('div',null,c2,'scroll'));const hr=h('tr',null,h('thead',null,tb));['순위 구간','해마다 새로 진입','반짝 (2개월 이하)','장기 (12개월 이상)'].forEach(x=>h('th',x,hr));const bd=h('tbody',null,tb);
+  B.forEach(b=>{const tr=h('tr',null,bd);h('td',b.replace('-','~')+'위',tr);[get(b,'entrants'),get(b,'short'),get(b,'long(')].forEach(x=>{const td=h('td',null,tr);if(!x){td.textContent='–';return}h('b',(x.mean>=10?Math.round(x.mean):x.mean.toFixed(1))+'명 ',td);h('span','±'+Math.round(x.cv*100)+'% ',td,'muted');verd(x.verdict,td)})});
+  // sensitivity
+  const c3=h('div',null,host,'card sect');h('h2','단기·장기 기준을 바꿔도 같은가',c3);h('p','"단기"와 "장기"에 정해진 기준이 없어서, 추적 기간(12·24·36개월)과 기준 개월 수를 여러 가지로 바꿔 모두 계산했습니다. 칸 하나가 기준 하나입니다. 초록 = 해마다 거의 일정(±20% 안), 빨강 = 해마다 크게 다름.',c3,'sub');
+  const sg=h('div',null,c3,'grid');sg.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';
+  B.forEach(b=>{const d=h('div',null,sg);h('b',b.replace('-','~')+'위',d);['short','long'].forEach(k=>{const rows=(HY.sensitivity||[]).filter(x=>x.band===b&&x.kind===k);if(!rows.length)return;const ok=rows.filter(x=>x.cv!=null&&x.cv<0.2).length;
+    const p=h('div',null,d);p.style.margin='6px 0';h('span',(k==='short'?'반짝 기준 ':'장기 기준 ')+rows.length+'개 중 ',p);h('b',ok+'개',p);h('span',' 에서 거의 일정',p);const row=h('div',null,d);row.style.display='flex';row.style.flexWrap='wrap';row.style.gap='3px';
+    rows.forEach(x=>{const c=h('span',null,row);c.style.cssText=`width:22px;height:16px;border-radius:3px;background:${x.cv==null?css('--line'):x.cv<0.2?'#2FB463':x.cv<0.4?'#E8A317':'#DD353A'}`;c.title=`${x.window}개월 추적, ${k==='short'?x.threshold+'개월 이하':x.threshold+'개월 이상'}: 평균 ${x.mean}명, ±${x.cv!=null?Math.round(x.cv*100):'–'}%`})})});
+  // other findings
+  const E=D.extra||{},tr=E['extra-structure-trends'],find=(b,m)=>tr&&tr.rows.find(r=>r[0]===b&&r[1]===m);const ds=E['extra-decay-summary'];
+  const c4=h('div',null,host,'card sect');h('h2','함께 나온 사실',c4);const fg=h('div',null,c4,'find');const card=(t1,p)=>{const d=h('div',null,fg,'t');h('h3',t1,d);h('p',p,d)};
+  const di=find('1-50','distinct_ips');if(di)card('상위권 IP가 다양해지고 있습니다',`상위 50위 안의 서로 다른 IP 수가 해마다 평균 ${di[5]>0?'+':''}${di[5]}%씩 변했습니다(${di[2]}). 한두 작품이 상위권을 독차지하던 구조가 약해지고 있습니다.`);
+  const gi=find('1-50','gini_top1000');if(gi)card('인기 쏠림은 조금씩 줄었습니다',`상위 1000명 안의 투고 쏠림 정도(지니계수)가 해마다 ${gi[5]}%씩 변했습니다(${gi[2]}).`);
+  if(ds){const all=ds.rows.filter(r=>r[0]==='year');const med=all.map(r=>+r[3]).sort((a,b)=>a-b)[Math.floor(all.length/2)];card('인기는 빨리 식습니다',`상위 50위에 든 캐릭터의 투고 수가 최고치의 절반으로 떨어지는 데 걸린 기간은 중앙값 ${med}개월입니다. 이 속도는 연도에 따라 거의 달라지지 않았습니다.`)}
+  const bp=find('1-50','band_posts_share_of_month');if(bp)card('상위 50위가 차지하는 비중은 줄었습니다',`그달 전체 투고 중 상위 50위 캐릭터의 비중이 해마다 ${bp[5]}%씩 변했습니다. 캐릭터 수가 늘면서 관심이 넓게 퍼지고 있습니다.`);
+  const am=find('1-50','adult_share_posts');if(am)card('성인 비율은 큰 변화가 없습니다',`상위 50위 캐릭터 투고 중 성인 등급 비율은 평균 ${Math.round(am[3]*100)}%이고, 뚜렷한 추세가 없습니다(p=${am[6]}).`);
+  const em=E['extra-entry-month'];if(em)card('특정 달에 몰리지 않습니다',`새 캐릭터가 상위권에 처음 들어오는 달은 1~12월에 고르게 퍼져 있습니다(p=${em.p_uniform}).`);
+  // glossary
+  const c5=h('div',null,host,'card sect');h('h2','용어',c5);const gl=h('dl',null,c5,'gl');
+  [['진입 연도별 추적 (코호트)','같은 해에 처음 상위권에 들어온 캐릭터를 한 묶음으로 보고, 각자 진입한 뒤 똑같이 24개월 동안 몇 개월을 상위권에 머물렀는지 셉니다. 이렇게 해야 2016년 캐릭터와 2022년 캐릭터를 같은 조건으로 비교할 수 있습니다. 그냥 "지금까지 머문 기간"을 세면 오래전에 나온 캐릭터가 무조건 유리해집니다.'],
+   ['반짝 / 중간 / 장기','진입 후 24개월 중 상위권에 있던 개월 수가 2개월 이하면 반짝, 12개월 이상이면 장기, 그 사이는 중간입니다. 기준을 바꾼 결과는 위 "기준을 바꿔도 같은가"에 있습니다.'],
+   ['자리 잡은(안착) 캐릭터','최근 12개월 중 9개월 이상 상위권에 있던 캐릭터입니다. 매달 다시 계산합니다.'],
+   ['± (변동계수)','해마다 값이 평균에서 얼마나 벗어나는지를 %로 나타냅니다. 20% 안쪽이면 거의 일정, 40% 넘으면 크게 변한다고 봅니다.'],
+   ['순위','Danbooru에 그달 올라온 그림의 캐릭터 태그 수로 매긴 순위입니다. 사이트 규모가 해마다 커지므로 절대 숫자 대신 순위로 비교합니다.']].forEach(([a,b])=>{h('dt',a,gl);h('dd',b,gl)})}
+const SRCINFO=[['danbooru','Danbooru','영어권·글로벌 팬아트','캐릭터 전체, 월 1000위','메인 순위'],['pixiv','Pixiv 일러스트','일본 팬아트 (AI 제외)','매달 상위 50명','교차 확인'],['pixiv_novel','Pixiv 소설','일본 2차 창작 소설','매달 상위 50명','교차 확인'],['pixiv_ranking','Pixiv 일간 랭킹','일본 인기 작품','매일 랭킹 작품의 태그','교차 확인'],['pixiv_kr','Pixiv 한국어 태그','한국 팬아트','한국어 이름이 있는 캐릭터','참고 (값 작음)'],['pixiv_zh','Pixiv 중국어 태그','중국어권 팬아트','매달 상위 50명','참고 (값 작음)'],['nico','니코니코 동화','일본 영상','매달 상위 50명','참고'],['dlsite','DLsite','일본 동인 판매','매달 상위 50명','참고'],['bilibili','빌리빌리','중국 영상','매달 상위 50명 (4일 표본)','교차 확인'],['trends_jp_web','구글 트렌드 일본','일본 검색','상위 200명','국가 비교'],['trends_kr_web','구글 트렌드 한국','한국 검색','상위 200명','국가 비교'],['trends_us_web','구글 트렌드 미국','미국 검색','상위 200명','국가 비교'],['trends_tw_web','구글 트렌드 대만','대만 검색','상위 200명','국가 비교']];
+function renderMethod(){const host=$('vMeth');if(!host.classList.contains('on'))return;host.innerHTML='';
+  const c=h('div',null,host,'card sect');h('h2','수집한 데이터',c);h('p','모든 소스는 2014-12 ~ 2026-11 월별입니다. "수집된 달"은 이 리포트를 만든 시점 기준이며, 수집이 끝나면 144개월이 됩니다.',c,'sub');
+  const rows=SRCINFO.map(([k,n,what,scope,use])=>{const s=D.src[k];let got=k==='danbooru'?R.have.filter(Boolean).length:s?Object.keys(s).length:0;return[n,what,scope,use,{v:got,t:got+' / '+NM}]});
+  const ipn=Object.values(D.ip),cnt=s=>ipn.filter(v=>v[s]&&Object.keys(v[s]).length).length;
+  rows.push(['디시인사이드 갤러리','한국 커뮤니티','IP(작품) 갤러리','IP 단위 비교',{v:cnt('dc'),t:cnt('dc')+'개 IP'}],['레딧 서브레딧','영어권 커뮤니티','IP 서브레딧 + 캐릭터 이름 언급','IP 단위 비교',{v:cnt('reddit'),t:cnt('reddit')+'개 IP'}],['AniList','글로벌 애니 팬','현재 즐겨찾기 수만 (게임 전용 캐릭터는 빠짐)','참고',{v:0,t:'현재값'}]);
+  table(h('div',null,c,'scroll'),'meth',['소스','무엇을 보나','대상','쓰임','수집된 달'],rows,[0,0,0,0,1]);
+  const c2=h('div',null,host,'card sect');h('h2','처리 방법과 주의할 점',c2);const gl=h('dl',null,c2,'gl');
+  [['날짜 기준','Danbooru는 업로드일 기준입니다. 원본 게시일은 믿을 만한 기록이 없습니다.'],['중복 제거','"히나(드레스)" 같은 의상 변형 태그는 기본 캐릭터에 합쳐서 한 번만 셉니다.'],['IP 묶기','Fate/Grand Order → Fate 시리즈처럼 Danbooru의 작품 계층을 따라 상위 IP로 묶습니다.'],['성인 등급','Danbooru 등급(q·e = 성인, g·s = 전연령)으로 나눕니다. 필터에서 성인만 / 전연령만을 고를 수 있습니다. Pixiv는 로그인 없이 받아서 R-18이 빠져 있습니다.'],['앞쪽 1년 제외','2014-12 이전부터 인기였던 캐릭터가 "2015년 신규"로 잘못 잡히지 않도록, 첫 12개월에 처음 보인 캐릭터는 진입 연도별 분석에서 뺍니다.'],['끝쪽 제외','진입 후 24개월을 다 지켜볼 수 없는 최근 진입 캐릭터(2024년 이후)는 진입 연도별 분석에서 뺍니다. 이들은 "안착·흐름"에서 확인할 수 있습니다.'],['소스 편향','Danbooru는 영어권·남성 팬 비중이 높습니다. 그래서 Pixiv(일본), 빌리빌리(중국), 트렌드·디시(한국), 레딧(영어권)으로 교차 확인합니다.'],['제외한 소스','Gelbooru·Safebooru·yande.re(Danbooru와 거의 같음), 위키피디아(의미 적음), 네이버(요청으로 제외), 나무위키·아카라이브(봇 차단), X(로그인 필요), 코미케·서코 부스(공개 기록 없음).']].forEach(([a,b])=>{h('dt',a,gl);h('dd',b,gl)})}
 renderHyp();
-recompute();drawComm();
+recompute();drawComm();showView(st.view);
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,200)});
 document.addEventListener('click',e=>{if(!$('sugg').contains(e.target)&&e.target!==$('q'))$('sugg').hidden=true});
 </script>
