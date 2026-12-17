@@ -147,9 +147,8 @@ for s in SOURCES:
             long_rows.append([m, s, c, round(v, 2), r, len(vals)])
 write("source-monthly-values.csv", ["month", "source", "tag", "value", "rank_in_tracked_set", "tracked_n"], long_rows)
 
-# ---------------------------------------------------------------- combined rank (tracked set, weights pending)
-WEIGHTS = {"danbooru": 30, "pixiv": 25, "trends": 15, "reddit_mention": 10, "bilibili": 10,
-           "pixiv_ranking": 5, "pixiv_novel": 5}
+# ---------------------------------------------------------------- combined rank (tracked set, equal weights per user decision)
+WEIGHTS = {k: 1 for k in ("danbooru", "pixiv", "trends", "reddit_mention", "bilibili", "pixiv_ranking", "pixiv_novel")}
 trend_keys = [s for s in SOURCES if s.startswith("trends_")]
 tracked = set(c for s in ("pixiv", "bilibili") for m in src[s] for c in src[s][m])
 comb_rows = []
