@@ -8,6 +8,7 @@ inputs:  data/raw/reddit_subs.json   {work_key: [subreddit, ...]}
 outputs: data/raw/reddit/sub_{name}.json, data/raw/reddit/char_{tag}.json  {YYYY-MM: count}
 """
 import os
+import sys
 import time
 
 from common import RAW, UA, Polite, load_json, save_json
@@ -86,13 +87,12 @@ def series(path, params):
 
 
 if __name__ == "__main__":
+    k, n = (int(sys.argv[1]), int(sys.argv[2])) if len(sys.argv) > 2 else (0, 1)
     subs = load_json(os.path.join(RAW, "reddit_subs.json"), {})
-    for work, lst in subs.items():
-        for s in lst:
-            series(os.path.join(D, f"sub_{s}.json"), {"subreddit": s})
-            print("sub", s, "done", flush=True)
     chars = load_json(os.path.join(RAW, "reddit_chars.json"), {})
-    for tag, v in chars.items():
-        series(os.path.join(D, f"char_{tag}.json"), {"subreddit": v["sub"], "title": v["term"]})
-        print("char", tag, "done", flush=True)
+    jobs = [("sub", lst[0], {"subreddit": lst[0]}) for lst in subs.values() if lst]  # main subreddit per IP
+    jobs += [("char", tag, {"subreddit": v["sub"], "title": v["term"]}) for tag, v in chars.items()]
+    for kind, name, params in jobs[k::n]:
+        series(os.path.join(D, f"{kind}_{name}.json"), params)
+        print(kind, name, "done", flush=True)
     print("reddit done")
