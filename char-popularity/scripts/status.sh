@@ -1,0 +1,5 @@
+#!/bin/bash
+S=/tmp/claude-0/s/861791423991/scratchpad; R=/home/user/Claude/char-popularity/data/raw
+n=$(pgrep -f "supervise.sh" | wc -l); if [ "$n" -lt 8 ]; then (cd /home/user/Claude/char-popularity/scripts && ./start_all.sh >/dev/null 2>&1); echo "relaunched"; fi
+d=$(python3 -c "import json,glob;print(sum(1 for f in glob.glob('$R/danbooru/*.json') if json.load(open(f)).get('done')))")
+echo "$(date +%H:%M) dan=$d jp=$(grep -c 'done (' $S/cc-jp.log) cn=$(grep -c 'done (' $S/cc-cn.log) kr=$(grep -c 'done (' $S/cc-kr.log) px=$(ls $R/pixiv_ranking|wc -l) trends=$(tail -n1 $S/trends.log|cut -c1-14) ani=$(tail -n1 $S/anilist.log|cut -c1-9) dc=$(ls $R/dc|wc -l) reddit=$(ls $R/reddit 2>/dev/null|wc -l) sup=$(pgrep -f supervise.sh|wc -l)"
