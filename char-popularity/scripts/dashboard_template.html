@@ -167,6 +167,7 @@ const M=D.M, NM=M.length, MI=Object.fromEntries(M.map((m,i)=>[m,i]));
 const C=D.chars; // [tag, name, ip, media, country, ja, ko]
 const TAGI=new Map(C.map((c,i)=>[c[0],i]));
 const $=id=>document.getElementById(id);
+const ipColor=k=>k<8?css(SER[k]):css(k%2?'--axis':'--line2');
 const SER=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
 const css=v=>getComputedStyle($('root')).getPropertyValue(v).trim();
 const el=(tag,attrs={},parent)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
@@ -309,7 +310,7 @@ function areaChart(host,series,opt={}){
   const hair=el('line',{y1:P.t,y2:H-P.b,stroke:css('--axis'),visibility:'hidden'},svg),hit=el('rect',{x:P.l,y:0,width:W-P.l-P.r,height:H,fill:'transparent'},svg);
   hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(NM-1,Math.round((px-P.l)/(W-P.l-P.r)*(NM-1))));
     hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('visibility','visible');tip.innerHTML='';h('div',M[i],tip,'muted');
-    series.slice().reverse().forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',s.v[i]==null?'–':(opt.fmt||fmt)(s.v[i]),row);h('span',s.n,row,'muted')});
+    {const ss=series.length>10?series.filter(s=>s.v[i]).sort((a,b)=>b.v[i]-a.v[i]):series.slice().reverse();ss.slice(0,18).forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',s.v[i]==null?'–':(opt.fmt||fmt)(s.v[i]),row);h('span',s.n,row,'muted')});if(ss.length>18)h('div','외 '+(ss.length-18)+'개: '+ss.slice(18).map(s=>s.n+' '+(opt.fmt||fmt)(s.v[i])).join(', '),tip,'muted')}
     tip.style.display='block';const tx=x(i)*r.width/W;tip.style.left=(tx+14+tip.offsetWidth>r.width?tx-14-tip.offsetWidth:tx+14)+'px';tip.style.top='8px'});
   hit.addEventListener('pointerleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden')});
 }
@@ -437,7 +438,7 @@ function renderHyp(){const b=$('hypBasis').value;
     if(!rows.length){c.textContent='데이터 부족';return}const ys=rows.map(r=>r.year);
     lineChart(c,vis('hyp',cl.map(([n,v,k])=>({n,c:css(v),v:rows.map(r=>+r[k])}))),{xs:ys,xl:i=>ys[i]+'년 진입',xt:x=>ys.map((y,i)=>[x(i),"'"+y.slice(2)]),h:220,min:0,tipExtra:i=>rows[i].long_names?[['장기 체류 캐릭터',rows[i].long_names.map(tg=>{const ci=TAGI.get(tg);return ci!=null?nm(ci):tg})]]:[]})});
   legend('hypLeg',cl.map(([n,v])=>[n,css(v)]),true,'hyp',renderHyp);
-  const rows=HY.tests.filter(t=>t.basis===b).map(t=>[t.band.replace('-','~')+'위',t.approach.startsWith('A')?'A 진입 코호트':t.approach.startsWith('E')?'E/F 분포 비교':'B~D 연도별 재고·회전',sk(t.series),t.years,t.mean??'',t.cv!=null?{v:t.cv,t:pct(t.cv)}:'',t.p_constant_rate??'',t.slope_pct_of_mean!=null?{v:t.slope_pct_of_mean,t:(t.slope_pct_of_mean>0?'+':'')+t.slope_pct_of_mean+'%'}:'',t.p_trend??'',{v:t.verdict,t:VK[t.verdict]||(t.verdict==='same every year'?'모든 연도 같음':t.verdict.startsWith('differs')?'다른 연도: '+t.verdict.slice(9):t.verdict),cls:/constant|same/.test(t.verdict)?'up':/large|differs|trend/.test(t.verdict)?'dn':''}]);
+  const rows=HY.tests.filter(t=>t.basis===b).map(t=>[t.band.replace('-','~')+'위',t.approach.startsWith('A')?'A 진입 연도별 추적':t.approach.startsWith('E')?'E/F 분포 비교':'B~D 연도별 재고·회전',sk(t.series),t.years,t.mean??'',t.cv!=null?{v:t.cv,t:pct(t.cv)}:'',t.p_constant_rate??'',t.slope_pct_of_mean!=null?{v:t.slope_pct_of_mean,t:(t.slope_pct_of_mean>0?'+':'')+t.slope_pct_of_mean+'%'}:'',t.p_trend??'',{v:t.verdict,t:VK[t.verdict]||(t.verdict==='same every year'?'모든 연도 같음':t.verdict.startsWith('differs')?'다른 연도: '+t.verdict.slice(9):t.verdict),cls:/constant|same/.test(t.verdict)?'up':/large|differs|trend/.test(t.verdict)?'dn':''}]);
   table($('hypTbl'),'hyp',['구간','접근','지표','기간','평균','변동계수','일정성 p','추세 (연, 평균 대비)','추세 p','판정'],rows,[0,0,0,0,1,1,1,1,1,0])}
 
 // ---- settled stock (live, follows filters)
@@ -457,9 +458,13 @@ function drawSettled(){const [lo,hi]=BANDS[st.band];const roll=st.setDef==='roll
   const ser=lines.map(([n,v],k)=>({n,c:css(v),v:vals[k]}));
   lineChart($('setChart'),vis('set',ser),{min:0,tipExtra:i=>sets[i]?[['안착 캐릭터 (순위순)',sets[i].slice(0,12).map(nm)]]:[],click:i=>setList(i)});legend('setLeg',ser.map(s=>[s.n,s.c]),true,'set',drawSettled);
   // IP composition of settled characters
-  const ipTot=new Map();sets.forEach(s=>s&&s.forEach(c=>ipTot.set(C[c][2],(ipTot.get(C[c][2])||0)+1)));const top=[...ipTot].sort((a,b)=>b[1]-a[1]).slice(0,7).map(x=>x[0]);
-  const ipSer=[...top.map((ip,k)=>({n:ip,c:css(SER[k]),v:sets.map(s=>s?s.filter(c=>C[c][2]===ip).length:null)})),{n:'기타',c:css('--axis'),v:sets.map(s=>s?s.filter(c=>!top.includes(C[c][2])).length:null)}];
-  areaChart($('setIp'),vis('setip',ipSer));legend('setIpLeg',ipSer.map(s=>[s.n,s.c]),false,'setip',drawSettled);
+  const ipTot=new Map();sets.forEach(s=>s&&s.forEach(c=>ipTot.set(C[c][2],(ipTot.get(C[c][2])||0)+1)));const top=[...ipTot].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  const ipSer=top.map((ip,k)=>({n:ip||'(IP 없음)',c:ipColor(k),v:sets.map(s=>s?s.filter(c=>C[c][2]===ip).length:null)}));
+  areaChart($('setIp'),vis('setip',ipSer));legend('setIpLeg',ipSer.slice(0,8).map(s=>[s.n,s.c]),false,'setip',drawSettled);
+  if(ipSer.length>8)h('span','회색 '+(ipSer.length-8)+'개 IP는 마우스를 올리면 이름이 보입니다',$('setIpLeg'),'muted');
+  {const yrs2=YEARS.filter(y=>M.some((m,i)=>m.startsWith(y)&&sets[i]));const rows=ipSer.map(s=>[s.n,...yrs2.map(y=>{const v=M.map((m,i)=>m.startsWith(y)&&sets[i]?s.v[i]:null).filter(v=>v!=null);const a=v.length?v.reduce((p,q)=>p+q,0)/v.length:0;return a?{v:a,t:a.toFixed(1)}:''}),ipTot.get(s.n==='(IP 없음)'?'':s.n)]);
+   let host=$('setIpTbl');if(!host){host=h('div',null,$('setIp').parentNode,'scroll');host.id='setIpTbl';host.style.maxHeight='260px';host.style.marginTop='8px'}
+   table(host,'setip',['IP (안착 캐릭터 연평균 수)',...yrs2,'누적 캐릭터·월'],rows,[0,...yrs2.map(()=>1),1])}
   let li=NM-1;while(li>0&&!sets[li])li--;setList(li);
   const yrs=YEARS.filter(y=>M.some((m,i)=>m.startsWith(y)&&vals[0][i]!=null));
   const rows=lines.map(([n],k)=>[n,...yrs.map(y=>{const v=M.map((m,i)=>m.startsWith(y)?vals[k][i]:null).filter(v=>v!=null);return v.length?{v:v.reduce((a,b)=>a+b,0)/v.length,t:(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)}:'–'})]);
@@ -532,12 +537,12 @@ function drawCI(){const body=$('ciBody'),tools=$('ciTools');body.innerHTML='';to
     box('장기 안착',longL.sort((a,b)=>b[1]-a[1]||a[2]-b[2]),['그해 개월','최고 순위']);box('신규 스타',star.sort((a,b)=>a[1]-b[1]),['최고 순위','누적 개월']);box('반짝',flash.sort((a,b)=>a[1]-b[1]),['최고 순위','누적 개월']);box('복귀',back.sort((a,b)=>a[1]-b[1]),['최고 순위','공백 개월']);
     TBL.ci={head:['type','tag','ip','v1','v2'],rows:[...longL.map(r=>['long',C[r[0]][0],C[r[0]][2],r[1],r[2]]),...star.map(r=>['star',C[r[0]][0],C[r[0]][2],r[1],r[2]]),...flash.map(r=>['flash',C[r[0]][0],C[r[0]][2],r[1],r[2]]),...back.map(r=>['comeback',C[r[0]][0],C[r[0]][2],r[1],r[2]])]};return}
   const IPM=ipMonthly();
-  if(ciTab==='iprank'){$('ciNote').textContent='IP별로 상위 1000 캐릭터의 월 투고 수를 더해 IP 순위를 만들었습니다(현재 필터 적용). 위: 상위 8개 IP의 점유율 변화. 아래: 연도별 IP 상위 15.';
-    const tot=new Map();IPM.forEach(m=>m&&m.forEach((v,k)=>tot.set(k,(tot.get(k)||0)+v)));const top=[...tot].sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
-    const ser=top.map((ip,k)=>({n:ip,c:css(SER[k]),v:IPM.map(m=>{if(!m)return null;let s=0;m.forEach(v=>s+=v);return (m.get(ip)||0)/s})}));
-    areaChart(h('div',null,body,'chart'),vis('ciip',ser),{fmt:pct});legend('ciLeg',ser.map(s=>[s.n,s.c]),false,'ciip',drawCI);
-    const rows=[];const yt=yrs.map(y=>{const m=new Map();M.forEach((mm,i)=>{if(mm.startsWith(y)&&IPM[i])IPM[i].forEach((v,k)=>m.set(k,(m.get(k)||0)+v))});const s=[...m.values()].reduce((a,b)=>a+b,0);return[...m].sort((a,b)=>b[1]-a[1]).slice(0,15).map(([k,v])=>k+' '+pct(v/s))});
-    for(let r=0;r<15;r++)rows.push([r+1,...yt.map(l=>l[r]||'')]);const sc=h('div',null,body,'scroll');sc.style.marginTop='8px';table(sc,'ci',['#',...yrs],rows,[1,...yrs.map(()=>0)]);return}
+  if(ciTab==='iprank'){$('ciNote').textContent='IP별로 캐릭터 월 투고 수를 더해 IP 점유율을 만들었습니다(현재 필터 적용). 위: 모든 IP의 점유율 변화(상위 8개는 색, 나머지는 회색 띠로 하나씩 구분). 아래: 연도별 IP 상위 30.';
+    const tot=new Map();IPM.forEach(m=>m&&m.forEach((v,k)=>tot.set(k,(tot.get(k)||0)+v)));const top=[...tot].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    const ser=top.map((ip,k)=>({n:ip,c:ipColor(k),v:IPM.map(m=>{if(!m)return null;let s=0;m.forEach(v=>s+=v);return (m.get(ip)||0)/s})}));
+    areaChart(h('div',null,body,'chart'),vis('ciip',ser),{fmt:pct,max:1});legend('ciLeg',ser.slice(0,8).map(s=>[s.n,s.c]),false,'ciip',drawCI);if(ser.length>8)h('span','회색 '+(ser.length-8)+'개 IP는 마우스를 올리면 이름이 보입니다',$('ciLeg'),'muted');
+    const rows=[];const yt=yrs.map(y=>{const m=new Map();M.forEach((mm,i)=>{if(mm.startsWith(y)&&IPM[i])IPM[i].forEach((v,k)=>m.set(k,(m.get(k)||0)+v))});const s=[...m.values()].reduce((a,b)=>a+b,0);return[...m].sort((a,b)=>b[1]-a[1]).slice(0,30).map(([k,v])=>k+' '+pct(v/s))});
+    for(let r=0;r<30;r++)rows.push([r+1,...yt.map(l=>l[r]||'')]);const sc=h('div',null,body,'scroll');sc.style.marginTop='8px';table(sc,'ci',['#',...yrs],rows,[1,...yrs.map(()=>0)]);return}
   if(ciTab==='ipprod'){$('ciNote').textContent=`IP마다 ${st.band.replace('-','~')}위에 든 캐릭터 수, 그중 누적 12개월 이상 머문(안착) 캐릭터 수, 누적 ${st.shortN}개월 이하로 끝난(반짝) 캐릭터 수입니다. 어떤 IP가 오래가는 캐릭터를 만드는지 봅니다. 열 제목을 누르면 정렬됩니다.`;
     const per=new Map();A.per.forEach(x=>{const ip=C[x.ci][2]||'(없음)';if(!per.has(ip))per.set(ip,{n:0,long:0,short:0,first:x.first,best:1e9,names:[]});const p=per.get(ip);p.n++;if(x.tot>=12)p.long++;if(x.tot<=st.shortN)p.short++;if(x.first<p.first)p.first=x.first;p.names.push([x.tot,x.ci])});
     const rows=[...per].map(([ip,p])=>{p.names.sort((a,b)=>b[0]-a[0]);return[ip,C.find(c=>c[2]===ip)?.[3]||'',p.n,p.long,p.short,{v:p.long/p.n,t:pct(p.long/p.n)},p.first,p.names.slice(0,4).map(x=>nm(x[1])+'('+x[0]+')').join(', ')]}).sort((a,b)=>b[3]-a[3]||b[2]-a[2]);
