@@ -18,3 +18,4 @@ run trends python3 -u trends_ladder.py
 for k in 0 1 2; do run reddit$k bash -c "while pgrep -f '^python3 -u resolve_ip_targets.py reddit' >/dev/null; do sleep 60; done; python3 build_reddit_chars.py >/dev/null && python3 -u reddit.py $k 3"; done
 run dc bash -c 'while pgrep -f "^python3 -u resolve_ip_targets.py dc" >/dev/null; do sleep 60; done; python3 -u dc_gallery.py'
 run anilist python3 -u anilist_favs.py
+run pxnative python3 -u pixiv_native_counts.py 200

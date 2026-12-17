@@ -90,17 +90,13 @@ for g, fields in (("jp", ["pixiv", "pixiv_novel", "nico", "dlsite"]), ("jpb", ["
             for f in fields:
                 if isinstance(v.get(f), (int, float)):
                     src[f][m][c] = v[f]
-# Pixiv daily ranking: days a character tag appears in the daily top
-jp_tag = {v: c for c, v in names["jp"].items() if isinstance(v, str)}
-for f in glob.glob(os.path.join(RAW, "pixiv_ranking", "*.json")):
-    m = os.path.basename(f)[:7]
-    cnt = collections.Counter()
-    for day, items in load_json(f, {}).items():
-        for it in items:
-            for t in set(it[2]):
-                if t in jp_tag:
-                    cnt[jp_tag[t]] += 1
-    src["pixiv_ranking"][m] = dict(cnt)
+# Pixiv daily ranking, read on its own terms: every character Pixiv's ranking shows,
+# recognised with the full Danbooru name dictionary (not limited to Danbooru-popular characters).
+for m, lst in load_json(os.path.join(RAW, "pixiv_native.json"), {}).items():
+    src["pixiv_ranking"][m] = {c: w for c, w, _, _ in lst}
+# Pixiv search counts for Pixiv's own top characters (candidates from the Pixiv ranking)
+for m, d in load_json(os.path.join(RAW, "pixiv_native_counts.json"), {}).items():
+    src["pixiv_own"][m] = {c: v for c, v in d.items() if isinstance(v, (int, float))}
 # Reddit title mentions inside the IP subreddit
 rchars = load_json(os.path.join(RAW, "reddit_chars.json"), {})
 for c, v in rchars.items():

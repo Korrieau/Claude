@@ -185,9 +185,9 @@ def danbooru_ranks(metric="all"):
     return ranks_from(rows)
 
 
-def pixiv_ranking_ranks():
+def pixiv_ranking_ranks(key="pixiv_ranking"):
     rows = {}
-    for m, d in bo.src.get("pixiv_ranking", {}).items():
+    for m, d in bo.src.get(key, {}).items():
         if m in MI and d:
             rows[m] = [c for c, _ in sorted(d.items(), key=lambda x: -x[1])]
     return ranks_from(rows), [MI[m] for m in rows]
@@ -214,8 +214,15 @@ for label, rk, avail, gap in (("danbooru", danbooru_ranks(), dm_idx, 0),
 prk, pav = pixiv_ranking_ranks()
 if len(pav) >= 48:
     t, y = analyze("pixiv_daily_ranking", prk, pav)
-    tests += [x for x in t if x["band"] == "1-50"]
-    yearly += [x for x in y if x["band"] == "1-50"]
+    tests += [x for x in t if x["band"] in ("1-50", "51-200")]
+    yearly += [x for x in y if x["band"] in ("1-50", "51-200")]
+# Pixiv search counts for Pixiv's own top characters (needs enough months with 200 characters)
+ork, oav = pixiv_ranking_ranks("pixiv_own")
+oav = [i for i in oav if len(bo.src["pixiv_own"].get(bo.M[i] if hasattr(bo, "M") else M[i], {})) >= 150]
+if len(oav) >= 48:
+    t, y = analyze("pixiv_search_own", ork, sorted(oav))
+    tests += [x for x in t if x["band"] in ("1-50", "51-200")]
+    yearly += [x for x in y if x["band"] in ("1-50", "51-200")]
 
 
 def write(name, rows):
