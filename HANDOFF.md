@@ -102,14 +102,20 @@
 
 ## 7. 남은 일
 
-1. 사용자 답 대기 두 가지:
-   - (a) Pixiv 자체 상위권 검색 수를 100명으로 줄일지(추천).
-   - (b) 니코니코·DLsite·빌리빌리·트렌드·레딧을 "Danbooru 상위 + Pixiv 상위 합집합" 후보로 다시 측정할지(소스당 10~20시간).
+1. 사용자 결정 (2026-12-17 22:34 UTC):
+   - (a) Pixiv 자체 상위권 검색 수는 **상위 100명**으로 줄임. `start_all.sh`를 `pixiv_native_counts.py 100`으로 바꿈.
+   - (b) 합집합 재측정은 **하지 않음**. 사용자 원문: "각 조사처마다 따로 상위를 조사해야지". 소스마다 자체 상위 순위를 따로 만들어야 함. 소스별 방법은 아직 설계 전.
 2. 대시보드에 "Pixiv 단독" 화면 추가. Pixiv 가설 결과를 캐릭터 이름과 함께 보여주고 Danbooru와 비교.
    - `hypothesis.py`의 `pixiv_search_own` basis는 `pixiv_native_counts` 수집이 쌓여야 계산됨.
 3. 빌리빌리·레딧 수집 마무리.
 4. 전부 끝나면: `build_all.sh` 실행 → `analysis-report.md` 최종화 → 두 아티팩트 갱신 → 사용자에게 최종 보고.
 5. 20분 채팅 보고가 필요하면 새 세션에서 다시 설정.
+
+## 7-1. 새 세션 환경 (2026-12-17 22:34 UTC)
+
+- 작업 위치를 프로젝트 스레드로 옮김. 스냅샷 복원은 정상(344MB).
+- 이 세션의 네트워크 설정이 www.pixiv.net, www.bilibili.com, arctic-shift.photon-reddit.com, trends.google.com을 막음. 그래서 Pixiv 상위권 검색 수, 빌리빌리, 레딧, 트렌드 수집은 멈춰 둠. 허용되면 `start_all.sh`로 체크포인트부터 이어짐.
+- `status.sh`의 하드코딩 경로를 스크립트 위치 기준으로 바꿈.
 
 ## 8. 알려진 문제
 
