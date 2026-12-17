@@ -105,10 +105,11 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
 <div class="top"><span class="lg">CHARA <b>POP</b></span><h1>서브컬처 캐릭터 인기도 2014-12 ~ 2026-11</h1><span class="fill"></span>
   <button class="btn" id="share">현재 화면 링크 복사</button><button class="btn" id="reset">필터 초기화</button><button class="thm" id="thm">다크 모드</button></div>
 <p class="sub">메인 순위는 Danbooru 월별 투고 수입니다(의상 변형 태그 제외, 업로드일 기준). 필터를 바꾸면 남은 캐릭터끼리 순위를 다시 매기고 모든 차트를 다시 계산합니다. 범례를 누르면 해당 선을 숨기거나 보이고, 캐릭터 이름을 누르면 아래 비교 차트에 추가됩니다. <span id="built"></span></p>
-<div class="nav" id="nav"><button data-v="sum">요약</button><button data-v="hyp">가설 검증</button><button data-v="flow">안착·흐름</button><button data-v="stat">통계 분석</button><button data-v="ci">캐릭터·IP</button><button data-v="exp">캐릭터 탐색</button><button data-v="comm">국가·커뮤니티</button><button data-v="meth">데이터·방법</button></div>
+<div class="nav" id="nav"><button data-v="sum">요약</button><button data-v="hyp">가설 검증</button><button data-v="flow">안착·흐름</button><button data-v="stat">통계 분석</button><button data-v="mkt">IP·시장성</button><button data-v="ci">캐릭터·IP</button><button data-v="exp">캐릭터 탐색</button><button data-v="comm">국가·커뮤니티</button><button data-v="meth">데이터·방법</button></div>
 <div class="view" data-view="sum" id="vSum"></div>
 <div class="view" data-view="meth" id="vMeth"></div>
 <div class="view" data-view="stat" id="vStat"></div>
+<div class="view" data-view="mkt" id="vMkt"></div>
 <div class="filters" id="filtersBar">
   <label>순위 구간 <select id="band"><option value="1-50">1~50위</option><option value="51-200">51~200위</option><option value="201-1000">201~1000위</option><option value="1-1000">1~1000위</option><option value="1-200">1~200위</option></select></label>
   <label>공백 허용 <select id="gap"><option value="0">없음(연속만)</option><option value="1">1개월</option><option value="2">2개월</option></select></label>
@@ -361,7 +362,7 @@ const nmIp=ci=>nm(ci)+' ('+C[ci][2]+')';
 
 // ---- sections
 function recompute(){R=computeRanks();A=analysis();render();saveState()}
-function render(){if(typeof renderHyp==="function"&&HY){renderHyp();drawSens();drawExtra()}renderKPI();drawSettled();drawCI();drawCohort();drawSurv();drawFlow();drawTen();renderExplorer();renderMonth();renderTrends();renderIP();if(typeof renderSummary==='function'){renderSummary();renderMethod();renderStats()}saveState()}
+function render(){if(typeof renderHyp==="function"&&HY){renderHyp();drawSens();drawExtra()}renderKPI();drawSettled();drawCI();drawCohort();drawSurv();drawFlow();drawTen();renderExplorer();renderMonth();renderTrends();renderIP();if(typeof renderSummary==='function'){renderSummary();renderMethod();renderStats();renderMarket()}saveState()}
 function cls(){return[[`누적 ${st.shortN}개월 이하`,css('--s1'),v=>v<=st.shortN],[`${st.shortN+1}~${st.longN-1}개월`,css('--s2'),v=>v>st.shortN&&v<st.longN],[`${st.longN}개월 이상`,css('--s3'),v=>v>=st.longN]]}
 const metric=x=>st.basis==='tot'?x.tot:x.L;
 function renderKPI(){const k=$('kpis');k.innerHTML='';const per=A.per;
@@ -597,11 +598,11 @@ function drawCommChart(){const ser=cmSel.map((id,k)=>{const c=D.comm.find(x=>x[2
   lineChart($('cmChart'),vis('cm',ser),{xs:M,log:true,fmt,h:260});legend('cmLeg',ser.map(s=>[s.n,s.c]),true,'cm',drawCommChart)}
 
 // ================= report views
-const VIEWS=['sum','hyp','flow','stat','ci','exp','comm','meth'];
+const VIEWS=['sum','hyp','flow','stat','mkt','ci','exp','comm','meth'];
 {const tc=$('ttable').closest('.card');const cm=document.querySelector('[data-view=comm]');if(tc&&cm){tc.classList.add('sect','view-part');tc.dataset.view='comm';cm.after(tc)}}
 function showView(v){if(!VIEWS.includes(v))v='sum';st.view=v;document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
   document.querySelectorAll('.view,.view-part').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
-  $('filtersBar').style.display=(v==='sum'||v==='meth'||v==='stat')?'none':'';render();window.scrollTo({top:0})}
+  $('filtersBar').style.display=(v==='sum'||v==='meth'||v==='stat'||v==='mkt')?'none':'';render();window.scrollTo({top:0})}
 $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>showView(b.dataset.v));
 const VW={'roughly constant':['거의 일정','ok'],'moderate variation':['조금 변함','mid'],'large variation':['크게 변함','no'],'trend up':['늘어나는 추세','mid'],'trend down':['줄어드는 추세','mid']};
 const verd=(v,host)=>{const w=VW[v]||[v,'mid'];return h('span',w[0],host,'verd '+w[1])};
@@ -611,10 +612,10 @@ function renderSummary(){const host=$('vSum');if(!host.classList.contains('on'))
   const B=['1-50','51-200','201-1000'],get=(band,pre)=>HY.tests.find(x=>x.basis==='danbooru'&&x.band===band&&x.approach==='A cohort'&&x.series.startsWith(pre));
   const yr=band=>HY.yearly.filter(r=>r.basis==='danbooru'&&r.band===band&&r.approach==='A cohort');
   const e1=get('1-50','entrants'),s1=get('1-50','short'),l1=get('1-50','long('),Y=yr('1-50');
-  const shortOk=s1&&s1.verdict==='roughly constant',longOk=l1&&l1.verdict==='roughly constant';
+  const shortOk=s1&&s1.cv<0.2,longOk=l1&&l1.cv<0.2,sTrend=s1&&/trend/.test(s1.verdict)?(s1.verdict==='trend up'?' (최근 조금 늘어나는 추세)':' (최근 조금 줄어드는 추세)'):'';
   h('div','결론',host,'cnt');
-  h('div',shortOk&&!longOk?'반짝 뜨는 캐릭터 수는 해마다 거의 같지만, 오래 남는 캐릭터 수는 해마다 크게 다릅니다.':shortOk&&longOk?'반짝 캐릭터와 오래 남는 캐릭터 수 모두 해마다 거의 같습니다.':!shortOk&&longOk?'오래 남는 캐릭터 수는 일정하지만 반짝 캐릭터 수는 해마다 달라집니다.':'반짝 캐릭터와 오래 남는 캐릭터 수 모두 해마다 달라집니다.',host,'lead');
-  h('p',`가설의 절반만 맞습니다. Danbooru 월별 상위 50위에 새로 들어오는 캐릭터는 해마다 약 ${Math.round(e1.mean)}명이고, 그중 약 ${Math.round(s1.mean)}명은 2개월 안에 빠집니다. 이 두 숫자는 해마다 ±${Math.round(e1.cv*100)}%, ±${Math.round(s1.cv*100)}% 정도만 움직입니다. 반면 24개월 중 12개월 이상 남는 캐릭터는 평균 ${l1.mean.toFixed(1)}명인데, 해마다 ${Math.min(...Y.map(r=>+r.long))}명에서 ${Math.max(...Y.map(r=>+r.long))}명까지 오갑니다. 원신(2020), 블루 아카이브(2022) 같은 대형 신작이나 버튜버 붐이 있던 해에 몰립니다. (${e1.years}년 진입 캐릭터, 진입 후 24개월 추적)`,host,'lead2');
+  h('div',shortOk&&!longOk?'반짝 뜨는 캐릭터 수는 해마다 비슷하지만, 오래 남는 캐릭터 수는 해마다 크게 다릅니다.':shortOk&&longOk?'반짝 캐릭터와 오래 남는 캐릭터 수 모두 해마다 거의 같습니다.':!shortOk&&longOk?'오래 남는 캐릭터 수는 일정하지만 반짝 캐릭터 수는 해마다 달라집니다.':'반짝 캐릭터와 오래 남는 캐릭터 수 모두 해마다 달라집니다.',host,'lead');
+  h('p',`가설의 절반만 맞습니다. Danbooru 월별 상위 50위에 새로 들어오는 캐릭터는 해마다 약 ${Math.round(e1.mean)}명이고, 그중 약 ${Math.round(s1.mean)}명은 2개월 안에 빠집니다. 이 두 숫자는 해마다 ±${Math.round(e1.cv*100)}%, ±${Math.round(s1.cv*100)}% 정도만 움직입니다${sTrend}. 반면 24개월 중 12개월 이상 남는 캐릭터는 평균 ${l1.mean.toFixed(1)}명인데, 해마다 ${Math.min(...Y.map(r=>+r.long))}명에서 ${Math.max(...Y.map(r=>+r.long))}명까지 오갑니다. 원신(2020), 블루 아카이브(2022) 같은 대형 신작이나 버튜버 붐이 있던 해에 몰립니다. (${e1.years}년 진입 캐릭터, 진입 후 24개월 추적)`,host,'lead2');
   // big tiles
   const big=h('div',null,host,'big');const tile=(n,l,s,cls)=>{const d=h('div',null,big,'t');h('div',n,d,'n');h('div',l,d,'l');const x=h('div',null,d,'s');if(s)verd(s,x);return d};
   tile(Math.round(e1.mean),'해마다 새로 상위 50에 드는 캐릭터 (명)',e1.verdict);tile(Math.round(s1.mean),'그중 2개월 안에 빠지는 반짝 캐릭터 (명)',s1.verdict);tile(l1.mean.toFixed(1),'24개월 중 12개월 이상 남는 캐릭터 (명)',l1.verdict);
@@ -693,6 +694,81 @@ function renderStats(){const host=$('vStat');if(!host.classList.contains('on'))r
   // 8 lead-lag
   const LL=S['stats-lead-lag'];if(LL&&LL.rows.length){const c=card('8. 어느 쪽이 먼저 움직이나 (Danbooru vs 구글 트렌드)','캐릭터마다 Danbooru 투고 수와 그 나라 구글 검색량의 월별 변화를 -3~+3개월 어긋나게 맞춰 보고, 가장 잘 맞는 시차를 셉니다. 트렌드 값이 있는 캐릭터만 대상입니다.');
     table(h('div',null,c,'scroll'),'s_ll',['국가','캐릭터 수','같은 달 상관 (중앙값)','Danbooru가 먼저','같은 달','검색이 먼저'],LL.rows.map(r=>[{jp:'일본',kr:'한국',us:'미국',tw:'대만',world:'전 세계'}[r[0]]||r[0],r[1],r[2],r[4],r[5],r[6]]),[0,1,1,1,1,1])}}
+
+
+const SRCK={danbooru:'Danbooru',pixiv:'Pixiv 일러스트',pixiv_novel:'Pixiv 소설',dlsite:'DLsite 동인 판매',nico:'니코니코',bilibili:'빌리빌리',pixiv_ranking:'Pixiv 일간 랭킹',trends_jp_web:'검색 일본',trends_jp_youtube:'유튜브 검색 일본',trends_kr_web:'검색 한국',trends_us_web:'검색 미국',trends_tw_web:'검색 대만',trends_world_web:'검색 전 세계'};
+const MG={game:'게임','anime/manga/novel':'애니·만화·소설',vtuber:'버튜버',other:'기타 매체'};
+const TYPEDEF={'장수 앙상블형':'6년 이상 점유율 0.5%+ 유지, 캐릭터 여럿이 고르게 인기','안정형':'꾸준하지만 크게 늘거나 줄지 않음','단일 스타형':'IP 투고의 절반 이상이 캐릭터 1명','반짝형':'점유율 1%+까지 갔지만 0.5%+ 유지가 2년 이하','신흥 성장형':'최근 3년 안에 등장, 최근 12개월 +30% 이상','하락형':'최근 12개월이 전년보다 30% 이상 감소'};
+let mktType='전체';
+function scatter(host,pts,opt){const W=wOf(host),HH=opt.h||420,{svg,tip}=frame(host,HH,W);const x=v=>P.l+(W-P.l-P.r)*v,y=v=>HH-P.b-(HH-P.t-P.b)*v;
+  axes(svg,y,[0,.25,.5,.75,1],HH,v=>Math.round(v*100)+'',[0,.25,.5,.75,1].map(v=>[x(v),Math.round(v*100)+'']),W);
+  el('line',{x1:x(.5),x2:x(.5),y1:P.t,y2:HH-P.b,stroke:css('--axis'),'stroke-dasharray':'4 4'},svg);el('line',{x1:P.l,x2:W-P.r,y1:y(.5),y2:y(.5),stroke:css('--axis'),'stroke-dasharray':'4 4'},svg);
+  [[.98,.98,'end',opt.q[0]],[.12,.98,'start',opt.q[1]],[.02,.03,'start',opt.q[2]],[.98,.03,'end',opt.q[3]]].forEach(([a,b,an,tx])=>{const e=el('text',{x:x(a),y:y(b)+(b>.5?12:-4),'text-anchor':an,'font-size':12,fill:css('--text-secondary')},svg);e.textContent=tx});
+  pts.forEach(p=>{const c=el('circle',{cx:x(p.x),cy:y(p.y),r:p.r,fill:p.c,'fill-opacity':.75,stroke:css('--surface-1'),'stroke-width':2},svg);c.style.cursor='pointer';
+    c.addEventListener('pointerenter',ev=>{tip.innerHTML='';h('b',p.n,tip);p.lines.forEach(l=>h('div',l,tip,'muted'));tip.style.display='block';const r=host.getBoundingClientRect();tip.style.left=Math.min(r.width-250,ev.clientX-r.left+12)+'px';tip.style.top=(ev.clientY-r.top+12)+'px'});
+    c.addEventListener('pointerleave',()=>tip.style.display='none');if(p.click)c.onclick=p.click});
+  if(opt.xl){const e=el('text',{x:W-P.r,y:HH-P.b-6,'text-anchor':'end','font-size':12,'font-weight':600,fill:css('--text-primary')},svg);e.textContent=opt.xl+' →'}
+  if(opt.yl){const e=el('text',{x:P.l+6,y:P.t+12,'font-size':12,'font-weight':600,fill:css('--text-primary')},svg);e.textContent='↑ '+opt.yl}}
+function renderMarket(){const host=$('vMkt');if(!host.classList.contains('on'))return;host.innerHTML='';const K=D.market||{};const PF=K['market-ip-portfolio'];if(!PF){h('p','IP·시장성 분석 결과가 아직 없습니다.',host);return}
+  const CI=K['market-character-index'],LC=K['market-ip-lifecycle'],CO=K['market-ip-concentration'],RR=K['market-regional-reach'],AD=K['market-adult-demand'],DS=K['market-decline-speed'];
+  const card=(title,sub)=>{const c=h('div',null,host,'card sect');h('h2',title,c);if(sub)h('p',sub,c,'sub');return c};
+  const hm=Object.fromEntries(PF.hit_by_media.map(r=>[r[0],r]));const ct=CO.trend||{};
+  h('div','IP·시장성',host,'cnt');h('div','IP는 점점 많아지고, 오래 가는 IP는 캐릭터 여럿이 함께 받쳐 줍니다',host,'lead');
+  h('p',`상위 1000위 투고의 절반을 차지하는 IP 수가 ${ct.ips_for_half?ct.ips_for_half.first.toFixed(0):'–'}개(${CO.rows[0][0].slice(0,4)}) → ${ct.ips_for_half?ct.ips_for_half.last.toFixed(0):'–'}개로 늘었습니다. 시장이 칸코레·동방 2강에서 여러 IP가 나눠 갖는 구조로 바뀌었습니다. 오래 상위권에 남는 IP는 상위 200위 캐릭터가 많고(상관 ${PF.size_vs_years[0]}), 한 캐릭터에 쏠리지 않은 IP입니다(쏠림과 지속 기간의 상관 ${PF.hhi_vs_years[0]}).`,host,'lead2');
+  const big=h('div',null,host,'big');const tile=(n,l,s)=>{const d=h('div',null,big,'t');h('div',n,d,'n');h('div',l,d,'l');if(s)h('div',s,d,'s muted')};
+  tile(ct.ips_above_0_5pct?Math.round(ct.ips_above_0_5pct.last):'–','점유율 0.5% 이상인 IP 수 (최근 1년 평균)',ct.ips_above_0_5pct?`${CO.rows[0][0].slice(0,4)}년 ${Math.round(ct.ips_above_0_5pct.first)}개에서 증가`:'');
+  tile(hm.vtuber?pct(hm.vtuber[3]):'–','버튜버 IP 캐릭터가 장기 캐릭터가 되는 비율',`게임 ${hm.game?pct(hm.game[3]):'–'}, 애니·만화 ${hm['anime/manga/novel']?pct(hm['anime/manga/novel'][3]):'–'} (차이 p=${PF.p_hit_by_media})`);
+  const dsm=Object.fromEntries(DS.rows.map(r=>[r[0],r]));tile(dsm.game?dsm.game[2]+'개월':'–','게임 캐릭터가 최고치의 절반으로 떨어지는 기간 (중앙값)',`애니·만화 ${dsm['anime/manga/novel']?dsm['anime/manga/novel'][2]+'개월':'–'}, 버튜버 ${dsm.vtuber?dsm.vtuber[2]+'개월':'–'}`);
+  const sc=(CI.stay_corr||[]).slice().sort((a,b)=>b[2]-a[2]);tile(sc[0]?SRCK[sc[0][0]]:'–','오래 남는 캐릭터를 가장 잘 보여주는 지표',sc[0]?`상관 ${sc[0][2]} · 검색량은 오히려 반대(${(sc.find(x=>x[0]==='trends_jp_web')||[0,0,'–'])[2]})`:'');
+  // 1 portfolio
+  const c1=card('1. IP 유형별 포트폴리오','상위 200위 캐릭터가 1명 이상 있었던 IP를 6가지 유형으로 나눴습니다. 유형을 누르면 표가 걸러집니다. IP 이름을 누르면 캐릭터·IP 탭의 IP 지표로 이동합니다.');
+  const tc=Object.fromEntries(PF.type_counts);const seg=h('div',null,c1);seg.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px';
+  ['전체',...Object.keys(TYPEDEF)].forEach(ty=>{const b=h('button',null,seg,'btn');b.style.cssText='height:auto;padding:6px 10px;text-align:left'+(mktType===ty?';border-color:var(--key);color:var(--key)':'');h('b',ty+' '+(ty==='전체'?PF.rows.filter(r=>r[3]!=='소형').length:(tc[ty]||0)),b);if(TYPEDEF[ty])h('div',TYPEDEF[ty],b,'muted').style.fontSize='11.5px';b.onclick=()=>{mktType=ty;renderMarket()}});
+  const prow=PF.rows.filter(r=>r[3]!=='소형'&&(mktType==='전체'||r[3]===mktType)).map(r=>[{v:r[0],t:r[0]},MG[mgOf(r[1])]||r[1],r[2],r[3],r[4],r[5],{v:r[6],t:pct(r[6])},{v:r[7],t:pct(r[7])+' ('+r[8]+')'},r[9],r[10],{v:r[11],t:pct(r[11])},r[12]!=null?{v:r[12],t:(r[12]>0?'+':'')+pct(r[12]),cls:r[12]>0.1?'up':r[12]<-0.1?'dn':''}:'',{v:r[15],t:nmTag(r[14])+' '+pct(r[15])},r[18]!=null?{v:r[18],t:pct(r[18])+' ('+r[17]+'/'+r[16]+')'}:'',r[19]!=null?{v:r[19],t:pct(r[19])}:'']);
+  const ph=h('div',null,c1,'scroll');ph.style.maxHeight='460px';table(ph,'m_pf',['IP','매체','국가','유형','상위200 캐릭터','상위50 캐릭터','평균 점유율','최고 점유율 (월)','0.5%+ 첫 달','0.5%+ 유지 (년)','최근 12개월 점유율','전년 대비','대표 캐릭터 (IP 내 비중)','장기 캐릭터 비율','성인 비율'],prow,[0,0,0,0,1,1,1,1,0,1,1,1,1,1,1]);
+  ph.onclick=e=>{const td=e.target.closest('td');if(!td||td.cellIndex!==0)return;showView('ci');const q=$('ipq');q.value=td.textContent;q.dispatchEvent(new Event('change'));setTimeout(()=>q.scrollIntoView({behavior:'smooth'}),60)};
+  // 2 hit rate by media
+  const c2=card('2. 매체별로 장기 캐릭터가 나오는 비율',`상위 50위에 들어온 캐릭터 중 24개월 중 12개월 이상 남은 비율입니다. 매체 간 차이 p=${PF.p_hit_by_media} (${PF.p_hit_by_media<0.05?'의미 있음':'차이 없음'}).`);
+  const hb=h('div',null,c2);PF.hit_by_media.slice().sort((a,b)=>b[3]-a[3]).forEach(r=>{const row=h('div',null,hb);row.style.cssText='display:grid;grid-template-columns:140px 1fr 160px;gap:10px;align-items:center;margin:6px 0';h('span',MG[r[0]]||r[0],row);const bw=h('div',null,row);bw.style.cssText='background:var(--tile);border-radius:4px;height:18px';const f=h('div',null,bw);f.style.cssText=`height:100%;border-radius:4px;background:${css('--s1')};width:${Math.min(100,r[3]*400)}%`;h('span',`${pct(r[3])} (${r[2]}/${r[1]}명)`,row,'muted')});
+  // 3 lifecycle
+  const c3=card('3. IP의 생애 곡선: 처음 뜬 뒤 점유율이 어떻게 변하나',`IP가 처음 점유율 0.5%를 넘은 달을 0으로 맞추고, 그 뒤 점유율을 최고치 대비 비율(중앙값)로 그렸습니다. 0.25% 이상을 연속 유지한 기간(중앙값): ${Object.entries(LC.median_run||{}).map(([g,v])=>(MG[g]||g)+' '+v[1]+'개월 ('+v[0]+'개 IP)').join(', ')}. 매체 간 차이 검정: ${Object.entries(LC.logrank||{}).map(([k,v])=>k.replace('anime/manga/novel','애니·만화').replace('game','게임').replace('vtuber','버튜버')+' p='+v).join(', ')}.`);
+  const gs=[...new Set(LC.rows.map(r=>r[0]))].filter(g=>g!=='other');const ts=Array.from({length:61},(_,i)=>i);
+  const lser=gs.map((g,k)=>({n:MG[g]||g,c:css(SER[k]),v:ts.map(t=>{const r=LC.rows.find(x=>x[0]===g&&x[1]===t);return r?r[3]:null})}));
+  {const lg=h('div',null,c3,'legend');lser.forEach(s=>{const sp=h('span',null,lg);const k=h('i',null,sp,'ln');k.style.background=s.c;sp.append(s.n)})}
+  lineChart(h('div',null,c3,'chart'),lser,{xs:ts,xl:i=>'진입 후 '+i+'개월',xt:x=>ts.filter(t=>t%6===0).map(t=>[x(t),t+'개월']),fmt:pct,min:0,max:1,h:240});
+  // 4 concentration
+  const c4=card('4. 시장 집중도: 몇 개 IP가 인기를 나눠 갖나','매달 상위 1000위 투고를 IP별로 합쳐서 계산했습니다. 마우스를 올리면 그달 상위 5개 IP가 보입니다.');
+  const cm=new Map(CO.rows.map(r=>[r[0],r]));const cs=[{n:'투고 절반을 차지하는 IP 수',c:css('--s1'),v:M.map(m=>cm.has(m)?cm.get(m)[2]:null)},{n:'점유율 0.5% 이상 IP 수',c:css('--s2'),v:M.map(m=>cm.has(m)?cm.get(m)[3]:null)}];
+  {const lg=h('div',null,c4,'legend');cs.forEach(s=>{const sp=h('span',null,lg);const k=h('i',null,sp,'ln');k.style.background=s.c;sp.append(s.n)})}
+  lineChart(h('div',null,c4,'chart'),cs,{min:0,h:240,tipExtra:i=>cm.has(M[i])?[['상위 5개 IP',cm.get(M[i])[4].split('; ')]]:[]});
+  // 5 character map
+  const srcs=CI.sources,col=k=>5+srcs.indexOf(k);const avg=(r,ks)=>{const v=ks.filter(k=>srcs.includes(k)).map(k=>r[col(k)]).filter(v=>v!=null);return v.length?v.reduce((a,b)=>a+b,0)/v.length:null};
+  const FAN=['pixiv','pixiv_novel','nico','pixiv_ranking','dlsite'],SRCH=['trends_jp_web','trends_jp_youtube'];
+  const c5=card('5. 캐릭터 시장성 지도: 팬 창작 vs 검색 관심',`가로축 = 팬 창작 활동(Pixiv 일러스트·소설, 니코니코, Pixiv 랭킹, DLsite 동인 판매), 세로축 = 일본 검색 관심(구글 웹·유튜브). 같은 달 상위 50위 캐릭터들 사이의 백분위 평균입니다. 점 크기 = 상위 50위에 있던 개월 수, 색 = 매체. 오른쪽 위일수록 팬도 많이 만들고 대중도 많이 찾는 캐릭터입니다. 점을 누르면 캐릭터 탐색으로 이동합니다.`);
+  const mcol={game:css('--s1'),anime:css('--s2'),manga:css('--s2'),novel:css('--s2'),vtuber:css('--s3')};
+  const pts=CI.rows.map(r=>({r,x:avg(r,FAN),y:avg(r,SRCH)})).filter(p=>p.x!=null&&p.y!=null).map(({r,x,y})=>({x,y,r:3+Math.sqrt(r[5+srcs.length])*0.9,c:mcol[r[2]]||css('--axis'),n:tagName(r[0]),lines:[r[1],'팬 창작 '+Math.round(x*100)+' · 검색 '+Math.round(y*100),'상위 50위 '+r[5+srcs.length]+'개월'+(r[7+srcs.length]?' · AniList ♥'+r[7+srcs.length]:'')],click:()=>goChar(r[0])}));
+  {const lg=h('div',null,c5,'legend');[['게임',css('--s1')],['애니·만화·소설',css('--s2')],['버튜버',css('--s3')],['기타',css('--axis')]].forEach(([n,c])=>{const sp=h('span',null,lg);const k=h('i',null,sp);k.style.background=c;sp.append(n)})}
+  scatter(h('div',null,c5,'chart'),pts,{h:460,xl:'팬 창작',yl:'검색 관심',q:['둘 다 강함','대중 관심형','둘 다 약함','팬 창작형']});
+  // 6 which signal predicts staying
+  const c6=card('6. 어떤 지표가 높은 캐릭터가 오래 남나',`캐릭터별 지표 백분위와 상위 50위 체류 개월 수의 순위 상관입니다. 막대가 길수록 그 지표가 높은 캐릭터가 오래 남습니다. 회색 = 통계적으로 의미 없음(p ≥ 0.05).`);
+  sc.forEach(r=>{const row=h('div',null,c6);row.style.cssText='display:grid;grid-template-columns:150px 1fr 150px;gap:10px;align-items:center;margin:5px 0';h('span',SRCK[r[0]]||r[0],row);const bw=h('div',null,row);bw.style.cssText='position:relative;height:16px;background:var(--tile);border-radius:4px';const f=h('div',null,bw);const v=r[2];f.style.cssText=`position:absolute;top:0;height:100%;border-radius:4px;background:${r[3]<0.05?(v>0?css('--s1'):css('--s5')):css('--axis')};${v>=0?'left:50%':'right:50%'};width:${Math.abs(v)*50}%`;h('span',`${v>0?'+':''}${v} (n=${r[1]})`,row,'muted')});
+  // 7 source correlation heatmap
+  const c7=card('7. 지표끼리 얼마나 같이 움직이나','캐릭터별 백분위끼리의 순위 상관입니다. 파랑 = 같이 오름, 빨강 = 반대. 팬 창작 지표끼리, 검색 지표끼리 묶이고 두 묶음은 서로 관계가 약합니다. 즉 "인기"는 한 가지가 아닙니다.');
+  const tb=h('table',null,h('div',null,c7,'scroll'));const hr=h('tr',null,h('thead',null,tb));h('th','',hr);srcs.forEach(s=>h('th',SRCK[s]||s,hr).style.cssText='font-size:11px;writing-mode:vertical-rl;transform:rotate(180deg);height:110px');const bd=h('tbody',null,tb);
+  CI.corr.forEach((row,a)=>{const tr=h('tr',null,bd);h('td',SRCK[srcs[a]]||srcs[a],tr);row.forEach(v=>{const td=h('td',v==null?'':v.toFixed(2),tr);td.style.cssText=`text-align:center;font-size:11px;background:${v==null?'transparent':v>=0?`rgba(46,107,230,${Math.min(1,v)*0.7})`:`rgba(221,53,58,${Math.min(1,-v)*0.7})`};color:${v!=null&&Math.abs(v)>0.6?'#fff':'inherit'}`})});
+  // 8 regional reach
+  const c8=card('8. 해외에서도 찾는 캐릭터 (구글 트렌드 지역 비교)','트렌드 상위 200명 중 일본 외 지역(한국·미국·대만) 검색 순위가 일본보다 높은 캐릭터입니다. 일본 외 지역은 검색량이 0인 캐릭터가 많아서, 신호가 있는 캐릭터(3개 지역 이상)만 보여 줍니다. 참고용입니다.');
+  const rr=RR.rows.filter(r=>r[9]>=3).slice(0,40).map(r=>[nameCellTag(r[0]),r[1],{v:r[3],t:Math.round(r[3]*100)},{v:r[4],t:Math.round(r[4]*100)},{v:r[5],t:Math.round(r[5]*100)},{v:r[6],t:Math.round(r[6]*100)},{v:r[8],t:(r[8]>0?'+':'')+Math.round(r[8]*100),cls:r[8]>0.2?'up':r[8]<-0.2?'dn':''}]);
+  const rh=h('div',null,c8,'scroll');rh.style.maxHeight='360px';table(rh,'m_reach',['캐릭터','IP','일본 순위 백분위','한국','미국','대만','해외 − 일본'],rr,[0,0,1,1,1,1,1],{nameCol:0});
+  // 9 adult demand
+  const c9=card('9. 성인 그림 수요',`상위 200위 기간의 투고 중 성인 등급 비율입니다. 매체별 중앙값: ${AD.by_media.map(r=>(MG[r[0]]||r[0])+' '+pct(r[2])).join(', ')} (차이 p=${AD.p_media}). 성인 비율과 상위 200위 체류 기간의 상관은 ${AD.stay_corr[0]}로 ${Math.abs(AD.stay_corr[0])<0.2?'거의 관계가 없습니다':'관계가 있습니다'}. 아래는 상위 200위에 6개월 이상 있었던 캐릭터 중 성인 비율이 높은 순입니다.`);
+  const ar=AD.rows.filter(r=>r[4]>=6).slice(0,30).map(r=>[nameCellTag(r[0]),r[1],MG[r[2]]||r[2],{v:r[3],t:pct(r[3])},r[4]]);const ah=h('div',null,c9,'scroll');ah.style.maxHeight='320px';table(ah,'m_adult',['캐릭터','IP','매체','성인 비율','상위 200위 개월'],ar,[0,0,0,1,1],{nameCol:0});
+  // 10 decline
+  const c10=card('10. 인기가 식는 속도',`상위 50위에 든 캐릭터가 최고 투고 수의 절반으로 떨어질 때까지 걸린 개월 수입니다. 매체 간 차이: ${Object.entries(DS.tests||{}).map(([k,v])=>k.replace('anime/manga/novel','애니·만화').replace('game','게임').replace('vtuber','버튜버')+' p='+v).join(', ')}.`);
+  table(h('div',null,c10,'scroll'),'m_decl',['매체','캐릭터 수','절반까지 (중앙값)','평균','다음 달 바로 절반 이하'],DS.rows.map(r=>[MG[r[0]]||r[0],r[1],r[2]+'개월',r[3],{v:r[4],t:pct(r[4])}]),[0,1,1,1,1])}
+const mgOf=m=>m==='game'?'game':['anime','manga','novel'].includes(m)?'anime/manga/novel':m==='vtuber'?'vtuber':'other';
+const nmTag=tg=>tagName(tg);
+const nameCellTag=tg=>{const ci=TAGI.get(tg);return ci!=null?{v:tg,t:nm(ci),ci}:tg};
 
 function renderMethod(){const host=$('vMeth');if(!host.classList.contains('on'))return;host.innerHTML='';
   const c=h('div',null,host,'card sect');h('h2','수집한 데이터',c);h('p','모든 소스는 2014-12 ~ 2026-11 월별입니다. "수집된 달"은 이 리포트를 만든 시점 기준이며, 수집이 끝나면 144개월이 됩니다.',c,'sub');

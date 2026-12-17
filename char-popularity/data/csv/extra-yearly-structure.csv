@@ -59,6 +59,12 @@ band,year,metric,value
 1-50,2024,top10_share_of_top1000,0.0853
 1-50,2024,gini_top1000,0.4248
 1-50,2024,band_posts_share_of_month,0.1786
+1-50,2025,distinct_ips,20
+1-50,2025,top3_ip_char_share,0.3867
+1-50,2025,adult_share_posts,0.1366
+1-50,2025,top10_share_of_top1000,0.0798
+1-50,2025,gini_top1000,0.4137
+1-50,2025,band_posts_share_of_month,0.1682
 1-200,2015,distinct_ips,22.5
 1-200,2015,top3_ip_char_share,0.7338
 1-200,2015,adult_share_posts,0.1267
@@ -89,3 +95,6 @@ band,year,metric,value
 1-200,2024,distinct_ips,45.9167
 1-200,2024,top3_ip_char_share,0.3
 1-200,2024,adult_share_posts,0.1341
+1-200,2025,distinct_ips,47.3333
+1-200,2025,top3_ip_char_share,0.2892
+1-200,2025,adult_share_posts,0.1449
