@@ -161,6 +161,7 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
 const D=/*__DATA__*/null;
 const M=D.M, NM=M.length, MI=Object.fromEntries(M.map((m,i)=>[m,i]));
 const C=D.chars; // [tag, name, ip, media, country, ja, ko]
+const TAGI=new Map(C.map((c,i)=>[c[0],i]));
 const $=id=>document.getElementById(id);
 const SER=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
 const css=v=>getComputedStyle($('root')).getPropertyValue(v).trim();
@@ -428,7 +429,7 @@ function renderHyp(){const b=$('hypBasis').value;
   const host=$('hypCharts');host.innerHTML='';const cl=[['단기','--s1','short'],['중기','--s2','mid'],['장기','--s3','long']];
   ['1-50','51-200','201-1000'].forEach(band=>{const rows=HY.yearly.filter(r=>r.basis===b&&r.band===band&&r.approach==='A cohort');const d=h('div',null,host);h('h2',band.replace('-','~')+'위 · 진입 연도별',d).style.fontSize='13px';const c=h('div',null,d,'chart');
     if(!rows.length){c.textContent='데이터 부족';return}const ys=rows.map(r=>r.year);
-    lineChart(c,vis('hyp',cl.map(([n,v,k])=>({n,c:css(v),v:rows.map(r=>+r[k])}))),{xs:ys,xl:i=>ys[i]+'년 진입',xt:x=>ys.map((y,i)=>[x(i),"'"+y.slice(2)]),h:220,min:0})});
+    lineChart(c,vis('hyp',cl.map(([n,v,k])=>({n,c:css(v),v:rows.map(r=>+r[k])}))),{xs:ys,xl:i=>ys[i]+'년 진입',xt:x=>ys.map((y,i)=>[x(i),"'"+y.slice(2)]),h:220,min:0,tipExtra:i=>rows[i].long_names?[['장기 체류 캐릭터',rows[i].long_names.map(tg=>{const ci=TAGI.get(tg);return ci!=null?nm(ci):tg})]]:[]})});
   legend('hypLeg',cl.map(([n,v])=>[n,css(v)]),true,'hyp',renderHyp);
   const rows=HY.tests.filter(t=>t.basis===b).map(t=>[t.band.replace('-','~')+'위',t.approach.startsWith('A')?'A 진입 코호트':t.approach.startsWith('E')?'E/F 분포 비교':'B~D 연도별 재고·회전',sk(t.series),t.years,t.mean??'',t.cv!=null?{v:t.cv,t:pct(t.cv)}:'',t.p_constant_rate??'',t.slope_pct_of_mean!=null?{v:t.slope_pct_of_mean,t:(t.slope_pct_of_mean>0?'+':'')+t.slope_pct_of_mean+'%'}:'',t.p_trend??'',{v:t.verdict,t:VK[t.verdict]||(t.verdict==='same every year'?'모든 연도 같음':t.verdict.startsWith('differs')?'다른 연도: '+t.verdict.slice(9):t.verdict),cls:/constant|same/.test(t.verdict)?'up':/large|differs|trend/.test(t.verdict)?'dn':''}]);
   table($('hypTbl'),'hyp',['구간','접근','지표','기간','평균','변동계수','일정성 p','추세 (연, 평균 대비)','추세 p','판정'],rows,[0,0,0,0,1,1,1,1,1,0])}

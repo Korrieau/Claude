@@ -79,6 +79,7 @@ def analyze(label, rk, months_avail, gap=0):
         coh_first = collections.defaultdict(lambda: collections.Counter())
         dist = collections.defaultdict(list)
         spl = collections.defaultdict(list)
+        who = collections.defaultdict(list)
         for c, idx in inb.items():
             e = idx[0]
             if e < first + 12 or e + W - 1 > last:  # skip left-censored first year and incomplete follow-up
@@ -98,6 +99,7 @@ def analyze(label, rk, months_avail, gap=0):
             coh[y]["n"] += 1
             coh[y]["short" if t <= SHORT else "long" if t >= LONG else "mid"] += 1
             coh_first[y]["long_first_spell"] += L >= LONG
+            who[y].append((t, c))
         ys = sorted(y for y in coh if all(i in have and i >= first + 12 and i + W - 1 <= last for i in range(len(M)) if M[i][:4] == y))
         if len(ys) >= 3:
             for key, nm in (("n", "entrants"), ("short", f"short(<= {SHORT} of first {W}m)"),
@@ -131,7 +133,8 @@ def analyze(label, rk, months_avail, gap=0):
             for y in ys:
                 out_year.append({"basis": label, "band": band, "approach": "A cohort", "year": y, "entrants": coh[y]["n"],
                                  "short": coh[y]["short"], "mid": coh[y]["mid"], "long": coh[y]["long"],
-                                 "long_first_spell": coh_first[y]["long_first_spell"]})
+                                 "long_first_spell": coh_first[y]["long_first_spell"],
+                                 "long_names": [c for t, c in sorted(who[y], reverse=True) if t >= LONG][:12]})
         # ---- B. stock by tenure, C. turnover, D. concentration
         cum = collections.Counter()
         year = collections.defaultdict(lambda: collections.defaultdict(list))
