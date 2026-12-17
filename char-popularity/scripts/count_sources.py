@@ -108,7 +108,8 @@ def gelbooru_count(tag, ym, rating=None):
 def pixiv_count(word, ym):
     a, e = month_bounds(ym)
     r = px.get(f"https://www.pixiv.net/ajax/search/artworks/{word}", {
-        "word": word, "s_mode": "s_tag_full", "scd": a, "ecd": e, "p": 1})
+        "word": word, "s_mode": "s_tag_full", "scd": a, "ecd": e, "p": 1,
+        "ai_type": 1})  # exclude AI-generated works (flag exists since 2022-10)
     try:
         return r.json()["body"]["illustManga"]["total"]
     except Exception:
@@ -147,7 +148,8 @@ def wiki_views(lang, title, start="20150701", end="20261130"):
 def pixiv_novel_count(word, ym):
     a, e = month_bounds(ym)
     r = px.get(f"https://www.pixiv.net/ajax/search/novels/{word}", {
-        "word": word, "s_mode": "s_tag_full", "scd": a, "ecd": e, "p": 1})
+        "word": word, "s_mode": "s_tag_full", "scd": a, "ecd": e, "p": 1,
+        "ai_type": 1})  # exclude AI-generated works (flag exists since 2022-10)
     try:
         return r.json()["body"]["novel"]["total"]
     except Exception:

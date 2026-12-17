@@ -4,6 +4,7 @@ groups:
   jp: pixiv (illust), pixiv_novel, nico, dlsite   (Japanese tag chosen by Pixiv count)
   cn: bilibili (weekly sums; bili_sat = saturated weeks)  (Chinese name chosen by count)
   en: gelbooru, safebooru                         (Danbooru-style tag)
+  kr: pixiv_kr (Korean-language Pixiv tag)        (Hangul name chosen by Pixiv count)
 Waits for Danbooru month files; resumable.
 usage: python crosscheck.py jp|cn|en [N=50]
 """
@@ -23,6 +24,7 @@ NAMES = os.path.join(RAW, f"names_{grp}.json")       # tag -> other_names
 CHOSEN = os.path.join(RAW, f"chosen_{grp}.json")     # tag -> chosen search word
 OUT = os.path.join(RAW, f"cross_{grp}_top{N}.json")  # month -> {tag: {field: val}}
 HAN = re.compile(r"^[\u3400-\u9fff·・\s]+$")
+HANGUL = re.compile(r"[\uac00-\ud7a3]")
 bili = cs.Bili() if grp == "cn" else None
 
 
@@ -61,6 +63,9 @@ def chosen(c, ym):
     best = None
     if grp == "jp":
         cands = ja_candidates(names)
+        got = {n: cs.pixiv_count(n, ym) or 0 for n in cands}
+    elif grp == "kr":
+        cands = [n for n in names if HANGUL.search(n)][:3]
         got = {n: cs.pixiv_count(n, ym) or 0 for n in cands}
     else:
         cands = zh_candidates(names)
@@ -114,10 +119,13 @@ def collect(c, ym):
                 "pixiv_novel": cs.pixiv_novel_count(w, ym),
                 "nico": cs.nico_count(w, ym),
                 "dlsite": cs.dlsite_count(w, ym)}
-    work = work_zh(c, ym)
+    work = work_zh(c, ym) if grp == "cn" else ""
     q = f"{w} {work}" if work else w
+    if grp == "kr":
+        return {"pixiv_kr": cs.pixiv_count(w, ym), "kr_tag": w}
     n, sat = bili.month(q, ym)
-    return {"bilibili": n, "bili_sat": sat, "bili_query": q}
+    return {"bilibili": n, "bili_sat": sat, "bili_query": q,
+            "pixiv_zh": cs.pixiv_count(w, ym)}
 
 
 res = load_json(OUT, {})
