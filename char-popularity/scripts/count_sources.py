@@ -140,3 +140,80 @@ def wiki_views(lang, title, start="20150701", end="20261130"):
         return {}
     return {it["timestamp"][:4] + "-" + it["timestamp"][4:6]: it["views"]
             for it in r.json().get("items", [])}
+
+
+# ---------------- added sources ----------------
+
+def pixiv_novel_count(word, ym):
+    a, e = month_bounds(ym)
+    r = px.get(f"https://www.pixiv.net/ajax/search/novels/{word}", {
+        "word": word, "s_mode": "s_tag_full", "scd": a, "ecd": e, "p": 1})
+    try:
+        return r.json()["body"]["novel"]["total"]
+    except Exception:
+        return None
+
+
+dl = Polite(min_interval=2.0, ua=BROWSER_UA)
+
+
+def dlsite_count(word, ym, floor="maniax"):
+    """DLsite doujin works registered in month whose text matches the name."""
+    from urllib.parse import quote
+    a, e = month_bounds(ym)
+    r = dl.get(f"https://www.dlsite.com/{floor}/fsr/ajax/=/language/jp/keyword/"
+               f"{quote(word, safe='')}/regist_date_start/{a}/regist_date_end/{e}"
+               f"/per_page/30/show_type/1")
+    try:
+        return r.json()["page_info"]["count"]
+    except Exception:
+        return None
+
+
+class Bili:
+    def __init__(self):
+        self.h = Polite(min_interval=2.0, ua=BROWSER_UA,
+                        headers={"Referer": "https://search.bilibili.com/"})
+        self.h.get("https://www.bilibili.com/")
+
+    def n(self, kw, a, b):
+        r = self.h.get("https://api.bilibili.com/x/web-interface/search/type", {
+            "search_type": "video", "keyword": kw,
+            "pubtime_begin_s": a, "pubtime_end_s": b})
+        try:
+            return r.json()["data"]["numResults"]
+        except Exception:
+            return None
+
+    def month(self, kw, ym, days=(1, 8, 15, 22)):
+        """Estimate monthly videos from 4 sampled days (Beijing time).
+        Returns (estimate, saturated_days)."""
+        import calendar
+        y, m = map(int, ym.split("-"))
+        ndays = calendar.monthrange(y, m)[1]
+        vals = []
+        for d in days:
+            a = calendar.timegm((y, m, d, 0, 0, 0)) - 8 * 3600
+            v = self.n(kw, a, a + 86399)
+            if v is None:
+                return None, None
+            vals.append(v)
+        return round(sum(vals) / len(vals) * ndays), sum(v >= 1000 for v in vals)
+
+    def month_weekly(self, kw, ym):
+        """Sum of weekly counts (Beijing time). Returns (count, saturated_weeks)."""
+        import calendar
+        y, m = map(int, ym.split("-"))
+        start = calendar.timegm((y, m, 1, 0, 0, 0)) - 8 * 3600
+        ny, nm = y + (m == 12), m % 12 + 1
+        end = calendar.timegm((ny, nm, 1, 0, 0, 0)) - 8 * 3600
+        tot, sat, t = 0, 0, start
+        while t < end:
+            b = min(t + 7 * 86400, end) - 1
+            v = self.n(kw, t, b)
+            if v is None:
+                return None, None
+            tot += v
+            sat += v >= 1000
+            t = b + 1
+        return tot, sat
