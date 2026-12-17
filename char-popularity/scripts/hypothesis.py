@@ -229,6 +229,54 @@ write("hypothesis-tests.csv", tests)
 write("hypothesis-yearly.csv", yearly)
 save_json(os.path.join(RAW, "hypothesis.json"), {"tests": tests, "yearly": yearly, "window": W, "short": SHORT, "long": LONG,
                                                   "months": len(DM)})
+
+
+# ---------------- definition sensitivity: no fixed definition of short/long, so scan a grid
+def sensitivity(rk, avail):
+    have = set(avail)
+    first, last = min(have), max(have)
+    out, quant = [], []
+    for band, lo, hi in BANDS:
+        idxs = [sorted(i for i, r in d.items() if lo <= r <= hi) for d in rk.values()]
+        idxs = [v for v in idxs if v]
+        for Wn in (12, 24, 36):
+            ys = sorted({M[i][:4] for i in have if all(j in have and j >= first + 12 and j + Wn - 1 <= last
+                                                        for j in range(len(M)) if M[j][:4] == M[i][:4])})
+            if len(ys) < 3:
+                continue
+            ts = collections.defaultdict(list)
+            for v in idxs:
+                e = v[0]
+                y = M[e][:4]
+                if y in ys:
+                    ts[y].append(sum(1 for i in v if i < e + Wn))
+            for kind, ths in (("short", (1, 2, 3, 6)), ("long", (3, 6, 9, 12, 18, 24, 36))):
+                for th in ths:
+                    if th > Wn:
+                        continue
+                    vals = [sum(1 for t in ts[y] if (t <= th if kind == "short" else t >= th)) for y in ys]
+                    st = series_stats(f"{kind} {th}/{Wn}", ys, vals)
+                    out.append({"band": band, "window": Wn, "kind": kind, "threshold": th, "mean": st["mean"], "cv": st["cv"],
+                                "p_constant_rate": st["p_constant_rate"], "slope_pct_of_mean": st["slope_pct_of_mean"],
+                                "p_trend": st["p_trend"], "verdict": st["verdict"], "years": st["years"],
+                                "values": "|".join(map(str, vals))})
+            if Wn == 36:
+                for y in ys:
+                    v = sorted(ts[y])
+                    q = lambda p: v[min(len(v) - 1, int(p * len(v)))]  # noqa: E731
+                    quant.append({"band": band, "entry_year": y, "n": len(v), "median": q(.5), "p75": q(.75), "p90": q(.9),
+                                  "p95": q(.95), "max": v[-1], "mean": round(statistics.mean(v), 2)})
+    return out, quant
+
+
+sens, quant = sensitivity(danbooru_ranks(), dm_idx)
+write("hypothesis-sensitivity.csv", sens)
+write("hypothesis-tenure-quantiles.csv", quant)
+hj = os.path.join(RAW, "hypothesis.json")
+d = json.load(open(hj))
+d["sensitivity"], d["quantiles"] = sens, quant
+save_json(hj, d)
+
 for t in tests:
     if t["basis"] == "danbooru":
         print(t["band"], t["approach"][:1], t["series"][:38].ljust(38), t.get("mean"), t.get("cv"), t.get("p_constant_rate"), t.get("slope_pct_of_mean"), t.get("p_trend"), t["verdict"])
