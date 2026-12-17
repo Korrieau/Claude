@@ -1,0 +1,9 @@
+feature,coef,se,odds_ratio,p
+(intercept),-1.4182,0.5024,,0.0048
+log best rank in first 3 months,-1.0355,0.1462,0.3551,0.0
+share of prior 6 months in top 1000,1.9919,0.4345,7.3295,0.0
+log(1 + months the IP had a top-50 character in the prior year),-0.2847,0.1656,0.7522,0.0855
+adult share of posts at entry,0.0356,1.2601,1.0362,0.9775
+game IP,0.1698,0.5191,1.1851,0.7436
+VTuber,2.5863,0.5865,13.2812,0.0
+Chinese or Korean IP,1.5739,0.3857,4.8256,0.0
