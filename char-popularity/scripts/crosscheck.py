@@ -19,9 +19,11 @@ from common import RAW, load_json, months, save_json
 
 grp = sys.argv[1]
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 50
+SUB = grp in ("jpb", "cnb")  # helper worker: other hosts, reads the base worker's chosen words
+BASE = grp[:2]
 IMPL = load_json(os.path.join(RAW, "danbooru_implications.json"), {})
-NAMES = os.path.join(RAW, f"names_{grp}.json")       # tag -> other_names
-CHOSEN = os.path.join(RAW, f"chosen_{grp}.json")     # tag -> chosen search word
+NAMES = os.path.join(RAW, f"names_{BASE}.json")       # tag -> other_names
+CHOSEN = os.path.join(RAW, f"chosen_{BASE}.json")     # tag -> chosen search word
 OUT = os.path.join(RAW, f"cross_{grp}_top{N}.json")  # month -> {tag: {field: val}}
 HAN = re.compile(r"^[\u3400-\u9fff·・\s]+$")
 HANGUL = re.compile(r"[\uac00-\ud7a3]")
@@ -59,6 +61,8 @@ def chosen(c, ym):
     ch = load_json(CHOSEN, {})
     if c in ch:
         return ch[c]
+    if SUB:
+        return "WAIT"
     names = other_names(c)
     best = None
     if grp == "jp":
@@ -112,20 +116,23 @@ def collect(c, ym):
         return {"gelbooru": cs.gelbooru_count(c, ym),
                 "safebooru": cs.safebooru_count(c, ym)}
     w = chosen(c, ym)
+    if w == "WAIT":
+        return "WAIT"
     if not w:
         return {}
-    if grp == "jp":
+    if grp == "jp":  # nico + dlsite moved to the jpb helper (different hosts, runs in parallel)
         return {"pixiv": cs.pixiv_count(w, ym),
-                "pixiv_novel": cs.pixiv_novel_count(w, ym),
-                "nico": cs.nico_count(w, ym),
-                "dlsite": cs.dlsite_count(w, ym)}
+                "pixiv_novel": cs.pixiv_novel_count(w, ym)}
+    if grp == "jpb":
+        return {"nico": cs.nico_count(w, ym), "dlsite": cs.dlsite_count(w, ym)}
+    if grp == "cnb":
+        return {"pixiv_zh": cs.pixiv_count(w, ym)}
     work = work_zh(c, ym) if grp == "cn" else ""
     q = f"{w} {work}" if work else w
     if grp == "kr":
         return {"pixiv_kr": cs.pixiv_count(w, ym), "kr_tag": w}
-    n, sat = bili.month(q, ym)
-    return {"bilibili": n, "bili_sat": sat, "bili_query": q,
-            "pixiv_zh": cs.pixiv_count(w, ym)}
+    n, sat = bili.month(q, ym)  # pixiv_zh moved to the cnb helper
+    return {"bilibili": n, "bili_sat": sat, "bili_query": q}
 
 
 res = load_json(OUT, {})
@@ -137,14 +144,24 @@ while todo:
         if top is None:
             continue
         r = res.setdefault(ym, {})
+        base_row = load_json(os.path.join(RAW, f"cross_{BASE}_top{N}.json"), {}).get(ym, {}) if SUB else {}
+        need = {"jpb": "nico", "cnb": "pixiv_zh"}.get(grp)
+        waiting = False
         for c in top:
-            if c not in r:
-                try:
-                    r[c] = collect(c, ym)
-                except Exception as e:
-                    print(f"  {ym} {c} error {e!r}", flush=True)
-                    continue
-                save_json(OUT, res)
+            if c in r or (need and need in base_row.get(c, {})):
+                continue
+            try:
+                v = collect(c, ym)
+            except Exception as e:
+                print(f"  {ym} {c} error {e!r}", flush=True)
+                continue
+            if v == "WAIT":
+                waiting = True
+                continue
+            r[c] = v
+            save_json(OUT, res)
+        if waiting:
+            continue
         todo.remove(ym)
         progressed = True
         print(f"{grp} {ym} done ({len(todo)} left)", flush=True)

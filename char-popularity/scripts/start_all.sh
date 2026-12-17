@@ -9,7 +9,7 @@ ms=months()
 for i in range(3): open('$L/dan-'+str(i)+'.txt','w').write(' '.join(ms[i::3]))"
 run(){ pgrep -f "supervise.sh $1 " >/dev/null || setsid nohup ./supervise.sh "$@" >/dev/null 2>&1 < /dev/null & }
 for i in 0 1 2; do run dan-$i python3 -u danbooru_monthly.py $(cat $L/dan-$i.txt); done
-for g in jp cn kr; do run cc-$g python3 -u crosscheck.py $g 50; done
+for g in jp jpb cn cnb kr; do run cc-$g python3 -u crosscheck.py $g 50; done
 run resolve-reddit python3 -u resolve_ip_targets.py reddit
 run resolve-dc python3 -u resolve_ip_targets.py dc
 run pxrank python3 -u pixiv_ranking.py

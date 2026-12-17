@@ -83,8 +83,8 @@ write("danbooru-monthly-ranks.csv",
 # ---------------------------------------------------------------- other sources (character level)
 names = {g: load_json(os.path.join(RAW, f"chosen_{g}.json"), {}) for g in ("jp", "cn", "kr")}
 src = collections.defaultdict(lambda: collections.defaultdict(dict))  # source -> month -> tag -> value
-for g, fields in (("jp", ["pixiv", "pixiv_novel", "nico", "dlsite"]), ("cn", ["bilibili", "pixiv_zh"]),
-                  ("kr", ["pixiv_kr"])):
+for g, fields in (("jp", ["pixiv", "pixiv_novel", "nico", "dlsite"]), ("jpb", ["nico", "dlsite"]),
+                  ("cn", ["bilibili", "pixiv_zh"]), ("cnb", ["pixiv_zh"]), ("kr", ["pixiv_kr"])):
     for m, row in load_json(os.path.join(RAW, f"cross_{g}_top50.json"), {}).items():
         for c, v in row.items():
             for f in fields:
