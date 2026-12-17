@@ -4,48 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서브컬처 캐릭터 인기도 대시보드</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 .viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e6;--axis:#bdbdbd;
 --s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;
 --q1:#84b9f3;--q2:#6aabf1;--q3:#519ced;--q4:#338ced;--q5:#257de0;--q6:#2370cd;--q7:#1b64be;--q8:#1757ac;--q9:#0f4a96;--q10:#0e3d7e;--q11:#0a2f63;--q12:#08244c}
-@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#111;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#555;
---s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
---q1:#1757ac;--q2:#1b64be;--q3:#2370cd;--q4:#257de0;--q5:#338ced;--q6:#519ced;--q7:#6aabf1;--q8:#84b9f3;--q9:#9dc8f7;--q10:#b6d5f8;--q11:#cce3fd;--q12:#e3f0fe}}
 :root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#111;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#555;
 --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
 --q1:#1757ac;--q2:#1b64be;--q3:#2370cd;--q4:#257de0;--q5:#338ced;--q6:#519ced;--q7:#6aabf1;--q8:#84b9f3;--q9:#9dc8f7;--q10:#b6d5f8;--q11:#cce3fd;--q12:#e3f0fe}
-body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:16px 24px;box-sizing:border-box;max-width:1600px;margin:0 auto}
-h1{font-size:18px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 4px}
-.sub{color:var(--text-secondary);font-size:12px;margin:0 0 8px;line-height:1.5}
-.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;position:sticky;top:0;z-index:5;background:var(--surface-0);padding:8px 0;border-bottom:1px solid var(--grid);margin-bottom:10px}
-.filters label{font-size:12px;color:var(--text-secondary);display:flex;gap:4px;align-items:center}
-select,input[type=text]{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--axis);border-radius:6px;background:var(--surface-1);color:var(--text-primary)}
-.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:12px;border:1px solid var(--axis);border-radius:12px;padding:2px 8px;cursor:pointer;user-select:none;background:var(--surface-1)}
-.chip.on{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{background:var(--surface-1);border-radius:10px;padding:12px;box-shadow:0 0 0 1px var(--grid)}
+body{margin:0;font-family:"Noto Sans KR",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.viz-root{--bg:#DDDEE8;--card:#F1F1F3;--tile:#DFDFE9;--tile2:#D0D1DC;--line:rgba(11,11,11,.1);--line2:rgba(11,11,11,.06);--ink:#0B0B0B;--ink2:#353535;--ink3:#5D5D5D;--ink4:#8C8C94;--dark:#000;--ondark:#fff;--key:#3B7BEA;--r:14px;
+  --disp:"Bebas Neue","Noto Sans KR",sans-serif;--surface-0:var(--bg);--surface-1:var(--card);--text-primary:var(--ink);--text-secondary:var(--ink3);--grid:rgba(11,11,11,.08);--axis:rgba(11,11,11,.25)}
+:root[data-theme="dark"] .viz-root{--bg:#080808;--card:#121212;--tile:#181818;--tile2:#2C2C2C;--line:rgba(255,255,255,.12);--line2:rgba(255,255,255,.06);--ink:#EEEEEE;--ink2:rgba(255,255,255,.85);--ink3:#969696;--ink4:#6B6B6B;--dark:#fff;--ondark:#191919;--key:#338ced;--r:2px;
+  --surface-0:var(--bg);--surface-1:var(--card);--text-primary:var(--ink);--text-secondary:var(--ink3);--grid:rgba(255,255,255,.09);--axis:rgba(255,255,255,.3)}
+.viz-root{background:var(--bg);color:var(--ink);min-height:100vh;padding:0 32px 40px;box-sizing:border-box;max-width:1680px;margin:0 auto;font-size:14px;line-height:1.5}
+.top{display:flex;align-items:baseline;gap:12px;padding:22px 0 6px}
+.lg{font:italic 700 30px/1 var(--disp);letter-spacing:-.01em;padding-right:12px;border-right:1px solid var(--line)}.lg b{color:var(--key)}
+h1{font-size:18px;font-weight:700;margin:0;letter-spacing:-.01em}
+h2{font-size:16px;font-weight:700;margin:0 0 6px;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+h2::before{content:"";width:6px;height:6px;background:var(--key);transform:rotate(45deg);flex:none}
+.sub{color:var(--ink3);font-size:12.5px;margin:0 0 10px;line-height:1.6}
+.thm{margin-left:auto;height:32px;padding:0 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:13px;cursor:pointer}
+.filters{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+.filters label{font-size:12.5px;color:var(--ink3);display:flex;gap:6px;align-items:center}
+select,input[type=text]{font:inherit;font-size:13px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);outline:0}
+select:focus,input[type=text]:focus{border-color:var(--key)}
+.chips{display:flex;flex-wrap:wrap;gap:3px;padding:3px;border-radius:10px;background:var(--tile)}
+.chip{font-size:12.5px;border-radius:7px;padding:4px 10px;cursor:pointer;user-select:none;color:var(--ink3)}
+.chip.on{background:var(--dark);color:var(--ondark);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border-radius:var(--r);padding:18px 20px;border:1px solid var(--line2)}
 .chart{position:relative;width:100%}svg{display:block;width:100%;overflow:visible}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--text-secondary);margin:4px 0}
-.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+svg text{font-family:"Noto Sans KR",system-ui,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink3);margin:4px 0 6px}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .legend i.ln{height:2px;border-radius:1px;vertical-align:3px}
-.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;z-index:4;min-width:120px;max-width:260px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.14);display:none;z-index:4;min-width:130px;max-width:280px}
 .tip b{font-size:13px}.tip .row{display:flex;gap:6px;align-items:center;white-space:nowrap}.tip .row span.k{display:inline-block;width:10px;height:2px}
-.tip .muted{color:var(--text-secondary)}
-table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:3px 6px;border-bottom:1px solid var(--grid);text-align:left;white-space:nowrap}
-th{color:var(--text-secondary);font-weight:600;position:sticky;top:0;background:var(--surface-1)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
-.scroll{max-height:420px;overflow:auto}
-.tabbtn{font-size:12px;color:var(--text-secondary);background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;float:right}
-.sugg{position:absolute;background:var(--surface-1);border:1px solid var(--axis);border-radius:6px;z-index:6;max-height:260px;overflow:auto;font-size:13px;min-width:260px}
-.sugg div{padding:4px 8px;cursor:pointer}.sugg div:hover{background:var(--grid)}
-.sel{display:inline-flex;gap:4px;align-items:center;font-size:12px;border-radius:12px;padding:2px 8px;border:1px solid var(--axis);margin:2px}
-.sel button{border:none;background:none;cursor:pointer;color:var(--text-secondary)}
-.kpis{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0}.kpi{font-size:12px;color:var(--text-secondary)}.kpi b{display:block;font-size:20px;color:var(--text-primary)}
+.tip .muted{color:var(--ink3)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:5px 8px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
+th{color:var(--ink3);font-weight:500;position:sticky;top:0;background:var(--card)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover td{background:var(--tile)}
+.scroll{max-height:460px;overflow:auto}
+.tabbtn{font-size:12.5px;color:var(--key);background:none;border:none;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:0;float:right}
+.sugg{position:absolute;top:36px;left:0;background:var(--card);border:1px solid var(--line);border-radius:10px;z-index:6;max-height:280px;overflow:auto;font-size:13px;min-width:300px;box-shadow:0 6px 18px rgba(0,0,0,.14)}
+.sugg div{padding:6px 10px;cursor:pointer}.sugg div:hover{background:var(--tile)}
+.sel{display:inline-flex;gap:6px;align-items:center;font-size:12.5px;border-radius:16px;padding:3px 10px;background:var(--tile);margin:2px}
+.sel button{border:none;background:none;cursor:pointer;color:var(--ink3)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:0 0 16px}
+.kpi{font-size:12.5px;color:var(--ink3);background:var(--card);border-radius:var(--r);padding:14px 18px;border:1px solid var(--line2)}
+.kpi b{display:block;font:italic 700 40px/1.05 var(--disp);color:var(--ink);letter-spacing:-.01em}
+.kpi:first-child b{color:var(--key)}
 </style>
 </head>
 <body>
 <div class="viz-root" id="root">
-<h1>서브컬처 캐릭터 인기도 (2014-12 ~ 2026-11)</h1>
+<div class="top"><span class="lg">CHARA <b>POP</b></span><h1>서브컬처 캐릭터 인기도 2014-12 ~ 2026-11</h1><button class="thm" id="thm">다크 모드</button></div>
 <p class="sub">메인 순위는 Danbooru 월별 투고 수입니다(의상 변형 태그 제외, 업로드일 기준). 필터를 바꾸면 남은 캐릭터끼리 순위를 다시 매기고 모든 차트를 다시 계산합니다. <span id="built"></span></p>
 <div class="filters">
   <label>순위 구간 <select id="band"><option value="1-50">1~50위</option><option value="51-200">51~200위</option><option value="201-1000">201~1000위</option><option value="1-1000">1~1000위</option></select></label>
@@ -270,8 +284,9 @@ function renderTrends(){const y=$('tyear').value,p=$('tprop').value;const geos=[
 const ips=Object.keys(D.ip).sort((a,b)=>Object.values(D.ip[b].danbooru||{}).reduce((s,v)=>s+v,0)-Object.values(D.ip[a].danbooru||{}).reduce((s,v)=>s+v,0));
 ips.forEach(k=>h('option',k,$('ipsel')));$('ipsel').onchange=renderIP;
 function renderIP(){const k=$('ipsel').value,d=D.ip[k]||{};[['danbooru','ip1'],['dc','ip2'],['reddit','ip3']].forEach(([s,id],j)=>{const v=M.map(m=>d[s]&&d[s][m]!=null?d[s][m]:null);lineChart($(id),[{n:s,c:css(SER[j]),v}],{h:180})})}
+$('thm').onclick=()=>{const d=document.documentElement;const dk=d.dataset.theme!=='dark';d.dataset.theme=dk?'dark':'light';$('thm').textContent=dk?'라이트 모드':'다크 모드';render()};
 recompute();
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,200)});
+let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,200)});
 </script>
 </body>
 </html>
