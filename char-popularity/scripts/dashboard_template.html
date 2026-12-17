@@ -55,74 +55,125 @@ tbody tr:hover td{background:var(--tile)}
 .kpi{font-size:12.5px;color:var(--ink3);background:var(--card);border-radius:var(--r);padding:14px 18px;border:1px solid var(--line2)}
 .kpi b{display:block;font:italic 700 40px/1.05 var(--disp);color:var(--ink);letter-spacing:-.01em}
 .kpi:first-child b{color:var(--key)}
+.btn{height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:12.5px;cursor:pointer}
+.btn:hover{border-color:var(--key);color:var(--key)}
+.seg{display:inline-flex;padding:3px;border-radius:10px;background:var(--tile);gap:3px}
+.seg button{height:26px;padding:0 10px;border-radius:7px;font:inherit;font-size:12px;color:var(--ink3);background:none;border:none;cursor:pointer}
+.seg button.on{background:var(--dark);color:var(--ondark);font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:4px 0 8px;font-size:12.5px;color:var(--ink3)}
+.tools label{display:flex;gap:6px;align-items:center}
+.tools input[type=number]{width:56px;height:28px;font:inherit;font-size:12.5px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:0 6px}
+.legend span{cursor:pointer;user-select:none}.legend span.off{opacity:.35;text-decoration:line-through}
+.hd{display:flex;align-items:center;gap:10px}.hd h2{margin:0}.hd .sp{flex:1}
+td.nm{color:var(--key);cursor:pointer}td.nm:hover{text-decoration:underline}
+th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-left:3px}
+.up{color:#2FB463}.dn{color:#DD353A}.nw{color:var(--key);font-weight:700}
+.drill{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+.drill .hd{margin-bottom:6px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--dark);color:var(--ondark);padding:8px 16px;border-radius:20px;font-size:13px;display:none;z-index:20}
+.sect{margin-top:16px}
+.fill{flex:1}
+.cnt{font-size:12px;color:var(--ink3)}
 </style>
 </head>
 <body>
 <div class="viz-root" id="root">
-<div class="top"><span class="lg">CHARA <b>POP</b></span><h1>서브컬처 캐릭터 인기도 2014-12 ~ 2026-11</h1><button class="thm" id="thm">다크 모드</button></div>
-<p class="sub">메인 순위는 Danbooru 월별 투고 수입니다(의상 변형 태그 제외, 업로드일 기준). 필터를 바꾸면 남은 캐릭터끼리 순위를 다시 매기고 모든 차트를 다시 계산합니다. <span id="built"></span></p>
+<div class="top"><span class="lg">CHARA <b>POP</b></span><h1>서브컬처 캐릭터 인기도 2014-12 ~ 2026-11</h1><span class="fill"></span>
+  <button class="btn" id="share">현재 화면 링크 복사</button><button class="btn" id="reset">필터 초기화</button><button class="thm" id="thm">다크 모드</button></div>
+<p class="sub">메인 순위는 Danbooru 월별 투고 수입니다(의상 변형 태그 제외, 업로드일 기준). 필터를 바꾸면 남은 캐릭터끼리 순위를 다시 매기고 모든 차트를 다시 계산합니다. 범례를 누르면 해당 선을 숨기거나 보이고, 캐릭터 이름을 누르면 아래 비교 차트에 추가됩니다. <span id="built"></span></p>
 <div class="filters">
-  <label>순위 구간 <select id="band"><option value="1-50">1~50위</option><option value="51-200">51~200위</option><option value="201-1000">201~1000위</option><option value="1-1000">1~1000위</option></select></label>
-  <label>공백 허용 <select id="gap"><option value="0">없음(연속만)</option><option value="1">1개월 공백 허용</option></select></label>
+  <label>순위 구간 <select id="band"><option value="1-50">1~50위</option><option value="51-200">51~200위</option><option value="201-1000">201~1000위</option><option value="1-1000">1~1000위</option><option value="1-200">1~200위</option></select></label>
+  <label>공백 허용 <select id="gap"><option value="0">없음(연속만)</option><option value="1">1개월</option><option value="2">2개월</option></select></label>
   <label>등급 <select id="rating"><option value="all">전체</option><option value="safe">전연령만</option><option value="adult">성인만</option></select></label>
-  <label>매체 <span class="chips" id="media"></span></label>
-  <label>IP 국가 <span class="chips" id="country"></span></label>
+  <label>기간 <select id="from"></select>~<select id="to"></select></label>
+  <label>매체 <span class="chips" id="media"></span><button class="btn" data-all="media">전체</button></label>
+  <label>IP 국가 <span class="chips" id="country"></span><button class="btn" data-all="country">전체</button></label>
 </div>
 <div class="kpis" id="kpis"></div>
 <div class="grid">
-  <div class="card"><button class="tabbtn" data-t="cohortTbl">표 보기</button><h2>진입 연도별 캐릭터 수 (체류 개월 수 구분)</h2>
-    <p class="sub">그해에 처음 구간에 들어온 캐릭터를 전체 체류 개월 수로 나눴습니다. 가설이 맞다면 연도별 막대 구성이 비슷해야 합니다. 최근 진입 캐릭터는 아직 체류가 진행 중이라 장기 비율이 낮게 나옵니다.</p>
-    <div class="legend" id="cohortLeg"></div><div class="chart" id="cohort"></div><div class="scroll" id="cohortTbl" hidden></div></div>
-  <div class="card"><button class="tabbtn" data-t="survTbl">표 보기</button><h2>진입 연도별 생존 곡선 (첫 체류 구간)</h2>
+  <div class="card"><div class="hd"><h2>진입 연도별 캐릭터 수</h2><span class="sp"></span><span class="seg" id="cohMode"><button data-v="n" class="on">개수</button><button data-v="p">비율</button></span><button class="btn" data-csv="cohort">CSV</button><button class="tabbtn" data-t="cohortTbl">표 보기</button></div>
+    <p class="sub">그해 처음 구간에 들어온 캐릭터를 누적 체류 개월 수로 나눴습니다. 가설이 맞다면 연도별 구성이 비슷해야 합니다. 최근 진입 캐릭터는 체류가 진행 중이라 장기 비율이 낮게 나옵니다. 막대를 누르면 해당 캐릭터 목록이 나옵니다.</p>
+    <div class="tools"><label>단기 ≤ <input type="number" id="shortN" value="2" min="1" max="24">개월</label><label>장기 ≥ <input type="number" id="longN" value="12" min="2" max="120">개월</label>
+      <label>기준 <span class="seg" id="cohBasis"><button data-v="tot" class="on">누적 개월</button><button data-v="first">첫 연속 구간</button></span></label></div>
+    <div class="legend" id="cohortLeg"></div><div class="chart" id="cohort"></div><div class="scroll" id="cohortTbl" hidden></div>
+    <div class="drill" id="drill" hidden><div class="hd"><h2 id="drillT"></h2><span class="sp"></span><button class="btn" data-csv="drill">CSV</button><button class="btn" id="drillX">닫기</button></div><div class="scroll" id="drillTbl"></div></div></div>
+  <div class="card"><div class="hd"><h2>진입 연도별 생존 곡선</h2><span class="sp"></span><span class="seg" id="survH"><button data-v="24">24개월</button><button data-v="60" class="on">60개월</button><button data-v="143">전체</button></span><button class="btn" data-csv="surv">CSV</button><button class="tabbtn" data-t="survTbl">표 보기</button></div>
     <p class="sub">처음 들어온 뒤 k개월 이상 연속으로 머문 비율입니다(Kaplan-Meier, 아직 머무는 캐릭터는 중도 절단 처리). 참고선: 2개월, 12개월.</p>
     <div class="legend" id="survLeg"></div><div class="chart" id="surv"></div><div class="scroll" id="survTbl" hidden></div></div>
-  <div class="card"><h2>월별 신규 진입 · 이탈</h2><p class="sub">신규 = 처음으로 구간에 들어온 캐릭터, 복귀 = 이전에 있다가 다시 들어온 캐릭터, 이탈 = 지난달에 있었는데 이번 달에 빠진 캐릭터</p>
+  <div class="card"><div class="hd"><h2>월별 신규 진입 · 복귀 · 이탈</h2><span class="sp"></span><span class="seg" id="flowMA"><button data-v="1" class="on">월별</button><button data-v="3">3개월 평균</button><button data-v="12">12개월 평균</button></span><button class="btn" data-csv="flow">CSV</button></div>
+    <p class="sub">신규 = 처음으로 구간에 들어옴, 복귀 = 이전에 있다가 다시 들어옴, 이탈 = 지난달에 있었는데 이번 달에 빠짐. 차트를 누르면 그달 순위표로 이동합니다.</p>
     <div class="legend" id="flowLeg"></div><div class="chart" id="flow"></div></div>
-  <div class="card"><h2>월별 구성: 구간에 머문 기간별</h2><p class="sub">그달 구간 안 캐릭터를, 그때까지 구간에 머문 누적 개월 수로 나눴습니다.</p>
+  <div class="card"><div class="hd"><h2>월별 구성: 구간에 머문 기간별</h2><span class="sp"></span><span class="seg" id="tenMode"><button data-v="n" class="on">개수</button><button data-v="p">비율</button></span></div>
+    <p class="sub">그달 구간 안 캐릭터를, 그때까지 구간에 머문 누적 개월 수로 나눴습니다.</p>
     <div class="legend" id="tenLeg"></div><div class="chart" id="ten"></div></div>
 </div>
-<div class="card" style="margin-top:12px"><h2>캐릭터 비교</h2>
-  <p class="sub">최대 4명. 위: Danbooru 순위(로그 축). 아래: 첫 번째 캐릭터의 소스별 순위(소스마다 수집 대상 집합 안에서 매긴 순위).</p>
-  <div style="position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="text" id="q" placeholder="캐릭터 검색 (영문 태그)" autocomplete="off"><div class="sugg" id="sugg" hidden></div><span id="sels"></span></div>
+<div class="card sect" id="cmpCard"><div class="hd"><h2>캐릭터 비교</h2><span class="sp"></span><span class="seg" id="expMode"><button data-v="rank" class="on">순위</button><button data-v="posts">투고 수</button><button data-v="share">월 점유율</button></span><button class="btn" id="clearSel">모두 지우기</button></div>
+  <p class="sub">최대 6명. 위: Danbooru(현재 필터 기준). 아래: 첫 번째 캐릭터의 소스별 순위(소스마다 수집 대상 집합 안에서 매긴 순위). 영어 태그·일본어·한국어 이름으로 검색할 수 있습니다.</p>
+  <div style="position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="text" id="q" placeholder="캐릭터 검색 (예: frieren, 프리렌, フリーレン)" autocomplete="off" style="width:320px"><div class="sugg" id="sugg" hidden></div><span id="sels"></span></div>
   <div class="legend" id="expLeg"></div><div class="chart" id="exp"></div>
+  <div class="hd" style="margin-top:12px"><h2 style="font-size:14px" id="srcTitle">소스별 순위</h2><span class="sp"></span><label class="cnt">트렌드 국가 <select id="tgeo"><option value="jp">일본</option><option value="kr">한국</option><option value="us">미국</option><option value="tw">대만</option><option value="world">전 세계</option></select></label><button class="btn" data-csv="src">CSV</button></div>
   <div class="legend" id="srcLeg"></div><div class="chart" id="srcChart"></div>
   <div class="scroll" id="srcTbl"></div>
 </div>
-<div class="grid" style="margin-top:12px">
-  <div class="card"><h2>월별 순위표</h2><div class="filters" style="position:static;border:none;padding:0"><label>월 <select id="month"></select></label><label><input type="text" id="tq" placeholder="IP/이름 필터"></label></div>
+<div class="grid sect">
+  <div class="card" id="mCard"><div class="hd"><h2>월별 순위표</h2><span class="sp"></span><button class="btn" id="mPrev">◀</button><select id="month"></select><button class="btn" id="mNext">▶</button><button class="btn" data-csv="month">CSV</button></div>
+    <div class="tools"><input type="text" id="tq" placeholder="이름·IP 필터"><label><input type="checkbox" id="onlyNew"> 신규 진입만</label><span class="cnt" id="mCnt"></span></div>
     <div class="scroll" id="mtable"></div></div>
-  <div class="card"><h2>국가별 비교 (구글 트렌드)</h2><p class="sub">국가마다 현지어 검색어를 사용합니다. 상위 200명만 대상이며, 같은 국가 안에서만 값을 비교할 수 있습니다.</p>
-    <div class="filters" style="position:static;border:none;padding:0"><label>연도 <select id="tyear"></select></label><label>검색 종류 <select id="tprop"><option value="web">웹</option><option value="youtube">유튜브</option></select></label></div>
+  <div class="card"><div class="hd"><h2>국가별 비교 (구글 트렌드)</h2><span class="sp"></span><select id="tyear"></select><span class="seg" id="tprop"><button data-v="web" class="on">웹</button><button data-v="youtube">유튜브</button></span><button class="btn" data-csv="trends">CSV</button></div>
+    <p class="sub">국가마다 현지어 검색어를 사용합니다. 상위 200명만 대상이며, 값은 같은 국가·같은 검색 종류 안에서만 비교할 수 있습니다.</p>
     <div class="scroll" id="ttable"></div></div>
 </div>
-<div class="card" style="margin-top:12px"><h2>IP(작품) 단위 지표</h2><p class="sub">IP별 Danbooru 상위 1000 캐릭터 투고 합, 디시 갤러리 월별 글 수(한국), 레딧 서브레딧 월별 글 수(영어권). 단위가 달라 차트를 나눴습니다.</p>
-  <label class="sub">IP <select id="ipsel"></select></label>
-  <div class="grid"><div><h2 style="font-size:13px">Danbooru</h2><div class="chart" id="ip1"></div></div><div><h2 style="font-size:13px">디시 갤러리 글 수</h2><div class="chart" id="ip2"></div></div><div><h2 style="font-size:13px">레딧 서브레딧 글 수</h2><div class="chart" id="ip3"></div></div></div>
+<div class="card sect"><div class="hd"><h2>IP(작품) 단위 지표</h2><span class="sp"></span><input type="text" id="ipq" list="iplist" placeholder="IP 검색" style="width:280px"><datalist id="iplist"></datalist></div>
+  <p class="sub">IP별 Danbooru 상위 1000 캐릭터 투고 합, 디시 갤러리 월별 글 수(한국), 레딧 서브레딧 월별 글 수(영어권). 단위가 달라 차트를 나눴습니다. 아래 표는 이 IP의 캐릭터입니다.</p>
+  <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><h2 style="font-size:13px">Danbooru</h2><div class="chart" id="ip1"></div></div><div><h2 style="font-size:13px">디시 갤러리 글 수</h2><div class="chart" id="ip2"></div></div><div><h2 style="font-size:13px">레딧 서브레딧 글 수</h2><div class="chart" id="ip3"></div></div></div>
+  <div class="scroll" id="ipTbl" style="margin-top:10px"></div>
 </div>
+<div class="toast" id="toast"></div>
 </div>
 <script>
 const D=/*__DATA__*/null;
 const M=D.M, NM=M.length, MI=Object.fromEntries(M.map((m,i)=>[m,i]));
-const C=D.chars;
+const C=D.chars; // [tag, name, ip, media, country, ja, ko]
 const $=id=>document.getElementById(id);
 const SER=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
 const css=v=>getComputedStyle($('root')).getPropertyValue(v).trim();
 const el=(tag,attrs={},parent)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
 const h=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;if(parent)parent.appendChild(e);return e};
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',1600)};
 $('built').textContent='데이터 기준일 '+D.built+'.';
-const BANDS={'1-50':[1,50],'51-200':[51,200],'201-1000':[201,1000],'1-1000':[1,1000]};
+const BANDS={'1-50':[1,50],'51-200':[51,200],'201-1000':[201,1000],'1-1000':[1,1000],'1-200':[1,200]};
 const MEDIA=[...new Set(C.map(c=>c[3]))].sort(), CTRY=[...new Set(C.map(c=>c[4]))].sort();
-const st={band:'1-50',gap:0,rating:'all',media:new Set(MEDIA),country:new Set(CTRY),sel:[]};
-function chips(id,list,set){const p=$(id);list.forEach(v=>{const c=h('span',v,p,'chip on');c.tabIndex=0;c.onclick=()=>{set.has(v)?set.delete(v):set.add(v);c.classList.toggle('on');recompute()}})}
-chips('media',MEDIA,st.media);chips('country',CTRY,st.country);
-['band','gap','rating'].forEach(k=>$(k).onchange=e=>{st[k]=k==='gap'?+e.target.value:e.target.value;recompute()});
-document.querySelectorAll('.tabbtn').forEach(b=>b.onclick=()=>{const t=$(b.dataset.t);t.hidden=!t.hidden;b.textContent=t.hidden?'표 보기':'차트만'});
+const YEARS=[...new Set(M.map(m=>m.slice(0,4)))];
+const DEF={band:'1-50',gap:0,rating:'all',from:YEARS[0],to:YEARS[YEARS.length-1],media:MEDIA,country:CTRY,sel:[],shortN:2,longN:12,basis:'tot',cohMode:'n',survH:60,flowMA:1,tenMode:'n',expMode:'rank',tprop:'web',tgeo:'jp'};
+const st={};const hidden={};
+function loadState(){Object.assign(st,JSON.parse(JSON.stringify(DEF)));try{const q=JSON.parse(decodeURIComponent(location.hash.slice(1)));Object.assign(st,q);st.sel=(q.sel||[]).map(t=>tagIdx.get(t)).filter(x=>x!=null)}catch(e){}st.media=new Set(st.media);st.country=new Set(st.country)}
+function saveState(){const o={};for(const k in DEF){const v=st[k];o[k]=v instanceof Set?[...v]:k==='sel'?v.map(i=>C[i][0]):v}history.replaceState(null,'','#'+encodeURIComponent(JSON.stringify(o)))}
+const tagIdx=new Map(C.map((c,i)=>[c[0],i]));
+loadState();
+// ---- controls
+function chips(id,list,key){const p=$(id);p.innerHTML='';list.forEach(v=>{const c=h('span',v,p,'chip'+(st[key].has(v)?' on':''));c.tabIndex=0;c.title='누르면 켜고 끕니다. 더블클릭하면 이것만 선택';c.onclick=()=>{st[key].has(v)?st[key].delete(v):st[key].add(v);c.classList.toggle('on');recompute()};c.ondblclick=()=>{st[key]=new Set([v]);chips(id,list,key);recompute()}})}
+chips('media',MEDIA,'media');chips('country',CTRY,'country');
+document.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{const k=b.dataset.all;st[k]=new Set(k==='media'?MEDIA:CTRY);chips(k,k==='media'?MEDIA:CTRY,k);recompute()});
+YEARS.forEach(y=>{h('option',y,$('from'));h('option',y,$('to'))});
+const sync=()=>{['band','rating','from','to'].forEach(k=>$(k).value=st[k]);$('gap').value=st.gap;$('shortN').value=st.shortN;$('longN').value=st.longN;
+  [['cohMode','cohMode'],['cohBasis','basis'],['survH','survH'],['flowMA','flowMA'],['tenMode','tenMode'],['expMode','expMode'],['tprop','tprop']].forEach(([id,k])=>$(id).querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v==String(st[k]))));$('tgeo').value=st.tgeo};
+sync();
+['band','rating','from','to'].forEach(k=>$(k).onchange=e=>{st[k]=e.target.value;if(st.from>st.to){st.to=st.from;$('to').value=st.to}recompute()});
+$('gap').onchange=e=>{st.gap=+e.target.value;recompute()};
+['shortN','longN'].forEach(k=>$(k).onchange=e=>{st[k]=Math.max(1,+e.target.value||1);render()});
+function seg(id,key,num,redraw){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{st[key]=num?+b.dataset.v:b.dataset.v;$(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));redraw()})}
+seg('cohMode','cohMode',0,()=>drawCohort());seg('cohBasis','basis',0,()=>drawCohort());seg('survH','survH',1,()=>drawSurv());seg('flowMA','flowMA',1,()=>drawFlow());seg('tenMode','tenMode',0,()=>drawTen());seg('expMode','expMode',0,()=>renderExplorer());seg('tprop','tprop',0,()=>renderTrends());
+$('tgeo').onchange=e=>{st.tgeo=e.target.value;renderExplorer()};
+document.querySelectorAll('.tabbtn').forEach(b=>b.onclick=()=>{const t=$(b.dataset.t);t.hidden=!t.hidden;b.textContent=t.hidden?'표 보기':'표 닫기'});
+$('reset').onclick=()=>{location.hash='';loadState();chips('media',MEDIA,'media');chips('country',CTRY,'country');sync();recompute()};
+$('share').onclick=()=>{saveState();navigator.clipboard&&navigator.clipboard.writeText(location.href).then(()=>toast('링크를 복사했습니다'),()=>toast('주소창의 링크를 복사하세요'))};
+$('thm').onclick=()=>{const d=document.documentElement;const dk=d.dataset.theme!=='dark';d.dataset.theme=dk?'dark':'light';$('thm').textContent=dk?'라이트 모드':'다크 모드';render()};
 
-// ---------- ranks under current filters
-let R=null; // R.rank[ci] = Int16Array(NM) 0=absent; R.list[mi]=[[ci,val,adult]]
+// ---- ranks under current filters
+let R=null;
 function computeRanks(){
-  const rank=new Map(), list=new Array(NM).fill(null);
-  for(const m in D.dan){const mi=MI[m];const [ids,tot,ad]=D.dan[m];const rows=[];
+  const rank=new Map(),list=new Array(NM).fill(null),fi=MI[st.from+'-01']??0,ti=MI[st.to+'-12']??NM-1;
+  for(const m in D.dan){const mi=MI[m];if(mi<fi||mi>ti)continue;const [ids,tot,ad]=D.dan[m];const rows=[];
     for(let k=0;k<ids.length;k++){const c=C[ids[k]];if(!st.media.has(c[3])||!st.country.has(c[4]))continue;
       const v=st.rating==='all'?tot[k]:st.rating==='safe'?tot[k]-ad[k]:ad[k];if(v>0)rows.push([ids[k],v,ad[k],tot[k]])}
     rows.sort((a,b)=>b[1]-a[1]);list[mi]=rows.slice(0,1000);
@@ -131,19 +182,19 @@ function computeRanks(){
   return {rank,list,have,first:have.indexOf(true),last:have.lastIndexOf(true)};
 }
 function spells(arr,lo,hi,gap){const out=[];let cur=null,miss=0;
-  for(let i=0;i<NM;i++){const r=arr[i];if(!R.have[i])continue;const inb=r>=lo&&r<=hi;
+  for(let i=0;i<NM;i++){if(!R.have[i])continue;const r=arr[i],inb=r>=lo&&r<=hi;
     if(inb){if(cur&&miss<=gap){cur.n++;cur.e=i}else{cur={s:i,n:1,e:i};out.push(cur)}miss=0}else if(cur)miss++}
   return out}
+let A=null;
 function analysis(){
-  const [lo,hi]=BANDS[st.band],gap=st.gap,early=MI['2015-05'];
-  const coh=new Map(); // year -> [{L,cen,tot}]
-  const per=[];
+  const [lo,hi]=BANDS[st.band],gap=st.gap,early=R.first+5,coh=new Map(),per=[];
   for(const [ci,arr] of R.rank){const sp=spells(arr,lo,hi,gap);if(!sp.length)continue;
     const f=sp[0],tot=sp.reduce((a,s)=>a+s.n,0),span=f.e-f.s+1,cen=f.e>=R.last-gap;
-    const y=f.s<=early?'~2015-05':M[f.s].slice(0,4);
-    if(!coh.has(y))coh.set(y,[]);coh.get(y).push({L:span,cen,tot,ci});per.push({ci,first:f.s,tot,sp:sp.length})}
+    let best=1e9;for(let i=0;i<NM;i++)if(arr[i]&&arr[i]<best)best=arr[i];
+    const y=f.s<=early?'~'+M[early].replace('-','.').slice(2):M[f.s].slice(0,4);
+    const x={L:span,cen,tot,ci,first:M[f.s],last:M[sp[sp.length-1].e],best,nsp:sp.length,y};
+    if(!coh.has(y))coh.set(y,[]);coh.get(y).push(x);per.push(x)}
   const years=[...coh.keys()].sort((a,b)=>a.startsWith('~')?-1:b.startsWith('~')?1:a.localeCompare(b));
-  // flow
   const flow=[],seen=new Set(),cum=new Map();let prev=new Set();
   for(let i=0;i<NM;i++){if(!R.have[i]){flow.push(null);continue}
     const cur=new Set();R.list[i].forEach((r,k)=>{if(k+1>=lo&&k+1<=hi)cur.add(r[0])});
@@ -151,142 +202,188 @@ function analysis(){
     for(const c of cur){if(!seen.has(c))nw++;else if(!prev.has(c))ret++;const y=Math.floor((cum.get(c)||0)/12);ten[y===0?0:y===1?1:y<5?2:3]++}
     for(const c of prev)if(!cur.has(c))ex++;
     for(const c of cur){seen.add(c);cum.set(c,(cum.get(c)||0)+1)}
-    flow.push({n:cur.size,nw,ret,ex,ten});prev=cur}
+    flow.push({n:cur.size,nw,ret,ex,ten,first:i===R.first});prev=cur}
   return {coh,years,flow,per};
 }
-function km(items){const out=[];let s=1;for(let k=1;k<=144;k++){const n=items.filter(x=>x.L>=k).length;if(!n)break;out.push([k,s,n]);const d=items.filter(x=>x.L===k&&!x.cen).length;s*=1-d/n}return out}
+function km(items,H=143){const out=[];let s=1;for(let k=1;k<=H;k++){const n=items.filter(x=>x.L>=k).length;if(!n)break;out.push([k,s,n]);const d=items.filter(x=>x.L===k&&!x.cen).length;s*=1-d/n}return out}
 
-// ---------- chart helpers
-const H=260,wOf=host=>Math.max(420,Math.round(host.clientWidth||560)),P={l:44,r:12,t:10,b:26};
-function frame(host,hh=H,W=560){host.innerHTML="";const svg=el("svg",{viewBox:`0 0 ${W} ${hh}`,role:"img"},host);const tip=h("div",null,host,"tip");return {svg,tip,h:hh}}
-function axes(svg,x0,x1,y,ticks,h,fmtY,xt,W){const g=el('g',{},svg);
+// ---- chart helpers
+const H=280,P={l:48,r:14,t:12,b:28},wOf=host=>Math.max(420,Math.round(host.clientWidth||560));
+function frame(host,hh,W){host.innerHTML='';const svg=el('svg',{viewBox:`0 0 ${W} ${hh}`,role:'img'},host);const tip=h('div',null,host,'tip');return {svg,tip}}
+function axes(svg,y,ticks,hh,fmtY,xt,W){const g=el('g',{},svg);
   ticks.forEach(t=>{const yy=y(t);el('line',{x1:P.l,x2:W-P.r,y1:yy,y2:yy,stroke:css('--grid'),'stroke-width':1},g);const tx=el('text',{x:P.l-6,y:yy+4,'text-anchor':'end','font-size':11,fill:css('--text-secondary')},g);tx.textContent=fmtY(t)});
-  (xt||[]).forEach(([xx,lab])=>{const tx=el('text',{x:xx,y:h-8,'text-anchor':'middle','font-size':11,fill:css('--text-secondary')},g);tx.textContent=lab});
-  el('line',{x1:P.l,x2:W-P.r,y1:h-P.b,y2:h-P.b,stroke:css('--axis'),'stroke-width':1},g)}
-function yearTicks(x){const out=[];for(let i=0;i<NM;i++)if(M[i].endsWith('-01')&&(+M[i].slice(0,4))%2===0)out.push([x(i),M[i].slice(0,4)]);return out}
-function legend(id,items,line){const p=$(id);p.innerHTML='';items.forEach(([name,color])=>{const s=h('span',null,p);const i=h('i',null,s,line?'ln':'');i.style.background=color;s.appendChild(document.createTextNode(name))})}
-function lineChart(host,series,opt={}){
-  const W=wOf(host),{svg,tip}=frame(host,opt.h||H,W),hh=opt.h||H;
-  const xs=opt.xs||M.map((_,i)=>i), n=xs.length;
-  const x=i=>P.l+(W-P.l-P.r)*i/Math.max(n-1,1);
-  let vals=series.flatMap(s=>s.v.filter(v=>v!=null));if(!vals.length){const t=el('text',{x:W/2,y:hh/2,'text-anchor':'middle',fill:css('--text-secondary'),'font-size':13},svg);t.textContent='데이터 없음';return}
-  let lo=opt.min??Math.min(0,...vals),hi=opt.max??(Math.max(...vals)*1.05||1);
-  let y,ticks;
-  if(opt.log){const L0=Math.log10(opt.min||1),L1=Math.log10(opt.max||1000);y=v=>P.t+(hh-P.t-P.b)*(Math.log10(Math.max(v,1))-L0)/(L1-L0);ticks=[1,10,50,200,1000].filter(t=>t<=(opt.max||1000))}
-  else if(opt.rev){y=v=>P.t+(hh-P.t-P.b)*(v-1)/(hi-1||1);ticks=niceTicks(1,hi).filter(t=>t>=1)}
-  else{y=v=>hh-P.b-(hh-P.t-P.b)*(v-lo)/(hi-lo||1);ticks=niceTicks(lo,hi)}
-  axes(svg,0,n-1,y,ticks,hh,opt.fmt||(v=>fmt(v)),opt.xt?opt.xt(x):yearTicks(x),W);
-  (opt.refs||[]).forEach(([v,lab])=>{const yy=y(v);el('line',{x1:P.l,x2:W-P.r,y1:yy,y2:yy,stroke:css('--text-secondary'),'stroke-dasharray':'4 4','stroke-width':1},svg);const t=el('text',{x:W-P.r,y:yy-3,'text-anchor':'end','font-size':10,fill:css('--text-secondary')},svg);t.textContent=lab});
-  (opt.vrefs||[]).forEach(([i,lab])=>{const xx=x(i);el('line',{x1:xx,x2:xx,y1:P.t,y2:hh-P.b,stroke:css('--text-secondary'),'stroke-dasharray':'4 4','stroke-width':1},svg);const t=el('text',{x:xx+3,y:P.t+10,'font-size':10,fill:css('--text-secondary')},svg);t.textContent=lab});
-  series.forEach(s=>{let d='',pen=false;s.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);pen=true});
-    el('path',{d,fill:'none',stroke:s.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
-    s.v.forEach((v,i)=>{if(v!=null&&(i===0||s.v[i-1]==null)&&(i===n-1||s.v[i+1]==null))el('circle',{cx:x(i),cy:y(v),r:2.5,fill:s.c},svg)})});
-  const hair=el('line',{y1:P.t,y2:hh-P.b,stroke:css('--axis'),'stroke-width':1,visibility:'hidden'},svg);
-  const hit=el('rect',{x:P.l,y:0,width:W-P.l-P.r,height:hh,fill:'transparent'},svg);
-  const move=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((px-P.l)/(W-P.l-P.r)*(n-1))));
-    hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('visibility','visible');
-    tip.innerHTML='';h('div',opt.xl?opt.xl(i):M[xs[i]]||xs[i],tip,'muted');
-    series.forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',s.v[i]==null?'–':(opt.fmt||fmt)(s.v[i]),row);h('span',s.n,row,'muted')});
-    tip.style.display='block';const tx=x(i)*r.width/W;tip.style.left=Math.min(tx+12,r.width-tip.offsetWidth)+'px';tip.style.top='8px'};
-  hit.addEventListener('pointermove',move);hit.addEventListener('pointerleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden')});
-}
-function stackChart(host,cats,series,opt={}){ // bars (cats on x), series stacked
-  const W=wOf(host),{svg,tip}=frame(host,H,W),n=cats.length;const tot=cats.map((_,i)=>series.reduce((a,s)=>a+s.v[i],0));const hi=Math.max(...tot,1)*1.05;
-  const y=v=>H-P.b-(H-P.t-P.b)*v/hi, bw=(W-P.l-P.r)/n;
-  axes(svg,0,n,y,niceTicks(0,hi),H,fmt,cats.map((c,i)=>[P.l+bw*(i+.5),c.replace('~2015-05','~15.05').replace(/^20/,"'")]),W);
-  cats.forEach((c,i)=>{let acc=0;const g=el('g',{tabindex:0},svg);
-    series.forEach((s,k)=>{const v=s.v[i];if(!v)return;const y0=y(acc),y1=y(acc+v);acc+=v;
-      el('rect',{x:P.l+bw*i+bw*.15,y:y1,width:bw*.7,height:Math.max(y0-y1-2,0.5),fill:s.c,rx:k===series.length-1?2:0},g)});
-    const show=()=>{tip.innerHTML='';h('div',c,tip,'muted');series.slice().reverse().forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',fmt(s.v[i]),row);h('span',s.n,row,'muted')});h('div','합계 '+fmt(tot[i]),tip,'muted');tip.style.display='block';const r=svg.getBoundingClientRect();tip.style.left=Math.min((P.l+bw*(i+1))*r.width/W,r.width-tip.offsetWidth)+'px';tip.style.top='8px'};
-    el('rect',{x:P.l+bw*i,y:P.t,width:bw,height:H-P.t-P.b,fill:'transparent'},g);
-    g.addEventListener('pointermove',show);g.addEventListener('focus',show);g.addEventListener('pointerleave',()=>tip.style.display='none');g.addEventListener('blur',()=>tip.style.display='none')});
-}
-function areaChart(host,series){ // stacked area over months
-  const W=wOf(host),{svg,tip}=frame(host,H,W);const x=i=>P.l+(W-P.l-P.r)*i/(NM-1);
-  const tot=M.map((_,i)=>series.reduce((a,s)=>a+(s.v[i]||0),0));const hi=Math.max(...tot,1)*1.05;const y=v=>H-P.b-(H-P.t-P.b)*v/hi;
-  axes(svg,0,NM-1,y,niceTicks(0,hi),H,fmt,yearTicks(x),W);
-  const base=new Array(NM).fill(0);
-  series.forEach(s=>{let top='',bot='',pen=false;const idx=[];for(let i=0;i<NM;i++)if(s.v[i]!=null)idx.push(i);
-    if(!idx.length)return;top=idx.map((i,k)=>(k?'L':'M')+x(i)+','+y(base[i]+s.v[i])).join('');bot=idx.slice().reverse().map(i=>'L'+x(i)+','+y(base[i])).join('');
-    el('path',{d:top+bot+'Z',fill:s.c,stroke:css('--surface-1'),'stroke-width':1},svg);idx.forEach(i=>base[i]+=s.v[i])});
-  const hair=el('line',{y1:P.t,y2:H-P.b,stroke:css('--axis'),visibility:'hidden'},svg);const hit=el('rect',{x:P.l,y:0,width:W-P.l-P.r,height:H,fill:'transparent'},svg);
-  hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(NM-1,Math.round((px-P.l)/(W-P.l-P.r)*(NM-1))));
-    hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('visibility','visible');tip.innerHTML='';h('div',M[i],tip,'muted');
-    series.slice().reverse().forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',s.v[i]==null?'–':fmt(s.v[i]),row);h('span',s.n,row,'muted')});
-    tip.style.display='block';tip.style.left=Math.min(x(i)*r.width/W+12,r.width-tip.offsetWidth)+'px';tip.style.top='8px'});
-  hit.addEventListener('pointerleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden')});
-}
+  xt.forEach(([xx,lab])=>{const tx=el('text',{x:xx,y:hh-8,'text-anchor':'middle','font-size':11,fill:css('--text-secondary')},g);tx.textContent=lab});
+  el('line',{x1:P.l,x2:W-P.r,y1:hh-P.b,y2:hh-P.b,stroke:css('--axis'),'stroke-width':1},g)}
+function yearTicks(x,n){const out=[],step=n>100?2:1;for(let i=0;i<NM;i++)if(M[i].endsWith('-01')&&(+M[i].slice(0,4))%step===0)out.push([x(i),M[i].slice(0,4)]);return out}
+function legend(id,items,line,key,redraw){const p=$(id);p.innerHTML='';const hs=hidden[key]||(hidden[key]=new Set());
+  items.forEach(([name,color])=>{const s=h('span',null,p,hs.has(name)?'off':'');s.title='누르면 숨기기/보이기, 더블클릭하면 이것만 보기';const i=h('i',null,s,line?'ln':'');i.style.background=color;s.appendChild(document.createTextNode(name));
+    s.onclick=()=>{hs.has(name)?hs.delete(name):hs.add(name);redraw()};s.ondblclick=()=>{items.forEach(([n])=>n===name?hs.delete(n):hs.add(n));redraw()}});
+  if(items.length>3){const b=h('span','모두 보기',p);b.style.color=css('--key');b.onclick=()=>{hs.clear();redraw()}}}
+const vis=(key,series)=>series.filter(s=>!(hidden[key]&&hidden[key].has(s.n)));
 function niceTicks(lo,hi){const span=hi-lo||1,step0=span/4,p=Math.pow(10,Math.floor(Math.log10(step0))),m=step0/p,step=(m<1.5?1:m<3?2:m<7?5:10)*p;const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(+v.toFixed(6));return out}
 function fmt(v){if(v==null)return'–';if(Math.abs(v)>=1e6)return(v/1e6).toFixed(1)+'M';if(Math.abs(v)>=1e4)return(v/1e3).toFixed(0)+'k';if(Math.abs(v)<1&&v!==0)return v.toFixed(2);return Math.round(v).toLocaleString()}
-function table(host,head,rows,num){host.innerHTML='';const t=h('table',null,host);const tr=h('tr',null,h('thead',null,t));head.forEach((x,i)=>h('th',x,tr,num&&num[i]?'n':''));const tb=h('tbody',null,t);rows.forEach(r=>{const tr=h('tr',null,tb);r.forEach((x,i)=>h('td',x,tr,num&&num[i]?'n':''))})}
-
-// ---------- render
-let A=null;
-function recompute(){R=computeRanks();A=analysis();render()}
-function render(){
-  const k=$('kpis');k.innerHTML='';const tot=A.per.length;const longN=A.per.filter(p=>p.tot>=12).length;
-  [['수집된 월',R.have.filter(Boolean).length+' / '+NM],['구간에 한 번이라도 든 캐릭터',tot.toLocaleString()],['누적 12개월 이상',longN.toLocaleString()],['누적 2개월 이하',A.per.filter(p=>p.tot<=2).length.toLocaleString()]].forEach(([a,b])=>{const d=h('div',null,k,'kpi');h('b',b,d);d.appendChild(document.createTextNode(a))});
-  // cohort bars
-  const cl=[['누적 1~2개월',css('--s1'),x=>x.tot<=2],['누적 3~11개월',css('--s2'),x=>x.tot>2&&x.tot<12],['누적 12개월+',css('--s3'),x=>x.tot>=12]];
-  stackChart($('cohort'),A.years,cl.map(([n,c,f])=>({n,c,v:A.years.map(y=>A.coh.get(y).filter(f).length)})));legend('cohortLeg',cl.map(x=>[x[0],x[1]]));
-  table($('cohortTbl'),['진입','진입 수','1~2개월','3~11개월','12개월+','첫 체류 12개월+','현재 체류 중','중앙값(개월)'],A.years.map(y=>{const it=A.coh.get(y),t=it.map(x=>x.tot).sort((a,b)=>a-b);return[y,it.length,...cl.map(c=>it.filter(c[2]).length),it.filter(x=>x.L>=12).length,it.filter(x=>x.cen).length,t[Math.floor(t.length/2)]]}),[0,1,1,1,1,1,1,1]);
-  // survival
-  const ys=A.years, qs=Array.from({length:12},(_,i)=>css('--q'+(i+1)));
-  const sv=ys.map((y,i)=>{const k=km(A.coh.get(y));const v=new Array(61).fill(null);k.forEach(([kk,s])=>{if(kk<=60)v[kk]=s});v[0]=null;return{n:y,c:qs[Math.min(11,Math.round(i*11/Math.max(ys.length-1,1)))],v}});
-  lineChart($('surv'),sv,{xs:Array.from({length:61},(_,i)=>i),min:0,max:1,fmt:v=>(v*100).toFixed(0)+'%',xl:i=>i+'개월 이상 머문 비율',xt:x=>[0,12,24,36,48,60].map(i=>[x(i),i+'개월']),vrefs:[[2,'2개월'],[12,'12개월']]});
-  legend('survLeg',sv.map(s=>[s.n,s.c]),true);
-  table($('survTbl'),['진입','진입 수','1개월','2개월','3개월','6개월','12개월','24개월','36개월'],ys.map(y=>{const k=km(A.coh.get(y));const g=kk=>{const r=k.find(x=>x[0]===kk);return r?(r[1]*100).toFixed(1)+'%':'–'};return[y,A.coh.get(y).length,...[1,2,3,6,12,24,36].map(g)]}),[0,1,1,1,1,1,1,1,1]);
-  // flow
-  const fl=[['신규',css('--s1'),f=>f.nw],['복귀',css('--s3'),f=>f.ret],['이탈',css('--s2'),f=>f.ex]];
-  lineChart($('flow'),fl.map(([n,c,g])=>({n,c,v:A.flow.map((f,i)=>f&&i>R.first?g(f):null)})));legend('flowLeg',fl.map(x=>[x[0],x[1]]),true);
-  const tl=[['1년 미만',css('--s1')],['1년차',css('--s2')],['2~4년차',css('--s3')],['5년차+',css('--s4')]];
-  areaChart($('ten'),tl.map(([n,c],k)=>({n,c,v:A.flow.map(f=>f?f.ten[k]:null)})));legend('tenLeg',tl);
-  renderExplorer();renderMonth();renderTrends();renderIP();
+const pct=v=>v==null?'–':(v*100).toFixed(v<0.1?1:0)+'%';
+function lineChart(host,series,opt={}){
+  const W=wOf(host),hh=opt.h||H,{svg,tip}=frame(host,hh,W);
+  const xs=opt.xs||M.map((_,i)=>i),n=xs.length,x=i=>P.l+(W-P.l-P.r)*i/Math.max(n-1,1);
+  const vals=series.flatMap(s=>s.v.filter(v=>v!=null));
+  if(!vals.length){const t=el('text',{x:W/2,y:hh/2,'text-anchor':'middle',fill:css('--text-secondary'),'font-size':13},svg);t.textContent=opt.empty||'데이터 없음';return}
+  let y,ticks;const lo=opt.min??Math.min(0,...vals),hi=opt.max??(Math.max(...vals)*1.05||1);
+  if(opt.log){const L0=0,L1=Math.log10(opt.max||1000);y=v=>P.t+(hh-P.t-P.b)*(Math.log10(Math.max(v,1))-L0)/(L1-L0);ticks=[1,3,10,30,100,300,1000].filter(t=>t<=(opt.max||1000))}
+  else if(opt.rev){y=v=>P.t+(hh-P.t-P.b)*(v-1)/(hi-1||1);ticks=niceTicks(1,hi).filter(t=>t>=1)}
+  else{y=v=>hh-P.b-(hh-P.t-P.b)*(v-lo)/(hi-lo||1);ticks=niceTicks(lo,hi)}
+  axes(svg,y,ticks,hh,opt.fmt||fmt,opt.xt?opt.xt(x):yearTicks(x,n),W);
+  (opt.vrefs||[]).forEach(([i,lab])=>{const xx=x(i);el('line',{x1:xx,x2:xx,y1:P.t,y2:hh-P.b,stroke:css('--text-secondary'),'stroke-dasharray':'4 4','stroke-width':1},svg);const t=el('text',{x:xx+3,y:P.t+10,'font-size':10,fill:css('--text-secondary')},svg);t.textContent=lab});
+  series.forEach(s=>{let d='',pen=false;s.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);pen=true});
+    el('path',{d,fill:'none',stroke:s.c,'stroke-width':s.w||2,'stroke-linejoin':'round','stroke-linecap':'round',opacity:s.o||1},svg);
+    s.v.forEach((v,i)=>{if(v!=null&&(i===0||s.v[i-1]==null)&&(i===n-1||s.v[i+1]==null))el('circle',{cx:x(i),cy:y(v),r:2.5,fill:s.c},svg)})});
+  const hair=el('line',{y1:P.t,y2:hh-P.b,stroke:css('--axis'),'stroke-width':1,visibility:'hidden'},svg);
+  const dots=series.map(s=>el('circle',{r:4,fill:s.c,stroke:css('--surface-1'),'stroke-width':2,visibility:'hidden'},svg));
+  const hit=el('rect',{x:P.l,y:0,width:W-P.l-P.r,height:hh,fill:'transparent',style:opt.click?'cursor:pointer':''},svg);
+  const idxAt=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;return Math.max(0,Math.min(n-1,Math.round((px-P.l)/(W-P.l-P.r)*(n-1))))};
+  hit.addEventListener('pointermove',ev=>{const i=idxAt(ev),r=svg.getBoundingClientRect();
+    hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('visibility','visible');
+    series.forEach((s,k)=>{const v=s.v[i];if(v==null){dots[k].setAttribute('visibility','hidden');return}dots[k].setAttribute('cx',x(i));dots[k].setAttribute('cy',y(v));dots[k].setAttribute('visibility','visible')});
+    tip.innerHTML='';h('div',opt.xl?opt.xl(i):M[xs[i]],tip,'muted');
+    const rows=series.map(s=>[s,s.v[i]]).filter(([s,v])=>v!=null||series.length<=8);
+    if(opt.sortTip)rows.sort((a,b)=>(a[1]??1e9)-(b[1]??1e9));
+    rows.slice(0,12).forEach(([s,v])=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',v==null?'–':(opt.fmt||fmt)(v),row);h('span',s.n,row,'muted')});
+    tip.style.display='block';const tx=x(i)*r.width/W;tip.style.left=(tx+14+tip.offsetWidth>r.width?tx-14-tip.offsetWidth:tx+14)+'px';tip.style.top='8px'});
+  hit.addEventListener('pointerleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden');dots.forEach(d=>d.setAttribute('visibility','hidden'))});
+  if(opt.click)hit.addEventListener('click',ev=>opt.click(idxAt(ev)));
 }
+function stackChart(host,cats,series,opt={}){
+  const W=wOf(host),{svg,tip}=frame(host,H,W),n=cats.length;const tot=cats.map((_,i)=>series.reduce((a,s)=>a+s.v[i],0));
+  const hi=opt.max||Math.max(...tot,1)*1.05,y=v=>H-P.b-(H-P.t-P.b)*v/hi,bw=(W-P.l-P.r)/n;
+  axes(svg,y,niceTicks(0,hi),H,opt.fmt||fmt,cats.map((c,i)=>[P.l+bw*(i+.5),c]),W);
+  cats.forEach((c,i)=>{let acc=0;const g=el('g',{tabindex:0,style:'cursor:pointer'},svg);
+    series.forEach((s,k)=>{const v=s.v[i];if(!v)return;const y0=y(acc),y1=y(acc+v);acc+=v;
+      const r=el('rect',{x:P.l+bw*i+bw*.16,y:y1,width:bw*.68,height:Math.max(y0-y1-2,0.5),fill:s.c,rx:2},g);
+      r.addEventListener('click',e=>{e.stopPropagation();opt.click&&opt.click(i,k)})});
+    const show=()=>{tip.innerHTML='';h('div',c,tip,'muted');series.slice().reverse().forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',(opt.fmt||fmt)(s.v[i]),row);h('span',s.n,row,'muted');if(opt.extra)h('span',opt.extra(i,s),row,'muted')});if(opt.total)h('div',opt.total(i),tip,'muted');tip.style.display='block';const r=svg.getBoundingClientRect(),tx=(P.l+bw*(i+1))*r.width/W;tip.style.left=(tx+tip.offsetWidth>r.width?(P.l+bw*i)*r.width/W-tip.offsetWidth:tx)+'px';tip.style.top='8px'};
+    const bg=el('rect',{x:P.l+bw*i,y:P.t,width:bw,height:H-P.t-P.b,fill:'transparent'},g);g.insertBefore(bg,g.firstChild);
+    bg.addEventListener('click',()=>opt.click&&opt.click(i,null));
+    g.addEventListener('pointermove',show);g.addEventListener('focus',show);g.addEventListener('pointerleave',()=>tip.style.display='none');g.addEventListener('blur',()=>tip.style.display='none')});
+}
+function areaChart(host,series,opt={}){
+  const W=wOf(host),{svg,tip}=frame(host,H,W),x=i=>P.l+(W-P.l-P.r)*i/(NM-1);
+  const tot=M.map((_,i)=>series.reduce((a,s)=>a+(s.v[i]||0),0)),hi=opt.max||Math.max(...tot,1)*1.05,y=v=>H-P.b-(H-P.t-P.b)*v/hi;
+  axes(svg,y,niceTicks(0,hi),H,opt.fmt||fmt,yearTicks(x,NM),W);
+  const base=new Array(NM).fill(0);
+  series.forEach(s=>{const idx=[];for(let i=0;i<NM;i++)if(s.v[i]!=null)idx.push(i);if(!idx.length)return;
+    const top=idx.map((i,k)=>(k?'L':'M')+x(i)+','+y(base[i]+s.v[i])).join(''),bot=idx.slice().reverse().map(i=>'L'+x(i)+','+y(base[i])).join('');
+    el('path',{d:top+bot+'Z',fill:s.c,stroke:css('--surface-1'),'stroke-width':1},svg);idx.forEach(i=>base[i]+=s.v[i])});
+  const hair=el('line',{y1:P.t,y2:H-P.b,stroke:css('--axis'),visibility:'hidden'},svg),hit=el('rect',{x:P.l,y:0,width:W-P.l-P.r,height:H,fill:'transparent'},svg);
+  hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width,i=Math.max(0,Math.min(NM-1,Math.round((px-P.l)/(W-P.l-P.r)*(NM-1))));
+    hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('visibility','visible');tip.innerHTML='';h('div',M[i],tip,'muted');
+    series.slice().reverse().forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',s.v[i]==null?'–':(opt.fmt||fmt)(s.v[i]),row);h('span',s.n,row,'muted')});
+    tip.style.display='block';const tx=x(i)*r.width/W;tip.style.left=(tx+14+tip.offsetWidth>r.width?tx-14-tip.offsetWidth:tx+14)+'px';tip.style.top='8px'});
+  hit.addEventListener('pointerleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden')});
+}
+// sortable table; cells: value or {v,t}; opt.name = column index holding a character index (clickable)
+const TBL={};
+function table(host,key,head,rows,num,opt={}){TBL[key]={head,rows};const s=opt.sort||{};
+  const draw=()=>{host.innerHTML='';const t=h('table',null,host),tr=h('tr',null,h('thead',null,t));
+    head.forEach((x,i)=>{const th=h('th',x,tr,(num&&num[i]?'n ':'')+'s');if(s.i===i)h('span',s.d>0?'▲':'▼',th,'ar');th.onclick=()=>{s.d=s.i===i?-s.d:(num&&num[i]?-1:1);s.i=i;rs.sort((a,b)=>{const va=cv(a[i]),vb=cv(b[i]);return(va<vb?-1:va>vb?1:0)*s.d});draw()}});
+    const tb=h('tbody',null,t);rs.slice(0,opt.limit||2000).forEach(r=>{const tr=h('tr',null,tb);r.forEach((x,i)=>{const td=h('td',ct(x),tr,(num&&num[i]?'n':'')+(opt.nameCol===i&&x&&x.ci!=null?' nm':''));if(x&&x.cls)td.classList.add(x.cls);if(opt.nameCol===i&&x&&x.ci!=null){td.title='비교 차트에 추가';td.onclick=()=>addSel(x.ci)}})})};
+  const rs=rows.slice();draw()}
+const cv=x=>x&&typeof x==='object'?x.v:x, ct=x=>x&&typeof x==='object'?x.t:x==null?'':typeof x==='number'?x.toLocaleString():x;
+function downloadCSV(key){const t=TBL[key];if(!t)return;const q=v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+  const csv=[t.head,...t.rows.map(r=>r.map(x=>x&&typeof x==='object'?(x.csv??x.v??x.t):x))].map(r=>r.map(q).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='character-popularity-'+key+'.csv';a.click()}
+document.querySelectorAll('[data-csv]').forEach(b=>b.onclick=()=>downloadCSV(b.dataset.csv));
+const nameCell=ci=>({v:C[ci][0],t:C[ci][0],ci});
+
+// ---- sections
+function recompute(){R=computeRanks();A=analysis();render();saveState()}
+function render(){renderKPI();drawCohort();drawSurv();drawFlow();drawTen();renderExplorer();renderMonth();renderTrends();renderIP();saveState()}
+function cls(){return[[`누적 ${st.shortN}개월 이하`,css('--s1'),v=>v<=st.shortN],[`${st.shortN+1}~${st.longN-1}개월`,css('--s2'),v=>v>st.shortN&&v<st.longN],[`${st.longN}개월 이상`,css('--s3'),v=>v>=st.longN]]}
+const metric=x=>st.basis==='tot'?x.tot:x.L;
+function renderKPI(){const k=$('kpis');k.innerHTML='';const per=A.per;
+  [[R.have.filter(Boolean).length+' / '+NM,'수집된 월 (기간 필터 적용)'],[per.length.toLocaleString(),`${st.band.replace('-','~')}위에 한 번이라도 든 캐릭터`],[per.filter(p=>p.tot>=st.longN).length.toLocaleString(),`누적 ${st.longN}개월 이상`],[per.filter(p=>p.tot<=st.shortN).length.toLocaleString(),`누적 ${st.shortN}개월 이하`]].forEach(([b,a])=>{const d=h('div',null,k,'kpi');h('b',b,d);d.appendChild(document.createTextNode(a))})}
+function drawCohort(){const cl=cls(),ys=A.years,p=st.cohMode==='p';
+  const cnt=cl.map(([n,c,f])=>ys.map(y=>A.coh.get(y).filter(x=>f(metric(x))).length));
+  const series=vis('coh',cl.map(([n,c],k)=>({n,c,v:ys.map((y,i)=>p?cnt[k][i]/A.coh.get(y).length:cnt[k][i])})));
+  stackChart($('cohort'),ys,series,{fmt:p?pct:fmt,max:p?1:null,total:i=>'진입 '+A.coh.get(ys[i]).length+'명, 그중 현재 체류 중 '+A.coh.get(ys[i]).filter(x=>x.cen).length+'명',
+    extra:p?null:(i,s)=>'('+pct(s.v[i]/A.coh.get(ys[i]).length)+')',click:(i,k)=>drill(ys[i],k==null?null:cl.findIndex(c=>c[0]===series[k].n))});
+  legend('cohortLeg',cl.map(x=>[x[0],x[1]]),false,'coh',drawCohort);
+  table($('cohortTbl'),'cohort',['진입','진입 수',...cl.map(c=>c[0]),'첫 연속 구간 '+st.longN+'개월+','현재 체류 중','누적 중앙값'],ys.map(y=>{const it=A.coh.get(y),t=it.map(x=>x.tot).sort((a,b)=>a-b);return[y,it.length,...cl.map(c=>it.filter(x=>c[2](metric(x))).length),it.filter(x=>x.L>=st.longN).length,it.filter(x=>x.cen).length,t[Math.floor(t.length/2)]]}),[0,1,1,1,1,1,1,1])}
+function drill(y,k){const cl=cls();const it=A.coh.get(y).filter(x=>k==null||cl[k][2](metric(x))).sort((a,b)=>b.tot-a.tot);
+  $('drill').hidden=false;$('drillT').textContent=`${y} 진입 · ${k==null?'전체':cl[k][0]} · ${it.length}명`;
+  table($('drillTbl'),'drill',['캐릭터','IP','매체','첫 진입','마지막','누적 개월','첫 연속 구간','체류 구간 수','최고 순위','현재 체류'],it.map(x=>{const c=C[x.ci];return[nameCell(x.ci),c[2],c[3],x.first,x.last,x.tot,x.L,x.nsp,x.best,x.cen?'예':'']}),[0,0,0,0,0,1,1,1,1,0],{nameCol:0});$('drill').scrollIntoView({block:'nearest'})}
+$('drillX').onclick=()=>$('drill').hidden=true;
+function drawSurv(){const ys=A.years,qs=Array.from({length:12},(_,i)=>css('--q'+(i+1))),Hn=st.survH;
+  const all=ys.map((y,i)=>{const k=km(A.coh.get(y),Hn);const v=new Array(Hn+1).fill(null);k.forEach(([kk,s])=>{v[kk]=s});return{n:y,c:qs[Math.min(11,Math.round(i*11/Math.max(ys.length-1,1)))],v}});
+  lineChart($('surv'),vis('surv',all),{xs:Array.from({length:Hn+1},(_,i)=>i),min:0,max:1,fmt:pct,xl:i=>i+'개월 이상 머문 비율',sortTip:false,
+    xt:x=>(Hn<=24?[0,2,6,12,18,24]:Hn<=60?[0,12,24,36,48,60]:[0,24,48,72,96,120,143]).map(i=>[x(i),i+'개월']),vrefs:[[2,'2개월'],[12,'12개월']]});
+  legend('survLeg',all.map(s=>[s.n,s.c]),true,'surv',drawSurv);
+  table($('survTbl'),'surv',['진입','진입 수','1개월','2개월','3개월','6개월','12개월','24개월','36개월','60개월'],ys.map(y=>{const k=km(A.coh.get(y));const g=kk=>{const r=k.find(x=>x[0]===kk);return r?{v:r[1],t:pct(r[1])}:'–'};return[y,A.coh.get(y).length,...[1,2,3,6,12,24,36,60].map(g)]}),[0,1,1,1,1,1,1,1,1,1])}
+const ma=(v,w)=>w<=1?v:v.map((_,i)=>{const xs=v.slice(Math.max(0,i-w+1),i+1).filter(x=>x!=null);return v[i]==null||xs.length<w?null:xs.reduce((a,b)=>a+b,0)/xs.length});
+function drawFlow(){const fl=[['신규',css('--s1'),f=>f.nw],['복귀',css('--s3'),f=>f.ret],['이탈',css('--s2'),f=>f.ex]];
+  const all=fl.map(([n,c,g])=>({n,c,v:ma(A.flow.map(f=>f&&!f.first?g(f):null),st.flowMA)}));
+  lineChart($('flow'),vis('flow',all),{click:i=>{if(R.have[i]){$('month').value=M[i];renderMonth();$('mCard').scrollIntoView({behavior:'smooth'})}}});legend('flowLeg',fl.map(x=>[x[0],x[1]]),true,'flow',drawFlow);
+  TBL.flow={head:['month','in_band','new','returning','exited'],rows:A.flow.map((f,i)=>f?[M[i],f.n,f.nw,f.ret,f.ex]:null).filter(Boolean)}}
+function drawTen(){const tl=[['1년 미만',css('--s1')],['1년차',css('--s2')],['2~4년차',css('--s3')],['5년차+',css('--s4')]],p=st.tenMode==='p';
+  const all=tl.map(([n,c],k)=>({n,c,v:A.flow.map(f=>f?(p?f.ten[k]/Math.max(f.n,1):f.ten[k]):null)}));
+  areaChart($('ten'),vis('ten',all),{fmt:p?pct:fmt,max:p?1:null});legend('tenLeg',tl,false,'ten',drawTen)}
 // explorer
-const tagIdx=new Map(C.map((c,i)=>[c[0],i]));
-$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase().replace(/ /g,'_');const s=$('sugg');s.innerHTML='';if(q.length<2){s.hidden=true;return}
-  const out=[];for(let i=0;i<C.length&&out.length<20;i++)if(C[i][0].includes(q))out.push(i);
-  out.forEach(i=>{const d=h('div',C[i][0]+'  · '+C[i][2],s);d.onclick=()=>{if(!st.sel.includes(i)&&st.sel.length<4)st.sel.push(i);$('q').value='';s.hidden=true;renderExplorer()}});s.hidden=!out.length};
-const SRC_ORDER=['danbooru(집합 내)','combined','pixiv','bilibili','reddit_mention','trends','pixiv_novel','pixiv_ranking'];
-function srcRank(s,m,ci){const x=D.src[s]&&D.src[s][m];if(!x)return null;const k=x[0].indexOf(ci);return k<0?null:k+1}
+function addSel(ci){if(st.sel.includes(ci)){toast('이미 추가됨');return}if(st.sel.length>=6)st.sel.shift();st.sel.push(ci);renderExplorer();saveState();toast(C[ci][0]+' 추가');}
+$('q').oninput=()=>{const raw=$('q').value.trim(),q=raw.toLowerCase().replace(/ /g,'_'),s=$('sugg');s.innerHTML='';if(raw.length<1){s.hidden=true;return}
+  const out=[];for(let i=0;i<C.length&&out.length<30;i++){const c=C[i];if(c[0].includes(q)||(c[5]&&c[5].includes(raw))||(c[6]&&c[6].replace(/ /g,'').includes(raw.replace(/ /g,''))))out.push(i)}
+  const best=i=>{const a=R.rank.get(i);if(!a)return 1e9;let b=1e9;for(const v of a)if(v&&v<b)b=v;return b};out.sort((a,b)=>best(a)-best(b));
+  out.slice(0,20).forEach(i=>{const c=C[i],b=best(i);const d=h('div',null,s);h('b',c[0],d);h('span','  '+[c[6],c[5],c[2],b<1e9?'최고 '+b+'위':''].filter(Boolean).join(' · '),d,'cnt');d.onclick=()=>{addSel(i);$('q').value='';s.hidden=true}});s.hidden=!out.length};
+$('q').onkeydown=e=>{if(e.key==='Enter'){const f=$('sugg').querySelector('div');f&&f.click()}if(e.key==='Escape')$('sugg').hidden=true};
+$('clearSel').onclick=()=>{st.sel=[];renderExplorer();saveState()};
+const SRC_LINES=[['pixiv','Pixiv 일러스트'],['bilibili','빌리빌리'],['reddit_mention','레딧 언급'],['trends_web','트렌드 웹'],['trends_youtube','트렌드 유튜브'],['pixiv_novel','Pixiv 소설'],['pixiv_ranking','Pixiv 일간 랭킹'],['nico','니코니코']];
+function srcKey(s){return s.startsWith('trends_')?'trends_'+st.tgeo+'_'+s.slice(7):s}
+const posIn=(x,ci)=>{if(!x)return -1;if(!x.m){x.m=new Map(x[0].map((c,k)=>[c,k]))}return x.m.get(ci)??-1};
 function renderExplorer(){
-  const sp=$('sels');sp.innerHTML='';st.sel.forEach((ci,k)=>{const s=h('span',null,sp,'sel');const i=h('i',null,s);i.style.cssText=`display:inline-block;width:10px;height:2px;background:${css(SER[k])}`;s.appendChild(document.createTextNode(C[ci][0]));const b=h('button','×',s);b.onclick=()=>{st.sel.splice(k,1);renderExplorer()}});
-  const ser=st.sel.map((ci,k)=>{const a=R.rank.get(ci);return{n:C[ci][0],c:css(SER[k]),v:M.map((_,i)=>a&&a[i]?a[i]:null)}});
-  lineChart($('exp'),ser,{log:true,min:1,max:1000,fmt:v=>v+'위'});legend('expLeg',ser.map(s=>[s.n,s.c]),true);
-  if(!st.sel.length){$('srcChart').innerHTML='';$('srcTbl').innerHTML='';$('srcLeg').innerHTML='';return}
-  const ci=st.sel[0];const srcs=Object.keys(D.src);
-  const trendKeys=srcs.filter(s=>s.startsWith('trends_'));
-  const lines=[['pixiv','Pixiv 일러스트'],['bilibili','빌리빌리'],['reddit_mention','레딧 언급'],['pixiv_novel','Pixiv 소설'],['pixiv_ranking','Pixiv 일간 랭킹'],['nico','니코니코']].filter(([s])=>D.src[s]);
-  const ser2=lines.map(([s,n],k)=>({n,c:css(SER[k]),v:M.map(m=>srcRank(s,m,ci))}));
-  const mx=Math.max(10,...ser2.flatMap(s=>s.v.filter(v=>v!=null)));
-  lineChart($('srcChart'),ser2,{rev:true,max:mx,fmt:v=>Math.round(v)+'위'});legend('srcLeg',ser2.map(s=>[s.n,s.c]),true);
-  // table: yearly mean value per source
-  const yrs=[...new Set(M.map(m=>m.slice(0,4)))];const rows=[];
-  for(const s of srcs){const r=[s];let any=false;yrs.forEach(y=>{const v=M.filter(m=>m.startsWith(y)).map(m=>{const x=D.src[s][m];if(!x)return null;const k=x[0].indexOf(ci);return k<0?null:x[1][k]}).filter(v=>v!=null);if(v.length)any=true;r.push(v.length?fmt(v.reduce((a,b)=>a+b,0)/v.length):'–')});if(any)rows.push(r)}
-  const a=R.rank.get(ci);rows.unshift(['danbooru 순위(연 최고)',...yrs.map(y=>{const v=M.map((m,i)=>m.startsWith(y)&&a&&a[i]?a[i]:null).filter(v=>v);return v.length?Math.min(...v)+'위':'–'})]);
-  table($('srcTbl'),['소스 (연평균 값)',...yrs],rows,[0,...yrs.map(()=>1)]);
+  const sp=$('sels');sp.innerHTML='';st.sel.forEach((ci,k)=>{const s=h('span',null,sp,'sel');const i=h('i',null,s);i.style.cssText=`display:inline-block;width:10px;height:2px;background:${css(SER[k])}`;s.appendChild(document.createTextNode(C[ci][0]+(C[ci][6]?' ('+C[ci][6]+')':'')));const b=h('button','×',s);b.onclick=()=>{st.sel.splice(k,1);renderExplorer();saveState()}});
+  const mode=st.expMode;
+  const ser=st.sel.map((ci,k)=>{const a=R.rank.get(ci);return{n:C[ci][0],c:css(SER[k]),v:M.map((m,i)=>{if(mode==='rank')return a&&a[i]?a[i]:null;const x=D.dan[m];if(!x||!R.have[i])return null;const p=posIn(x,ci);if(p<0)return null;const v=st.rating==='all'?x[1][p]:st.rating==='safe'?x[1][p]-x[2][p]:x[2][p];return mode==='posts'?v:v/D.posts[m]})}});
+  lineChart($('exp'),vis('exp',ser),mode==='rank'?{log:true,max:1000,fmt:v=>Math.round(v)+'위',sortTip:true,empty:'위에서 캐릭터를 검색해 추가하세요'}:{fmt:mode==='share'?(v=>(v*100).toFixed(2)+'%'):fmt,empty:'위에서 캐릭터를 검색해 추가하세요'});
+  legend('expLeg',ser.map(s=>[s.n,s.c]),true,'exp',renderExplorer);
+  if(!st.sel.length){$('srcChart').innerHTML='';$('srcTbl').innerHTML='';$('srcLeg').innerHTML='';$('srcTitle').textContent='소스별 순위';return}
+  const ci=st.sel[0];$('srcTitle').textContent=C[ci][0]+' · 소스별 순위';
+  const lines=SRC_LINES.filter(([s])=>D.src[srcKey(s)]);
+  const ser2=lines.map(([s,n],k)=>({n,c:css(SER[k]),v:M.map(m=>{const x=D.src[srcKey(s)][m],p=posIn(x,ci);return p<0?null:p+1})}));
+  const vv=vis('src',ser2),mx=Math.max(10,...vv.flatMap(s=>s.v.filter(v=>v!=null)));
+  lineChart($('srcChart'),vv,{rev:true,max:mx,fmt:v=>Math.round(v)+'위',empty:'이 캐릭터는 교차 소스 수집 대상이 아닙니다(월 상위 50 · 트렌드 상위 200만 수집)'});legend('srcLeg',ser2.map(s=>[s.n,s.c]),true,'src',renderExplorer);
+  const rows=[];
+  for(const s of Object.keys(D.src).sort()){const r=[s];let any=false;YEARS.forEach(y=>{const v=M.filter(m=>m.startsWith(y)).map(m=>{const x=D.src[s][m],p=posIn(x,ci);return p<0?null:x[1][p]}).filter(v=>v!=null);if(v.length)any=true;r.push(v.length?{v:v.reduce((a,b)=>a+b,0)/v.length,t:fmt(v.reduce((a,b)=>a+b,0)/v.length)}:'–')});if(any)rows.push(r)}
+  const a=R.rank.get(ci);rows.unshift(['danbooru 순위 (연 최고)',...YEARS.map(y=>{const v=M.map((m,i)=>m.startsWith(y)&&a&&a[i]?a[i]:null).filter(v=>v);return v.length?{v:Math.min(...v),t:Math.min(...v)+'위'}:'–'})]);
+  table($('srcTbl'),'src',['소스 (연평균 값)',...YEARS],rows,[0,...YEARS.map(()=>1)]);
 }
 // month table
-M.forEach(m=>{const o=h('option',m,$('month'));o.value=m});$('month').value=Object.keys(D.dan).sort().slice(-1)[0]||M[NM-1];
-$('month').onchange=renderMonth;$('tq').oninput=renderMonth;
-function renderMonth(){const mi=MI[$('month').value];const L=R.list[mi];if(!L){$('mtable').textContent='이 달은 아직 수집 전입니다.';return}
-  const q=$('tq').value.trim().toLowerCase();const [lo,hi]=BANDS[st.band];const rows=[];
-  L.forEach((r,k)=>{const c=C[r[0]];if(k+1<lo||k+1>hi)return;if(q&&!(c[0].includes(q)||c[2].includes(q)))return;const a=R.rank.get(r[0]);let cum=0,first=null;for(let i=0;i<=mi;i++)if(a[i]>=lo&&a[i]<=hi){cum++;if(first==null)first=M[i]}
-    rows.push([k+1,c[0],c[2],c[3],c[4],r[1].toLocaleString(),r[3]?(r[2]/r[3]*100).toFixed(0)+'%':'–',cum,first])});
-  table($('mtable'),['순위','캐릭터','IP','매체','IP 국가','투고','성인 비율','누적 체류(개월)','첫 진입'],rows,[1,0,0,0,0,1,1,1,0])}
+M.forEach(m=>{const o=h('option',m,$('month'));o.value=m});
+const lastM=()=>{for(let i=NM-1;i>=0;i--)if(R&&R.have[i])return M[i];return M[NM-1]};
+$('month').onchange=renderMonth;$('tq').oninput=renderMonth;$('onlyNew').onchange=renderMonth;
+$('mPrev').onclick=()=>{let i=MI[$('month').value]-1;while(i>=0&&!R.have[i])i--;if(i>=0){$('month').value=M[i];renderMonth()}};
+$('mNext').onclick=()=>{let i=MI[$('month').value]+1;while(i<NM&&!R.have[i])i++;if(i<NM){$('month').value=M[i];renderMonth()}};
+function renderMonth(){if(!renderMonth.init||!R.have[MI[$('month').value]]){$('month').value=lastM();renderMonth.init=1}const mi=MI[$('month').value],L=R.list[mi];if(!L){$('mtable').textContent='이 달은 수집 전이거나 기간 필터 밖입니다.';return}
+  const q=$('tq').value.trim().toLowerCase(),[lo,hi]=BANDS[st.band],rows=[];let pi=mi-1;while(pi>=0&&!R.have[pi])pi--;
+  L.forEach((r,k)=>{const c=C[r[0]];if(k+1<lo||k+1>hi)return;if(q&&!(c[0].includes(q)||c[2].includes(q)||(c[6]||'').includes(q)))return;const a=R.rank.get(r[0]);let cum=0,first=null;for(let i=0;i<=mi;i++)if(a[i]>=lo&&a[i]<=hi){cum++;if(first==null)first=M[i]}
+    if($('onlyNew').checked&&cum!==1)return;
+    const pr=pi>=0?a[pi]:0,ch=pr?pr-(k+1):null;
+    rows.push([k+1,ch==null?{v:-9999,t:'NEW',cls:'nw'}:{v:ch,t:ch>0?'▲'+ch:ch<0?'▼'+(-ch):'–',cls:ch>0?'up':ch<0?'dn':''},nameCell(r[0]),c[2],c[3],c[4],r[1],{v:r[3]?r[2]/r[3]:0,t:r[3]?pct(r[2]/r[3]):'–'},cum,first])});
+  $('mCnt').textContent=rows.length+'명';
+  table($('mtable'),'month',['순위','변동','캐릭터','IP','매체','IP 국가','투고','성인 비율','누적 체류','첫 진입'],rows,[1,1,0,0,0,0,1,1,1,0],{nameCol:2})}
 // trends
-const tyears=[...new Set(M.map(m=>m.slice(0,4)))];tyears.forEach(y=>h('option',y,$('tyear')));$('tyear').value='2024';$('tyear').onchange=renderTrends;$('tprop').onchange=renderTrends;
-function renderTrends(){const y=$('tyear').value,p=$('tprop').value;const geos=[['JP','일본'],['KR','한국'],['US','미국'],['TW','대만'],['WORLD','전 세계']];
-  const tops=geos.map(([g])=>{const s=D.src['trends_'+g.toLowerCase()+'_'+p];if(!s)return[];const sum=new Map();M.filter(m=>m.startsWith(y)).forEach(m=>{const x=s[m];if(!x)return;x[0].forEach((ci,k)=>{const c=C[ci];if(!st.media.has(c[3])||!st.country.has(c[4]))return;sum.set(ci,(sum.get(ci)||0)+x[1][k])})});return[...sum].sort((a,b)=>b[1]-a[1]).slice(0,20).map(([ci])=>C[ci][0])});
-  const rows=[];for(let i=0;i<20;i++)rows.push([i+1,...tops.map(t=>t[i]||'')]);table($('ttable'),['#',...geos.map(g=>g[1])],rows,[1,0,0,0,0,0])}
+YEARS.forEach(y=>h('option',y,$('tyear')));$('tyear').value='2024';$('tyear').onchange=renderTrends;
+function renderTrends(){const y=$('tyear').value,p=st.tprop,geos=[['jp','일본'],['kr','한국'],['us','미국'],['tw','대만'],['world','전 세계']];
+  const tops=geos.map(([g])=>{const s=D.src['trends_'+g+'_'+p];if(!s)return[];const sum=new Map();M.filter(m=>m.startsWith(y)).forEach(m=>{const x=s[m];if(!x)return;x[0].forEach((ci,k)=>{const c=C[ci];if(!st.media.has(c[3])||!st.country.has(c[4]))return;sum.set(ci,(sum.get(ci)||0)+x[1][k])})});return[...sum].sort((a,b)=>b[1]-a[1]).slice(0,30).map(([ci])=>ci)});
+  const rows=[];for(let i=0;i<30;i++)rows.push([i+1,...tops.map(t=>t[i]!=null?nameCell(t[i]):'')]);
+  table($('ttable'),'trends',['#',...geos.map(g=>g[1])],rows,[1,0,0,0,0,0],{});
+  $('ttable').querySelectorAll('tbody td').forEach((td,j)=>{const r=Math.floor(j/6),c=j%6;const x=rows[r]&&rows[r][c];if(c>0&&x&&x.ci!=null){td.classList.add('nm');td.onclick=()=>addSel(x.ci)}})}
 // IP
-const ips=Object.keys(D.ip).sort((a,b)=>Object.values(D.ip[b].danbooru||{}).reduce((s,v)=>s+v,0)-Object.values(D.ip[a].danbooru||{}).reduce((s,v)=>s+v,0));
-ips.forEach(k=>h('option',k,$('ipsel')));$('ipsel').onchange=renderIP;
-function renderIP(){const k=$('ipsel').value,d=D.ip[k]||{};[['danbooru','ip1'],['dc','ip2'],['reddit','ip3']].forEach(([s,id],j)=>{const v=M.map(m=>d[s]&&d[s][m]!=null?d[s][m]:null);lineChart($(id),[{n:s,c:css(SER[j]),v}],{h:180})})}
-$('thm').onclick=()=>{const d=document.documentElement;const dk=d.dataset.theme!=='dark';d.dataset.theme=dk?'dark':'light';$('thm').textContent=dk?'라이트 모드':'다크 모드';render()};
+const IPS=Object.keys(D.ip).sort((a,b)=>Object.values(D.ip[b].danbooru||{}).reduce((s,v)=>s+v,0)-Object.values(D.ip[a].danbooru||{}).reduce((s,v)=>s+v,0));
+IPS.forEach(k=>{const o=h('option',null,$('iplist'));o.value=k});$('ipq').value=IPS[0]||'';$('ipq').onchange=renderIP;
+function renderIP(){const k=$('ipq').value,d=D.ip[k]||{};[['danbooru','ip1'],['dc','ip2'],['reddit','ip3']].forEach(([s,id],j)=>lineChart($(id),[{n:s,c:css(SER[j]),v:M.map(m=>d[s]&&d[s][m]!=null?d[s][m]:null)}],{h:200}));
+  const rows=[];for(const [ci,a] of R.rank){const c=C[ci];if(c[2]!==k)continue;let best=1e9,n50=0,n1000=0,first=null;for(let i=0;i<NM;i++)if(a[i]){n1000++;if(a[i]<=50)n50++;if(a[i]<best)best=a[i];if(!first)first=M[i]}rows.push([nameCell(ci),c[6]||'',best,n50,n1000,first])}
+  rows.sort((a,b)=>a[2]-b[2]);table($('ipTbl'),'ip',['캐릭터','한국어 이름','최고 순위','상위 50 개월','상위 1000 개월','첫 진입'],rows,[0,0,1,1,1,0],{nameCol:0})}
 recompute();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,200)});
+document.addEventListener('click',e=>{if(!$('sugg').contains(e.target)&&e.target!==$('q'))$('sugg').hidden=true});
 </script>
 </body>
 </html>

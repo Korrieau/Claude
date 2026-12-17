@@ -17,6 +17,8 @@ os.makedirs(os.path.dirname(OUT), exist_ok=True)
 import build_outputs as bo  # noqa: E402  (recomputes CSVs and exposes tables)
 
 M = months()
+import csv
+KW = {r["tag"]: r for r in csv.DictReader(open(os.path.join(DATA, "trends_keywords.tsv"), encoding="utf-8"), delimiter="\t")}
 idx, chars = {}, []
 
 
@@ -25,8 +27,11 @@ def cid(tag):
         i = bo.ip.get(tag, "")
         mt = bo.meta.get(i, {})
         idx[tag] = len(chars)
+        ja = bo.names["jp"].get(tag, "")
+        ko = KW.get(tag, {}).get("ko", "") or bo.names["kr"].get(tag, "")
         chars.append([tag, re.sub(r"_\(.*\)$", "", tag).replace("_", " ").title(), i,
-                      mt.get("media", "unknown"), mt.get("country", "unknown")])
+                      mt.get("media", "unknown"), mt.get("country", "unknown"),
+                      ja if isinstance(ja, str) else "", ko if isinstance(ko, str) else ""])
     return idx[tag]
 
 
