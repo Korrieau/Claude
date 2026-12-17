@@ -17,7 +17,7 @@ from datetime import datetime
 
 from common import BROWSER_UA, RAW, Polite, load_json, months, save_json
 
-K = int(sys.argv[1]) if len(sys.argv) > 1 else 200
+K = int(sys.argv[1]) if __name__ == "__main__" and len(sys.argv) > 1 else 60
 http = Polite(min_interval=1.0, ua=BROWSER_UA)
 D = os.path.join(RAW, "dc")
 DATE = re.compile(r'class="gall_date" title="([0-9: -]+)"')
@@ -27,14 +27,15 @@ def base(gtype):
     return {"board": "board", "mgallery": "mgallery/board", "mini": "mini/board"}[gtype]
 
 
-def max_no(gtype, gid):
+def max_no(gtype, gid, attempts=4):
     import time
-    for attempt in range(4):
+    for attempt in range(attempts):
         r = http.get(f"https://gall.dcinside.com/{base(gtype)}/lists/", {"id": gid})
         nos = [int(x) for x in re.findall(r'data-no="(\d+)"', r.text)]
         if nos:
             return max(nos)
-        time.sleep(60 * (attempt + 1))  # temporary block: wait and retry
+        if attempt + 1 < attempts:
+            time.sleep(60 * (attempt + 1))  # temporary block: wait and retry
     return None
 
 
@@ -189,6 +190,6 @@ def collect(gtype, gid):
 if __name__ == "__main__":
     gal = load_json(os.path.join(RAW, "dc_galleries.json"), {})
     for work, lst in gal.items():
-        for gtype, gid, name in lst:
-            collect_pages(gtype, gid)
+        for g in lst:
+            collect_pages(g[0], g[1])
     print("dc done")

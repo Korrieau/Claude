@@ -17,9 +17,9 @@ http = Polite(min_interval=3.0, ua=UA)
 D = os.path.join(RAW, "reddit")
 
 
-def agg(params, after, before):
+def agg(params, after, before, tries=3):
     p = {"aggregate": "created_utc", "frequency": "month", "after": after, "before": before, **params}
-    for attempt in range(6):
+    for attempt in range(tries):
         r = http.get(API, p)
         try:
             j = r.json()
@@ -35,34 +35,53 @@ def agg(params, after, before):
                     y, m = y + (m == 12), m % 12 + 1
                 out[f"{y:04d}-{m:02d}"] = int(x["count"])
             return out
-        time.sleep(20 * (attempt + 1))
+        time.sleep(10 * (attempt + 1))
     return None
 
 
+def _next(ym, k=1):
+    y, m = int(ym[:4]), int(ym[5:]) - 1 + k
+    return f"{y + m // 12:04d}-{m % 12 + 1:02d}"
+
+
 def series(path, params):
-    st = load_json(path, {"done_years": [], "monthly": {}})
-    for y in range(2014, 2027):
-        if y in st["done_years"]:
-            continue
-        a = "2014-12-01" if y == 2014 else f"{y}-01-01"
-        b = f"{y + 1}-01-01" if y < 2026 else "2026-12-01"
-        res = agg(params, a, b)
-        if res is None:
-            # big subreddit: split the year into months
-            res = {}
-            for m in range(1, 13):
-                ma = f"{y}-{m:02d}-01"
-                mb = f"{y + (m == 12)}-{m % 12 + 1:02d}-01"
-                if ma < "2014-12-01" or ma >= "2026-12-01":
-                    continue
-                r1 = agg(params, ma, mb)
-                if r1 is None:
-                    print("  gave up", params, ma, flush=True)
-                    continue
-                res.update(r1)
-        st["monthly"].update(res)
-        st["done_years"].append(y)
-        save_json(path, st)
+    """Quarter chunks (archive times out on long ranges); failed chunks split into months.
+    Months that still fail are recorded in 'failed' and retried on the next run."""
+    st = load_json(path, {"done": [], "monthly": {}, "failed": []})
+    st.setdefault("done", []); st.setdefault("failed", [])
+    ym = "2014-12"
+    while ym <= "2026-11":
+        nx = min(_next(ym, 3), "2026-12")
+        if ym not in st["done"]:
+            res = agg(params, ym + "-01", nx + "-01", tries=2)
+            if res is None:
+                res = {}
+                m = ym
+                while m < nx:
+                    r1 = agg(params, m + "-01", _next(m) + "-01")
+                    if r1 is None:
+                        if m not in st["failed"]:
+                            st["failed"].append(m)
+                    else:
+                        res.update(r1)
+                        res.setdefault(m, 0)
+                        if m in st["failed"]:
+                            st["failed"].remove(m)
+                    m = _next(m)
+            else:
+                m = ym
+                while m < nx:
+                    res.setdefault(m, 0)
+                    m = _next(m)
+            st["monthly"].update(res)
+            st["done"].append(ym)
+            save_json(path, st)
+        ym = nx
+    for m in list(st["failed"]):
+        r1 = agg(params, m + "-01", _next(m) + "-01")
+        if r1 is not None:
+            st["monthly"].update(r1); st["monthly"].setdefault(m, 0); st["failed"].remove(m)
+            save_json(path, st)
     return st
 
 
