@@ -39,7 +39,7 @@ svg text{font-family:"Noto Sans KR",system-ui,sans-serif}
 .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--ink3);margin:4px 0 6px}
 .legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 .legend i.ln{height:2px;border-radius:1px;vertical-align:3px}
-.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.14);display:none;z-index:4;min-width:130px;max-width:280px}
+.tip{position:absolute;pointer-events:none;max-width:340px!important;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:12px;box-shadow:0 6px 18px rgba(0,0,0,.14);display:none;z-index:4;min-width:130px;max-width:280px}
 .tip b{font-size:13px}.tip .row{display:flex;gap:6px;align-items:center;white-space:nowrap}.tip .row span.k{display:inline-block;width:10px;height:2px}
 .tip .muted{color:var(--ink3)}
 table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{padding:5px 8px;border-bottom:1px solid var(--line2);text-align:left;white-space:nowrap}
@@ -106,7 +106,11 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
     <span class="seg" id="setDef"><button data-v="roll" class="on">최근 12개월 기준</button><button data-v="cum">누적 기준</button></span><button class="btn" data-csv="settled">CSV</button></div>
   <p class="sub" id="setNote"></p>
   <div class="tools" id="setTools"><label>최근 12개월 중 <input type="number" id="setN" value="9" min="2" max="12">개월 이상 구간 안</label></div>
-  <div class="legend" id="setLeg"></div><div class="chart" id="setChart"></div>
+  <div style="display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px">
+    <div><div class="legend" id="setLeg"></div><div class="chart" id="setChart"></div>
+      <h2 style="font-size:13px;margin-top:10px">안착 캐릭터의 IP 구성</h2><div class="legend" id="setIpLeg"></div><div class="chart" id="setIp"></div></div>
+    <div><div class="hd"><h2 style="font-size:13px" id="setListT"></h2></div><p class="sub" style="margin:0 0 4px">차트에 마우스를 올리거나 누르면 그달 목록으로 바뀝니다.</p><div class="scroll" id="setList" style="max-height:560px"></div></div>
+  </div>
   <div class="scroll" id="setTbl" style="max-height:none;margin-top:8px"></div>
 </div>
 <div class="grid sect">
@@ -126,6 +130,8 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
     <p class="sub">그달 구간 안 캐릭터를, 그때까지 구간에 머문 누적 개월 수로 나눴습니다.</p>
     <div class="legend" id="tenLeg"></div><div class="chart" id="ten"></div></div>
 </div>
+<div class="card sect"><div class="hd"><h2>캐릭터·IP로 보기</h2><span class="sp"></span><span class="seg" id="ciTab"><button data-v="year" class="on">연도별 대표 캐릭터</button><button data-v="iprank">IP 순위 변화</button><button data-v="ipprod">IP별 안착 캐릭터</button><button data-v="ipstay">IP 단위 가설 검증</button></span><button class="btn" id="ciCsv">CSV</button></div>
+  <p class="sub" id="ciNote"></p><div class="tools" id="ciTools"></div><div class="legend" id="ciLeg"></div><div id="ciBody"></div></div>
 <div class="card sect"><div class="hd"><h2>추가 분석</h2><span class="sp"></span><span class="seg" id="exTab"><button data-v="who" class="on">누가 안착하나</button><button data-v="ipdiv">IP 다양성·집중도</button><button data-v="decay">인기 감소 속도</button><button data-v="season">진입 시기</button><button data-v="comeback">복귀</button><button data-v="agree">소스 간 일치도</button></span><button class="btn" id="exCsv">CSV</button></div>
   <p class="sub" id="exNote"></p><div class="legend" id="exLeg"></div><div id="exBody"></div></div>
 <div class="card sect" id="cmpCard"><div class="hd"><h2>캐릭터 비교</h2><span class="sp"></span><span class="seg" id="expMode"><button data-v="rank" class="on">순위</button><button data-v="posts">투고 수</button><button data-v="share">월 점유율</button></span><button class="btn" id="clearSel">모두 지우기</button></div>
@@ -269,6 +275,7 @@ function lineChart(host,series,opt={}){
     const rows=series.map(s=>[s,s.v[i]]).filter(([s,v])=>v!=null||series.length<=8);
     if(opt.sortTip)rows.sort((a,b)=>(a[1]??1e9)-(b[1]??1e9));
     rows.slice(0,12).forEach(([s,v])=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',v==null?'–':(opt.fmt||fmt)(v),row);h('span',s.n,row,'muted')});
+    if(opt.tipExtra)(opt.tipExtra(i)||[]).forEach(([lab,names])=>{if(!names||!names.length)return;h('div',lab,tip,'muted').style.marginTop='6px';h('div',names.join(', '),tip).style.cssText='white-space:normal;font-size:12px'});
     tip.style.display='block';const tx=x(i)*r.width/W;tip.style.left=(tx+14+tip.offsetWidth>r.width?tx-14-tip.offsetWidth:tx+14)+'px';tip.style.top='8px'});
   hit.addEventListener('pointerleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden');dots.forEach(d=>d.setAttribute('visibility','hidden'))});
   if(opt.click)hit.addEventListener('click',ev=>opt.click(idxAt(ev)));
@@ -281,7 +288,7 @@ function stackChart(host,cats,series,opt={}){
     series.forEach((s,k)=>{const v=s.v[i];if(!v)return;const y0=y(acc),y1=y(acc+v);acc+=v;
       const r=el('rect',{x:P.l+bw*i+bw*.16,y:y1,width:bw*.68,height:Math.max(y0-y1-2,0.5),fill:s.c,rx:2},g);
       r.addEventListener('click',e=>{e.stopPropagation();opt.click&&opt.click(i,k)})});
-    const show=()=>{tip.innerHTML='';h('div',c,tip,'muted');series.slice().reverse().forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',(opt.fmt||fmt)(s.v[i]),row);h('span',s.n,row,'muted');if(opt.extra)h('span',opt.extra(i,s),row,'muted')});if(opt.total)h('div',opt.total(i),tip,'muted');tip.style.display='block';const r=svg.getBoundingClientRect(),tx=(P.l+bw*(i+1))*r.width/W;tip.style.left=(tx+tip.offsetWidth>r.width?(P.l+bw*i)*r.width/W-tip.offsetWidth:tx)+'px';tip.style.top='8px'};
+    const show=()=>{tip.innerHTML='';h('div',c,tip,'muted');series.slice().reverse().forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',(opt.fmt||fmt)(s.v[i]),row);h('span',s.n,row,'muted');if(opt.extra)h('span',opt.extra(i,s),row,'muted')});if(opt.total)h('div',opt.total(i),tip,'muted');if(opt.tipExtra)(opt.tipExtra(i)||[]).forEach(([lab,names])=>{if(!names||!names.length)return;h('div',lab,tip,'muted').style.marginTop='6px';h('div',names.join(', '),tip).style.cssText='white-space:normal;font-size:12px'});tip.style.display='block';const r=svg.getBoundingClientRect(),tx=(P.l+bw*(i+1))*r.width/W;tip.style.left=(tx+tip.offsetWidth>r.width?(P.l+bw*i)*r.width/W-tip.offsetWidth:tx)+'px';tip.style.top='8px'};
     const bg=el('rect',{x:P.l+bw*i,y:P.t,width:bw,height:H-P.t-P.b,fill:'transparent'},g);g.insertBefore(bg,g.firstChild);
     bg.addEventListener('click',()=>opt.click&&opt.click(i,null));
     g.addEventListener('pointermove',show);g.addEventListener('focus',show);g.addEventListener('pointerleave',()=>tip.style.display='none');g.addEventListener('blur',()=>tip.style.display='none')});
@@ -314,10 +321,12 @@ function downloadCSV(key){const t=TBL[key];if(!t)return;const q=v=>{v=String(v??
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='character-popularity-'+key+'.csv';a.click()}
 document.querySelectorAll('[data-csv]').forEach(b=>b.onclick=()=>downloadCSV(b.dataset.csv));
 const nameCell=ci=>({v:C[ci][0],t:C[ci][0],ci});
+const nm=ci=>{const c=C[ci];return (c[6]||c[1])};
+const nmIp=ci=>nm(ci)+' ('+C[ci][2]+')';
 
 // ---- sections
 function recompute(){R=computeRanks();A=analysis();render();saveState()}
-function render(){if(typeof renderHyp==="function"&&HY){renderHyp();drawSens();drawExtra()}renderKPI();drawSettled();drawCohort();drawSurv();drawFlow();drawTen();renderExplorer();renderMonth();renderTrends();renderIP();saveState()}
+function render(){if(typeof renderHyp==="function"&&HY){renderHyp();drawSens();drawExtra()}renderKPI();drawSettled();drawCI();drawCohort();drawSurv();drawFlow();drawTen();renderExplorer();renderMonth();renderTrends();renderIP();saveState()}
 function cls(){return[[`누적 ${st.shortN}개월 이하`,css('--s1'),v=>v<=st.shortN],[`${st.shortN+1}~${st.longN-1}개월`,css('--s2'),v=>v>st.shortN&&v<st.longN],[`${st.longN}개월 이상`,css('--s3'),v=>v>=st.longN]]}
 const metric=x=>st.basis==='tot'?x.tot:x.L;
 function renderKPI(){const k=$('kpis');k.innerHTML='';const per=A.per;
@@ -326,7 +335,7 @@ function drawCohort(){const cl=cls(),ys=A.years,p=st.cohMode==='p';
   const cnt=cl.map(([n,c,f])=>ys.map(y=>A.coh.get(y).filter(x=>f(metric(x))).length));
   const series=vis('coh',cl.map(([n,c],k)=>({n,c,v:ys.map((y,i)=>p?cnt[k][i]/A.coh.get(y).length:cnt[k][i])})));
   stackChart($('cohort'),ys,series,{fmt:p?pct:fmt,max:p?1:null,total:i=>'진입 '+A.coh.get(ys[i]).length+'명, 그중 현재 체류 중 '+A.coh.get(ys[i]).filter(x=>x.cen).length+'명',
-    extra:p?null:(i,s)=>'('+pct(s.v[i]/A.coh.get(ys[i]).length)+')',click:(i,k)=>drill(ys[i],k==null?null:cl.findIndex(c=>c[0]===series[k].n))});
+    extra:p?null:(i,s)=>'('+pct(s.v[i]/A.coh.get(ys[i]).length)+')',tipExtra:i=>{const it=A.coh.get(ys[i]).slice().sort((a,b)=>b.tot-a.tot);return[['오래 머문 캐릭터',it.slice(0,8).map(x=>nm(x.ci)+' '+x.tot+'개월')],['반짝 캐릭터 (최고 순위순)',it.filter(x=>x.tot<=st.shortN).sort((a,b)=>a.best-b.best).slice(0,6).map(x=>nm(x.ci)+' '+x.best+'위')]]},click:(i,k)=>drill(ys[i],k==null?null:cl.findIndex(c=>c[0]===series[k].n))});
   legend('cohortLeg',cl.map(x=>[x[0],x[1]]),false,'coh',drawCohort);
   table($('cohortTbl'),'cohort',['진입','진입 수',...cl.map(c=>c[0]),'첫 연속 구간 '+st.longN+'개월+','현재 체류 중','누적 중앙값'],ys.map(y=>{const it=A.coh.get(y),t=it.map(x=>x.tot).sort((a,b)=>a-b);return[y,it.length,...cl.map(c=>it.filter(x=>c[2](metric(x))).length),it.filter(x=>x.L>=st.longN).length,it.filter(x=>x.cen).length,t[Math.floor(t.length/2)]]}),[0,1,1,1,1,1,1,1])}
 function drill(y,k){const cl=cls();const it=A.coh.get(y).filter(x=>k==null||cl[k][2](metric(x))).sort((a,b)=>b.tot-a.tot);
@@ -340,9 +349,13 @@ function drawSurv(){const ys=A.years,qs=Array.from({length:12},(_,i)=>css('--q'+
   legend('survLeg',all.map(s=>[s.n,s.c]),true,'surv',drawSurv);
   table($('survTbl'),'surv',['진입','진입 수','1개월','2개월','3개월','6개월','12개월','24개월','36개월','60개월'],ys.map(y=>{const k=km(A.coh.get(y));const g=kk=>{const r=k.find(x=>x[0]===kk);return r?{v:r[1],t:pct(r[1])}:'–'};return[y,A.coh.get(y).length,...[1,2,3,6,12,24,36,60].map(g)]}),[0,1,1,1,1,1,1,1,1,1])}
 const ma=(v,w)=>w<=1?v:v.map((_,i)=>{const xs=v.slice(Math.max(0,i-w+1),i+1).filter(x=>x!=null);return v[i]==null||xs.length<w?null:xs.reduce((a,b)=>a+b,0)/xs.length});
+function flowNames(i){if(!R.have[i])return[];const [lo,hi]=BANDS[st.band];const cur=R.list[i].slice(lo-1,hi).map(r=>r[0]);let pi=i-1;while(pi>=0&&!R.have[pi])pi--;
+  const prev=pi>=0?new Set(R.list[pi].slice(lo-1,hi).map(r=>r[0])):new Set();const seenBefore=ci=>{const a=R.rank.get(ci);for(let k=0;k<i;k++)if(a[k]>=lo&&a[k]<=hi)return true;return false};
+  const nw=cur.filter(c=>!prev.has(c)&&!seenBefore(c)),ret=cur.filter(c=>!prev.has(c)&&seenBefore(c)),cs=new Set(cur),ex=[...prev].filter(c=>!cs.has(c));
+  return[['신규',nw.slice(0,8).map(nm)],['복귀',ret.slice(0,6).map(nm)],['이탈',ex.slice(0,6).map(nm)]]}
 function drawFlow(){const fl=[['신규',css('--s1'),f=>f.nw],['복귀',css('--s3'),f=>f.ret],['이탈',css('--s2'),f=>f.ex]];
   const all=fl.map(([n,c,g])=>({n,c,v:ma(A.flow.map(f=>f&&!f.first?g(f):null),st.flowMA)}));
-  lineChart($('flow'),vis('flow',all),{click:i=>{if(R.have[i]){$('month').value=M[i];renderMonth();$('mCard').scrollIntoView({behavior:'smooth'})}}});legend('flowLeg',fl.map(x=>[x[0],x[1]]),true,'flow',drawFlow);
+  lineChart($('flow'),vis('flow',all),{tipExtra:i=>flowNames(i),click:i=>{if(R.have[i]){$('month').value=M[i];renderMonth();$('mCard').scrollIntoView({behavior:'smooth'})}}});legend('flowLeg',fl.map(x=>[x[0],x[1]]),true,'flow',drawFlow);
   TBL.flow={head:['month','in_band','new','returning','exited'],rows:A.flow.map((f,i)=>f?[M[i],f.n,f.nw,f.ret,f.ex]:null).filter(Boolean)}}
 function drawTen(){const tl=[['1년 미만',css('--s1')],['1년차',css('--s2')],['2~4년차',css('--s3')],['5년차+',css('--s4')]],p=st.tenMode==='p';
   const all=tl.map(([n,c],k)=>({n,c,v:A.flow.map(f=>f?(p?f.ten[k]/Math.max(f.n,1):f.ten[k]):null)}));
@@ -423,20 +436,30 @@ function renderHyp(){const b=$('hypBasis').value;
 // ---- settled stock (live, follows filters)
 DEF.setDef='roll';DEF.setN=9;if(st.setDef==null){st.setDef='roll';st.setN=9}
 seg('setDef','setDef',0,()=>drawSettled());$('setN').value=st.setN;$('setN').onchange=e=>{st.setN=Math.min(12,Math.max(2,+e.target.value||9));drawSettled()};
+let SET=null;
 function drawSettled(){const [lo,hi]=BANDS[st.band];const roll=st.setDef==='roll';$('setTools').style.display=roll?'':'none';
   $('setNote').textContent=roll?`매달, 그때까지 최근 12개월 중 ${st.setN}개월 이상 ${st.band.replace('-','~')}위 안에 있던 캐릭터 수입니다. 과거 기록 길이에 영향을 받지 않아 연도 간 비교가 공정합니다. 첫 11개월은 계산할 수 없습니다.`:`매달, 그달 ${st.band.replace('-','~')}위 안에 있으면서 그때까지 누적으로 12·24·36개월 이상 머문 캐릭터 수입니다. 데이터가 2014-12부터라 초기 몇 년은 낮게 나옵니다.`;
   const lines=roll?[[`최근 12개월 중 ${st.setN}개월+`,'--s1',st.setN],['12개월 내내','--s2',12]]:[['누적 12개월+','--s1',12],['누적 24개월+','--s2',24],['누적 36개월+','--s3',36]];
-  const vals=lines.map(()=>new Array(NM).fill(null));const cum=new Map();const win=[];
+  const vals=lines.map(()=>new Array(NM).fill(null)),sets=new Array(NM).fill(null),score=new Array(NM).fill(null);const cum=new Map();const win=[];
   for(let i=0;i<NM;i++){if(!R.have[i]){win.push(null);continue}const cur=[];R.list[i].forEach((r,k)=>{if(k+1>=lo&&k+1<=hi)cur.push(r[0])});win.push(new Set(cur));
-    if(roll){const span=win.slice(Math.max(0,i-11),i+1);if(span.length<12||span.some(x=>!x))continue;const cnt=new Map();span.forEach(s=>s.forEach(c=>cnt.set(c,(cnt.get(c)||0)+1)));lines.forEach(([,,n],k)=>{vals[k][i]=cur.filter(c=>cnt.get(c)>=n).length})}
-    else{cur.forEach(c=>cum.set(c,(cum.get(c)||0)+1));lines.forEach(([,,n],k)=>{vals[k][i]=cur.filter(c=>cum.get(c)>=n).length})}}
+    let cnt;if(roll){const span=win.slice(Math.max(0,i-11),i+1);if(span.length<12||span.some(x=>!x))continue;cnt=new Map();span.forEach(s=>s.forEach(c=>cnt.set(c,(cnt.get(c)||0)+1)))}
+    else{cur.forEach(c=>cum.set(c,(cum.get(c)||0)+1));cnt=cum}
+    lines.forEach(([,,n],k)=>{vals[k][i]=cur.filter(c=>cnt.get(c)>=n).length});
+    sets[i]=cur.filter(c=>cnt.get(c)>=lines[0][2]);score[i]=new Map(sets[i].map(c=>[c,cnt.get(c)]))}
+  SET={sets,score};
   const ser=lines.map(([n,v],k)=>({n,c:css(v),v:vals[k]}));
-  lineChart($('setChart'),vis('set',ser),{min:0,click:i=>{if(R.have[i]){$('month').value=M[i];renderMonth();$('mCard').scrollIntoView({behavior:'smooth'})}}});legend('setLeg',ser.map(s=>[s.n,s.c]),true,'set',drawSettled);
+  lineChart($('setChart'),vis('set',ser),{min:0,tipExtra:i=>sets[i]?[['안착 캐릭터 (순위순)',sets[i].slice(0,12).map(nm)]]:[],click:i=>setList(i)});legend('setLeg',ser.map(s=>[s.n,s.c]),true,'set',drawSettled);
+  // IP composition of settled characters
+  const ipTot=new Map();sets.forEach(s=>s&&s.forEach(c=>ipTot.set(C[c][2],(ipTot.get(C[c][2])||0)+1)));const top=[...ipTot].sort((a,b)=>b[1]-a[1]).slice(0,7).map(x=>x[0]);
+  const ipSer=[...top.map((ip,k)=>({n:ip,c:css(SER[k]),v:sets.map(s=>s?s.filter(c=>C[c][2]===ip).length:null)})),{n:'기타',c:css('--axis'),v:sets.map(s=>s?s.filter(c=>!top.includes(C[c][2])).length:null)}];
+  areaChart($('setIp'),vis('setip',ipSer));legend('setIpLeg',ipSer.map(s=>[s.n,s.c]),false,'setip',drawSettled);
+  let li=NM-1;while(li>0&&!sets[li])li--;setList(li);
   const yrs=YEARS.filter(y=>M.some((m,i)=>m.startsWith(y)&&vals[0][i]!=null));
   const rows=lines.map(([n],k)=>[n,...yrs.map(y=>{const v=M.map((m,i)=>m.startsWith(y)?vals[k][i]:null).filter(v=>v!=null);return v.length?{v:v.reduce((a,b)=>a+b,0)/v.length,t:(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1)}:'–'})]);
-  const means=rows.map(r=>r.slice(1).map(x=>x.v).filter(v=>v!=null));
-  rows.forEach((r,k)=>{const v=means[k];if(v.length>2){const mu=v.reduce((a,b)=>a+b,0)/v.length,sd=Math.sqrt(v.reduce((a,b)=>a+(b-mu)**2,0)/(v.length-1));r.push({v:sd/mu,t:pct(sd/mu)})}else r.push('–')});
+  rows.forEach(r=>{const v=r.slice(1).map(x=>x.v).filter(v=>v!=null);if(v.length>2){const mu=v.reduce((a,b)=>a+b,0)/v.length,sd=Math.sqrt(v.reduce((a,b)=>a+(b-mu)**2,0)/(v.length-1));r.push({v:sd/mu,t:pct(sd/mu)})}else r.push('–')});
   table($('setTbl'),'settled',['연평균 (월평균 캐릭터 수)',...yrs,'변동계수'],rows,[0,...yrs.map(()=>1),1])}
+function setList(i){if(!SET||!SET.sets[i])return;$('setListT').textContent=M[i]+' 안착 캐릭터 '+SET.sets[i].length+'명';const roll=st.setDef==='roll';
+  table($('setList'),'setlist',['순위','캐릭터','IP',roll?'최근 12개월 중':'누적 개월'],SET.sets[i].map(c=>[R.rank.get(c)[i],nameCell(c),C[c][2],SET.score[i].get(c)]),[1,0,0,1],{nameCol:1})}
 // ---- sensitivity grid
 let sensBand='1-50';$('sensBand').querySelectorAll('button').forEach(b=>b.onclick=()=>{sensBand=b.dataset.v;$('sensBand').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawSens()});
 function drawSens(){const S=(HY.sensitivity||[]).filter(r=>r.band===sensBand);const g=$('sensGrid');g.innerHTML='';
@@ -482,6 +505,43 @@ function drawExtra(){const body=$('exBody');body.innerHTML='';$('exLeg').innerHT
     lineChart(chartBox(),vis('exa',ser),{xs:ys,xt:x=>ys.map((y,i)=>[x(i),"'"+y.slice(2)]),xl:i=>ys[i],min:-0.2,max:1,h:240,fmt:v=>v.toFixed(2)});legend('exLeg',ser.map(s=>[s.n,s.c]),true,'exa',drawExtra);head=['소스','연도','개월 수','평균 상관'];rows=S0}
   $('exNote').textContent=note;TBL.extra={head,rows};
   if(exTab!=='ipdiv'){const sc=h('div',null,body,'scroll');sc.style.marginTop='8px';table(sc,'extra',head,rows,head.map(()=>0))}}
+
+// ---- character & IP views (live, follow filters)
+let ciTab='year',ciYear=null;$('ciTab').querySelectorAll('button').forEach(b=>b.onclick=()=>{ciTab=b.dataset.v;$('ciTab').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawCI()});
+$('ciCsv').onclick=()=>downloadCSV('ci');
+function ipMonthly(){const out=new Array(NM).fill(null);for(let i=0;i<NM;i++){if(!R.have[i])continue;const m=new Map();R.list[i].forEach(r=>{const ip=C[r[0]][2]||'(없음)';m.set(ip,(m.get(ip)||0)+r[1])});out[i]=m}return out}
+function drawCI(){const body=$('ciBody'),tools=$('ciTools');body.innerHTML='';tools.innerHTML='';$('ciLeg').innerHTML='';const [lo,hi]=BANDS[st.band];const yrs=YEARS.filter(y=>M.some((m,i)=>m.startsWith(y)&&R.have[i]));
+  if(ciTab==='year'){if(!ciYear||!yrs.includes(ciYear))ciYear=yrs[yrs.length-2]||yrs[0];
+    const sel=h('select',null,h('label','연도 ',tools));yrs.forEach(y=>h('option',y,sel));sel.value=ciYear;sel.onchange=()=>{ciYear=sel.value;drawCI()};
+    $('ciNote').textContent=`${ciYear}년, 현재 필터의 ${st.band.replace('-','~')}위 기준입니다. 장기 안착 = 그해 9개월 이상 구간 안, 신규 스타 = 그해 처음 들어와 10위 안까지 오름, 반짝 = 그해 처음 들어와 누적 ${st.shortN}개월 이하로 끝남, 복귀 = 6개월 이상 빠졌다가 그해 다시 들어옴. 이름을 누르면 비교 차트에 추가됩니다.`;
+    const idx=M.map((m,i)=>m.startsWith(ciYear)&&R.have[i]?i:-1).filter(i=>i>=0);const longL=[],star=[],flash=[],back=[];
+    for(const [ci,a] of R.rank){const inY=idx.filter(i=>a[i]>=lo&&a[i]<=hi).length;if(!inY)continue;let first=-1;for(let i=0;i<NM;i++)if(a[i]>=lo&&a[i]<=hi){first=i;break}
+      const best=Math.min(...idx.map(i=>a[i]||1e9)),tot=a.reduce((s,r)=>s+(r>=lo&&r<=hi?1:0),0);
+      if(inY>=9)longL.push([ci,inY,best]);
+      if(first>=0&&M[first].startsWith(ciYear)){if(best<=Math.max(lo+9,10))star.push([ci,best,tot]);if(tot<=st.shortN)flash.push([ci,best,tot])}
+      else{for(const i of idx){if(a[i]>=lo&&a[i]<=hi){let k=i-1,gap=0;while(k>=0&&!(a[k]>=lo&&a[k]<=hi)){gap++;k--}if(k>=0&&gap>=6){back.push([ci,best,gap]);break}}}}}
+    const g=h('div',null,body,'grid');g.style.gridTemplateColumns='repeat(4,minmax(0,1fr))';
+    const box=(title,rows,head)=>{const d=h('div',null,g);h('h2',title+' · '+rows.length+'명',d).style.fontSize='13px';const s=h('div',null,d,'scroll');table(s,'ci_'+title,['캐릭터','IP',...head],rows.map(r=>[nameCell(r[0]),C[r[0]][2],r[1],r[2]]),[0,0,1,1],{nameCol:0})};
+    box('장기 안착',longL.sort((a,b)=>b[1]-a[1]||a[2]-b[2]),['그해 개월','최고 순위']);box('신규 스타',star.sort((a,b)=>a[1]-b[1]),['최고 순위','누적 개월']);box('반짝',flash.sort((a,b)=>a[1]-b[1]),['최고 순위','누적 개월']);box('복귀',back.sort((a,b)=>a[1]-b[1]),['최고 순위','공백 개월']);
+    TBL.ci={head:['type','tag','ip','v1','v2'],rows:[...longL.map(r=>['long',C[r[0]][0],C[r[0]][2],r[1],r[2]]),...star.map(r=>['star',C[r[0]][0],C[r[0]][2],r[1],r[2]]),...flash.map(r=>['flash',C[r[0]][0],C[r[0]][2],r[1],r[2]]),...back.map(r=>['comeback',C[r[0]][0],C[r[0]][2],r[1],r[2]])]};return}
+  const IPM=ipMonthly();
+  if(ciTab==='iprank'){$('ciNote').textContent='IP별로 상위 1000 캐릭터의 월 투고 수를 더해 IP 순위를 만들었습니다(현재 필터 적용). 위: 상위 8개 IP의 점유율 변화. 아래: 연도별 IP 상위 15.';
+    const tot=new Map();IPM.forEach(m=>m&&m.forEach((v,k)=>tot.set(k,(tot.get(k)||0)+v)));const top=[...tot].sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
+    const ser=top.map((ip,k)=>({n:ip,c:css(SER[k]),v:IPM.map(m=>{if(!m)return null;let s=0;m.forEach(v=>s+=v);return (m.get(ip)||0)/s})}));
+    areaChart(h('div',null,body,'chart'),vis('ciip',ser),{fmt:pct});legend('ciLeg',ser.map(s=>[s.n,s.c]),false,'ciip',drawCI);
+    const rows=[];const yt=yrs.map(y=>{const m=new Map();M.forEach((mm,i)=>{if(mm.startsWith(y)&&IPM[i])IPM[i].forEach((v,k)=>m.set(k,(m.get(k)||0)+v))});const s=[...m.values()].reduce((a,b)=>a+b,0);return[...m].sort((a,b)=>b[1]-a[1]).slice(0,15).map(([k,v])=>k+' '+pct(v/s))});
+    for(let r=0;r<15;r++)rows.push([r+1,...yt.map(l=>l[r]||'')]);const sc=h('div',null,body,'scroll');sc.style.marginTop='8px';table(sc,'ci',['#',...yrs],rows,[1,...yrs.map(()=>0)]);return}
+  if(ciTab==='ipprod'){$('ciNote').textContent=`IP마다 ${st.band.replace('-','~')}위에 든 캐릭터 수, 그중 누적 12개월 이상 머문(안착) 캐릭터 수, 누적 ${st.shortN}개월 이하로 끝난(반짝) 캐릭터 수입니다. 어떤 IP가 오래가는 캐릭터를 만드는지 봅니다. 열 제목을 누르면 정렬됩니다.`;
+    const per=new Map();A.per.forEach(x=>{const ip=C[x.ci][2]||'(없음)';if(!per.has(ip))per.set(ip,{n:0,long:0,short:0,first:x.first,best:1e9,names:[]});const p=per.get(ip);p.n++;if(x.tot>=12)p.long++;if(x.tot<=st.shortN)p.short++;if(x.first<p.first)p.first=x.first;p.names.push([x.tot,x.ci])});
+    const rows=[...per].map(([ip,p])=>{p.names.sort((a,b)=>b[0]-a[0]);return[ip,C.find(c=>c[2]===ip)?.[3]||'',p.n,p.long,p.short,{v:p.long/p.n,t:pct(p.long/p.n)},p.first,p.names.slice(0,4).map(x=>nm(x[1])+'('+x[0]+')').join(', ')]}).sort((a,b)=>b[3]-a[3]||b[2]-a[2]);
+    const sc=h('div',null,body,'scroll');table(sc,'ci',['IP','매체','캐릭터 수','안착 (12개월+)','반짝','안착 비율','첫 진입','오래 머문 캐릭터 (개월)'],rows,[0,0,1,1,1,1,0,0]);return}
+  if(ciTab==='ipstay'){$('ciNote').textContent='같은 가설을 IP 단위로 확인합니다. 매달 IP 순위 상위 10에 든 IP를 기준으로, 연도별 신규 IP 수와 그 IP가 상위 10에 머문 개월 수(진입 후 24개월 중)를 셉니다. 아래 목록은 연도별로 새로 들어온 IP입니다.';
+    const rk=new Map();IPM.forEach((m,i)=>{if(!m)return;[...m].sort((a,b)=>b[1]-a[1]).slice(0,10).forEach(([k])=>{if(!rk.has(k))rk.set(k,[]);rk.get(k).push(i)})});
+    const coh=new Map();for(const [ip,idx] of rk){const e=idx[0];if(e<R.first+12||e+23>R.last)continue;const y=M[e].slice(0,4),t=idx.filter(i=>i<e+24).length;if(!coh.has(y))coh.set(y,[]);coh.get(y).push([ip,t])}
+    const ys=[...coh.keys()].sort();const cl=[['단기 (≤2개월)','--s1',t=>t<=2],['중기','--s2',t=>t>2&&t<12],['장기 (≥12개월)','--s3',t=>t>=12]];
+    const ser=cl.map(([n,c,f])=>({n,c:css(c),v:ys.map(y=>coh.get(y).filter(x=>f(x[1])).length)}));
+    stackChart(h('div',null,body,'chart'),ys,vis('ciis',ser),{tipExtra:i=>[['새로 상위 10에 든 IP',coh.get(ys[i]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]+' '+x[1]+'개월')]]});legend('ciLeg',ser.map(s=>[s.n,s.c]),false,'ciis',drawCI);
+    const sc=h('div',null,body,'scroll');sc.style.marginTop='8px';table(sc,'ci',['진입 연도','IP','진입 후 24개월 중 상위 10 개월'],ys.flatMap(y=>coh.get(y).map(x=>[y,x[0],x[1]])),[0,0,1])}}
 renderHyp();
 recompute();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,200)});
