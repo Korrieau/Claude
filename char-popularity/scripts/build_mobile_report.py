@@ -37,6 +37,32 @@ def yearly(band):
 
 e1, s1, l1 = test("1-50", "entrants"), test("1-50", "short"), test("1-50", "long(")
 Y = yearly("1-50")
+import collections  # noqa: E402
+import build_outputs as bo  # noqa: E402
+_M, _MI = bo.M, bo.MI
+_have = sorted(_MI[m] for m in bo.DM)
+_rk = {c: {_MI[m]: r for m, r in d.items()} for c, d in bo.rank.items()}
+_in = {c: sorted(i for i, r in d.items() if r <= 50) for c, d in _rk.items()}
+_in = {c: v for c, v in _in.items() if v}
+_first = _have[0] + 12
+REP = []
+for y in sorted({_M[i][:4] for i in _have if i >= _first and _M[i].endswith("-01")}):
+    ent = [c for c, v in _in.items() if _M[v[0]][:4] == y and v[0] >= _first]
+    best = {c: min(_rk[c][i] for i in _in[c]) for c in ent}
+    star = sorted([c for c in ent if best[c] <= 10], key=lambda c: best[c])
+    flash = sorted([c for c in ent if len(_in[c]) <= 2], key=lambda c: best[c])
+    ipt = collections.Counter()
+    for i in _have:
+        if _M[i][:4] == y:
+            for c, n, *_ in bo.dan[_M[i]]:
+                if _rk[c].get(i, 9999) <= 1000:
+                    ipt[bo.ip.get(c) or "-"] += n
+    tot = sum(ipt.values()) or 1
+    REP.append((y, {"n": len(ent), "star": star, "flash": flash, "ips": [(k, v / tot) for k, v in ipt.most_common(5)]}))
+_last = _have[-1]
+_rec = [c for c, v in _in.items() if _M[v[0]][:4] == _M[_last][:4] and v[0] >= _first]
+REC = {"n": len(_rec), "still": sum(1 for c in _rec if _rk[c].get(_last, 999) <= 50),
+       "top": sorted([c for c in _rec if _rk[c].get(_last, 999) <= 50], key=lambda c: _rk[c][_last])[:10]} if _rec else None
 parts = []
 A = parts.append
 
@@ -93,6 +119,41 @@ if Y:
         A(f'<div class="yr"><div class="yh"><b>{r["year"]}</b><span>{r["entrants"]}명 · 반짝 {r["short"]} · 장기 {r["long"]}</span></div><div class="bar">{segs}</div>'
           + (f'<div class="nm">{names}</div>' if names else "") + "</div>")
     A("</div>")
+
+# ---- 2025-2026 (shorter follow-up)
+s12 = {(x["kind"], x["threshold"]): x for x in HY.get("sensitivity", []) if x["band"] == "1-50" and x["window"] == 12}
+a, b = s12.get(("short", 2)), s12.get(("long", 9))
+if a and b:
+    ys = list(range(int(a["years"][:4]), int(a["years"][5:9]) + 1))
+    va, vb = a["values"].split("|"), b["values"].split("|")
+    A('<h2>최근 연도까지 (12개월 기준)</h2><p class="s">24개월을 지켜봐야 해서 위 표는 2024년 진입까지만 있습니다(데이터 끝 2026-11). '
+      '추적 기간을 12개월로 줄이면 2025년 진입까지 볼 수 있습니다. 반짝 = 12개월 중 2개월 이하, 장기 = 12개월 중 9개월 이상.</p>'
+      '<table><tr><th>진입 연도</th><th>반짝</th><th>장기</th></tr>' +
+      "".join(f'<tr><td>{y}</td><td>{x1}</td><td>{x2}</td></tr>' for y, x1, x2 in zip(ys, va, vb)) + "</table>")
+    if REC:
+        A(f'<p class="s">2026년 진입(1~11월, 아직 추적 중): {REC["n"]}명 진입, 지금도 상위 50 안 {REC["still"]}명 — ' + ", ".join(nm(t) for t in REC["top"]) + "</p>")
+
+# ---- yearly representative characters and IPs
+if REP:
+    A('<h2>해마다 누가 떴나</h2><p class="s">신규 스타 = 그해 처음 상위 50에 들어와 10위 안까지 오른 캐릭터. 반짝 = 그해 처음 들어와 상위 50에 2개월 이하 머문 캐릭터 중 순위가 높았던 순. IP = 그해 상위 1000 투고 점유율 상위 5.</p><div class="yrs">')
+    for y, rp in REP:
+        A(f'<div class="yr"><div class="yh"><b>{y}</b><span>신규 {rp["n"]}명</span></div>'
+          f'<div class="nm"><b>신규 스타</b> {", ".join(nm(t) for t in rp["star"][:6]) or "–"}</div>'
+          f'<div class="nm"><b>반짝{" (아직 추적 중)" if int(y) >= int(_M[_last][:4]) - 1 else ""}</b> {", ".join(nm(t) for t in rp["flash"][:6]) or "–"}</div>'
+          f'<div class="nm"><b>IP</b> {", ".join(f"{e(k)} {v:.0%}" for k, v in rp["ips"])}</div></div>')
+    A("</div>")
+
+# ---- settled trend sparkline
+ser = ST.get("stats-settled-changepoints", {}).get("series", [])
+if ser:
+    W2, H2 = 600, 140
+    vals = [v for _, v in ser]
+    mx2 = max(vals) * 1.1
+    pts = " ".join(f"{W2 * k / (len(vals) - 1):.1f},{H2 - H2 * v / mx2:.1f}" for k, v in enumerate(vals))
+    labs = "".join(f'<text x="{W2 * k / (len(vals) - 1):.0f}" y="{H2 + 14}" font-size="11" fill="currentColor" text-anchor="middle">{m[:4]}</text>'
+                   for k, (m, _) in enumerate(ser) if m.endswith("-01") and int(m[:4]) % 2 == 0)
+    A(f'<h2>자리 잡은 캐릭터 수 (매달)</h2><p class="s">최근 12개월 중 9개월 이상 상위 50에 있던 캐릭터 수. {ser[0][0][:4]}년 {vals[0]}명 → 최근 {vals[-1]}명.</p>'
+      f'<svg viewBox="0 -6 {W2} {H2 + 22}" width="100%" style="color:var(--ink2)"><polyline points="{pts}" fill="none" stroke="#3B7BEA" stroke-width="2.5"/>{labs}</svg>')
 
 # ---- band table
 A('<h2>순위 구간별</h2><table><tr><th>구간</th><th>신규</th><th>반짝</th><th>장기</th></tr>')
@@ -160,6 +221,36 @@ if PF:
     types = [r for r in PF["rows"] if r[3] == "장수 앙상블형"][:8]
     if types:
         A('<p class="s">장수 앙상블형 IP: ' + ", ".join(e(r[0]) for r in types) + "</p>")
+
+# ---- IP types
+if PF:
+    A('<h2>IP 유형</h2>')
+    for ty, desc in [("장수 앙상블형", "6년 이상 유지, 캐릭터 여럿이 고르게 인기"), ("안정형", "꾸준함"), ("단일 스타형", "투고 절반 이상이 1명"),
+                     ("반짝형", "크게 떴지만 2년 이하"), ("신흥 성장형", "최근 3년 등장, 성장 중"), ("하락형", "최근 1년 30% 이상 감소")]:
+        rs = [r for r in PF["rows"] if r[3] == ty][:6]
+        if rs:
+            A(f'<div class="nm" style="margin:6px 0"><b>{ty}</b> <span class="s">({desc}, {sum(1 for r in PF["rows"] if r[3] == ty)}개)</span><br>' +
+              ", ".join(f'{e(r[0])}' + (f' (대표 {nm(r[14])})' if ty == "단일 스타형" else "") for r in rs) + "</div>")
+CI = MK.get("market-character-index")
+if CI:
+    srcs = CI["sources"]
+    fan = [k for k in ("pixiv", "pixiv_novel", "nico", "pixiv_ranking", "dlsite") if k in srcs]
+    sea = [k for k in ("trends_jp_web", "trends_jp_youtube") if k in srcs]
+
+    def avg(r, ks):
+        v = [r[5 + srcs.index(k)] for k in ks if r[5 + srcs.index(k)] is not None]
+        return sum(v) / len(v) if v else None
+    rows = [(r[0], avg(r, fan), avg(r, sea)) for r in CI["rows"]]
+    both = sorted([x for x in rows if x[1] is not None and x[2] is not None], key=lambda x: -(x[1] + x[2]))[:10]
+    fanonly = sorted([x for x in rows if x[1] is not None and x[2] is not None and x[2] < 0.4], key=lambda x: -x[1])[:10]
+    A('<h2>시장성: 팬 창작과 검색 관심</h2><p class="s">같은 달 상위 50 캐릭터끼리 비교한 백분위 평균. 팬 창작 = Pixiv·소설·니코니코·Pixiv 랭킹·DLsite, 검색 = 일본 구글 웹·유튜브.</p>'
+      f'<div class="nm"><b>둘 다 강함</b> {", ".join(nm(t) for t, _, _ in both)}</div>'
+      f'<div class="nm" style="margin-top:6px"><b>팬 창작은 강하지만 검색은 약함</b> {", ".join(nm(t) for t, _, _ in fanonly)}</div>')
+
+A('<h2>방법과 한계</h2><ul><li>메인 순위: Danbooru 월별 캐릭터 태그 투고 수(업로드일, 의상 변형 태그 합침). 사이트가 커지므로 순위로 비교.</li>'
+  '<li>교차 확인: Pixiv(일본, AI 제외, R-18 제외), 니코니코, DLsite, 빌리빌리(중국), 구글 트렌드(일·한·미·대만), 디시(한국), 레딧(영어권).</li>'
+  '<li>첫 12개월(2014-12~2015-11)에 처음 보인 캐릭터는 "신규"에서 뺌. 이전부터 인기였을 수 있어서.</li>'
+  '<li>Danbooru는 영어권·남성 팬 비중이 높음. 한국 지표는 캐릭터 단위가 약함(트렌드만).</li></ul>')
 
 # ---- status
 A('<h2>수집 현황</h2><div class="prog">')
