@@ -12,6 +12,7 @@ usage: python dc_gallery.py [K=200]
 import bisect
 import os
 import re
+import time
 import sys
 from datetime import datetime
 
@@ -75,23 +76,22 @@ def collect_pages(gtype, gid, k=K):
         return None
     top = max(n for n, _ in rows)
     st["max"] = top
-    # out-of-range pages return the last page: find the first page equal to it
-    tail = list_page(gtype, gid, 10 ** 7)
-    tail_no = tail[0][0] if tail else None
-    lo, hi = 1, max(2, top // 100 + 2)
-    while True:
-        x = list_page(gtype, gid, hi)
-        if not x or x[0][0] == tail_no:
-            break
-        lo, hi = hi, hi * 2
-    while hi - lo > 1:
-        mid = (lo + hi) // 2
-        x = list_page(gtype, gid, mid)
-        if x and x[0][0] != tail_no:
-            lo = mid
-        else:
-            hi = mid
-    lo = hi
+    # out-of-range pages redirect to the last page: read its number from the redirect
+    last_pg = None
+    for _ in range(3):
+        try:
+            r = http.s.get(f"https://gall.dcinside.com/{base(gtype)}/lists/",
+                           params={"id": gid, "page": 10 ** 7, "list_num": 100}, allow_redirects=False, timeout=60)
+            m = re.search(r"page=(\d+)", r.headers.get("Location", ""))
+            if m:
+                last_pg = int(m.group(1))
+                break
+        except Exception:
+            pass
+        time.sleep(10)
+    if not last_pg:
+        last_pg = max(1, top // 100)
+    lo = last_pg
     last = lo
     st["pages"] = last
     pages = st.setdefault("page_samples", {})  # page -> [[no, date], ...]

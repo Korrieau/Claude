@@ -150,6 +150,9 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
     <p class="sub">국가마다 현지어 검색어를 사용합니다. 상위 200명만 대상이며, 값은 같은 국가·같은 검색 종류 안에서만 비교할 수 있습니다.</p>
     <div class="scroll" id="ttable"></div></div>
 </div>
+<div class="card sect"><div class="hd"><h2>커뮤니티 규모: 디시 갤러리 · 레딧</h2><span class="sp"></span><span class="seg" id="cmP"><button data-v="all" class="on">전체</button><button data-v="dc">디시</button><button data-v="reddit">레딧</button></span><button class="btn" id="cmCsv">CSV</button></div>
+  <p class="sub">갤러리·서브레딧별 개설 시점, 최고 월, 최근 12개월 일평균 글 수, 전년 대비 증감입니다. 디시는 글 번호 표본으로 월별 글 수를 추정합니다(삭제 글 포함). 레딧 개설 시점은 2014-12 이전이면 "~2014-12"로 표시됩니다. 행을 누르면 아래 IP 지표로 이동합니다. 표 아래 차트는 선택한 행들의 월별 글 수입니다.</p>
+  <div class="scroll" id="cmTbl" style="max-height:420px"></div><div class="legend" id="cmLeg"></div><div class="chart" id="cmChart"></div></div>
 <div class="card sect"><div class="hd"><h2>IP(작품) 단위 지표</h2><span class="sp"></span><input type="text" id="ipq" list="iplist" placeholder="IP 검색" style="width:280px"><datalist id="iplist"></datalist></div>
   <p class="sub">IP별 Danbooru 상위 1000 캐릭터 투고 합, 디시 갤러리 월별 글 수(한국), 레딧 서브레딧 월별 글 수(영어권). 단위가 달라 차트를 나눴습니다. 아래 표는 이 IP의 캐릭터입니다.</p>
   <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))"><div><h2 style="font-size:13px">Danbooru</h2><div class="chart" id="ip1"></div></div><div><h2 style="font-size:13px">디시 갤러리 글 수</h2><div class="chart" id="ip2"></div></div><div><h2 style="font-size:13px">레딧 서브레딧 글 수</h2><div class="chart" id="ip3"></div></div></div>
@@ -543,8 +546,22 @@ function drawCI(){const body=$('ciBody'),tools=$('ciTools');body.innerHTML='';to
     const ser=cl.map(([n,c,f])=>({n,c:css(c),v:ys.map(y=>coh.get(y).filter(x=>f(x[1])).length)}));
     stackChart(h('div',null,body,'chart'),ys,vis('ciis',ser),{tipExtra:i=>[['새로 상위 10에 든 IP',coh.get(ys[i]).sort((a,b)=>b[1]-a[1]).map(x=>x[0]+' '+x[1]+'개월')]]});legend('ciLeg',ser.map(s=>[s.n,s.c]),false,'ciis',drawCI);
     const sc=h('div',null,body,'scroll');sc.style.marginTop='8px';table(sc,'ci',['진입 연도','IP','진입 후 24개월 중 상위 10 개월'],ys.flatMap(y=>coh.get(y).map(x=>[y,x[0],x[1]])),[0,0,1])}}
+
+// ---- community size table
+let cmP='all',cmSel=[];$('cmP').querySelectorAll('button').forEach(b=>b.onclick=()=>{cmP=b.dataset.v;$('cmP').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));drawComm()});$('cmCsv').onclick=()=>downloadCSV('comm');
+function commStats(c){const ser=M.map(m=>c[5][m]??null);const last=M.length-1;let li=last;while(li>0&&ser[li]==null)li--;
+  const sum=(a,b)=>{let s=0,n=0;for(let i=a;i<=b;i++)if(i>=0&&ser[i]!=null){s+=ser[i];n++}return n?s/n:null};
+  const r12=sum(li-11,li),p12=sum(li-23,li-12);let pk=-1;ser.forEach((v,i)=>{if(v!=null&&(pk<0||v>ser[pk]))pk=i});
+  const opened=c[1]==='reddit'&&c[4]===M[0]?'~'+M[0]:c[4];return{ser,r12,p12,chg:p12?r12/p12-1:null,pk,opened}}
+function drawComm(){const rows=D.comm.filter(c=>cmP==='all'||c[1]===cmP).map(c=>{const s=commStats(c);return[{v:c[0],t:c[0]},c[1]==='dc'?'디시':'레딧',c[3],s.opened,s.pk>=0?M[s.pk]:'',s.pk>=0?s.ser[s.pk]:'',s.r12!=null?{v:s.r12/30.4,t:fmt(Math.round(s.r12/30.4))}:'',s.chg!=null?{v:s.chg,t:(s.chg>0?'+':'')+pct(s.chg),cls:s.chg>0.1?'up':s.chg<-0.1?'dn':''}:'',c[2]]}).sort((a,b)=>(b[6].v||0)-(a[6].v||0));
+  TBL.comm={head:['ip','platform','name','opened','peak_month','peak_posts','daily_avg_12m','yoy','id'],rows:rows.map(r=>r.map(x=>x&&x.v!==undefined?x.v:x))};
+  table($('cmTbl'),'comm',['IP','곳','갤러리 / 서브레딧','개설','최고 월','최고 월 글 수','최근 12개월 일평균','전년 대비'],rows.map(r=>r.slice(0,8)),[0,0,0,0,0,1,1,1]);
+  $('cmTbl').onclick=e=>{const tr=e.target.closest('tbody tr');if(!tr)return;const lab=tr.cells[2].textContent,c=D.comm.find(x=>x[3]===lab);if(!c)return;const id=c[2];if(e.shiftKey||e.ctrlKey||e.metaKey){cmSel=cmSel.includes(id)?cmSel.filter(x=>x!==id):[...cmSel,id].slice(-6)}else{cmSel=[id];const q=$('ipq');if(q){q.value=c[0];q.dispatchEvent(new Event('change'))}}drawCommChart()};
+  if(!cmSel.length)cmSel=rows.slice(0,5).map(r=>r[8]);drawCommChart()}
+function drawCommChart(){const ser=cmSel.map((id,k)=>{const c=D.comm.find(x=>x[2]===id);return c&&{n:c[3]+(c[1]==='dc'?' (디시)':' (레딧)'),c:css(SER[k]),v:M.map(m=>c[5][m]??null)}}).filter(Boolean);
+  lineChart($('cmChart'),vis('cm',ser),{xs:M,log:true,fmt,h:260});legend('cmLeg',ser.map(s=>[s.n,s.c]),true,'cm',drawCommChart)}
 renderHyp();
-recompute();
+recompute();drawComm();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,200)});
 document.addEventListener('click',e=>{if(!$('sugg').contains(e.target)&&e.target!==$('q'))$('sugg').hidden=true});
 </script>

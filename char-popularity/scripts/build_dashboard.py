@@ -54,18 +54,27 @@ for k, lst in gal.items():
         if st and st.get("monthly"):
             for m, n in st["monthly"].items():
                 ipser[k]["dc"][m] = ipser[k]["dc"].get(m, 0) + n
+comm = []  # [ip, platform, id, label, opened, {month: n}]
+for k, lst in gal.items():
+    for g in lst:
+        st = load_json(os.path.join(RAW, "dc", f"{g[1]}.json"), None)
+        if st and st.get("monthly"):
+            opened = min(st["samples"].values())[:7] if st.get("samples") else ""
+            comm.append([k, "dc", g[1], f"{g[2]} ({g[1]})", opened, {m: round(n) for m, n in st["monthly"].items()}])
 for k, lst in load_json(os.path.join(RAW, "reddit_subs.json"), {}).items():
     for s in lst[:1]:
         st = load_json(os.path.join(RAW, "reddit", f"sub_{s}.json"), None)
         if st and st.get("monthly"):
             ipser[k]["reddit"] = st["monthly"]
+            nz = sorted(m for m, n in st["monthly"].items() if n)
+            comm.append([k, "reddit", s, "r/" + s, (nz[0] if nz else ""), st["monthly"]])
 for m in bo.DM:
     for k, n in bo.ipsum[m].items():
         if k:
             ipser[k]["danbooru"][m] = n
 ipser = {k: v for k, v in ipser.items() if sum(v.get("danbooru", {}).values()) > 2000 or "dc" in v or "reddit" in v}
 
-payload = {"extra": load_json(os.path.join(RAW, "extra.json"), {}), "hyp": load_json(os.path.join(RAW, "hypothesis.json"), {}), "M": M, "chars": chars, "dan": dan, "src": src, "ip": ipser,
+payload = {"extra": load_json(os.path.join(RAW, "extra.json"), {}), "hyp": load_json(os.path.join(RAW, "hypothesis.json"), {}), "M": M, "chars": chars, "dan": dan, "src": src, "ip": ipser, "comm": comm,
            "posts": bo.posts, "built": __import__("datetime").date.today().isoformat()}
 html = open(os.path.join(os.path.dirname(__file__), "dashboard_template.html"), encoding="utf-8").read()
 html = html.replace("/*__DATA__*/null", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))
