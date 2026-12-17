@@ -28,6 +28,8 @@ EARLY = "2015-05"  # entries up to here may be characters that were already popu
 impl = load_json(os.path.join(RAW, "danbooru_implications.json"), {})
 parents = load_json(os.path.join(RAW, "danbooru_copyright_parents.json"), {})
 meta = load_json(os.path.join(ROOT, "ip_meta.json"), {})
+for r in csv.DictReader(open(os.path.join(ROOT, "ip_meta_extra.tsv"), encoding="utf-8"), delimiter="\t"):
+    meta.setdefault(r["ip"], {"media": r["media"], "country": r["country"]})
 
 
 def root(cp, seen=()):

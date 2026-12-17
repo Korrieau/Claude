@@ -15,7 +15,7 @@
 --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
 --q1:#1757ac;--q2:#1b64be;--q3:#2370cd;--q4:#257de0;--q5:#338ced;--q6:#519ced;--q7:#6aabf1;--q8:#84b9f3;--q9:#9dc8f7;--q10:#b6d5f8;--q11:#cce3fd;--q12:#e3f0fe}
 body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
-.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:12px;box-sizing:border-box}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:16px 24px;box-sizing:border-box;max-width:1600px;margin:0 auto}
 h1{font-size:18px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 4px}
 .sub{color:var(--text-secondary);font-size:12px;margin:0 0 8px;line-height:1.5}
 .filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;position:sticky;top:0;z-index:5;background:var(--surface-0);padding:8px 0;border-bottom:1px solid var(--grid);margin-bottom:10px}
@@ -23,9 +23,9 @@ h1{font-size:18px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 4px}
 select,input[type=text]{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--axis);border-radius:6px;background:var(--surface-1);color:var(--text-primary)}
 .chips{display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:12px;border:1px solid var(--axis);border-radius:12px;padding:2px 8px;cursor:pointer;user-select:none;background:var(--surface-1)}
 .chip.on{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{background:var(--surface-1);border-radius:10px;padding:12px;box-shadow:0 0 0 1px var(--grid)}
-.chart{position:relative;width:100%;max-width:760px}svg{display:block;width:100%;overflow:visible}
+.chart{position:relative;width:100%}svg{display:block;width:100%;overflow:visible}
 .legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--text-secondary);margin:4px 0}
 .legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .legend i.ln{height:2px;border-radius:1px;vertical-align:3px}
@@ -143,16 +143,16 @@ function analysis(){
 function km(items){const out=[];let s=1;for(let k=1;k<=144;k++){const n=items.filter(x=>x.L>=k).length;if(!n)break;out.push([k,s,n]);const d=items.filter(x=>x.L===k&&!x.cen).length;s*=1-d/n}return out}
 
 // ---------- chart helpers
-const W=560,H=240,P={l:44,r:12,t:10,b:26};
-function frame(host,hh=H){host.innerHTML="";const svg=el("svg",{viewBox:`0 0 ${W} ${hh}`,role:"img"},host);const tip=h("div",null,host,"tip");return {svg,tip,h:hh}}
-function axes(svg,x0,x1,y,ticks,h,fmtY,xt){const g=el('g',{},svg);
+const H=260,wOf=host=>Math.max(420,Math.round(host.clientWidth||560)),P={l:44,r:12,t:10,b:26};
+function frame(host,hh=H,W=560){host.innerHTML="";const svg=el("svg",{viewBox:`0 0 ${W} ${hh}`,role:"img"},host);const tip=h("div",null,host,"tip");return {svg,tip,h:hh}}
+function axes(svg,x0,x1,y,ticks,h,fmtY,xt,W){const g=el('g',{},svg);
   ticks.forEach(t=>{const yy=y(t);el('line',{x1:P.l,x2:W-P.r,y1:yy,y2:yy,stroke:css('--grid'),'stroke-width':1},g);const tx=el('text',{x:P.l-6,y:yy+4,'text-anchor':'end','font-size':11,fill:css('--text-secondary')},g);tx.textContent=fmtY(t)});
   (xt||[]).forEach(([xx,lab])=>{const tx=el('text',{x:xx,y:h-8,'text-anchor':'middle','font-size':11,fill:css('--text-secondary')},g);tx.textContent=lab});
   el('line',{x1:P.l,x2:W-P.r,y1:h-P.b,y2:h-P.b,stroke:css('--axis'),'stroke-width':1},g)}
 function yearTicks(x){const out=[];for(let i=0;i<NM;i++)if(M[i].endsWith('-01')&&(+M[i].slice(0,4))%2===0)out.push([x(i),M[i].slice(0,4)]);return out}
 function legend(id,items,line){const p=$(id);p.innerHTML='';items.forEach(([name,color])=>{const s=h('span',null,p);const i=h('i',null,s,line?'ln':'');i.style.background=color;s.appendChild(document.createTextNode(name))})}
 function lineChart(host,series,opt={}){
-  const {svg,tip}=frame(host,opt.h||H),hh=opt.h||H;
+  const W=wOf(host),{svg,tip}=frame(host,opt.h||H,W),hh=opt.h||H;
   const xs=opt.xs||M.map((_,i)=>i), n=xs.length;
   const x=i=>P.l+(W-P.l-P.r)*i/Math.max(n-1,1);
   let vals=series.flatMap(s=>s.v.filter(v=>v!=null));if(!vals.length){const t=el('text',{x:W/2,y:hh/2,'text-anchor':'middle',fill:css('--text-secondary'),'font-size':13},svg);t.textContent='데이터 없음';return}
@@ -161,7 +161,7 @@ function lineChart(host,series,opt={}){
   if(opt.log){const L0=Math.log10(opt.min||1),L1=Math.log10(opt.max||1000);y=v=>P.t+(hh-P.t-P.b)*(Math.log10(Math.max(v,1))-L0)/(L1-L0);ticks=[1,10,50,200,1000].filter(t=>t<=(opt.max||1000))}
   else if(opt.rev){y=v=>P.t+(hh-P.t-P.b)*(v-1)/(hi-1||1);ticks=niceTicks(1,hi).filter(t=>t>=1)}
   else{y=v=>hh-P.b-(hh-P.t-P.b)*(v-lo)/(hi-lo||1);ticks=niceTicks(lo,hi)}
-  axes(svg,0,n-1,y,ticks,hh,opt.fmt||(v=>fmt(v)),opt.xt?opt.xt(x):yearTicks(x));
+  axes(svg,0,n-1,y,ticks,hh,opt.fmt||(v=>fmt(v)),opt.xt?opt.xt(x):yearTicks(x),W);
   (opt.refs||[]).forEach(([v,lab])=>{const yy=y(v);el('line',{x1:P.l,x2:W-P.r,y1:yy,y2:yy,stroke:css('--text-secondary'),'stroke-dasharray':'4 4','stroke-width':1},svg);const t=el('text',{x:W-P.r,y:yy-3,'text-anchor':'end','font-size':10,fill:css('--text-secondary')},svg);t.textContent=lab});
   (opt.vrefs||[]).forEach(([i,lab])=>{const xx=x(i);el('line',{x1:xx,x2:xx,y1:P.t,y2:hh-P.b,stroke:css('--text-secondary'),'stroke-dasharray':'4 4','stroke-width':1},svg);const t=el('text',{x:xx+3,y:P.t+10,'font-size':10,fill:css('--text-secondary')},svg);t.textContent=lab});
   series.forEach(s=>{let d='',pen=false;s.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);pen=true});
@@ -177,9 +177,9 @@ function lineChart(host,series,opt={}){
   hit.addEventListener('pointermove',move);hit.addEventListener('pointerleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden')});
 }
 function stackChart(host,cats,series,opt={}){ // bars (cats on x), series stacked
-  const {svg,tip}=frame(host),n=cats.length;const tot=cats.map((_,i)=>series.reduce((a,s)=>a+s.v[i],0));const hi=Math.max(...tot,1)*1.05;
+  const W=wOf(host),{svg,tip}=frame(host,H,W),n=cats.length;const tot=cats.map((_,i)=>series.reduce((a,s)=>a+s.v[i],0));const hi=Math.max(...tot,1)*1.05;
   const y=v=>H-P.b-(H-P.t-P.b)*v/hi, bw=(W-P.l-P.r)/n;
-  axes(svg,0,n,y,niceTicks(0,hi),H,fmt,cats.map((c,i)=>[P.l+bw*(i+.5),c.replace('~2015-05','~15.05').replace(/^20/,"'")]));
+  axes(svg,0,n,y,niceTicks(0,hi),H,fmt,cats.map((c,i)=>[P.l+bw*(i+.5),c.replace('~2015-05','~15.05').replace(/^20/,"'")]),W);
   cats.forEach((c,i)=>{let acc=0;const g=el('g',{tabindex:0},svg);
     series.forEach((s,k)=>{const v=s.v[i];if(!v)return;const y0=y(acc),y1=y(acc+v);acc+=v;
       el('rect',{x:P.l+bw*i+bw*.15,y:y1,width:bw*.7,height:Math.max(y0-y1-2,0.5),fill:s.c,rx:k===series.length-1?2:0},g)});
@@ -188,9 +188,9 @@ function stackChart(host,cats,series,opt={}){ // bars (cats on x), series stacke
     g.addEventListener('pointermove',show);g.addEventListener('focus',show);g.addEventListener('pointerleave',()=>tip.style.display='none');g.addEventListener('blur',()=>tip.style.display='none')});
 }
 function areaChart(host,series){ // stacked area over months
-  const {svg,tip}=frame(host);const x=i=>P.l+(W-P.l-P.r)*i/(NM-1);
+  const W=wOf(host),{svg,tip}=frame(host,H,W);const x=i=>P.l+(W-P.l-P.r)*i/(NM-1);
   const tot=M.map((_,i)=>series.reduce((a,s)=>a+(s.v[i]||0),0));const hi=Math.max(...tot,1)*1.05;const y=v=>H-P.b-(H-P.t-P.b)*v/hi;
-  axes(svg,0,NM-1,y,niceTicks(0,hi),H,fmt,yearTicks(x));
+  axes(svg,0,NM-1,y,niceTicks(0,hi),H,fmt,yearTicks(x),W);
   const base=new Array(NM).fill(0);
   series.forEach(s=>{let top='',bot='',pen=false;const idx=[];for(let i=0;i<NM;i++)if(s.v[i]!=null)idx.push(i);
     if(!idx.length)return;top=idx.map((i,k)=>(k?'L':'M')+x(i)+','+y(base[i]+s.v[i])).join('');bot=idx.slice().reverse().map(i=>'L'+x(i)+','+y(base[i])).join('');
@@ -271,7 +271,7 @@ const ips=Object.keys(D.ip).sort((a,b)=>Object.values(D.ip[b].danbooru||{}).redu
 ips.forEach(k=>h('option',k,$('ipsel')));$('ipsel').onchange=renderIP;
 function renderIP(){const k=$('ipsel').value,d=D.ip[k]||{};[['danbooru','ip1'],['dc','ip2'],['reddit','ip3']].forEach(([s,id],j)=>{const v=M.map(m=>d[s]&&d[s][m]!=null?d[s][m]:null);lineChart($(id),[{n:s,c:css(SER[j]),v}],{h:180})})}
 recompute();
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,200)});
 </script>
 </body>
 </html>
