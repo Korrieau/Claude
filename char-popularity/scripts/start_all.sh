@@ -17,3 +17,4 @@ sleep 3; pgrep -fa "python3 -u" | awk '{print $4,$5,$6}'
 run trends python3 -u trends_ladder.py
 run reddit bash -c 'while pgrep -f "^python3 -u resolve_ip_targets.py reddit" >/dev/null; do sleep 60; done; python3 build_reddit_chars.py >/dev/null && python3 -u reddit.py'
 run dc bash -c 'while pgrep -f "^python3 -u resolve_ip_targets.py dc" >/dev/null; do sleep 60; done; python3 -u dc_gallery.py'
+run anilist python3 -u anilist_favs.py

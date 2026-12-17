@@ -65,7 +65,7 @@ for m in bo.DM:
             ipser[k]["danbooru"][m] = n
 ipser = {k: v for k, v in ipser.items() if sum(v.get("danbooru", {}).values()) > 2000 or "dc" in v or "reddit" in v}
 
-payload = {"M": M, "chars": chars, "dan": dan, "src": src, "ip": ipser,
+payload = {"hyp": load_json(os.path.join(RAW, "hypothesis.json"), {}), "M": M, "chars": chars, "dan": dan, "src": src, "ip": ipser,
            "posts": bo.posts, "built": __import__("datetime").date.today().isoformat()}
 html = open(os.path.join(os.path.dirname(__file__), "dashboard_template.html"), encoding="utf-8").read()
 html = html.replace("/*__DATA__*/null", json.dumps(payload, ensure_ascii=False, separators=(",", ":")))

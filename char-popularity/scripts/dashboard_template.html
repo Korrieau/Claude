@@ -89,6 +89,12 @@ th.s{cursor:pointer}th.s:hover{color:var(--ink)}th .ar{font-size:10px;margin-lef
   <label>매체 <span class="chips" id="media"></span><button class="btn" data-all="media">전체</button></label>
   <label>IP 국가 <span class="chips" id="country"></span><button class="btn" data-all="country">전체</button></label>
 </div>
+<div class="card sect" id="hypCard" style="margin-bottom:16px"><div class="hd"><h2>가설 검증: 단기·장기 인기 캐릭터 수는 해마다 일정한가</h2><span class="sp"></span><label class="cnt">기준 <select id="hypBasis"></select></label><button class="btn" data-csv="hyp">CSV</button></div>
+  <p class="sub" id="hypNote"></p>
+  <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="hypCharts"></div>
+  <div class="legend" id="hypLeg" style="margin-top:6px"></div>
+  <div class="scroll" id="hypTbl" style="margin-top:10px;max-height:none"></div>
+</div>
 <div class="kpis" id="kpis"></div>
 <div class="grid">
   <div class="card"><div class="hd"><h2>진입 연도별 캐릭터 수</h2><span class="sp"></span><span class="seg" id="cohMode"><button data-v="n" class="on">개수</button><button data-v="p">비율</button></span><button class="btn" data-csv="cohort">CSV</button><button class="tabbtn" data-t="cohortTbl">표 보기</button></div>
@@ -296,7 +302,7 @@ const nameCell=ci=>({v:C[ci][0],t:C[ci][0],ci});
 
 // ---- sections
 function recompute(){R=computeRanks();A=analysis();render();saveState()}
-function render(){renderKPI();drawCohort();drawSurv();drawFlow();drawTen();renderExplorer();renderMonth();renderTrends();renderIP();saveState()}
+function render(){if(typeof renderHyp==="function"&&HY)renderHyp();renderKPI();drawCohort();drawSurv();drawFlow();drawTen();renderExplorer();renderMonth();renderTrends();renderIP();saveState()}
 function cls(){return[[`누적 ${st.shortN}개월 이하`,css('--s1'),v=>v<=st.shortN],[`${st.shortN+1}~${st.longN-1}개월`,css('--s2'),v=>v>st.shortN&&v<st.longN],[`${st.longN}개월 이상`,css('--s3'),v=>v>=st.longN]]}
 const metric=x=>st.basis==='tot'?x.tot:x.L;
 function renderKPI(){const k=$('kpis');k.innerHTML='';const per=A.per;
@@ -381,6 +387,24 @@ IPS.forEach(k=>{const o=h('option',null,$('iplist'));o.value=k});$('ipq').value=
 function renderIP(){const k=$('ipq').value,d=D.ip[k]||{};[['danbooru','ip1'],['dc','ip2'],['reddit','ip3']].forEach(([s,id],j)=>lineChart($(id),[{n:s,c:css(SER[j]),v:M.map(m=>d[s]&&d[s][m]!=null?d[s][m]:null)}],{h:200}));
   const rows=[];for(const [ci,a] of R.rank){const c=C[ci];if(c[2]!==k)continue;let best=1e9,n50=0,n1000=0,first=null;for(let i=0;i<NM;i++)if(a[i]){n1000++;if(a[i]<=50)n50++;if(a[i]<best)best=a[i];if(!first)first=M[i]}rows.push([nameCell(ci),c[6]||'',best,n50,n1000,first])}
   rows.sort((a,b)=>a[2]-b[2]);table($('ipTbl'),'ip',['캐릭터','한국어 이름','최고 순위','상위 50 개월','상위 1000 개월','첫 진입'],rows,[0,0,1,1,1,0],{nameCol:0})}
+
+// hypothesis (precomputed with fixed 24-month follow-up)
+const HY=D.hyp||{tests:[],yearly:[]};
+const VK={'roughly constant':'거의 일정 (변동 15% 이하)','moderate variation':'보통 변동 (15~30%)','large variation':'큰 변동 (30% 초과)','trend up':'증가 추세','trend down':'감소 추세','same mix every year':'구성비 같음','mix differs between years':'구성비 다름'};
+const SK={'entrants':'신규 진입 수','mid':'중기 (3~11개월)','mix short/mid/long':'단기·중기·장기 구성비','month-to-month retention':'다음 달 잔류율','Dec-to-Dec overlap':'12월→다음 12월 겹침','posts share of settled chars':'장기 체류 캐릭터의 투고 점유율','stock: in band < 3 months so far':'월평균 재고: 체류 3개월 미만','stock: in band >= 12 months so far':'월평균 재고: 체류 12개월 이상'};
+const BL={'danbooru':'Danbooru (기본)','danbooru_gap1':'Danbooru · 1개월 공백 허용','danbooru_safe_only':'Danbooru · 전연령만','pixiv_daily_ranking':'Pixiv 일간 랭킹 (1~50위)'};
+const sk=s=>SK[s]||s.replace(/^short\(<= (\d+) of first (\d+)m\)$/,'단기 (진입 후 $2개월 중 $1개월 이하)').replace(/^long\(>= (\d+) of first (\d+)m\)$/,'장기 (진입 후 $2개월 중 $1개월 이상)').replace(/^long first spell\(>= (\d+)m\)$/,'첫 연속 체류 $1개월 이상');
+[...new Set(HY.tests.map(t=>t.basis))].forEach(b=>{const o=h('option',BL[b]||b,$('hypBasis'));o.value=b});$('hypBasis').onchange=renderHyp;
+function renderHyp(){const b=$('hypBasis').value;
+  $('hypNote').textContent=`진입 연도별로 진입 후 ${HY.window||24}개월 동안 구간에 머문 개월 수를 셌습니다. 단기 = ${HY.short||2}개월 이하, 장기 = ${HY.long||12}개월 이상. 첫해(2014-12~2015-11) 진입은 이전부터 인기였던 캐릭터가 섞여 제외했고, ${HY.window||24}개월을 다 지켜보지 못한 최근 진입도 제외했습니다. 판정 기준: 변동계수(표준편차÷평균) 15% 이하 = 거의 일정, 추세 p<0.05이면서 연 3% 이상 변화 = 추세. 일정성 p는 "매년 같은 기대값에서 우연히 나온 차이"로 볼 수 있는지 검정한 값으로, 0.05 미만이면 우연보다 큰 차이입니다. (계산 시점 Danbooru ${HY.months}개월 수집 기준, 상단 필터와 무관)`;
+  const host=$('hypCharts');host.innerHTML='';const cl=[['단기','--s1','short'],['중기','--s2','mid'],['장기','--s3','long']];
+  ['1-50','51-200','201-1000'].forEach(band=>{const rows=HY.yearly.filter(r=>r.basis===b&&r.band===band&&r.approach==='A cohort');const d=h('div',null,host);h('h2',band.replace('-','~')+'위 · 진입 연도별',d).style.fontSize='13px';const c=h('div',null,d,'chart');
+    if(!rows.length){c.textContent='데이터 부족';return}const ys=rows.map(r=>r.year);
+    lineChart(c,vis('hyp',cl.map(([n,v,k])=>({n,c:css(v),v:rows.map(r=>+r[k])}))),{xs:ys,xl:i=>ys[i]+'년 진입',xt:x=>ys.map((y,i)=>[x(i),"'"+y.slice(2)]),h:220,min:0})});
+  legend('hypLeg',cl.map(([n,v])=>[n,css(v)]),true,'hyp',renderHyp);
+  const rows=HY.tests.filter(t=>t.basis===b).map(t=>[t.band.replace('-','~')+'위',t.approach.startsWith('A')?'A 진입 코호트':'B~D 연도별 재고·회전',sk(t.series),t.years,t.mean??'',t.cv!=null?{v:t.cv,t:pct(t.cv)}:'',t.p_constant_rate??'',t.slope_pct_of_mean!=null?{v:t.slope_pct_of_mean,t:(t.slope_pct_of_mean>0?'+':'')+t.slope_pct_of_mean+'%'}:'',t.p_trend??'',{v:t.verdict,t:VK[t.verdict]||t.verdict,cls:/constant|same/.test(t.verdict)?'up':/large|differs|trend/.test(t.verdict)?'dn':''}]);
+  table($('hypTbl'),'hyp',['구간','접근','지표','기간','평균','변동계수','일정성 p','추세 (연, 평균 대비)','추세 p','판정'],rows,[0,0,0,0,1,1,1,1,1,0])}
+renderHyp();
 recompute();
 let rt;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(render,200)});
 document.addEventListener('click',e=>{if(!$('sugg').contains(e.target)&&e.target!==$('q'))$('sugg').hidden=true});

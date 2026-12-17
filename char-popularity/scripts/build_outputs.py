@@ -302,6 +302,9 @@ write("ip-monthly.csv", ["month", "source", "ip", "value"], ip_rows)
 
 # ---------------------------------------------------------------- character master
 kw = {r["tag"]: r for r in csv.DictReader(open(os.path.join(ROOT, "trends_keywords.tsv"), encoding="utf-8"), delimiter="\t")}
+ani = load_json(os.path.join(RAW, "anilist.json"), {})
+write("anilist-favourites.csv", ["tag", "anilist_id", "favourites", "media"],
+      [[t, v.get("anilist_id", ""), v.get("anilist_fav", ""), v.get("anilist_media", "")] for t, v in ani.items()])
 mrows = []
 for c, rk in rank.items():
     i = ip.get(c, "")
@@ -314,7 +317,7 @@ for c, rk in rank.items():
                   names["jp"].get(c, "") if isinstance(names["jp"].get(c, ""), str) else "",
                   kw.get(c, {}).get("ko", "") or (names["kr"].get(c, "") if isinstance(names["kr"].get(c), str) else ""),
                   kw.get(c, {}).get("zh_tw", "") or (names["cn"].get(c, "") if isinstance(names["cn"].get(c), str) else ""),
-                  int(c in tracked), int(c in kw), int(c in rchars)])
+                  int(c in tracked), int(c in kw), int(c in rchars), ani.get(c, {}).get("anilist_fav", "")])
 write("character-master.csv", ["tag", "name_en", "copyright", "ip", "media", "ip_country", "first_top1000",
                                "best_rank", "months_top1000", "months_top200", "months_top50", "name_ja", "name_ko",
-                               "name_zh", "in_crosscheck_set", "in_trends_set", "in_reddit_set"], mrows)
+                               "name_zh", "in_crosscheck_set", "in_trends_set", "in_reddit_set", "anilist_favourites"], mrows)
