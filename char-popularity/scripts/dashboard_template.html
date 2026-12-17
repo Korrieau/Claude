@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서브컬처 캐릭터 인기도 대시보드</title>
+<style>
+.viz-root{color-scheme:light;--surface-0:#f6f6f4;--surface-1:#ffffff;--text-primary:#191919;--text-secondary:#666666;--grid:#e6e6e6;--axis:#bdbdbd;
+--s1:#257de0;--s2:#f47230;--s3:#00b894;--s4:#f2a600;--s5:#ee7fac;--s6:#008a17;--s7:#6a4ce2;--s8:#ec4647;
+--q1:#84b9f3;--q2:#6aabf1;--q3:#519ced;--q4:#338ced;--q5:#257de0;--q6:#2370cd;--q7:#1b64be;--q8:#1757ac;--q9:#0f4a96;--q10:#0e3d7e;--q11:#0a2f63;--q12:#08244c}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])) .viz-root{color-scheme:dark;--surface-0:#111;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#555;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
+--q1:#1757ac;--q2:#1b64be;--q3:#2370cd;--q4:#257de0;--q5:#338ced;--q6:#519ced;--q7:#6aabf1;--q8:#84b9f3;--q9:#9dc8f7;--q10:#b6d5f8;--q11:#cce3fd;--q12:#e3f0fe}}
+:root[data-theme="dark"] .viz-root{color-scheme:dark;--surface-0:#111;--surface-1:#191919;--text-primary:#efefef;--text-secondary:#9c9c9c;--grid:#2c2c2c;--axis:#555;
+--s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--s6:#0aac23;--s7:#9887ef;--s8:#eb6263;
+--q1:#1757ac;--q2:#1b64be;--q3:#2370cd;--q4:#257de0;--q5:#338ced;--q6:#519ced;--q7:#6aabf1;--q8:#84b9f3;--q9:#9dc8f7;--q10:#b6d5f8;--q11:#cce3fd;--q12:#e3f0fe}
+body{margin:0;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.viz-root{background:var(--surface-0);color:var(--text-primary);min-height:100vh;padding:12px;box-sizing:border-box}
+h1{font-size:18px;margin:4px 0 2px}h2{font-size:15px;margin:0 0 4px}
+.sub{color:var(--text-secondary);font-size:12px;margin:0 0 8px;line-height:1.5}
+.filters{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;position:sticky;top:0;z-index:5;background:var(--surface-0);padding:8px 0;border-bottom:1px solid var(--grid);margin-bottom:10px}
+.filters label{font-size:12px;color:var(--text-secondary);display:flex;gap:4px;align-items:center}
+select,input[type=text]{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--axis);border-radius:6px;background:var(--surface-1);color:var(--text-primary)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.chip{font-size:12px;border:1px solid var(--axis);border-radius:12px;padding:2px 8px;cursor:pointer;user-select:none;background:var(--surface-1)}
+.chip.on{background:var(--text-primary);color:var(--surface-1);border-color:var(--text-primary)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:12px}
+.card{background:var(--surface-1);border-radius:10px;padding:12px;box-shadow:0 0 0 1px var(--grid)}
+.chart{position:relative;width:100%;max-width:760px}svg{display:block;width:100%;overflow:visible}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--text-secondary);margin:4px 0}
+.legend i{display:inline-block;width:12px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.legend i.ln{height:2px;border-radius:1px;vertical-align:3px}
+.tip{position:absolute;pointer-events:none;background:var(--surface-1);border:1px solid var(--axis);border-radius:6px;padding:6px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;z-index:4;min-width:120px;max-width:260px}
+.tip b{font-size:13px}.tip .row{display:flex;gap:6px;align-items:center;white-space:nowrap}.tip .row span.k{display:inline-block;width:10px;height:2px}
+.tip .muted{color:var(--text-secondary)}
+table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:3px 6px;border-bottom:1px solid var(--grid);text-align:left;white-space:nowrap}
+th{color:var(--text-secondary);font-weight:600;position:sticky;top:0;background:var(--surface-1)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.scroll{max-height:420px;overflow:auto}
+.tabbtn{font-size:12px;color:var(--text-secondary);background:none;border:none;cursor:pointer;text-decoration:underline;padding:0;float:right}
+.sugg{position:absolute;background:var(--surface-1);border:1px solid var(--axis);border-radius:6px;z-index:6;max-height:260px;overflow:auto;font-size:13px;min-width:260px}
+.sugg div{padding:4px 8px;cursor:pointer}.sugg div:hover{background:var(--grid)}
+.sel{display:inline-flex;gap:4px;align-items:center;font-size:12px;border-radius:12px;padding:2px 8px;border:1px solid var(--axis);margin:2px}
+.sel button{border:none;background:none;cursor:pointer;color:var(--text-secondary)}
+.kpis{display:flex;flex-wrap:wrap;gap:16px;margin:6px 0}.kpi{font-size:12px;color:var(--text-secondary)}.kpi b{display:block;font-size:20px;color:var(--text-primary)}
+</style>
+</head>
+<body>
+<div class="viz-root" id="root">
+<h1>서브컬처 캐릭터 인기도 (2014-12 ~ 2026-11)</h1>
+<p class="sub">메인 순위는 Danbooru 월별 투고 수입니다(의상 변형 태그 제외, 업로드일 기준). 필터를 바꾸면 남은 캐릭터끼리 순위를 다시 매기고 모든 차트를 다시 계산합니다. <span id="built"></span></p>
+<div class="filters">
+  <label>순위 구간 <select id="band"><option value="1-50">1~50위</option><option value="51-200">51~200위</option><option value="201-1000">201~1000위</option><option value="1-1000">1~1000위</option></select></label>
+  <label>공백 허용 <select id="gap"><option value="0">없음(연속만)</option><option value="1">1개월 공백 허용</option></select></label>
+  <label>등급 <select id="rating"><option value="all">전체</option><option value="safe">전연령만</option><option value="adult">성인만</option></select></label>
+  <label>매체 <span class="chips" id="media"></span></label>
+  <label>IP 국가 <span class="chips" id="country"></span></label>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="grid">
+  <div class="card"><button class="tabbtn" data-t="cohortTbl">표 보기</button><h2>진입 연도별 캐릭터 수 (체류 개월 수 구분)</h2>
+    <p class="sub">그해에 처음 구간에 들어온 캐릭터를 전체 체류 개월 수로 나눴습니다. 가설이 맞다면 연도별 막대 구성이 비슷해야 합니다. 최근 진입 캐릭터는 아직 체류가 진행 중이라 장기 비율이 낮게 나옵니다.</p>
+    <div class="legend" id="cohortLeg"></div><div class="chart" id="cohort"></div><div class="scroll" id="cohortTbl" hidden></div></div>
+  <div class="card"><button class="tabbtn" data-t="survTbl">표 보기</button><h2>진입 연도별 생존 곡선 (첫 체류 구간)</h2>
+    <p class="sub">처음 들어온 뒤 k개월 이상 연속으로 머문 비율입니다(Kaplan-Meier, 아직 머무는 캐릭터는 중도 절단 처리). 참고선: 2개월, 12개월.</p>
+    <div class="legend" id="survLeg"></div><div class="chart" id="surv"></div><div class="scroll" id="survTbl" hidden></div></div>
+  <div class="card"><h2>월별 신규 진입 · 이탈</h2><p class="sub">신규 = 처음으로 구간에 들어온 캐릭터, 복귀 = 이전에 있다가 다시 들어온 캐릭터, 이탈 = 지난달에 있었는데 이번 달에 빠진 캐릭터</p>
+    <div class="legend" id="flowLeg"></div><div class="chart" id="flow"></div></div>
+  <div class="card"><h2>월별 구성: 구간에 머문 기간별</h2><p class="sub">그달 구간 안 캐릭터를, 그때까지 구간에 머문 누적 개월 수로 나눴습니다.</p>
+    <div class="legend" id="tenLeg"></div><div class="chart" id="ten"></div></div>
+</div>
+<div class="card" style="margin-top:12px"><h2>캐릭터 비교</h2>
+  <p class="sub">최대 4명. 위: Danbooru 순위(로그 축). 아래: 첫 번째 캐릭터의 소스별 순위(소스마다 수집 대상 집합 안에서 매긴 순위).</p>
+  <div style="position:relative;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input type="text" id="q" placeholder="캐릭터 검색 (영문 태그)" autocomplete="off"><div class="sugg" id="sugg" hidden></div><span id="sels"></span></div>
+  <div class="legend" id="expLeg"></div><div class="chart" id="exp"></div>
+  <div class="legend" id="srcLeg"></div><div class="chart" id="srcChart"></div>
+  <div class="scroll" id="srcTbl"></div>
+</div>
+<div class="grid" style="margin-top:12px">
+  <div class="card"><h2>월별 순위표</h2><div class="filters" style="position:static;border:none;padding:0"><label>월 <select id="month"></select></label><label><input type="text" id="tq" placeholder="IP/이름 필터"></label></div>
+    <div class="scroll" id="mtable"></div></div>
+  <div class="card"><h2>국가별 비교 (구글 트렌드)</h2><p class="sub">국가마다 현지어 검색어를 사용합니다. 상위 200명만 대상이며, 같은 국가 안에서만 값을 비교할 수 있습니다.</p>
+    <div class="filters" style="position:static;border:none;padding:0"><label>연도 <select id="tyear"></select></label><label>검색 종류 <select id="tprop"><option value="web">웹</option><option value="youtube">유튜브</option></select></label></div>
+    <div class="scroll" id="ttable"></div></div>
+</div>
+<div class="card" style="margin-top:12px"><h2>IP(작품) 단위 지표</h2><p class="sub">IP별 Danbooru 상위 1000 캐릭터 투고 합, 디시 갤러리 월별 글 수(한국), 레딧 서브레딧 월별 글 수(영어권). 단위가 달라 차트를 나눴습니다.</p>
+  <label class="sub">IP <select id="ipsel"></select></label>
+  <div class="grid"><div><h2 style="font-size:13px">Danbooru</h2><div class="chart" id="ip1"></div></div><div><h2 style="font-size:13px">디시 갤러리 글 수</h2><div class="chart" id="ip2"></div></div><div><h2 style="font-size:13px">레딧 서브레딧 글 수</h2><div class="chart" id="ip3"></div></div></div>
+</div>
+</div>
+<script>
+const D=/*__DATA__*/null;
+const M=D.M, NM=M.length, MI=Object.fromEntries(M.map((m,i)=>[m,i]));
+const C=D.chars;
+const $=id=>document.getElementById(id);
+const SER=['--s1','--s2','--s3','--s4','--s5','--s6','--s7','--s8'];
+const css=v=>getComputedStyle($('root')).getPropertyValue(v).trim();
+const el=(tag,attrs={},parent)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e};
+const h=(tag,text,parent,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;if(parent)parent.appendChild(e);return e};
+$('built').textContent='데이터 기준일 '+D.built+'.';
+const BANDS={'1-50':[1,50],'51-200':[51,200],'201-1000':[201,1000],'1-1000':[1,1000]};
+const MEDIA=[...new Set(C.map(c=>c[3]))].sort(), CTRY=[...new Set(C.map(c=>c[4]))].sort();
+const st={band:'1-50',gap:0,rating:'all',media:new Set(MEDIA),country:new Set(CTRY),sel:[]};
+function chips(id,list,set){const p=$(id);list.forEach(v=>{const c=h('span',v,p,'chip on');c.tabIndex=0;c.onclick=()=>{set.has(v)?set.delete(v):set.add(v);c.classList.toggle('on');recompute()}})}
+chips('media',MEDIA,st.media);chips('country',CTRY,st.country);
+['band','gap','rating'].forEach(k=>$(k).onchange=e=>{st[k]=k==='gap'?+e.target.value:e.target.value;recompute()});
+document.querySelectorAll('.tabbtn').forEach(b=>b.onclick=()=>{const t=$(b.dataset.t);t.hidden=!t.hidden;b.textContent=t.hidden?'표 보기':'차트만'});
+
+// ---------- ranks under current filters
+let R=null; // R.rank[ci] = Int16Array(NM) 0=absent; R.list[mi]=[[ci,val,adult]]
+function computeRanks(){
+  const rank=new Map(), list=new Array(NM).fill(null);
+  for(const m in D.dan){const mi=MI[m];const [ids,tot,ad]=D.dan[m];const rows=[];
+    for(let k=0;k<ids.length;k++){const c=C[ids[k]];if(!st.media.has(c[3])||!st.country.has(c[4]))continue;
+      const v=st.rating==='all'?tot[k]:st.rating==='safe'?tot[k]-ad[k]:ad[k];if(v>0)rows.push([ids[k],v,ad[k],tot[k]])}
+    rows.sort((a,b)=>b[1]-a[1]);list[mi]=rows.slice(0,1000);
+    list[mi].forEach((r,i)=>{let a=rank.get(r[0]);if(!a){a=new Int16Array(NM);rank.set(r[0],a)}a[mi]=i+1})}
+  const have=list.map(x=>x!==null);
+  return {rank,list,have,first:have.indexOf(true),last:have.lastIndexOf(true)};
+}
+function spells(arr,lo,hi,gap){const out=[];let cur=null,miss=0;
+  for(let i=0;i<NM;i++){const r=arr[i];if(!R.have[i])continue;const inb=r>=lo&&r<=hi;
+    if(inb){if(cur&&miss<=gap){cur.n++;cur.e=i}else{cur={s:i,n:1,e:i};out.push(cur)}miss=0}else if(cur)miss++}
+  return out}
+function analysis(){
+  const [lo,hi]=BANDS[st.band],gap=st.gap,early=MI['2015-05'];
+  const coh=new Map(); // year -> [{L,cen,tot}]
+  const per=[];
+  for(const [ci,arr] of R.rank){const sp=spells(arr,lo,hi,gap);if(!sp.length)continue;
+    const f=sp[0],tot=sp.reduce((a,s)=>a+s.n,0),span=f.e-f.s+1,cen=f.e>=R.last-gap;
+    const y=f.s<=early?'~2015-05':M[f.s].slice(0,4);
+    if(!coh.has(y))coh.set(y,[]);coh.get(y).push({L:span,cen,tot,ci});per.push({ci,first:f.s,tot,sp:sp.length})}
+  const years=[...coh.keys()].sort((a,b)=>a.startsWith('~')?-1:b.startsWith('~')?1:a.localeCompare(b));
+  // flow
+  const flow=[],seen=new Set(),cum=new Map();let prev=new Set();
+  for(let i=0;i<NM;i++){if(!R.have[i]){flow.push(null);continue}
+    const cur=new Set();R.list[i].forEach((r,k)=>{if(k+1>=lo&&k+1<=hi)cur.add(r[0])});
+    let nw=0,ret=0,ex=0;const ten=[0,0,0,0];
+    for(const c of cur){if(!seen.has(c))nw++;else if(!prev.has(c))ret++;const y=Math.floor((cum.get(c)||0)/12);ten[y===0?0:y===1?1:y<5?2:3]++}
+    for(const c of prev)if(!cur.has(c))ex++;
+    for(const c of cur){seen.add(c);cum.set(c,(cum.get(c)||0)+1)}
+    flow.push({n:cur.size,nw,ret,ex,ten});prev=cur}
+  return {coh,years,flow,per};
+}
+function km(items){const out=[];let s=1;for(let k=1;k<=144;k++){const n=items.filter(x=>x.L>=k).length;if(!n)break;out.push([k,s,n]);const d=items.filter(x=>x.L===k&&!x.cen).length;s*=1-d/n}return out}
+
+// ---------- chart helpers
+const W=560,H=240,P={l:44,r:12,t:10,b:26};
+function frame(host,hh=H){host.innerHTML="";const svg=el("svg",{viewBox:`0 0 ${W} ${hh}`,role:"img"},host);const tip=h("div",null,host,"tip");return {svg,tip,h:hh}}
+function axes(svg,x0,x1,y,ticks,h,fmtY,xt){const g=el('g',{},svg);
+  ticks.forEach(t=>{const yy=y(t);el('line',{x1:P.l,x2:W-P.r,y1:yy,y2:yy,stroke:css('--grid'),'stroke-width':1},g);const tx=el('text',{x:P.l-6,y:yy+4,'text-anchor':'end','font-size':11,fill:css('--text-secondary')},g);tx.textContent=fmtY(t)});
+  (xt||[]).forEach(([xx,lab])=>{const tx=el('text',{x:xx,y:h-8,'text-anchor':'middle','font-size':11,fill:css('--text-secondary')},g);tx.textContent=lab});
+  el('line',{x1:P.l,x2:W-P.r,y1:h-P.b,y2:h-P.b,stroke:css('--axis'),'stroke-width':1},g)}
+function yearTicks(x){const out=[];for(let i=0;i<NM;i++)if(M[i].endsWith('-01')&&(+M[i].slice(0,4))%2===0)out.push([x(i),M[i].slice(0,4)]);return out}
+function legend(id,items,line){const p=$(id);p.innerHTML='';items.forEach(([name,color])=>{const s=h('span',null,p);const i=h('i',null,s,line?'ln':'');i.style.background=color;s.appendChild(document.createTextNode(name))})}
+function lineChart(host,series,opt={}){
+  const {svg,tip}=frame(host,opt.h||H),hh=opt.h||H;
+  const xs=opt.xs||M.map((_,i)=>i), n=xs.length;
+  const x=i=>P.l+(W-P.l-P.r)*i/Math.max(n-1,1);
+  let vals=series.flatMap(s=>s.v.filter(v=>v!=null));if(!vals.length){const t=el('text',{x:W/2,y:hh/2,'text-anchor':'middle',fill:css('--text-secondary'),'font-size':13},svg);t.textContent='데이터 없음';return}
+  let lo=opt.min??Math.min(0,...vals),hi=opt.max??(Math.max(...vals)*1.05||1);
+  let y,ticks;
+  if(opt.log){const L0=Math.log10(opt.min||1),L1=Math.log10(opt.max||1000);y=v=>P.t+(hh-P.t-P.b)*(Math.log10(Math.max(v,1))-L0)/(L1-L0);ticks=[1,10,50,200,1000].filter(t=>t<=(opt.max||1000))}
+  else if(opt.rev){y=v=>P.t+(hh-P.t-P.b)*(v-1)/(hi-1||1);ticks=niceTicks(1,hi).filter(t=>t>=1)}
+  else{y=v=>hh-P.b-(hh-P.t-P.b)*(v-lo)/(hi-lo||1);ticks=niceTicks(lo,hi)}
+  axes(svg,0,n-1,y,ticks,hh,opt.fmt||(v=>fmt(v)),opt.xt?opt.xt(x):yearTicks(x));
+  (opt.refs||[]).forEach(([v,lab])=>{const yy=y(v);el('line',{x1:P.l,x2:W-P.r,y1:yy,y2:yy,stroke:css('--text-secondary'),'stroke-dasharray':'4 4','stroke-width':1},svg);const t=el('text',{x:W-P.r,y:yy-3,'text-anchor':'end','font-size':10,fill:css('--text-secondary')},svg);t.textContent=lab});
+  (opt.vrefs||[]).forEach(([i,lab])=>{const xx=x(i);el('line',{x1:xx,x2:xx,y1:P.t,y2:hh-P.b,stroke:css('--text-secondary'),'stroke-dasharray':'4 4','stroke-width':1},svg);const t=el('text',{x:xx+3,y:P.t+10,'font-size':10,fill:css('--text-secondary')},svg);t.textContent=lab});
+  series.forEach(s=>{let d='',pen=false;s.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?'L':'M')+x(i).toFixed(1)+','+y(v).toFixed(1);pen=true});
+    el('path',{d,fill:'none',stroke:s.c,'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},svg);
+    s.v.forEach((v,i)=>{if(v!=null&&(i===0||s.v[i-1]==null)&&(i===n-1||s.v[i+1]==null))el('circle',{cx:x(i),cy:y(v),r:2.5,fill:s.c},svg)})});
+  const hair=el('line',{y1:P.t,y2:hh-P.b,stroke:css('--axis'),'stroke-width':1,visibility:'hidden'},svg);
+  const hit=el('rect',{x:P.l,y:0,width:W-P.l-P.r,height:hh,fill:'transparent'},svg);
+  const move=ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(n-1,Math.round((px-P.l)/(W-P.l-P.r)*(n-1))));
+    hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('visibility','visible');
+    tip.innerHTML='';h('div',opt.xl?opt.xl(i):M[xs[i]]||xs[i],tip,'muted');
+    series.forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',s.v[i]==null?'–':(opt.fmt||fmt)(s.v[i]),row);h('span',s.n,row,'muted')});
+    tip.style.display='block';const tx=x(i)*r.width/W;tip.style.left=Math.min(tx+12,r.width-tip.offsetWidth)+'px';tip.style.top='8px'};
+  hit.addEventListener('pointermove',move);hit.addEventListener('pointerleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden')});
+}
+function stackChart(host,cats,series,opt={}){ // bars (cats on x), series stacked
+  const {svg,tip}=frame(host),n=cats.length;const tot=cats.map((_,i)=>series.reduce((a,s)=>a+s.v[i],0));const hi=Math.max(...tot,1)*1.05;
+  const y=v=>H-P.b-(H-P.t-P.b)*v/hi, bw=(W-P.l-P.r)/n;
+  axes(svg,0,n,y,niceTicks(0,hi),H,fmt,cats.map((c,i)=>[P.l+bw*(i+.5),c.replace('~2015-05','~15.05').replace(/^20/,"'")]));
+  cats.forEach((c,i)=>{let acc=0;const g=el('g',{tabindex:0},svg);
+    series.forEach((s,k)=>{const v=s.v[i];if(!v)return;const y0=y(acc),y1=y(acc+v);acc+=v;
+      el('rect',{x:P.l+bw*i+bw*.15,y:y1,width:bw*.7,height:Math.max(y0-y1-2,0.5),fill:s.c,rx:k===series.length-1?2:0},g)});
+    const show=()=>{tip.innerHTML='';h('div',c,tip,'muted');series.slice().reverse().forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',fmt(s.v[i]),row);h('span',s.n,row,'muted')});h('div','합계 '+fmt(tot[i]),tip,'muted');tip.style.display='block';const r=svg.getBoundingClientRect();tip.style.left=Math.min((P.l+bw*(i+1))*r.width/W,r.width-tip.offsetWidth)+'px';tip.style.top='8px'};
+    el('rect',{x:P.l+bw*i,y:P.t,width:bw,height:H-P.t-P.b,fill:'transparent'},g);
+    g.addEventListener('pointermove',show);g.addEventListener('focus',show);g.addEventListener('pointerleave',()=>tip.style.display='none');g.addEventListener('blur',()=>tip.style.display='none')});
+}
+function areaChart(host,series){ // stacked area over months
+  const {svg,tip}=frame(host);const x=i=>P.l+(W-P.l-P.r)*i/(NM-1);
+  const tot=M.map((_,i)=>series.reduce((a,s)=>a+(s.v[i]||0),0));const hi=Math.max(...tot,1)*1.05;const y=v=>H-P.b-(H-P.t-P.b)*v/hi;
+  axes(svg,0,NM-1,y,niceTicks(0,hi),H,fmt,yearTicks(x));
+  const base=new Array(NM).fill(0);
+  series.forEach(s=>{let top='',bot='',pen=false;const idx=[];for(let i=0;i<NM;i++)if(s.v[i]!=null)idx.push(i);
+    if(!idx.length)return;top=idx.map((i,k)=>(k?'L':'M')+x(i)+','+y(base[i]+s.v[i])).join('');bot=idx.slice().reverse().map(i=>'L'+x(i)+','+y(base[i])).join('');
+    el('path',{d:top+bot+'Z',fill:s.c,stroke:css('--surface-1'),'stroke-width':1},svg);idx.forEach(i=>base[i]+=s.v[i])});
+  const hair=el('line',{y1:P.t,y2:H-P.b,stroke:css('--axis'),visibility:'hidden'},svg);const hit=el('rect',{x:P.l,y:0,width:W-P.l-P.r,height:H,fill:'transparent'},svg);
+  hit.addEventListener('pointermove',ev=>{const r=svg.getBoundingClientRect(),px=(ev.clientX-r.left)*W/r.width;const i=Math.max(0,Math.min(NM-1,Math.round((px-P.l)/(W-P.l-P.r)*(NM-1))));
+    hair.setAttribute('x1',x(i));hair.setAttribute('x2',x(i));hair.setAttribute('visibility','visible');tip.innerHTML='';h('div',M[i],tip,'muted');
+    series.slice().reverse().forEach(s=>{const row=h('div',null,tip,'row');const k=h('span',null,row,'k');k.style.background=s.c;h('b',s.v[i]==null?'–':fmt(s.v[i]),row);h('span',s.n,row,'muted')});
+    tip.style.display='block';tip.style.left=Math.min(x(i)*r.width/W+12,r.width-tip.offsetWidth)+'px';tip.style.top='8px'});
+  hit.addEventListener('pointerleave',()=>{tip.style.display='none';hair.setAttribute('visibility','hidden')});
+}
+function niceTicks(lo,hi){const span=hi-lo||1,step0=span/4,p=Math.pow(10,Math.floor(Math.log10(step0))),m=step0/p,step=(m<1.5?1:m<3?2:m<7?5:10)*p;const out=[];for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)out.push(+v.toFixed(6));return out}
+function fmt(v){if(v==null)return'–';if(Math.abs(v)>=1e6)return(v/1e6).toFixed(1)+'M';if(Math.abs(v)>=1e4)return(v/1e3).toFixed(0)+'k';if(Math.abs(v)<1&&v!==0)return v.toFixed(2);return Math.round(v).toLocaleString()}
+function table(host,head,rows,num){host.innerHTML='';const t=h('table',null,host);const tr=h('tr',null,h('thead',null,t));head.forEach((x,i)=>h('th',x,tr,num&&num[i]?'n':''));const tb=h('tbody',null,t);rows.forEach(r=>{const tr=h('tr',null,tb);r.forEach((x,i)=>h('td',x,tr,num&&num[i]?'n':''))})}
+
+// ---------- render
+let A=null;
+function recompute(){R=computeRanks();A=analysis();render()}
+function render(){
+  const k=$('kpis');k.innerHTML='';const tot=A.per.length;const longN=A.per.filter(p=>p.tot>=12).length;
+  [['수집된 월',R.have.filter(Boolean).length+' / '+NM],['구간에 한 번이라도 든 캐릭터',tot.toLocaleString()],['누적 12개월 이상',longN.toLocaleString()],['누적 2개월 이하',A.per.filter(p=>p.tot<=2).length.toLocaleString()]].forEach(([a,b])=>{const d=h('div',null,k,'kpi');h('b',b,d);d.appendChild(document.createTextNode(a))});
+  // cohort bars
+  const cl=[['누적 1~2개월',css('--s1'),x=>x.tot<=2],['누적 3~11개월',css('--s2'),x=>x.tot>2&&x.tot<12],['누적 12개월+',css('--s3'),x=>x.tot>=12]];
+  stackChart($('cohort'),A.years,cl.map(([n,c,f])=>({n,c,v:A.years.map(y=>A.coh.get(y).filter(f).length)})));legend('cohortLeg',cl.map(x=>[x[0],x[1]]));
+  table($('cohortTbl'),['진입','진입 수','1~2개월','3~11개월','12개월+','첫 체류 12개월+','현재 체류 중','중앙값(개월)'],A.years.map(y=>{const it=A.coh.get(y),t=it.map(x=>x.tot).sort((a,b)=>a-b);return[y,it.length,...cl.map(c=>it.filter(c[2]).length),it.filter(x=>x.L>=12).length,it.filter(x=>x.cen).length,t[Math.floor(t.length/2)]]}),[0,1,1,1,1,1,1,1]);
+  // survival
+  const ys=A.years, qs=Array.from({length:12},(_,i)=>css('--q'+(i+1)));
+  const sv=ys.map((y,i)=>{const k=km(A.coh.get(y));const v=new Array(61).fill(null);k.forEach(([kk,s])=>{if(kk<=60)v[kk]=s});v[0]=null;return{n:y,c:qs[Math.min(11,Math.round(i*11/Math.max(ys.length-1,1)))],v}});
+  lineChart($('surv'),sv,{xs:Array.from({length:61},(_,i)=>i),min:0,max:1,fmt:v=>(v*100).toFixed(0)+'%',xl:i=>i+'개월 이상 머문 비율',xt:x=>[0,12,24,36,48,60].map(i=>[x(i),i+'개월']),vrefs:[[2,'2개월'],[12,'12개월']]});
+  legend('survLeg',sv.map(s=>[s.n,s.c]),true);
+  table($('survTbl'),['진입','진입 수','1개월','2개월','3개월','6개월','12개월','24개월','36개월'],ys.map(y=>{const k=km(A.coh.get(y));const g=kk=>{const r=k.find(x=>x[0]===kk);return r?(r[1]*100).toFixed(1)+'%':'–'};return[y,A.coh.get(y).length,...[1,2,3,6,12,24,36].map(g)]}),[0,1,1,1,1,1,1,1,1]);
+  // flow
+  const fl=[['신규',css('--s1'),f=>f.nw],['복귀',css('--s3'),f=>f.ret],['이탈',css('--s2'),f=>f.ex]];
+  lineChart($('flow'),fl.map(([n,c,g])=>({n,c,v:A.flow.map((f,i)=>f&&i>R.first?g(f):null)})));legend('flowLeg',fl.map(x=>[x[0],x[1]]),true);
+  const tl=[['1년 미만',css('--s1')],['1년차',css('--s2')],['2~4년차',css('--s3')],['5년차+',css('--s4')]];
+  areaChart($('ten'),tl.map(([n,c],k)=>({n,c,v:A.flow.map(f=>f?f.ten[k]:null)})));legend('tenLeg',tl);
+  renderExplorer();renderMonth();renderTrends();renderIP();
+}
+// explorer
+const tagIdx=new Map(C.map((c,i)=>[c[0],i]));
+$('q').oninput=()=>{const q=$('q').value.trim().toLowerCase().replace(/ /g,'_');const s=$('sugg');s.innerHTML='';if(q.length<2){s.hidden=true;return}
+  const out=[];for(let i=0;i<C.length&&out.length<20;i++)if(C[i][0].includes(q))out.push(i);
+  out.forEach(i=>{const d=h('div',C[i][0]+'  · '+C[i][2],s);d.onclick=()=>{if(!st.sel.includes(i)&&st.sel.length<4)st.sel.push(i);$('q').value='';s.hidden=true;renderExplorer()}});s.hidden=!out.length};
+const SRC_ORDER=['danbooru(집합 내)','combined','pixiv','bilibili','reddit_mention','trends','pixiv_novel','pixiv_ranking'];
+function srcRank(s,m,ci){const x=D.src[s]&&D.src[s][m];if(!x)return null;const k=x[0].indexOf(ci);return k<0?null:k+1}
+function renderExplorer(){
+  const sp=$('sels');sp.innerHTML='';st.sel.forEach((ci,k)=>{const s=h('span',null,sp,'sel');const i=h('i',null,s);i.style.cssText=`display:inline-block;width:10px;height:2px;background:${css(SER[k])}`;s.appendChild(document.createTextNode(C[ci][0]));const b=h('button','×',s);b.onclick=()=>{st.sel.splice(k,1);renderExplorer()}});
+  const ser=st.sel.map((ci,k)=>{const a=R.rank.get(ci);return{n:C[ci][0],c:css(SER[k]),v:M.map((_,i)=>a&&a[i]?a[i]:null)}});
+  lineChart($('exp'),ser,{log:true,min:1,max:1000,fmt:v=>v+'위'});legend('expLeg',ser.map(s=>[s.n,s.c]),true);
+  if(!st.sel.length){$('srcChart').innerHTML='';$('srcTbl').innerHTML='';$('srcLeg').innerHTML='';return}
+  const ci=st.sel[0];const srcs=Object.keys(D.src);
+  const trendKeys=srcs.filter(s=>s.startsWith('trends_'));
+  const lines=[['pixiv','Pixiv 일러스트'],['bilibili','빌리빌리'],['reddit_mention','레딧 언급'],['pixiv_novel','Pixiv 소설'],['pixiv_ranking','Pixiv 일간 랭킹'],['nico','니코니코']].filter(([s])=>D.src[s]);
+  const ser2=lines.map(([s,n],k)=>({n,c:css(SER[k]),v:M.map(m=>srcRank(s,m,ci))}));
+  const mx=Math.max(10,...ser2.flatMap(s=>s.v.filter(v=>v!=null)));
+  lineChart($('srcChart'),ser2,{rev:true,max:mx,fmt:v=>Math.round(v)+'위'});legend('srcLeg',ser2.map(s=>[s.n,s.c]),true);
+  // table: yearly mean value per source
+  const yrs=[...new Set(M.map(m=>m.slice(0,4)))];const rows=[];
+  for(const s of srcs){const r=[s];let any=false;yrs.forEach(y=>{const v=M.filter(m=>m.startsWith(y)).map(m=>{const x=D.src[s][m];if(!x)return null;const k=x[0].indexOf(ci);return k<0?null:x[1][k]}).filter(v=>v!=null);if(v.length)any=true;r.push(v.length?fmt(v.reduce((a,b)=>a+b,0)/v.length):'–')});if(any)rows.push(r)}
+  const a=R.rank.get(ci);rows.unshift(['danbooru 순위(연 최고)',...yrs.map(y=>{const v=M.map((m,i)=>m.startsWith(y)&&a&&a[i]?a[i]:null).filter(v=>v);return v.length?Math.min(...v)+'위':'–'})]);
+  table($('srcTbl'),['소스 (연평균 값)',...yrs],rows,[0,...yrs.map(()=>1)]);
+}
+// month table
+M.forEach(m=>{const o=h('option',m,$('month'));o.value=m});$('month').value=Object.keys(D.dan).sort().slice(-1)[0]||M[NM-1];
+$('month').onchange=renderMonth;$('tq').oninput=renderMonth;
+function renderMonth(){const mi=MI[$('month').value];const L=R.list[mi];if(!L){$('mtable').textContent='이 달은 아직 수집 전입니다.';return}
+  const q=$('tq').value.trim().toLowerCase();const [lo,hi]=BANDS[st.band];const rows=[];
+  L.forEach((r,k)=>{const c=C[r[0]];if(k+1<lo||k+1>hi)return;if(q&&!(c[0].includes(q)||c[2].includes(q)))return;const a=R.rank.get(r[0]);let cum=0,first=null;for(let i=0;i<=mi;i++)if(a[i]>=lo&&a[i]<=hi){cum++;if(first==null)first=M[i]}
+    rows.push([k+1,c[0],c[2],c[3],c[4],r[1].toLocaleString(),r[3]?(r[2]/r[3]*100).toFixed(0)+'%':'–',cum,first])});
+  table($('mtable'),['순위','캐릭터','IP','매체','IP 국가','투고','성인 비율','누적 체류(개월)','첫 진입'],rows,[1,0,0,0,0,1,1,1,0])}
+// trends
+const tyears=[...new Set(M.map(m=>m.slice(0,4)))];tyears.forEach(y=>h('option',y,$('tyear')));$('tyear').value='2024';$('tyear').onchange=renderTrends;$('tprop').onchange=renderTrends;
+function renderTrends(){const y=$('tyear').value,p=$('tprop').value;const geos=[['JP','일본'],['KR','한국'],['US','미국'],['TW','대만'],['WORLD','전 세계']];
+  const tops=geos.map(([g])=>{const s=D.src['trends_'+g.toLowerCase()+'_'+p];if(!s)return[];const sum=new Map();M.filter(m=>m.startsWith(y)).forEach(m=>{const x=s[m];if(!x)return;x[0].forEach((ci,k)=>{const c=C[ci];if(!st.media.has(c[3])||!st.country.has(c[4]))return;sum.set(ci,(sum.get(ci)||0)+x[1][k])})});return[...sum].sort((a,b)=>b[1]-a[1]).slice(0,20).map(([ci])=>C[ci][0])});
+  const rows=[];for(let i=0;i<20;i++)rows.push([i+1,...tops.map(t=>t[i]||'')]);table($('ttable'),['#',...geos.map(g=>g[1])],rows,[1,0,0,0,0,0])}
+// IP
+const ips=Object.keys(D.ip).sort((a,b)=>Object.values(D.ip[b].danbooru||{}).reduce((s,v)=>s+v,0)-Object.values(D.ip[a].danbooru||{}).reduce((s,v)=>s+v,0));
+ips.forEach(k=>h('option',k,$('ipsel')));$('ipsel').onchange=renderIP;
+function renderIP(){const k=$('ipsel').value,d=D.ip[k]||{};[['danbooru','ip1'],['dc','ip2'],['reddit','ip3']].forEach(([s,id],j)=>{const v=M.map(m=>d[s]&&d[s][m]!=null?d[s][m]:null);lineChart($(id),[{n:s,c:css(SER[j]),v}],{h:180})})}
+recompute();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',render);
+</script>
+</body>
+</html>
