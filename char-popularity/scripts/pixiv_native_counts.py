@@ -20,6 +20,7 @@ alias = load_json(os.path.join(RAW, "pixiv_native_alias.json"), {})
 chosen = load_json(os.path.join(RAW, "chosen_jp.json"), {})
 jp = load_json(os.path.join(RAW, "cross_jp_top50.json"), {})
 res = load_json(OUT, {})
+cs.px.min_interval = 1.5  # no 429/403 seen at 2.0s; a little faster
 
 def word(c):
     w = chosen.get(c)
