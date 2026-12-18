@@ -216,5 +216,19 @@
 "note": "Nexon、「Crazyracing Kartrider」再始動へ 17日からCBT募集",
 "added": "2026-12-15",
 "src": "news"
+},
+{
+"id": "n-bdc9b5f0b0",
+"game": "無限速",
+"kind": "CBT",
+"company": "",
+"platform": "",
+"start": "2026-12-11",
+"end": null,
+"sub": true,
+"url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBHMVpwcHpwQmp5OGpETm1WQ2VBQW5fREw5cmZ6VXc5SnctNmJiSFFIMVFseVdYclNPS0J4Z1hzQ1pseHBZWDRHSHVyMy1SU2xpSmNEbG5ERGdxOW5XbGxoZ2JmZw?oc=5",
+"note": "実在する自動車をモチーフにした美少女たちを率いて疾走するレーシングRPG「無限速」，テクニカルベータテスト参加者を募集中",
+"added": "2026-12-18",
+"src": "news"
 }
 ]
