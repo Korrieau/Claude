@@ -222,7 +222,7 @@ if len(pav) >= 48:
     yearly += [x for x in y if x["band"] in ("1-50", "51-200")]
 # Pixiv search counts for Pixiv's own top characters (needs enough months with 200 characters)
 ork, oav = pixiv_ranking_ranks("pixiv_own")
-oav = [i for i in oav if len(bo.src["pixiv_own"].get(M[i], {})) >= 90]   # own top 100 collected
+oav = [i for i in oav if len(bo.src["pixiv_own"].get(M[i], {})) >= 45]   # band 1-50 needs the own top 50
 if len(oav) >= 48:
     t, y = analyze("pixiv_search_own", ork, sorted(oav))
     tests += [x for x in t if x["band"] == "1-50"]
