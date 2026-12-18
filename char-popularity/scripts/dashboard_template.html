@@ -477,7 +477,7 @@ function renderIP(){const k=$('ipq').value,d=D.ip[k]||{};[['danbooru','ip1'],['d
 const HY=D.hyp||{tests:[],yearly:[]};
 const VK={'roughly constant':'거의 일정 (변동 15% 이하)','moderate variation':'보통 변동 (15~30%)','large variation':'큰 변동 (30% 초과)','trend up':'증가 추세','trend down':'감소 추세','same mix every year':'구성비 같음','mix differs between years':'구성비 다름'};
 const SK={'entrants':'신규 진입 수','mid':'중기 (3~11개월)','mix short/mid/long':'단기·중기·장기 구성비','tenure distribution vs other years (KS)':'체류 개월 분포 (해당 연도 vs 나머지, KS 검정)','first-spell survival vs other years (log-rank)':'첫 연속 체류 생존곡선 (log-rank 검정)','month-to-month retention':'다음 달 잔류율','Dec-to-Dec overlap':'12월→다음 12월 겹침','posts share of settled chars':'장기 체류 캐릭터의 투고 점유율','stock: in band < 3 months so far':'월평균 재고: 체류 3개월 미만','stock: in band >= 12 months so far':'월평균 재고: 체류 12개월 이상'};
-const BL={'danbooru':'Danbooru (기본)','danbooru_gap1':'Danbooru · 1개월 공백 허용','danbooru_safe_only':'Danbooru · 전연령만','pixiv_daily_ranking':'Pixiv 일간 랭킹 (1~50위)'};
+const BL={'danbooru':'Danbooru (기본)','danbooru_gap1':'Danbooru · 1개월 공백 허용','danbooru_safe_only':'Danbooru · 전연령만','pixiv_daily_ranking':'Pixiv 자체 순위 (일간 랭킹)','pixiv_search_own':'Pixiv 자체 상위 100 투고 수','nico_native':'니코니코 자체 순위 (조회수 상위 동영상)','reddit_native':'레딧 자체 순위 (캐릭터 그림 서브레딧)'};
 const sk=s=>SK[s]||s.replace(/^short\(<= (\d+) of first (\d+)m\)$/,'단기 (진입 후 $2개월 중 $1개월 이하)').replace(/^long\(>= (\d+) of first (\d+)m\)$/,'장기 (진입 후 $2개월 중 $1개월 이상)').replace(/^long first spell\(>= (\d+)m\)$/,'첫 연속 체류 $1개월 이상');
 [...new Set(HY.tests.map(t=>t.basis))].forEach(b=>{const o=h('option',BL[b]||b,$('hypBasis'));o.value=b});$('hypBasis').onchange=renderHyp;
 function renderHyp(){const b=$('hypBasis').value;
@@ -628,7 +628,7 @@ $('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>showView(b.dataset.
 const VW={'roughly constant':['거의 일정','ok'],'moderate variation':['조금 변함','mid'],'large variation':['크게 변함','no'],'trend up':['늘어나는 추세','mid'],'trend down':['줄어드는 추세','mid']};
 const verd=(v,host)=>{const w=VW[v]||[v,'mid'];return h('span',w[0],host,'verd '+w[1])};
 const goChar=tag=>{const ci=TAGI.get(tag);if(ci==null)return;if(!st.sel.includes(ci))st.sel=[...st.sel,ci].slice(-6);showView('exp');setTimeout(()=>$('cmpCard').scrollIntoView({behavior:'smooth'}),50)};
-const tagName=tg=>{const ci=TAGI.get(tg);return ci!=null?nm(ci):tg};
+const tagName=tg=>{const ci=TAGI.get(tg);return ci!=null?nm(ci):tg.replace(/_\([^)]*\)$/,'').replace(/_/g,' ')};
 function renderSummary(){const host=$('vSum');if(!host.classList.contains('on'))return;host.innerHTML='';if(!HY){h('p','분석 결과가 아직 없습니다.',host);return}
   const B=['1-50','51-200','201-1000'],get=(band,pre)=>HY.tests.find(x=>x.basis==='danbooru'&&x.band===band&&x.approach==='A cohort'&&x.series.startsWith(pre));
   const yr=band=>HY.yearly.filter(r=>r.basis==='danbooru'&&r.band===band&&r.approach==='A cohort');
@@ -653,6 +653,22 @@ function renderSummary(){const host=$('vSum');if(!host.classList.contains('on'))
   const c2=h('div',null,host,'card sect');h('h2','순위 구간별로 보면',c2);h('p','같은 계산을 3개 순위 구간에 따로 했습니다. "±"는 해마다 평균에서 벗어나는 정도(변동계수)입니다. 20% 안쪽이면 거의 일정하다고 봅니다.',c2,'sub');
   const tb=h('table',null,h('div',null,c2,'scroll'));const hr=h('tr',null,h('thead',null,tb));['순위 구간','해마다 새로 진입','반짝 (2개월 이하)','장기 (12개월 이상)'].forEach(x=>h('th',x,hr));const bd=h('tbody',null,tb);
   B.forEach(b=>{const tr=h('tr',null,bd);h('td',b.replace('-','~')+'위',tr);[get(b,'entrants'),get(b,'short'),get(b,'long(')].forEach(x=>{const td=h('td',null,tr);if(!x){td.textContent='–';return}h('b',(x.mean>=10?Math.round(x.mean):x.mean.toFixed(1))+'명 ',td);h('span','±'+Math.round(x.cv*100)+'% ',td,'muted');verd(x.verdict,td)})});
+  // per-site independent replication
+  {const SITES=[['danbooru','Danbooru','월별 투고 수'],['pixiv_daily_ranking','Pixiv','일간 랭킹 작품 태그'],['nico_native','니코니코','월별 조회수 상위 1,000개 동영상 태그'],['reddit_native','레딧','캐릭터 그림 서브레딧 3곳 글 제목']].filter(s=>HY.tests.some(x=>x.basis===s[0]));
+  if(SITES.length>1){const c=h('div',null,host,'card sect');h('h2','사이트마다 따로 검증 (상위 50위)',c);
+    h('p','각 사이트의 자체 순위만으로 같은 계산을 했습니다. 다른 사이트의 후보는 쓰지 않았습니다. 사이트마다 이용자층이 달라서, 결론이 여러 사이트에서 같으면 그만큼 믿을 만합니다.',c,'muted');
+    const tb=h('table',null,h('div',null,c,'scroll'));const hr=h('tr',null,h('thead',null,tb));['사이트','순위를 만든 방법','진입 연도','해마다 새로 진입','반짝 (2개월 이하)','장기 (12개월 이상)','장기 캐릭터 예'].forEach(x=>h('th',x,hr));const bd=h('tbody',null,tb);
+    SITES.forEach(([b,n,how])=>{const g=pre=>HY.tests.find(x=>x.basis===b&&x.band==='1-50'&&x.approach==='A cohort'&&x.series.startsWith(pre));const tr=h('tr',null,bd);h('td',null,tr).appendChild(document.createElement('b')).textContent=n;h('td',how,tr,'muted');
+      const e=g('entrants');h('td',e?e.years:'–',tr);[e,g('short'),g('long(')].forEach(x=>{const td=h('td',null,tr);if(!x){td.textContent='–';return}h('b',(x.mean>=10?Math.round(x.mean):x.mean.toFixed(1))+'명',td);h('span',' ±'+Math.round(100*x.cv)+'% ',td,'muted');verd(x.verdict,td)});
+      const td=h('td',null,tr);const yrs=HY.yearly.filter(r=>r.basis===b&&r.band==='1-50'&&r.approach==='A cohort');const seen=new Set();
+      yrs.slice().reverse().forEach(r=>(r.long_names||[]).slice(0,2).forEach(tg=>{if(seen.size>=6||seen.has(tg))return;seen.add(tg);const s=h('span',tagName(tg),td,'chipn');s.title=r.year+'년 진입';s.onclick=()=>goChar(tg)}))});
+    // yearly long counts side by side
+    const ys=[...new Set(HY.yearly.filter(r=>r.band==='1-50'&&r.approach==='A cohort').map(r=>r.year))].sort();
+    h('h2','연도별 장기 캐릭터 수 비교',c).style.marginTop='18px';
+    const tb2=h('table',null,h('div',null,c,'scroll'));const hr2=h('tr',null,h('thead',null,tb2));h('th','사이트',hr2);ys.forEach(y=>h('th',y,hr2));const bd2=h('tbody',null,tb2);
+    SITES.forEach(([b,n])=>{const tr=h('tr',null,bd2);h('td',n,tr);const vals=ys.map(y=>{const r=HY.yearly.find(r=>r.basis===b&&r.band==='1-50'&&r.approach==='A cohort'&&r.year===y);return r?+r.long:null});const mx=Math.max(...vals.filter(v=>v!=null),1);
+      vals.forEach(v=>{const td=h('td',v==null?'–':String(v),tr);if(v!=null){td.style.background=`color-mix(in srgb, var(--s3) ${Math.round(70*v/mx)}%, transparent)`;td.style.textAlign='center'}})});
+    h('p','칸이 진할수록 그해 진입한 캐릭터 가운데 오래 남은 캐릭터가 많습니다. 사이트마다 몰린 해가 다르면, 오래 남는 캐릭터는 시장 전체의 일정한 흐름보다 사이트별로 특정 IP가 터지는 시점에 달려 있다는 뜻입니다.',c,'muted')}}
   // sensitivity
   const c3=h('div',null,host,'card sect');h('h2','단기·장기 기준을 바꿔도 같은가',c3);h('p','"단기"와 "장기"에 정해진 기준이 없어서, 추적 기간(12·24·36개월)과 기준 개월 수를 여러 가지로 바꿔 모두 계산했습니다. 칸 하나가 기준 하나입니다. 초록 = 해마다 거의 일정(±20% 안), 빨강 = 해마다 크게 다름.',c3,'sub');
   const sg=h('div',null,c3,'grid');sg.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';

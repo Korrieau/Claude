@@ -33,7 +33,7 @@ yakumo_yukari,Yakumo Yukari,touhou,touhou,game,JP,2014-12,7,144,136,47,八雲紫
 alice_margatroid,Alice Margatroid,touhou,touhou,game,JP,2014-12,9,144,123,40,アリス・マーガトロイド,앨리스 마가트로이드,愛麗絲·瑪格特洛依德,1,1,1,79
 angela_balzac,Angela Balzac,rakuen_tsuihou,rakuen_tsuihou,anime,JP,2014-12,33,18,2,1,アンジェラ・バルザック,,,1,0,0,107
 minami_kotori,Minami Kotori,love_live!,love_live!,anime,JP,2014-12,17,73,33,5,南ことり,,,1,0,0,1123
-tatsuta_(kancolle),Tatsuta,kantai_collection,kantai_collection,game,JP,2014-12,28,67,24,5,龍田,,,1,0,0,0
+tatsuta_(kancolle),Tatsuta,kantai_collection,kantai_collection,game,JP,2014-12,28,67,24,5,龍田,,鬼畜艦龍田,1,0,0,0
 bismarck_(kancolle),Bismarck,kantai_collection,kantai_collection,game,JP,2014-12,19,84,40,2,ビスマルク,,,1,0,0,107
 amatsukaze_(kancolle),Amatsukaze,kantai_collection,kantai_collection,game,JP,2014-12,37,105,54,2,天津風,,,1,0,0,26
 patchouli_knowledge,Patchouli Knowledge,touhou,touhou,game,JP,2014-12,6,144,125,41,パチュリー・ノーレッジ,파츄리 널릿지,帕秋莉·諾蕾姬,1,1,1,247
@@ -94,7 +94,7 @@ asuna_(sao),Asuna,sword_art_online,sword_art_online,novel,JP,2014-12,46,105,16,1
 unryuu_(kancolle),Unryuu,kantai_collection,kantai_collection,game,JP,2014-12,93,63,12,0,,,,0,0,0,
 miki_sayaka,Miki Sayaka,mahou_shoujo_madoka_magica,mahou_shoujo_madoka_magica,anime,JP,2014-12,43,128,21,1,美樹さやか,,,1,0,0,2924
 sazanami_(kancolle),Sazanami,kantai_collection,kantai_collection,game,JP,2014-12,12,88,28,2,漣,,漣,1,0,0,
-hijiri_byakuren,Hijiri Byakuren,touhou,touhou,game,JP,2014-12,24,141,41,3,聖白蓮,히지리뱌쿠렌,,1,0,0,58
+hijiri_byakuren,Hijiri Byakuren,touhou,touhou,game,JP,2014-12,24,141,41,3,聖白蓮,히지리뱌쿠렌,聖白蓮,1,0,0,58
 harusame_(kancolle),Harusame,kantai_collection,kantai_collection,game,JP,2014-12,97,72,8,0,,,,0,0,0,
 usami_renko,Usami Renko,touhou,touhou,game,JP,2014-12,7,138,61,11,宇佐見蓮子,우사미렌코,蓮子,1,0,0,
 akebono_(kancolle),Akebono,kantai_collection,kantai_collection,game,JP,2014-12,5,104,51,5,曙(艦隊これくしょん),,曙,1,0,0,3
@@ -104,7 +104,7 @@ tokitsukaze_(kancolle),Tokitsukaze,kantai_collection,kantai_collection,game,JP,2
 fairy_(kancolle),Fairy,kantai_collection,kantai_collection,game,JP,2014-12,61,75,14,0,,,,0,0,0,
 hiei_(kancolle),Hiei,kantai_collection,kantai_collection,game,JP,2014-12,78,80,27,0,,,,0,0,0,
 imaizumi_kagerou,Imaizumi Kagerou,touhou,touhou,game,JP,2014-12,33,141,63,3,今泉影狼,이마이즈미카게로,影狼,1,0,0,14
-moriya_suwako,Moriya Suwako,touhou,touhou,game,JP,2014-12,44,144,69,1,洩矢諏訪子,모리야스와코,,1,0,0,59
+moriya_suwako,Moriya Suwako,touhou,touhou,game,JP,2014-12,44,144,69,1,洩矢諏訪子,모리야스와코,洩矢諏訪子,1,0,0,59
 reiuji_utsuho,Reiuji Utsuho,touhou,touhou,game,JP,2014-12,41,144,61,1,霊烏路空,레이우지우츠호,,1,0,0,77
 sendai_(kancolle),Sendai,kantai_collection,kantai_collection,game,JP,2014-12,50,92,45,1,川内,,,1,0,0,10
 i-19_(kancolle),I-19,kantai_collection,kantai_collection,game,JP,2014-12,86,66,12,0,,,,0,0,0,
@@ -133,7 +133,7 @@ nazrin,Nazrin,touhou,touhou,game,JP,2014-12,47,143,51,1,ナズーリン,나즈�
 haruno_sakura,Haruno Sakura,naruto_(series),naruto_(series),manga,JP,2014-12,125,73,2,0,,,,0,0,0,
 i-8_(kancolle),I-8,kantai_collection,kantai_collection,game,JP,2014-12,133,64,2,0,,,,0,0,0,
 t-head_admiral,T-Head Admiral,kantai_collection,kantai_collection,game,JP,2014-12,85,71,3,0,,,,0,0,0,
-houjuu_nue,Houjuu Nue,touhou,touhou,game,JP,2014-12,9,140,54,4,封獣ぬえ,호쥬누에,,1,0,0,43
+houjuu_nue,Houjuu Nue,touhou,touhou,game,JP,2014-12,9,140,54,4,封獣ぬえ,호쥬누에,封兽鵺,1,0,0,43
 kiso_(kancolle),Kiso,kantai_collection,kantai_collection,game,JP,2014-12,12,64,25,4,木曾,,,1,0,0,
 yuubari_(kancolle),Yuubari,kantai_collection,kantai_collection,game,JP,2014-12,28,82,26,1,夕張(艦隊これくしょん),,夕張,1,0,0,4
 fusou_(kancolle),Fusou,kantai_collection,kantai_collection,game,JP,2014-12,110,68,22,0,,,,0,0,0,
@@ -163,7 +163,7 @@ i-class_destroyer,I-Class Destroyer,kantai_collection,kantai_collection,game,JP,
 kaku_seiga,Kaku Seiga,touhou,touhou,game,JP,2014-12,22,118,22,1,霍青娥,곽청아,霍青娥,1,0,0,19
 sakura_kyoko,Sakura Kyoko,mahou_shoujo_madoka_magica,mahou_shoujo_madoka_magica,anime,JP,2014-12,50,110,14,1,佐倉杏子,,佐倉杏子,1,0,0,
 tone_(kancolle),Tone,kantai_collection,kantai_collection,game,JP,2014-12,164,56,5,0,,,,0,0,0,
-hata_no_kokoro,Hata No Kokoro,touhou,touhou,game,JP,2014-12,39,124,33,2,秦こころ,,,1,0,0,41
+hata_no_kokoro,Hata No Kokoro,touhou,touhou,game,JP,2014-12,39,124,33,2,秦こころ,,秦心,1,0,0,41
 hoshiguma_yuugi,Hoshiguma Yuugi,touhou,touhou,game,JP,2014-12,4,107,14,2,星熊勇儀,호시구마유기,星熊勇儀,1,0,0,11
 jintsuu_(kancolle),Jintsuu,kantai_collection,kantai_collection,game,JP,2014-12,31,64,13,1,神通,,神通,1,0,0,5
 musashi_(kancolle),Musashi,kantai_collection,kantai_collection,game,JP,2014-12,65,105,24,0,,,,0,0,0,
@@ -172,7 +172,7 @@ maya_(kancolle),Maya,kantai_collection,kantai_collection,game,JP,2014-12,38,71,1
 i-58_(kancolle),I-58,kantai_collection,kantai_collection,game,JP,2014-12,70,69,22,0,,,,0,0,0,
 mogami_(kancolle),Mogami,kantai_collection,kantai_collection,game,JP,2014-12,127,76,3,0,,,,0,0,0,
 yasaka_kanako,Yasaka Kanako,touhou,touhou,game,JP,2014-12,71,119,9,0,,,,0,0,0,
-futatsuiwa_mamizou,Futatsuiwa Mamizou,touhou,touhou,game,JP,2014-12,33,84,16,2,二ッ岩マミゾウ,후타츠이와_마미조,,1,0,0,56
+futatsuiwa_mamizou,Futatsuiwa Mamizou,touhou,touhou,game,JP,2014-12,33,84,16,2,二ッ岩マミゾウ,후타츠이와_마미조,二岩猯藏,1,0,0,56
 ibuki_suika,Ibuki Suika,touhou,touhou,game,JP,2014-12,32,144,30,2,伊吹萃香,이부키스이카,萃香,1,0,0,81
 uzuki_(kancolle),Uzuki,kantai_collection,kantai_collection,game,JP,2014-12,61,75,7,0,,,,0,0,0,
 hoshii_miki,Hoshii Miki,idolmaster,idolmaster,game,JP,2014-12,121,72,8,0,,,,0,0,0,
@@ -298,7 +298,7 @@ aircraft_carrier_water_oni,Aircraft Carrier Water Oni,kantai_collection,kantai_c
 hayashimo_(kancolle),Hayashimo,kantai_collection,kantai_collection,game,JP,2014-12,155,56,2,0,,,,0,0,0,
 horikawa_raiko,Horikawa Raiko,touhou,touhou,game,JP,2014-12,116,44,1,0,,,,0,0,0,
 illyasviel_von_einzbern,Illyasviel Von Einzbern,fate_(series),fate_(series),game,JP,2014-12,22,142,62,8,イリヤスフィール・フォン・アインツベルン,이리야스필 폰 아인츠베른,伊莉雅斯菲爾·馮·愛因茲貝倫,1,1,1,3160
-kurodani_yamame,Kurodani Yamame,touhou,touhou,game,JP,2014-12,40,70,10,1,黒谷ヤマメ,쿠로다니야마메,,1,0,0,7
+kurodani_yamame,Kurodani Yamame,touhou,touhou,game,JP,2014-12,40,70,10,1,黒谷ヤマメ,쿠로다니야마메,乳蜘蛛,1,0,0,7
 sanya_v._litvyak,Sanya V. Litvyak,strike_witches,world_witches_series,anime,JP,2014-12,161,21,1,0,,,,0,0,0,
 yuzuki_yukari,Yuzuki Yukari,voiceroid,voiceroid,vocaloid,JP,2014-12,23,144,53,4,結月ゆかり,,结月ゆかり,1,0,0,35
 futami_ami,Futami Ami,idolmaster,idolmaster,game,JP,2014-12,279,19,0,0,,,,0,0,0,
@@ -584,7 +584,7 @@ inubouzaki_itsuki,Inubouzaki Itsuki,yuuki_yuuna_wa_yuusha_de_aru,yuusha_de_aru,n
 isonami_(kancolle),Isonami,kantai_collection,kantai_collection,game,JP,2014-12,165,60,2,0,,,,0,0,0,
 kaidou_minami,Kaidou Minami,go!_princess_precure,precure,anime,JP,2014-12,167,19,1,0,,,,0,0,0,
 kamizaki_risa,Kamizaki Risa,amagami,amagami,unknown,unknown,2014-12,585,2,0,0,,,,0,0,0,
-kirima_syaro,Kirima Syaro,gochuumon_wa_usagi_desu_ka?,gochuumon_wa_usagi_desu_ka?,manga,JP,2014-12,39,79,9,1,シャロ,,,1,0,0,509
+kirima_syaro,Kirima Syaro,gochuumon_wa_usagi_desu_ka?,gochuumon_wa_usagi_desu_ka?,manga,JP,2014-12,39,79,9,1,シャロ,,桐間紗路,1,0,0,509
 kuraue_hinata,Kuraue Hinata,yama_no_susume,yama_no_susume,unknown,unknown,2014-12,513,5,0,0,,,,0,0,0,
 lisia_(pokemon),Lisia,pokemon,pokemon,game,JP,2014-12,467,6,0,0,,,,0,0,0,
 matsuri_(hidamari_sketch),Matsuri,hidamari_sketch,hidamari_sketch,unknown,unknown,2014-12,589,3,0,0,,,,0,0,0,
@@ -606,7 +606,7 @@ super_pochaco,Super Pochaco,nitroplus,nitroplus,corporate,JP,2014-12,173,16,1,0,
 takao_(aoki_hagane_no_arpeggio),Takao,aoki_hagane_no_arpeggio,aoki_hagane_no_arpeggio,manga,JP,2014-12,456,12,0,0,,,,0,0,0,
 tarano_may_(galibo),Tarano May,precure,precure,anime,JP,2014-12,606,1,0,0,,,,0,0,0,
 tiramii,Tiramii,amagi_brilliant_park,amagi_brilliant_park,novel,JP,2014-12,607,1,0,0,,,,0,0,0,
-ujimatsu_chiya,Ujimatsu Chiya,gochuumon_wa_usagi_desu_ka?,gochuumon_wa_usagi_desu_ka?,manga,JP,2014-12,19,55,7,2,宇治松千夜,,,1,0,0,303
+ujimatsu_chiya,Ujimatsu Chiya,gochuumon_wa_usagi_desu_ka?,gochuumon_wa_usagi_desu_ka?,manga,JP,2014-12,19,55,7,2,宇治松千夜,,宇治松千夜生誕祭,1,0,0,303
 wii_fit_trainer_(female),Wii Fit Trainer,wii_fit,wii_fit,unknown,unknown,2014-12,534,9,0,0,,,,0,0,0,
 yabuki_kana,Yabuki Kana,idolmaster,idolmaster,game,JP,2014-12,610,5,0,0,,,,0,0,0,
 yulia_valkova,Yulia Valkova,girlfriend_(kari),girlfriend_(kari),unknown,unknown,2014-12,611,2,0,0,,,,0,0,0,
@@ -1817,7 +1817,7 @@ bonbon_(my_little_pony),Bonbon,my_little_pony,my_little_pony,unknown,unknown,201
 chespin,Chespin,pokemon,pokemon,game,JP,2015-03,302,4,0,0,,,,0,0,0,
 dante_(devil_may_cry),Dante,devil_may_cry_(series),devil_may_cry_(series),game,JP,2015-03,157,38,4,0,,,,0,0,0,
 edward_wong_hau_pepelu_tivrusky_iv,Edward Wong Hau Pepelu Tivrusky Iv,cowboy_bebop,cowboy_bebop,unknown,unknown,2015-03,857,1,0,0,,,,0,0,0,
-elizabeth_bathory_(fate),Elizabeth Bathory,fate_(series),fate_(series),game,JP,2015-03,24,63,21,2,エリザベート・バートリー(Fate),엘리자베트_바토리,,1,0,0,141
+elizabeth_bathory_(fate),Elizabeth Bathory,fate_(series),fate_(series),game,JP,2015-03,24,63,21,2,エリザベート・バートリー(Fate),엘리자베트_바토리,伊丽莎白·巴托里,1,0,0,141
 elizabeth_f._beurling,Elizabeth F. Beurling,strike_witches:_suomus_misfits_squadron,world_witches_series,anime,JP,2015-03,859,1,0,0,,,,0,0,0,
 eto_(tokyo_ghoul),Eto,tokyo_ghoul,tokyo_ghoul,manga,JP,2015-03,360,3,0,0,,,,0,0,0,
 hori_yuko,Hori Yuko,idolmaster,idolmaster,game,JP,2015-03,385,18,0,0,,,,0,0,0,
@@ -2155,7 +2155,7 @@ kaori_(splatoon),Kaori,splatoon_(series),splatoon_(series),game,JP,2015-05,172,1
 dragon_yukano,Dragon Yukano,ninja_slayer,ninja_slayer,unknown,unknown,2015-05,222,3,0,0,,,,0,0,0,
 yulong_(journey_to_the_west),Yulong,journey_to_the_west,journey_to_the_west,other,CN,2015-05,228,8,0,0,,,,0,0,0,
 amano_yukiko_(youkai_watch),Amano Yukiko,youkai_watch,youkai_watch,game,JP,2015-05,229,1,0,0,,,,0,0,0,
-doremy_sweet,Doremy Sweet,touhou,touhou,game,JP,2015-05,50,102,23,1,ドレミー・スイート,도레미스위트,,1,0,0,
+doremy_sweet,Doremy Sweet,touhou,touhou,game,JP,2015-05,50,102,23,1,ドレミー・スイート,도레미스위트,哆来咪·苏伊特,1,0,0,
 julius_will_kresnik,Julius Will Kresnik,tales_of_(series),tales_of_(series),game,JP,2015-05,241,2,0,0,,,,0,0,0,
 keizou,Keizou,youkai_watch,youkai_watch,game,JP,2015-05,248,1,0,0,,,,0,0,0,
 ringo_(touhou),Ringo,touhou,touhou,game,JP,2015-05,145,49,6,0,,,,0,0,0,
@@ -2751,7 +2751,7 @@ hayasui_(kancolle),Hayasui,kantai_collection,kantai_collection,game,JP,2015-08,3
 junko_(touhou),Junko,touhou,touhou,game,JP,2015-08,31,127,42,4,純狐,순호,純狐,1,0,0,
 libeccio_(kancolle),Libeccio,kantai_collection,kantai_collection,game,JP,2015-08,84,55,4,0,,,,0,0,0,
 hecatia_lapislazuli,Hecatia Lapislazuli,touhou,touhou,game,JP,2015-08,53,111,39,0,,,,0,0,0,
-kishin_sagume,Kishin Sagume,touhou,touhou,game,JP,2015-08,26,95,23,5,稀神サグメ,키신사구메,,1,0,0,13
+kishin_sagume,Kishin Sagume,touhou,touhou,game,JP,2015-08,26,95,23,5,稀神サグメ,키신사구메,稀神探女,1,0,0,13
 kudou_jun,Kudou Jun,sayonara_zetsubou_sensei,sayonara_zetsubou_sensei,unknown,unknown,2015-08,141,1,1,0,,,,0,0,0,
 rainbow_mika,Rainbow Mika,street_fighter,street_fighter,game,JP,2015-08,115,10,2,0,,,,0,0,0,
 teruzuki_(kancolle),Teruzuki,kantai_collection,kantai_collection,game,JP,2015-08,65,63,7,0,,,,0,0,0,
@@ -3058,7 +3058,7 @@ clue_(cluewoof),Clue,me!me!me!,me!me!me!,unknown,unknown,2015-09,869,1,0,0,,,,0,
 gilles_de_rais_(fate),Gilles De Rais,fate_(series),fate_(series),game,JP,2015-09,336,8,0,0,,,,0,0,0,
 hara_eriko,Hara Eriko,venus_project,venus_project,unknown,unknown,2015-09,881,1,0,0,,,,0,0,0,
 kagami_suzuha,Kagami Suzuha,ren'ai_phase,ren'ai_phase,unknown,unknown,2015-09,888,1,0,0,,,,0,0,0,
-kagari_atsuko,Kagari Atsuko,little_witch_academia,little_witch_academia,anime,JP,2015-09,35,51,13,3,アツコ・カガリ,,,1,0,0,2674
+kagari_atsuko,Kagari Atsuko,little_witch_academia,little_witch_academia,anime,JP,2015-09,35,51,13,3,アツコ・カガリ,,亚可,1,0,0,2674
 kano_akira_(arsmagna),Kano Akira,arsmagna,arsmagna,unknown,unknown,2015-09,892,1,0,0,,,,0,0,0,
 konoe_touta,Konoe Touta,uq_holder!,uq_holder!,unknown,unknown,2015-09,899,1,0,0,,,,0,0,0,
 levy_mcgarden,Levy Mcgarden,fairy_tail,fairy_tail,manga,JP,2015-09,109,7,1,0,,,,0,0,0,
@@ -4048,7 +4048,7 @@ emilia_(re:zero),Emilia,re:zero_kara_hajimeru_isekai_seikatsu,re:zero_kara_hajim
 gwen_tennyson,Gwen Tennyson,ben_10,ben_10,unknown,unknown,2016-04,236,1,0,0,,,,0,0,0,
 minion_1_(zannen_onna-kanbu_black_general-san),Minion 1,zannen_onna-kanbu_black_general-san,zannen_onna-kanbu_black_general-san,manga,JP,2016-04,241,11,0,0,,,,0,0,0,
 minion_2_(zannen_onna-kanbu_black_general-san),Minion 2,zannen_onna-kanbu_black_general-san,zannen_onna-kanbu_black_general-san,manga,JP,2016-04,242,14,0,0,,,,0,0,0,
-florence_nightingale_(fate),Florence Nightingale,fate_(series),fate_(series),game,JP,2016-04,8,77,19,2,ナイチンゲール(Fate),,,1,0,0,126
+florence_nightingale_(fate),Florence Nightingale,fate_(series),fate_(series),game,JP,2016-04,8,77,19,2,ナイチンゲール(Fate),,婦長,1,0,0,126
 virginia_maxwell,Virginia Maxwell,wild_arms,wild_arms,game,JP,2016-04,283,4,0,0,,,,0,0,0,
 lilka_eleniak,Lilka Eleniak,wild_arms,wild_arms,game,JP,2016-04,280,4,0,0,,,,0,0,0,
 braveman,Braveman,zannen_onna-kanbu_black_general-san,zannen_onna-kanbu_black_general-san,manga,JP,2016-04,309,11,0,0,,,,0,0,0,
@@ -5368,7 +5368,7 @@ lapis_lazuline,Lapis Lazuline,mahou_shoujo_ikusei_keikaku,mahou_shoujo_ikusei_ke
 punk_girl_(pokemon),Punk Girl,pokemon,pokemon,game,JP,2017-02,345,2,0,0,,,,0,0,0,
 magatsuchi_shouta,Magatsuchi Shouta,kobayashi-san_chi_no_maidragon,kobayashi-san_chi_no_maidragon,manga,JP,2017-02,156,3,1,0,,,,0,0,0,
 zero_(mega_man),Zero,mega_man_(series),mega_man_(series),game,JP,2017-02,213,37,0,0,,,,0,0,0,
-diana_cavendish,Diana Cavendish,little_witch_academia,little_witch_academia,anime,JP,2017-02,47,30,8,2,ダイアナ・キャベンディッシュ,,,1,0,0,1268
+diana_cavendish,Diana Cavendish,little_witch_academia,little_witch_academia,anime,JP,2017-02,47,30,8,2,ダイアナ・キャベンディッシュ,,戴安娜,1,0,0,1268
 nekomusume,Nekomusume,gegege_no_kitarou,gegege_no_kitarou,manga,JP,2017-02,17,27,6,2,こねこ娘,,,1,0,0,
 sand_cat_(kemono_friends),Sand Cat,kemono_friends,kemono_friends,anime,JP,2017-02,117,22,2,0,,,,0,0,0,
 sister_nana,Sister Nana,mahou_shoujo_ikusei_keikaku,mahou_shoujo_ikusei_keikaku,novel,JP,2017-02,408,1,0,0,,,,0,0,0,
@@ -5591,7 +5591,7 @@ patty_rabbit,Patty Rabbit,maple_town,maple_town,unknown,unknown,2017-03,864,1,0,
 paya_(zelda),Paya,the_legend_of_zelda,the_legend_of_zelda,game,JP,2017-03,540,4,0,0,,,,0,0,0,
 sara_crispino,Sara Crispino,yuri!!!_on_ice,yuri!!!_on_ice,anime,JP,2017-03,869,1,0,0,,,,0,0,0,
 sidon,Sidon,the_legend_of_zelda,the_legend_of_zelda,game,JP,2017-03,316,6,0,0,,,,0,0,0,
-sieg_(fate),Sieg,fate_(series),fate_(series),game,JP,2017-03,2,14,2,2,ジーク,,,1,0,0,3479
+sieg_(fate),Sieg,fate_(series),fate_(series),game,JP,2017-03,2,14,2,2,ジーク,,齐格(Fate/Apocrypha),1,0,0,3479
 tohru_(dragon)_(maidragon),Tohru,kobayashi-san_chi_no_maidragon,kobayashi-san_chi_no_maidragon,manga,JP,2017-03,883,1,0,0,,,,0,0,0,
 yasuraoka_hanabi,Yasuraoka Hanabi,kuzu_no_honkai,kuzu_no_honkai,unknown,unknown,2017-03,888,1,0,0,,,,0,0,0,
 yusa_kozue,Yusa Kozue,idolmaster,idolmaster,game,JP,2017-03,373,13,0,0,,,,0,0,0,
@@ -5970,7 +5970,7 @@ fujii_kanako,Fujii Kanako,torikago_no_marriage,torikago_no_marriage,unknown,unkn
 hakua_shou,Hakua Shou,re:creators,re:creators,unknown,unknown,2017-07,748,1,0,0,,,,0,0,0,
 m37_(girls'_frontline),M37,girls'_frontline,girls'_frontline,game,CN,2017-07,758,3,0,0,,,,0,0,0,
 microphone_waddle_dee,Microphone Waddle Dee,kirby_(series),kirby_(series),game,JP,2017-07,760,1,0,0,,,,0,0,0,
-semiramis_(fate),Semiramis,fate_(series),fate_(series),game,JP,2017-07,31,20,1,1,セミラミス(Fate),,,1,0,0,393
+semiramis_(fate),Semiramis,fate_(series),fate_(series),game,JP,2017-07,31,20,1,1,セミラミス(Fate),,塞弥拉弥斯,1,0,0,393
 amagiri_tsukuyo,Amagiri Tsukuyo,original,original,original,other,2017-07,791,1,0,0,,,,0,0,0,
 asmodeus_(sin:_nanatsu_no_taizai),Asmodeus,sin:_nanatsu_no_taizai,sin:_nanatsu_no_taizai,unknown,unknown,2017-07,794,1,0,0,,,,0,0,0,
 beachhime,Beachhime,youkai_watch,youkai_watch,game,JP,2017-07,795,1,0,0,,,,0,0,0,
@@ -6058,7 +6058,7 @@ dinergate_(girls'_frontline),Dinergate,girls'_frontline,girls'_frontline,game,CN
 galil_(konosuba),Galil,kono_subarashii_sekai_ni_shukufuku_wo!,kono_subarashii_sekai_ni_shukufuku_wo!,novel,JP,2017-08,678,1,0,0,,,,0,0,0,
 french_battleship_princess,French Battleship Princess,kantai_collection,kantai_collection,game,JP,2017-08,674,3,0,0,,,,0,0,0,
 ling_xiaoyu,Ling Xiaoyu,tekken,tekken,game,JP,2017-08,733,1,0,0,,,,0,0,0,
-takao_(azur_lane),Takao,azur_lane,azur_lane,game,CN,2017-08,25,51,20,3,高雄,,,1,0,0,421
+takao_(azur_lane),Takao,azur_lane,azur_lane,game,CN,2017-08,25,51,20,3,高雄,,高雄(碧蓝航线),1,0,0,421
 tana_(fire_emblem),Tana,fire_emblem,fire_emblem,game,JP,2017-08,564,3,0,0,,,,0,0,0,
 alice_liddell_(american_mcgee's_alice),Alice Liddell,american_mcgee's_alice,american_mcgee's_alice,unknown,unknown,2017-08,367,4,0,0,,,,0,0,0,
 ayukawa_madoka,Ayukawa Madoka,kimagure_orange_road,kimagure_orange_road,unknown,unknown,2017-08,780,1,0,0,,,,0,0,0,
@@ -6085,7 +6085,7 @@ mp5_(girls'_frontline),Mp5,girls'_frontline,girls'_frontline,game,CN,2017-08,872
 prinz_eugen_(azur_lane),Prinz Eugen,azur_lane,azur_lane,game,CN,2017-08,15,74,36,8,プリンツ・オイゲン(アズールレーン),프린츠 오이겐,歐根親王,1,1,1,419
 takiya_makoto,Takiya Makoto,kobayashi-san_chi_no_maidragon,kobayashi-san_chi_no_maidragon,manga,JP,2017-08,495,2,0,0,,,,0,0,0,
 veronica_(dq11),Veronica,dragon_quest,dragon_quest,game,JP,2017-08,341,5,0,0,,,,0,0,0,
-akagi_(azur_lane),Akagi,azur_lane,azur_lane,game,CN,2017-08,35,61,12,2,赤城,,,1,0,0,
+akagi_(azur_lane),Akagi,azur_lane,azur_lane,game,CN,2017-08,35,61,12,2,赤城,,凰,1,0,0,
 chinatsu_(tsukino_wagamo),Chinatsu,original,original,original,other,2017-08,907,1,0,0,,,,0,0,0,
 edward_teach_(fate),Edward Teach,fate/grand_order,fate_(series),game,JP,2017-08,499,9,0,0,,,,0,0,0,
 european_princess,European Princess,kantai_collection,kantai_collection,game,JP,2017-08,762,2,0,0,,,,0,0,0,
@@ -6113,7 +6113,7 @@ ashley_(warioware),Ashley,warioware,warioware,game,JP,2017-09,203,7,0,0,,,,0,0,0
 zetton,Zetton,ultra_kaijuu_gijinka_keikaku,ultra_series,unknown,unknown,2017-09,209,1,0,0,,,,0,0,0,
 commander_(girls'_frontline)_(xiujia_yihuizi),Commander,girls'_frontline,girls'_frontline,game,CN,2017-09,240,1,0,0,,,,0,0,0,
 shinmon_megumi,Shinmon Megumi,tomica_hyper_rescue_drive_head:_kidou_kyuukyuu_keisatsu,tomica_hyper_rescue_drive_head:_kidou_kyuukyuu_keisatsu,unknown,unknown,2017-09,254,1,0,0,,,,0,0,0,
-suzutsuki_(kancolle),Suzutsuki,kantai_collection,kantai_collection,game,JP,2017-09,32,56,5,1,涼月,,,1,0,0,3
+suzutsuki_(kancolle),Suzutsuki,kantai_collection,kantai_collection,game,JP,2017-09,32,56,5,1,涼月,,涼月,1,0,0,3
 oofusa_shizuko,Oofusa Shizuko,original,original,original,other,2017-09,307,1,0,0,,,,0,0,0,
 suzushina_yuriko,Suzushina Yuriko,toaru_majutsu_no_index,toaru_majutsu_no_index,novel,JP,2017-09,318,3,0,0,,,,0,0,0,
 amamiya_natsumi,Amamiya Natsumi,original,original,original,other,2017-09,323,2,0,0,,,,0,0,0,
@@ -6206,17 +6206,17 @@ lucia_(pangya),Lucia,pangya,pangya,unknown,unknown,2017-09,985,1,0,0,,,,0,0,0,
 mikami_rika,Mikami Rika,yuri-natsu:_minshuku_kagaya,yuri-natsu:_minshuku_kagaya,unknown,unknown,2017-09,693,2,0,0,,,,0,0,0,
 namine,Namine,kingdom_hearts,kingdom_hearts,game,JP,2017-09,294,9,0,0,,,,0,0,0,
 tomoe_gozen_(fate),Tomoe Gozen,fate/grand_order,fate_(series),game,JP,2017-10,6,48,23,3,アーチャー・インフェルノ,,巴御前,1,0,0,114
-kaga_(azur_lane),Kaga,azur_lane,azur_lane,game,CN,2017-10,33,62,11,2,加賀,,,1,0,0,
+kaga_(azur_lane),Kaga,azur_lane,azur_lane,game,CN,2017-10,33,62,11,2,加賀,,加贺(碧蓝航线),1,0,0,
 unicorn_(azur_lane),Unicorn,azur_lane,azur_lane,game,CN,2017-10,13,52,27,9,ユニコーン(アズールレーン),유니콘,獨角獸,1,1,1,159
 katou_danzou_(fate),Katou Danzou,fate/grand_order,fate_(series),game,JP,2017-10,89,9,1,0,,,,0,0,0,
 vampire_(azur_lane),Vampire,azur_lane,azur_lane,game,CN,2017-10,101,17,2,0,,,,0,0,0,
 belfast_(azur_lane),Belfast,azur_lane,azur_lane,game,CN,2017-10,9,65,34,9,ベルファスト(アズールレーン),벨파스트,貝爾法斯特,1,1,1,337
-osakabehime_(fate),Osakabehime,fate_(series),fate_(series),game,JP,2017-10,30,33,11,1,刑部姫(Fate),,,1,0,0,49
+osakabehime_(fate),Osakabehime,fate_(series),fate_(series),game,JP,2017-10,30,33,11,1,刑部姫(Fate),,刑部姫,1,0,0,49
 sakuranomiya_maika,Sakuranomiya Maika,blend_s,blend_s,manga,JP,2017-10,68,6,3,0,,,,0,0,0,
 commander_(azur_lane),Commander,azur_lane,azur_lane,game,CN,2017-10,39,86,33,3,指揮官(アズールレーン),,指挥官,1,0,0,
 ping_hai_(azur_lane),Ping Hai,azur_lane,azur_lane,game,CN,2017-10,162,18,2,0,,,,0,0,0,
 musume_(yuunama),Musume,yuusha_no_kuse_ni_namaiki_da,yuusha_no_kuse_ni_namaiki_da,unknown,unknown,2017-10,197,3,1,0,,,,0,0,0,
-yamashiro_(azur_lane),Yamashiro,azur_lane,azur_lane,game,CN,2017-10,39,32,5,1,山城,,,1,0,0,50
+yamashiro_(azur_lane),Yamashiro,azur_lane,azur_lane,game,CN,2017-10,39,32,5,1,山城,,山城,1,0,0,50
 monika_(doki_doki_literature_club),Monika,doki_doki_literature_club,doki_doki_literature_club,game,US,2017-10,166,52,1,0,,,,0,0,0,
 cleveland_(azur_lane),Cleveland,azur_lane,azur_lane,game,CN,2017-10,161,32,3,0,,,,0,0,0,
 laffey_(azur_lane),Laffey,azur_lane,azur_lane,game,CN,2017-10,25,56,20,1,ラフィー(アズールレーン),,拉菲(碧蓝航线),1,0,0,346
@@ -6450,7 +6450,7 @@ aiba_ami,Aiba Ami,digimon,digimon,anime,JP,2017-11,995,1,0,0,,,,0,0,0,
 aisha_(sennen_sensou_aigis),Aisha,sennen_sensou_aigis,sennen_sensou_aigis,unknown,unknown,2017-11,996,1,0,0,,,,0,0,0,
 anita_(growlanser),Anita,growlanser,growlanser,unknown,unknown,2017-11,1000,1,0,0,,,,0,0,0,
 lavinia_whateley_(fate),Lavinia Whateley,fate/grand_order,fate_(series),game,JP,2017-12,12,17,3,1,ラヴィニア・ウェイトリー(Fate),,,1,0,0,0
-kaguya_luna,Kaguya Luna,the_moon_studio,the_moon_studio,game,JP,2017-12,12,26,12,2,輝夜月,,,1,0,0,14
+kaguya_luna,Kaguya Luna,the_moon_studio,the_moon_studio,game,JP,2017-12,12,26,12,2,輝夜月,,輝夜月,1,0,0,14
 queen_of_sheba_(fate),Queen Of Sheba,fate/grand_order,fate_(series),game,JP,2017-12,73,12,1,0,,,,0,0,0,
 zerco_(fate),Zerco,fate/grand_order,fate_(series),game,JP,2017-12,92,5,1,0,,,,0,0,0,
 yuzuhara_konomi,Yuzuhara Konomi,to_heart_(series),to_heart_(series),unknown,unknown,2017-12,272,1,0,0,,,,0,0,0,
@@ -6491,7 +6491,7 @@ connie_(cosmic_break),Connie,cosmic_break,cosmic_break,unknown,unknown,2017-12,6
 myu_(quiz_magic_academy),Myu,quiz_magic_academy,quiz_magic_academy,unknown,unknown,2017-12,666,1,0,0,,,,0,0,0,
 tanaka_mako,Tanaka Mako,watashi_ga_motenai_no_wa_dou_kangaetemo_omaera_ga_warui!,watashi_ga_motenai_no_wa_dou_kangaetemo_omaera_ga_warui!,manga,JP,2017-12,325,10,0,0,,,,0,0,0,
 terebi-chan,Terebi-Chan,azur_lane,azur_lane,game,CN,2017-12,680,1,0,0,,,,0,0,0,
-yorigami_shion,Yorigami Shion,touhou,touhou,game,JP,2017-12,3,86,15,2,依神紫苑,요리가미시온,,1,0,0,40
+yorigami_shion,Yorigami Shion,touhou,touhou,game,JP,2017-12,3,86,15,2,依神紫苑,요리가미시온,依神紫苑,1,0,0,40
 yoshida_kouki,Yoshida Kouki,mahou_shounen_miracle_hachirou,mahou_shounen_miracle_hachirou,unknown,unknown,2017-12,690,1,0,0,,,,0,0,0,
 eris_(cosmic_break),Eris,cosmic_break,cosmic_break,unknown,unknown,2017-12,698,1,0,0,,,,0,0,0,
 graf_zeppelin_(azur_lane),Graf Zeppelin,azur_lane,azur_lane,game,CN,2017-12,122,34,2,0,,,,0,0,0,
