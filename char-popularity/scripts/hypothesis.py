@@ -109,6 +109,10 @@ def analyze(label, rk, months_avail, gap=0):
                               **series_stats(f"long first spell(>= {LONG}m)", ys, [coh_first[y]["long_first_spell"] for y in ys])})
             tab = [[coh[y]["short"], coh[y]["mid"], coh[y]["long"]] for y in ys]
             tab = [r for r in tab if sum(r)]
+            cols = [j for j in range(3) if any(r[j] for r in tab)]   # drop an all-zero column
+            tab = [[r[j] for j in cols] for r in tab]
+            if len(tab) < 2 or len(cols) < 2:
+                continue
             chi2, p, dof, _ = stats.chi2_contingency(tab)
             out_tests.append({"basis": label, "band": band, "approach": "A cohort", "series": "mix short/mid/long",
                               "years": f"{ys[0]}-{ys[-1]}", "n_years": len(ys), "p_constant_rate": round(p, 4),
@@ -224,10 +228,12 @@ if len(oav) >= 48:
     tests += [x for x in t if x["band"] == "1-50"]
     yearly += [x for x in y if x["band"] == "1-50"]
 # Other sources' own rankings (build_native.py), independent of Danbooru
-for label, fn, min_chars, bands in (("nico_native", "nico_native_rank.json", 200, ("1-50", "51-200")),
-                                    ("reddit_native", "reddit_native_rank.json", 50, ("1-50",))):
+for label, fn, min_chars, bands, start in (
+        ("nico_native", "nico_native_rank.json", 200, ("1-50", "51-200"), "2014-12"),
+        # Reddit art subs are thin before 2019 (often < 40 named characters a month)
+        ("reddit_native", "reddit_native_rank.json", 0, ("1-50",), "2019-01")):
     nat = load_json(os.path.join(RAW, fn), {})
-    rows = {m: [r[0] for r in v] for m, v in nat.items() if m in MI and len(v) >= min_chars}
+    rows = {m: [r[0] for r in v] for m, v in nat.items() if m in MI and m >= start and len(v) >= min_chars}
     if len(rows) >= 48:
         t, y = analyze(label, ranks_from(rows), sorted(MI[m] for m in rows))
         tests += [x for x in t if x["band"] in bands]

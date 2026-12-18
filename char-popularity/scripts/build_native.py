@@ -37,7 +37,7 @@ for tag, ns in names.items():
     if re.fullmatch(r"[a-z0-9' .\-]+", base) and (" " in base or len(base) >= 4) and base not in COPY_PRE:
         en[base].add(tag)
         q = re.search(r"_\(([^)]*)\)$", tag)
-        QUAL[tag] = set(WORD0.findall(q.group(1).replace("_", " ").lower())) - {"series", "game", "the", "no"} if q else set()
+        QUAL[tag] = (set(WORD0.findall(q.group(1).replace("_", " ").lower())) - {"series", "game", "the", "no", "no", "to", "of", "wa"} - set(base.split())) if q else set()
 JPMAP = {n: next(iter(t)) for n, t in jp.items() if len(t) == 1}
 cp = load_json(os.path.join(RAW, "danbooru_copyright_parents.json"), {})
 COPY = {re.sub(r"[^a-z0-9' ]", " ", c.replace("_", " ").lower()).strip() for k, v in cp.items() for c in [k, *v]}
