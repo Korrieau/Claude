@@ -230,5 +230,33 @@
 "note": "実在する自動車をモチーフにした美少女たちを率いて疾走するレーシングRPG「無限速」，テクニカルベータテスト参加者を募集中",
 "added": "2026-12-18",
 "src": "news"
+},
+{
+"id": "n-54a0cb01f7",
+"game": "마스터오브판타지",
+"kind": "CBT",
+"company": "",
+"platform": "",
+"start": "2026-12-09",
+"end": null,
+"sub": false,
+"url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE13QTQ2VFNtUXBpSWtIQ1FDbjFNbWVwUUo1OUtFWTNNSUI3cDV1WHNJZGxoV3d6bzlxSWtSTmJ5SGI0UFdSUTB2TjNLZ25IdWNuWV83RXRHRTZXZ3d4cHkxLW5waXBzN19aeW5jMkY2Zw?oc=5",
+"note": "‘마스터오브판타지’ CBT 신청자 쇄도에 규모 확대",
+"added": "2026-12-19",
+"src": "news"
+},
+{
+"id": "n-ac69b866fd",
+"game": "チェイシング・カレイドライダー",
+"kind": "CBT",
+"company": "",
+"platform": "",
+"start": "2026-12-17",
+"end": null,
+"sub": true,
+"url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1RRHhqY3JtTXdfTS1GX2pNOFpUM2ZWbFJwTEhWeFJaXzNHODVlQmZlWk93TkhWeTgxWHQ5N0JwNF9WaVhxWkl4M3hhMkRySkNBWVN4Nzd0NWVpX3M?oc=5",
+"note": "美少女×バイクRPG『チェイシング・カレイドライダー』クローズドβ「ドキドキテスト」の参加者を募集中！",
+"added": "2026-12-19",
+"src": "news"
 }
 ]
