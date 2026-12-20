@@ -62,3 +62,11 @@ Wikimedia REST API (no key; User-Agent `char-popularity-research/1.0 (https://gi
 - Samples: top 10 character articles per language for 2016-01, 2020-01, 2026-11.
 - Estimate total requests/time, and bot/spider traffic handling (agent=user).
 - Note: data starts 2015-07 (months 2014-12..2015-06 are blank).
+
+## Round 3 candidates (2026-12-20)
+Shared rules apply (stop at first 403/429/captcha, max ~60 requests, no login/keys, write only to `sites/<site>/`).
+| Thread | Model | Starting point | Key question |
+|---|---|---|---|
+| X trend history | Haiku | twittrend.jp (Japan past trends by date), getdaytrends.com (Korea, US, Japan by date), trends24.in | For a past date (2015-01-15, 2020-01-15, 2026-11-15): is the daily trend list (rank, term, tweet count if shown) retrievable without login? Oldest date per country? Hourly or daily? Requests for 144 months? |
+| Wayback ranking pages | Sonnet | web.archive.org CDX API (`/cdx/search/cdx?url=...&output=json&from=2014&to=2026`) | Find ranking pages that list characters and count monthly snapshot coverage: Baidu top (风云榜 动漫人物, top.baidu.com/buzz?b=...), Weibo super topic rankings for 动漫, Bilibili ranking pages, Niconico pedia popular articles (dic.nicovideo.jp ranking), Pixiv encyclopedia popular, any other site whose own ranking page names characters. For each: months with at least one snapshot out of 144, and one parsed sample |
+| Comic Market lists | Sonnet | comiket.co.jp official reports (genre circle counts per event), public tables of circle counts by work per event (news articles, fan compilations), Webカタログ public parts | Per event since C87 (2014-12): can circle counts by work (or by character) be obtained without login? Twice a year, so note it is not monthly |
