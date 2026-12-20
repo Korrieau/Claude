@@ -8,7 +8,7 @@ Progress per site (fraction of the planned work that is saved in the shared fold
   dc             step 1 (gallery sizes) counts 10%, step 2 (monthly counts per gallery) 90%
   char_traits    characters looked up / 4,063 characters in the report
   nico           done (2026-12-20)
-Status: done (100%), running (shared files or log changed in the last 30 minutes), stopped otherwise.
+Status: done (100%), blocked (last line of logs/<site>.out starts with BLOCKED), running (shared files or log changed in the last 30 minutes), stopped otherwise.
 ETA (KST): rate from the latest history row at least 10 minutes old with less progress, else since the first logged run.
   A stopped site's ETA assumes it resumes now at that rate.
 usage: python collect_progress.py   (then: node progress_shot.js <out.png>)
@@ -116,6 +116,11 @@ def main():
             status = "running"
         else:
             status = "stopped"
+        outp = f"{RAW}/logs/{key}.out"
+        if status != "done" and os.path.exists(outp):
+            tail = [l for l in open(outp, encoding="utf-8", errors="ignore").read().splitlines() if l.strip()][-1:]
+            if tail and tail[0].startswith("BLOCKED"):
+                status = "blocked"
         eta = None
         rate = None
         prev = [h for h in hist if h["site"] == key and float(h["frac"]) < frac
@@ -130,7 +135,7 @@ def main():
             status = "running" if status == "stopped" else status
         if status != "done" and rate and rate > 0:
             eta = (NOW + timedelta(seconds=(1 - frac) / rate)).astimezone(KST).strftime("%m-%d %H:%M")
-            if status == "stopped":
+            if status in ("stopped", "blocked"):
                 eta += " (재개 시)"
         log = load(f"{RAW}/logs/{key}.json", {}) or {}
         errs = [e for e in log.get("events", []) if e.get("t") and NOW - datetime.fromisoformat(e["t"].replace("Z", "+00:00")) < timedelta(hours=2)]
@@ -153,7 +158,7 @@ def main():
 
 
 def html(res):
-    ST = {"done": ("완료", "#35ed7e"), "running": ("수집 중", "#7c86f6"), "stopped": ("멈춤", "#ec48bd")}
+    ST = {"done": ("완료", "#35ed7e"), "running": ("수집 중", "#7c86f6"), "stopped": ("멈춤", "#ec48bd"), "blocked": ("차단됨", "#ec48bd")}
     bars = []
     for r in res["sites"]:
         lab, col = ST[r["status"]]
