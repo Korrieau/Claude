@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>캐릭터 인기 상한 가설 리포트</title>
+<meta name="claude:search" content="서브컬처 캐릭터 인기에 동시 상한이 있는지(H1)를 사이트별 월간 순위로 검증한 인터랙티브 연구 리포트. 사이트·지표·분류 기준을 골라 차트를 바꾸고, 커서를 올려 월별 값과 구간 기울기를 본다. 검은 바탕에 노란 강조, 사선으로 잘린 패널과 계기판식 라벨의 산업풍 디자인. 논문형 구성(초록, 데이터, 결과, 비교, 분류 트렌드, 한계, 부록).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c0c0c;--bg2:#131313;--bg3:#1a1a1a;--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.26);--ink:#ececec;--mute:#8e8e8e;--dim:#5c5c5c;--acc:#d28e05;--acc2:#f5c542;--blue:#338ced;--red:#eb6263;--rail:252px;
+--cond:'Barlow Condensed','Arial Narrow',sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace;--kr:'Noto Sans KR',system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.6 var(--kr);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+ background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/100% 96px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/96px 100%;opacity:.35}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
+
+/* rail */
+.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:#090909;border-right:1px solid var(--line);z-index:5;display:flex;flex-direction:column}
+.brand{padding:22px 20px 18px;border-bottom:1px solid var(--line)}
+.brand b{display:block;font:700 30px/0.95 var(--cond);letter-spacing:.04em;text-transform:uppercase}
+.brand b i{font-style:normal;color:var(--acc)}
+.brand small{display:block;margin-top:8px;font:500 11px/1.4 var(--mono);color:var(--mute);letter-spacing:.06em}
+.haz{height:8px;background:repeating-linear-gradient(-45deg,var(--acc) 0 9px,transparent 9px 18px)}
+nav.idx{flex:1;overflow-y:auto;padding:10px 0}
+nav.idx a{position:relative;display:grid;grid-template-columns:40px 1fr;align-items:center;padding:9px 20px 9px 16px;text-decoration:none;isolation:isolate;color:var(--mute);transition:color .2s}
+nav.idx a::before{content:"";position:absolute;inset:0;background:var(--acc);transform:scaleX(0);transform-origin:left;transition:transform .28s cubic-bezier(.7,0,.3,1);z-index:-1}
+nav.idx a:hover{color:#0c0c0c}
+nav.idx a:hover::before{transform:scaleX(1)}
+nav.idx a span{font:500 12px var(--mono)}
+nav.idx a b{display:block;font:600 20px/1 var(--cond);letter-spacing:.08em;text-transform:uppercase}
+nav.idx a em{display:block;font:400 12px/1.4 var(--kr);font-style:normal;margin-top:2px}
+nav.idx a[aria-current=page]{color:var(--ink);background:linear-gradient(90deg,rgba(210,142,5,.16),transparent)}
+nav.idx a[aria-current=page]::after{content:"";position:absolute;left:0;top:6px;bottom:6px;width:4px;background:var(--acc)}
+nav.idx a[aria-current=page] span{color:var(--acc)}
+nav.idx a[aria-current=page]:hover{color:#0c0c0c}
+.rail .foot{padding:14px 20px;border-top:1px solid var(--line);font:400 11px/1.6 var(--mono);color:var(--dim)}
+
+/* main */
+main{position:relative;z-index:1;margin-left:var(--rail);padding:0 clamp(16px,4vw,56px) 96px;max-width:calc(1320px + var(--rail))}
+.view{display:none}
+.view.on{display:block;animation:vin .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes vin{from{opacity:0;transform:translateX(26px)}}
+#wipe{position:fixed;top:0;bottom:0;left:var(--rail);right:0;z-index:20;pointer-events:none;background:var(--bg);transform:translateX(101%);border-left:6px solid var(--acc)}
+#wipe.go{animation:wipe .6s cubic-bezier(.7,0,.3,1)}
+@keyframes wipe{0%{transform:translateX(0)}100%{transform:translateX(101%)}}
+
+.head{position:relative;padding:52px 0 22px;border-bottom:1px solid var(--line2);margin-bottom:28px;overflow:hidden}
+.head .wm{position:absolute;right:-6px;top:18px;font:700 clamp(72px,11vw,168px)/.8 var(--cond);letter-spacing:.02em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.09);pointer-events:none;white-space:nowrap}
+.code{display:flex;gap:10px;align-items:center;font:500 12px var(--mono);color:var(--acc);letter-spacing:.08em}
+.code::after{content:"";flex:0 0 64px;height:1px;background:var(--acc)}
+h1,h2{position:relative;margin:10px 0 6px;font:900 clamp(28px,3.4vw,46px)/1.12 var(--kr);letter-spacing:-.01em;max-width:30ch;text-wrap:balance}
+h3{margin:0 0 4px;font:700 19px/1.35 var(--kr)}
+.en{font:600 15px/1.2 var(--cond);letter-spacing:.22em;color:var(--mute);text-transform:uppercase}
+.lede{color:#bdbdbd;max-width:70ch;margin:8px 0 0}
+.ruler{height:10px;margin:18px 0;border-bottom:1px solid var(--line2);background:repeating-linear-gradient(90deg,var(--line2) 0 1px,transparent 1px 12px) bottom/100% 4px no-repeat,repeating-linear-gradient(90deg,var(--acc) 0 1px,transparent 1px 120px) bottom/100% 10px no-repeat}
+
+/* panel */
+.panel{position:relative;background:linear-gradient(180deg,#161616,#111);border:1px solid var(--line);padding:20px 22px;
+ clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px));
+ background-image:linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--acc),var(--acc)),linear-gradient(var(--line2),var(--line2)),linear-gradient(var(--line2),var(--line2)),linear-gradient(180deg,#161616,#111);
+ background-repeat:no-repeat;background-position:0 0,0 0,100% 100%,100% 100%,0 0;background-size:16px 2px,2px 16px,16px 1px,1px 16px,100% 100%;transition:background-size .3s,border-color .3s}
+.panel:hover{border-color:var(--line2);background-size:30px 2px,2px 30px,30px 1px,1px 30px,100% 100%}
+.panel::before,.panel::after{content:"";position:absolute;height:1px;width:29px;background:var(--line2)}
+.panel::before{top:0;right:-1px;transform:rotate(45deg);transform-origin:right top;width:28px}
+.panel::after{bottom:0;left:-1px;transform:rotate(45deg);transform-origin:left bottom;width:28px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--acc);color:#0c0c0c;font:700 13px/1 var(--cond);letter-spacing:.16em;text-transform:uppercase;padding:5px 16px 5px 9px;clip-path:polygon(0 0,100% 0,calc(100% - 9px) 100%,0 100%);margin-bottom:12px}
+.tag.ghost{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line2)}
+.ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.grid{display:grid;gap:18px}
+.g32{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;align-items:stretch}
+.chart{width:100%;height:380px}
+.chart.tall{height:440px}
+.chart.short{height:260px}
+
+/* explain triple */
+.mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:14px;border-top:1px solid var(--line)}
+.mm div{padding:10px 14px 2px 0;font-size:14px;color:#c4c4c4;line-height:1.55}
+.mm div+div{padding-left:14px;border-left:1px solid var(--line)}
+.mm b{display:block;font:600 13px var(--cond);letter-spacing:.2em;color:var(--acc);text-transform:uppercase;margin-bottom:2px}
+
+/* figures */
+.fig{font:700 clamp(36px,4vw,56px)/1 var(--cond);letter-spacing:.01em}
+.fig small{font:500 18px var(--cond);color:var(--mute);margin-left:4px}
+.figl{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.5}
+.acc{color:var(--acc2)}
+
+/* verdict card */
+.vc{display:flex;flex-direction:column;gap:6px;min-height:150px}
+.vc .site{font:700 24px/1 var(--cond);letter-spacing:.06em;text-transform:uppercase}
+.vc .meta{font:400 12px var(--mono);color:var(--mute)}
+.chip{display:inline-flex;align-items:center;gap:6px;font:700 15px/1 var(--kr);padding:6px 12px;border:1px solid currentColor;width:max-content}
+.chip.yes{color:var(--acc2);background:rgba(210,142,5,.12)}
+.chip.part{color:#e7d08a}
+.chip.no{color:var(--red)}
+.chip.na{color:var(--mute)}
+.vc.wait{opacity:.55}
+.vc.wait .site{color:var(--mute)}
+.ref{font:600 12px var(--cond);letter-spacing:.16em;color:var(--mute);border:1px dashed var(--line2);padding:3px 8px;width:max-content}
+
+/* abstract rows */
+.abs{display:grid;gap:0;border-top:1px solid var(--line2)}
+.abs div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.abs b{font:600 14px/1.6 var(--cond);letter-spacing:.2em;color:var(--acc);text-transform:uppercase}
+.abs p{margin:0;color:#d6d6d6}
+
+/* controls */
+.ctl{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end;margin:0 0 16px;padding:14px 16px;border:1px solid var(--line);background:rgba(0,0,0,.35)}
+.ctl label,.ctl .lb{display:block;font:500 11px var(--mono);color:var(--mute);letter-spacing:.1em;margin-bottom:6px;text-transform:uppercase}
+.seg{display:flex;flex-wrap:wrap;gap:4px}
+.seg button{min-height:40px;padding:0 18px;border:1px solid var(--line2);background:transparent;color:#bdbdbd;font:600 15px var(--kr);cursor:pointer;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%);transition:background .2s,color .2s}
+.seg button:hover{background:rgba(210,142,5,.18);color:var(--ink)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#0c0c0c}
+.seg button[disabled]{opacity:.35;cursor:not-allowed}
+.rng{display:flex;align-items:center;gap:10px}
+.rng input{accent-color:var(--acc);width:140px;height:28px}
+.rng output{font:600 18px var(--cond);min-width:48px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{white-space:nowrap;font:600 13px var(--cond);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line2)}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{white-space:nowrap;text-align:right;font-family:var(--cond);font-size:16px;font-variant-numeric:tabular-nums}
+tr:hover td{background:rgba(255,255,255,.03)}
+.scroll{overflow-x:auto}
+
+/* bars */
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:28px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:14px}
+.bar i{font:500 12px var(--mono);color:var(--dim);font-style:normal}
+.bar .t{position:relative;padding:6px 10px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bar .t::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:linear-gradient(90deg,rgba(210,142,5,.35),rgba(210,142,5,.12));border-right:2px solid var(--acc);z-index:-1}
+.bar .t{isolation:isolate}
+.bar .t small{color:var(--mute);margin-left:6px}
+.bar b{font:600 16px var(--cond);text-align:right;font-variant-numeric:tabular-nums}
+.bar.dn .t::before{background:linear-gradient(90deg,rgba(51,140,237,.35),rgba(51,140,237,.1));border-color:var(--blue)}
+
+.list{margin:0;padding:0;list-style:none;counter-reset:li}
+.list li{counter-increment:li;display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li::before{content:counter(li,decimal-leading-zero);font:600 20px/1.2 var(--cond);color:var(--acc)}
+.note{font-size:13px;color:var(--mute)}
+.pend{border:1px dashed var(--line2);padding:14px 16px;color:var(--mute);font-size:14px}
+dl.def{display:grid;grid-template-columns:200px minmax(0,1fr);margin:0}
+dl.def dt{font:700 15px var(--kr);padding:12px 0;border-bottom:1px solid var(--line)}
+dl.def dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line);color:#cfcfcf;font-size:15px}
+
+#load{font:500 12px var(--mono);color:var(--acc)}
+.status{position:fixed;left:var(--rail);right:0;bottom:0;height:30px;z-index:6;display:flex;align-items:center;gap:18px;padding:0 18px;background:#080808;border-top:1px solid var(--line);font:400 11px var(--mono);color:var(--dim);letter-spacing:.06em;white-space:nowrap;overflow:hidden}
+.status b{color:var(--acc);font-weight:500}
+.status .blink{width:7px;height:12px;background:var(--acc);animation:bl 1.1s steps(2) infinite}
+@keyframes bl{50%{opacity:0}}
+
+@media(max-width:1100px){.g32{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:1fr}}
+@media(max-width:900px){
+ :root{--rail:0px}
+ .rail{position:sticky;top:0;width:auto;inset:auto;flex-direction:row;align-items:stretch;border-right:0;border-bottom:1px solid var(--line)}
+ .brand{display:none}.rail .foot,.rail .haz{display:none}
+ nav.idx{display:flex;overflow-x:auto;padding:0}
+ nav.idx a{flex:none;grid-template-columns:auto;padding:10px 14px}
+ nav.idx a em,nav.idx a span{display:none}
+ #wipe{left:0}.status{left:0}
+ .g2,.g3,.mm{grid-template-columns:1fr}.mm div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
+ dl.def{grid-template-columns:1fr}dl.def dt{border-bottom:0;padding-bottom:0}
+}
+@media(max-width:600px){.g4{grid-template-columns:1fr}.abs div{grid-template-columns:1fr;gap:2px}.chart{height:300px}table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="brand">
+    <b>Character<br><i>Capacity</i><br>Report</b>
+    <small>CCR-H1 // 서브컬처 캐릭터<br>인기 상한 가설 검증</small>
+  </div>
+  <div class="haz" aria-hidden="true"></div>
+  <nav class="idx" id="nav">
+    <a href="#abstract"><span>00</span><div><b>Abstract</b><em>초록</em></div></a>
+    <a href="#data"><span>01</span><div><b>Data</b><em>데이터와 수집 방식</em></div></a>
+    <a href="#results"><span>02</span><div><b>Results</b><em>H1 사이트별 결과</em></div></a>
+    <a href="#compare"><span>03</span><div><b>Compare</b><em>사이트 간 비교</em></div></a>
+    <a href="#classes"><span>04</span><div><b>Classes</b><em>분류별 트렌드</em></div></a>
+    <a href="#linked"><span>05</span><div><b>Linked</b><em>연계 가설</em></div></a>
+    <a href="#names"><span>06</span><div><b>Names</b><em>연도별 상위 캐릭터</em></div></a>
+    <a href="#limits"><span>07</span><div><b>Limits</b><em>한계와 오류 기록</em></div></a>
+    <a href="#method"><span>08</span><div><b>Method</b><em>부록: 정의와 규칙</em></div></a>
+  </nav>
+  <div class="foot">INTERIM BUILD 2026-12-20<br>DATA 2014-12 — 2026-11 · UTC</div>
+</aside>
+<div id="wipe" aria-hidden="true"></div>
+
+<main>
+<!-- 00 ABSTRACT -->
+<section class="view" id="v-abstract" data-view="abstract">
+  <div class="head">
+    <div class="wm" aria-hidden="true">Abstract</div>
+    <div class="code">// 00 — ABSTRACT · 중간 결과</div>
+    <h1 id="abs-title">인기 캐릭터가 동시에 차지하는 자리 수는 늘지 않는다</h1>
+    <div class="en">Is there a ceiling on how many characters can be popular at once?</div>
+  </div>
+  <div class="split">
+    <div>
+      <div class="abs">
+        <div><b>Question</b><p>시장(그림·영상 수)이 커져도, 한 달에 동시에 인기를 나눠 갖는 캐릭터 수에는 위쪽 한계가 있는가. (H1)</p></div>
+        <div><b>Method</b><p>사이트마다 그 사이트 자체의 월간 캐릭터 순위를 만들고(2014-12 ~ 2026-11, 144개월), "유효 캐릭터 수"의 긴 흐름을 행사·계절 흔들림과 나눈 뒤, 변화 시점과 평평한 구간을 데이터로 판정했다.</p></div>
+        <div><b>Result</b><p id="abs-result">불러오는 중…</p></div>
+        <div><b>Limits</b><p>중간 결과다. 4chan, e-hentai, 디시, 레딧 보강 수집이 진행 중이다. 니코니코는 믿을 수 있는 순위 깊이가 12위뿐이라 참고용이다. 중국·한국 쪽 캐릭터 순위는 비어 있다.</p></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><div class="tag">Fig.0 · Danbooru</div><span id="load" aria-live="polite"></span></div>
+      <h3>유효 캐릭터 수: 2020년 이후 평평</h3>
+      <div class="chart" id="c-hero" role="img" aria-label="Danbooru 유효 캐릭터 수 월별 추이와 평평 구간"></div>
+    </div>
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="grid g3" id="abs-figs"></div>
+  <div class="ruler" aria-hidden="true"></div>
+  <div class="ph"><div class="tag">Verdict · 사이트별 판정</div><span class="note">2곳 이상에서 같은 결론이면 H1 지지</span></div>
+  <div class="grid g4" id="abs-verdicts"></div>
+</section>
+
+<!-- 01 DATA -->
+<section class="view" id="v-data" data-view="data">
+  <div class="head">
+    <div class="wm" aria-hidden="true">Data</div>
+    <div class="code">// 01 — DATA SOURCES</div>
+    <h2>사이트마다 자체 순위를 만들어 따로 본다</h2>
+    <div class="en">Each site ranked on its own terms. No merged index.</div>
+  </div>
+  <div class="panel">
+    <div class="tag">Table.1 · 소스</div>
+    <div class="scroll"><table id="t-data">
+      <thead><tr><th>사이트</th><th>무엇을 셌나</th><th>단위</th><th class="n">깊이</th><th class="n">등장 캐릭터</th><th>상태</th></tr></thead>
+      <tbody></tbody>
+    </table></div>
+    <div class="mm">
+      <div><b>Depth</b>믿을 수 있는 순위 깊이. 144개월 중 90%의 달에서 그 순위 캐릭터의 자료가 5건 이상인 가장 깊은 순위.</div>
+      <div><b>Rule</b>다른 사이트 순위를 후보 목록으로 빌려 쓰지 않는다. 표본만으로 순위를 내지 않는다.</div>
+      <div><b>QA</b>완료된 3곳 모두 144개월, 빠진 달 0, 중복 0, 순위 오류 0. 니코니코 2024-06~07은 서비스 장애 기간으로 표시.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 RESULTS -->
+<section class="view" id="v-results" data-view="results">
+  <div class="head">
+    <div class="wm" aria-hidden="true">Results</div>
+    <div class="code">// 02 — H1 RESULTS BY SITE</div>
+    <h2 id="r-title">사이트별 H1 결과</h2>
+    <div class="en">Trend, change points and flat segments, decided by the data.</div>
+  </div>
+  <div class="ctl">
+    <div><span class="lb">Site</span><div class="seg" id="r-site"></div></div>
+    <div><span class="lb">Metric</span><div class="seg" id="r-metric">
+      <button data-v="eff_n" aria-pressed="true">유효 캐릭터 수</button><button data-v="top_share">상위 점유율</button><button data-v="threshold">진입 문턱</button></div></div>
+    <div><span class="lb">Layer</span><div class="seg" id="r-layer">
+      <button data-v="raw" aria-pressed="true">원값</button><button data-v="trend" aria-pressed="true">추세</button><button data-v="seg" aria-pressed="true">구간</button></div></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><div class="tag" id="r-fig">Fig.2</div><span class="chip" id="r-verdict"></span></div>
+    <div class="chart tall" id="c-main" role="img" aria-label="선택한 사이트와 지표의 월별 추이"></div>
+    <div class="mm" id="r-mm"></div>
+  </div>
+  <div class="grid g32" style="margin-top:18px">
+    <div class="panel">
+      <div class="tag">Table.2 · 변화 구간</div>
+      <div class="scroll"><table id="t-seg"><thead><tr><th>구간</th><th class="n">개월</th><th class="n">평균</th><th class="n">연 기울기</th><th class="n">95% 범위</th><th>판정</th></tr></thead><tbody></tbody></table></div>
+      <p class="note" id="r-segnote"></p>
+    </div>
+    <div class="panel">
+      <div class="tag">Fig.2b · 행사·계절 성분</div>
+      <div class="chart short" id="c-season" role="img" aria-label="달력 월별 계절 성분"></div>
+      <p class="note">추세에서 뺀 해마다 반복되는 오르내림. 지우지 않고 따로 본다. 12월·8월(코미케, 연말) 같은 행사 달이 튀는지 확인한다.</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:18px" id="p-elastic">
+    <div class="ph"><div class="tag">Fig.2c · 자료량 vs 문턱 vs 캐릭터 수</div><span class="note">2014-12~2015-11 평균 = 100, 로그 눈금</span></div>
+    <div class="chart" id="c-elastic" role="img" aria-label="자료량, 진입 문턱, 유효 캐릭터 수 지수 비교"></div>
+    <div class="mm" id="r-el"></div>
+  </div>
+</section>
+
+<!-- 03 COMPARE -->
+<section class="view" id="v-compare" data-view="compare">
+  <div class="head">
+    <div class="wm" aria-hidden="true">Compare</div>
+    <div class="code">// 03 — CROSS-SITE</div>
+    <h2>Danbooru는 2020년까지 오른 뒤 멈췄고, Pixiv·니코니코는 처음부터 크게 늘지 않았다</h2>
+    <div class="en">Same metric, each indexed to its own first year.</div>
+  </div>
+  <div class="ctl">
+    <div><span class="lb">Metric</span><div class="seg" id="cp-metric">
+      <button data-v="eff_n" aria-pressed="true">유효 캐릭터 수</button><button data-v="top_share">상위 점유율</button><button data-v="threshold">진입 문턱</button></div></div>
+  </div>
+  <div class="panel">
+    <div class="tag">Fig.3 · 추세 지수</div>
+    <div class="chart tall" id="c-compare" role="img" aria-label="사이트별 추세 지수 비교"></div>
+    <div class="mm">
+      <div><b>Method</b>각 사이트의 추세 성분을 첫 12개월 평균 = 100으로 맞춰 겹쳤다. 단위가 달라 원값은 합치지 않는다.</div>
+      <div><b>Meaning</b>선이 100 근처에서 수평이면, 시장이 커져도 자리 수가 그대로라는 뜻이다.</div>
+      <div><b>Read</b>점선은 참고용(깊이 50 미만) 사이트. 커서를 올리면 그달 지수가 나온다.</div>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <div class="tag">Table.3 · 판정표</div>
+    <div class="scroll"><table id="t-matrix"><thead><tr><th>사이트</th><th>유효 캐릭터 수</th><th>상위 점유율</th><th>진입 문턱</th><th>종합</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">종합 규칙: 유효 캐릭터 수와 상위 점유율이 모두 평평하면 지지, 유효 캐릭터 수만 평평하면 일부 지지, 유효 캐릭터 수가 오르면 반대. 진입 문턱 상승은 H1과 맞는 방향이다.</p>
+  </div>
+</section>
+
+<!-- 04 CLASSES -->
+<section class="view" id="v-classes" data-view="classes">
+  <div class="head">
+    <div class="wm" aria-hidden="true">Classes</div>
+    <div class="code">// 04 — TRENDS BY CLASS</div>
+    <h2>누가 자리를 차지하는가: 분류별 트렌드</h2>
+    <div class="en">Who holds the seats: tenure, media, title.</div>
+  </div>
+  <div class="ctl">
+    <div><span class="lb">Site</span><div class="seg" id="k-site"></div></div>
+    <div><span class="lb">Classify by</span><div class="seg" id="k-mode">
+      <button data-v="tenure" aria-pressed="true">체류 기간</button><button data-v="media">매체</button><button data-v="ip">작품</button></div></div>
+    <div><span class="lb">Scale</span><div class="seg" id="k-scale">
+      <button data-v="pct" aria-pressed="true">비율</button><button data-v="n">자리 수</button></div></div>
+    <div id="k-bands"><span class="lb">Tenure bands (누적 개월)</span>
+      <div class="rng"><label for="k-a" style="margin:0">신규 &lt;</label><input type="range" id="k-a" min="2" max="12" value="3"><output id="o-a">3</output>
+      <label for="k-b" style="margin:0">중기 ≥</label><input type="range" id="k-b" min="6" max="36" value="12"><output id="o-b">12</output>
+      <label for="k-c" style="margin:0">장기 ≥</label><input type="range" id="k-c" min="18" max="96" value="36"><output id="o-c">36</output></div></div>
+  </div>
+  <div class="panel">
+    <div class="ph"><div class="tag" id="k-fig">Fig.4</div><span id="k-load" class="note" aria-live="polite"></span></div>
+    <div class="chart tall" id="c-class" role="img" aria-label="분류별 월간 자리 점유 누적 영역 차트"></div>
+    <div class="mm" id="k-mm"></div>
+  </div>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="panel">
+      <div class="tag">New · 최근 2년 새로 자리 잡은 캐릭터</div>
+      <ol class="list" id="k-new"></ol>
+      <p class="note">2024-12 이후 처음 순위 깊이 안에 들어와, 6개월 이상 머문 캐릭터. 머문 개월 수 순.</p>
+    </div>
+    <div class="panel">
+      <div class="tag">Shift · 작품별 자리 변화</div>
+      <div class="bars" id="k-shift"></div>
+      <p class="note">최근 12개월(2025-12~2026-11) 평균 점유 비율에서 그 전 12개월을 뺀 값(%p). 노랑 증가, 파랑 감소.</p>
+    </div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <div class="tag">Event · 행사형 캐릭터</div>
+    <div class="scroll"><table id="t-event"><thead><tr><th>사이트</th><th>캐릭터</th><th>작품</th><th>몰리는 달</th><th class="n">깊이 안 개월</th><th class="n">해</th></tr></thead><tbody></tbody></table></div>
+    <p class="note">3개 해 이상, 4개월 이상 깊이 안에 들었고, 그중 70% 이상이 달력상 2개 달 이하에 몰린 캐릭터(이항 검정, 다중 비교 보정 후 p&lt;0.05). 행사 덕에 자리를 지키는 유형이다. 차지하는 자리는 매달 1% 미만으로 작다.</p>
+  </div>
+</section>
+
+<!-- 05 LINKED -->
+<section class="view" id="v-linked" data-view="linked">
+  <div class="head">
+    <div class="wm" aria-hidden="true">Linked</div>
+    <div class="code">// 05 — LINKED HYPOTHESES</div>
+    <h2>연계 가설은 H1을 해석하는 보조 분석이다</h2>
+    <div class="en">H2 replacement · H3 structure · H5 big titles</div>
+  </div>
+  <div class="grid g3">
+    <div class="panel"><div class="tag">H2 · 대체</div><h3>새 캐릭터가 들어오면 기존 캐릭터가 밀려난다</h3>
+      <p class="note">상태: 검정 전.</p>
+      <p>순위 깊이가 고정된 표에서는 들어온 만큼 나가는 것이 당연해서 이 표로는 검정이 안 된다. 깊이를 고정하지 않은 전체 자료(Danbooru, e-hentai)로 "신규 자료 증가 → 기존 캐릭터 자료 감소"를 본다.</p></div>
+    <div class="panel"><div class="tag">H3 · 구성</div><h3>자리는 장기 캐릭터와 반짝 캐릭터로 나뉜다</h3>
+      <p class="note">상태: 탐색 중. 04 분류 화면에서 확인.</p>
+      <p id="h3-text">불러오는 중…</p></div>
+    <div class="panel"><div class="tag">H5 · 대형 작품</div><h3>대형 작품이 나온 해에 장기 캐릭터가 몰린다</h3>
+      <p class="note">상태: 검정 전.</p>
+      <p>"작품 수에도 한계" 부분은 이미 반대 결과다(Danbooru 상위 50의 작품 수 연 +7.1%, p=0.0001). 남은 부분은 4chan·e-hentai·디시 수집 뒤 작품 단위로 본다.</p></div>
+  </div>
+</section>
+
+<!-- 06 NAMES -->
+<section class="view" id="v-names" data-view="names">
+  <div class="head">
+    <div class="wm" aria-hidden="true">Names</div>
+    <div class="code">// 06 — TOP BY YEAR</div>
+    <h2 id="n-title">연도별 상위 캐릭터</h2>
+    <div class="en">Who actually held the top seats.</div>
+  </div>
+  <div class="ctl">
+    <div><span class="lb">Site</span><div class="seg" id="n-site"></div></div>
+    <div><span class="lb">Year</span><div class="seg" id="n-year"></div></div>
+  </div>
+  <div class="grid g2">
+    <div class="panel"><div class="tag">Top 10 · 캐릭터</div><div class="bars" id="n-chars"></div><p class="note" id="n-unit"></p></div>
+    <div class="panel"><div class="tag">Top 5 · 작품</div><div class="bars" id="n-ips"></div><p class="note">그해 순위 깊이 안에 든 캐릭터-월 수(자리 수) 합계.</p></div>
+  </div>
+</section>
+
+<!-- 07 LIMITS -->
+<section class="view" id="v-limits" data-view="limits">
+  <div class="head">
+    <div class="wm" aria-hidden="true">Limits</div>
+    <div class="code">// 07 — LIMITS & ERROR LOG</div>
+    <h2>결론을 읽을 때 알아야 할 것</h2>
+    <div class="en">What this report cannot say.</div>
+  </div>
+  <div class="grid g2">
+    <div class="panel"><div class="tag">Limits · 한계</div><ol class="list">
+      <li><div><b>지역 공백.</b> 중국(티에바, NGA, 웨이보)과 한국 캐릭터 순위를 만들 곳이 없었다. 결론은 일본·영어권 기준이다.</div></li>
+      <li><div><b>깊이 차이.</b> Pixiv는 약 90위, 니코니코는 12위까지만 믿을 수 있다. 니코니코는 판정에 쓰지 않는다.</div></li>
+      <li><div><b>X·검색량 없음.</b> X는 유료 API, 구글 트렌드와 위키 조회수는 클라우드 접속 제한으로 뺐다.</div></li>
+      <li><div><b>시작 시점 영향.</b> 2014-12 이전 기록이 없어 초반 몇 년은 "신규"가 많아 보인다.</div></li>
+      <li><div><b>이름 사전.</b> 사전에 없는 새 캐릭터는 못 잡는다. 매칭 안 된 상위 단어는 사이트별로 따로 기록했다.</div></li>
+    </ol></div>
+    <div class="panel"><div class="tag">Log · 오류와 수정</div><ol class="list">
+      <li><div>의상 변형 태그 때문에 대표 캐릭터 이름이 "모호"로 빠지던 매칭 오류를 고쳤다(원 캐릭터로 합침).</div></li>
+      <li><div>아주 작은 기울기가 기준이 되어 최소 길이가 472개월로 나오던 계산을 고쳤다(평균의 2% 하한).</div></li>
+      <li><div>진입 문턱 상승을 "반대"로 표시하던 판정을 고쳤다. 문턱 상승은 H1이 예상하는 방향이다.</div></li>
+      <li><div>행사형 기준이 느슨해 175명이 잡히던 것을 이항 검정과 최소 4개월로 좁혔다.</div></li>
+      <li><div>표본만으로 순위를 내지 않는다. 4chan은 표본으로 후보만 찾고 전체 검색 수로 다시 센다.</div></li>
+    </ol></div>
+  </div>
+</section>
+
+<!-- 08 METHOD -->
+<section class="view" id="v-method" data-view="method">
+  <div class="head">
+    <div class="wm" aria-hidden="true">Method</div>
+    <div class="code">// 08 — APPENDIX</div>
+    <h2>정의와 판정 규칙</h2>
+    <div class="en">Definitions, fixed before results.</div>
+  </div>
+  <div class="panel"><dl class="def">
+    <dt>유효 캐릭터 수</dt><dd>그달 깊이 안 캐릭터들의 자료 비율 s로 계산한 1 / Σs². 자료를 고르게 나눠 가지면 커지고, 몇 명이 독차지하면 작아진다. H1의 핵심 지표.</dd>
+    <dt>상위 점유율</dt><dd>깊이 안 자료 합계 중 상위 50명(깊이 50 미만이면 10명)의 비율.</dd>
+    <dt>진입 문턱</dt><dd>100위(깊이가 더 얕으면 마지막 순위) 캐릭터의 자료 수. 상한이 있으면 시장이 커질수록 오른다.</dd>
+    <dt>분모</dt><dd>사이트 전체 투고가 아니라 깊이 안 캐릭터 자료의 합계. 캐릭터 없는 그림을 빼기 위해서다.</dd>
+    <dt>성분 분리</dt><dd>STL로 월별 값을 추세, 해마다 반복(계절·행사), 나머지로 나눈다. 판정은 추세로 한다.</dd>
+    <dt>변화 시점</dt><dd>PELT로 구간 수와 위치를 데이터가 정한다(최소 12개월). 사람이 고르지 않는다.</dd>
+    <dt>평평 판정</dt><dd>구간 기울기의 95% 범위(Newey-West)가 ±허용폭 안에 모두 들어오면 평평. 허용폭은 그 사이트에서 이미 본 뚜렷한 증가 속도의 1/4(최소 평균의 2%).</dd>
+    <dt>최소 길이</dt><dd>그 증가 속도가 있었다면 5% 수준, 검정력 80%로 잡혔을 길이(AR(1) 보정). 평평 구간이 이보다 짧으면 판정하지 않는다. 사이트마다 다르다.</dd>
+    <dt>사이트 판정</dt><dd>유효 캐릭터 수와 상위 점유율이 모두 평평하면 지지. 2곳 이상에서 같으면 H1 지지.</dd>
+    <dt>자료량 탄력성</dt><dd>log(문턱), log(유효 캐릭터 수)를 log(자료량)에 회귀한 기울기. 문턱이 1에 가깝고 캐릭터 수가 0에 가까우면 "늘어난 자료는 기존 자리 경쟁으로 간다".</dd>
+  </dl></div>
+</section>
+</main>
+<div class="status" aria-hidden="true"><span class="blink"></span><span>CCR // <b>H1</b> INTERIM</span><span id="st-sites">SITES —</span><span>PERIOD 2014-12 → 2026-11 · 144 MONTHS · UTC</span><span>NEXT: 4CHAN · E-HENTAI · DC · REDDIT+</span></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLOR = {danbooru:'#d28e05', pixiv_ranking:'#338ced', nico:'#eb6263', reddit:'#00a888', fourchan_a:'#9887ef', fourchan_v:'#e24d8b'};
+const CAT = ['#d28e05','#338ced','#eb6263','#00a888','#9887ef','#e24d8b'];
+const GRAY = '#555', GRAY2 = '#333';
+const PENDING = [
+  ['4chan /a/','애니 게시판 글에서 캐릭터 언급','언급 글 수','수집 중 (약 30시간)'],
+  ['4chan /v/·/vg/','게임 게시판 글에서 캐릭터 언급','언급 글 수','수집 중'],
+  ['e-hentai','동인지 캐릭터 태그 전체','갤러리 수','수집 중 (40~80시간)'],
+  ['디시인사이드','애니·게임 갤러리 전체 월별 글 수(작품 단위)','글 수','범위 확정 후 수집'],
+  ['레딧 (보강)','일반 애니·게임 서브레딧 16곳 제목','언급 글 수','보강 수집 중 (현재 깊이 1)'],
+];
+const METRIC = {eff_n:'유효 캐릭터 수', top_share:'상위 점유율', threshold:'진입 문턱'};
+const SV = {flat:'평평', rising:'상승', falling:'하락', unclear:'불분명'};
+const S = {sum:null, chars:{}, site:'danbooru', metric:'eff_n', layer:{raw:1,trend:1,seg:1}, cmetric:'eff_n',
+  ksite:'danbooru', kmode:'tenure', kscale:'pct', nsite:'danbooru', nyear:null, charts:{}};
+
+function verdictKo(v){
+  const ref = /reference/.test(v);
+  const base = v.startsWith('support (partly)') ? ['일부 지지','part'] : v.startsWith('support') ? ['지지','yes'] : v.startsWith('against') ? ['반대','no'] : ['판단 불가','na'];
+  return {text: base[0], cls: base[1], ref};
+}
+function segDir(g){ if (g.flat) return 'flat'; if (g.ci[0] > 0) return 'rising'; if (g.ci[1] < 0) return 'falling'; return 'unclear'; }
+const fmt = (v, m) => v == null ? '—' : m === 'top_share' ? (v*100).toFixed(1)+'%' : (Math.abs(v) >= 100 ? v.toFixed(0) : v.toFixed(1));
+const fmtSlope = (v, m) => v == null ? '—' : (v >= 0 ? '+' : '') + (m === 'top_share' ? (v*100).toFixed(2)+'%p' : v.toFixed(1));
+const site = id => S.sum.sites.find(s => s.site === id);
+
+/* ---------- echarts base ---------- */
+const AX = {axisLine:{lineStyle:{color:'#3a3a3a'}}, axisTick:{lineStyle:{color:'#3a3a3a'}}, axisLabel:{color:'#8e8e8e', fontFamily:'IBM Plex Mono, monospace', fontSize:11}, splitLine:{lineStyle:{color:'#1f1f1f', type:'dashed'}}};
+const TIP = {backgroundColor:'rgba(8,8,8,.96)', borderColor:'#d28e05', borderWidth:1, padding:[10,12], textStyle:{color:'#ececec', fontSize:13, fontFamily:'Noto Sans KR, sans-serif'}, extraCssText:'border-radius:0;box-shadow:none;'};
+function chart(id){
+  if (S.charts[id]) return S.charts[id];
+  const el = $(id); const c = echarts.init(el, null, {renderer:'canvas'});
+  const ro = new ResizeObserver(() => c.resize()); ro.observe(el);
+  return S.charts[id] = c;
+}
+function base(extra){
+  return Object.assign({animationDuration:600, animationEasing:'cubicOut', textStyle:{fontFamily:'Noto Sans KR, sans-serif'},
+    grid:{left:56, right:24, top:28, bottom:44}, tooltip:Object.assign({trigger:'axis', axisPointer:{type:'line', lineStyle:{color:'#d28e05', width:1, type:'dashed'}}}, TIP)}, extra);
+}
+function monthAxis(months){ return Object.assign({type:'category', data:months, boundaryGap:false, axisLabel:Object.assign({}, AX.axisLabel, {interval:(i,v)=>v.endsWith('-01') && (+v.slice(0,4))%2===0, formatter:v=>v.slice(0,4)})}, {axisLine:AX.axisLine, axisTick:{show:false}}); }
+
+/* ---------- loading ---------- */
+async function getJSON(url, onp){
+  const r = await fetch(url); if (!r.ok) throw new Error(url+' '+r.status);
+  const rd = r.body.getReader(); const parts = []; let n = 0;
+  for(;;){ const {done, value} = await rd.read(); if (done) break; parts.push(value); n += value.length; onp && onp(n); }
+  const all = new Uint8Array(n); let o = 0; for (const p of parts){ all.set(p, o); o += p.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
+async function chars(id, lab){
+  if (S.chars[id]) return S.chars[id];
+  const d = await getJSON('data/chars-'+id+'.json', n => { if (lab) lab.textContent = '캐릭터 자료 받는 중 '+(n/1024/1024).toFixed(1)+' MB'; });
+  if (lab) lab.textContent = '';
+  return S.chars[id] = d;
+}
+
+/* ---------- abstract ---------- */
+function renderAbstract(){
+  const d = site('danbooru'), e = d.series.eff_n, th = d.series.threshold;
+  const last = e.segments[e.segments.length-1];
+  const M = S.sum.months, n = M.length;
+  const support = S.sum.sites.filter(s => verdictKo(s.verdict).cls === 'yes' && !verdictKo(s.verdict).ref).length;
+  $('abs-result').textContent = `판정에 쓰는 사이트 ${S.sum.sites.filter(s=>!s.reference_only).length}곳 중 ${support}곳에서 H1 지지. Danbooru는 ${last.from}부터 ${last.n}개월 동안 유효 캐릭터 수가 약 ${last.mean.toFixed(0)}명에서 평평했고(연 ${fmtSlope(last.slope)}, 95% 범위 ${last.ci[0].toFixed(1)}~${last.ci[1].toFixed(1)}), 같은 기간 100위 문턱은 ${th.raw[M.indexOf(last.from)].toFixed(0)}건에서 ${th.raw[n-1].toFixed(0)}건으로 올랐다. 늘어난 자료는 새 자리가 아니라 기존 자리 경쟁으로 갔다.`;
+  const el = d.elasticity;
+  $('abs-figs').innerHTML = [
+    [`${last.mean.toFixed(0)}<small>명</small>`, `Danbooru 유효 캐릭터 수, ${last.from} 이후 평균. 연 기울기 ${fmtSlope(last.slope)} (평평 판정)`],
+    [`×${(th.raw[n-1]/th.raw[M.indexOf(last.from)]).toFixed(1)}`, `같은 기간 100위 진입 문턱 (${th.raw[M.indexOf(last.from)].toFixed(0)} → ${th.raw[n-1].toFixed(0)}건/월)`],
+    el.threshold ? [`${el.threshold.beta.toFixed(2)} <small>vs</small> ${el.eff_n.beta.toFixed(2)}`, `자료량 1% 증가 시 문턱 ${el.threshold.beta.toFixed(2)}%, 유효 캐릭터 수 ${el.eff_n.beta.toFixed(2)}% 증가 (탄력성)`] : null
+  ].filter(Boolean).map(([f,l]) => `<div class="panel"><div class="fig acc">${f}</div><div class="figl">${esc(l)}</div></div>`).join('');
+  $('abs-verdicts').innerHTML = S.sum.sites.map(s => { const v = verdictKo(s.verdict);
+    return `<div class="panel vc"><div class="site" style="color:${COLOR[s.site]}">${esc(s.name)}</div><div class="meta">${esc(s.region)} · 깊이 ${s.depth}</div>
+      <span class="chip ${v.cls}">${v.text}</span>${v.ref ? '<span class="ref">REFERENCE ONLY</span>' : ''}</div>`; }).join('')
+    + PENDING.map(p => `<div class="panel vc wait"><div class="site">${esc(p[0])}</div><div class="meta">${esc(p[3])}</div><span class="chip na">대기</span></div>`).join('');
+  drawSeries('c-hero', 'danbooru', 'eff_n', {raw:1, trend:1, seg:1}, true);
+}
+
+/* ---------- series chart ---------- */
+function drawSeries(cid, sid, metric, layer, compact){
+  const s = site(sid), ser = s.series[metric], M = S.sum.months, col = COLOR[sid];
+  const pct = metric === 'top_share';
+  const val = v => v == null ? null : pct ? +(v*100).toFixed(3) : +v.toFixed(3);
+  const areas = layer.seg ? ser.segments.map(g => {
+    const dir = segDir(g);
+    return [{xAxis:g.from, itemStyle:{color: dir==='flat' ? 'rgba(210,142,5,.13)' : 'rgba(255,255,255,.025)', borderColor: dir==='flat' ? 'rgba(210,142,5,.6)' : 'rgba(255,255,255,.12)', borderWidth:1, borderType:'dashed'},
+      label:{show:!compact || dir==='flat', position:'insideTop', color: dir==='flat' ? '#f5c542' : '#8e8e8e', fontFamily:'Barlow Condensed, sans-serif', fontSize:13, fontWeight:600,
+        formatter: SV[dir] + (compact ? '' : '  ' + fmtSlope(g.slope, metric) + '/년')}}, {xAxis:g.to}];
+  }) : [];
+  const series = [];
+  if (layer.raw) series.push({name:'원값', type:'line', data:ser.raw.map(val), showSymbol:false, lineStyle:{width:1.2, color:'#6e6e6e'}, itemStyle:{color:'#8e8e8e'}, emphasis:{disabled:true}, z:2});
+  if (layer.trend) series.push({name:'추세', type:'line', data:ser.trend.map(val), showSymbol:false, smooth:false, lineStyle:{width:2.4, color:col}, itemStyle:{color:col}, z:3});
+  if (!series.length) series.push({name:'추세', type:'line', data:ser.trend.map(val), showSymbol:false, lineStyle:{width:0}});
+  series[0].markArea = {silent:true, data:areas};
+  const gaps = (s.gaps||[]);
+  if (gaps.length) series[0].markLine = {silent:true, symbol:'none', lineStyle:{color:'#eb6263', type:'dotted'}, label:{color:'#eb6263', formatter:'장애'}, data:gaps.map(m=>({xAxis:m}))};
+  chart(cid).setOption(base({
+    grid: compact ? {left:44, right:14, top:24, bottom:34} : {left:58, right:24, top:30, bottom:70},
+    legend: compact ? undefined : {top:0, right:0, textStyle:{color:'#bdbdbd'}, itemWidth:18, itemHeight:3, icon:'rect'},
+    tooltip: Object.assign({}, base().tooltip, {formatter: ps => {
+      const i = ps[0].dataIndex, m = M[i], g = ser.segments.find(x => m >= x.from && m <= x.to);
+      return `<div style="font:600 15px Barlow Condensed;letter-spacing:.1em;color:#f5c542">${m}</div>`
+        + `<div>원값 <b>${fmt(ser.raw[i], metric)}</b></div><div>추세 <b>${fmt(ser.trend[i], metric)}</b></div>`
+        + `<div>계절·행사 <b>${ser.seasonal[i] >= 0 ? '+' : ''}${fmt(ser.seasonal[i], metric)}</b></div>`
+        + (g ? `<div style="margin-top:4px;color:#8e8e8e">구간 ${g.from}~${g.to} · 연 ${fmtSlope(g.slope, metric)} · ${SV[segDir(g)]}</div>` : '');
+    }}),
+    xAxis: monthAxis(M),
+    yAxis: Object.assign({type:'value', scale:true, axisLabel:Object.assign({}, AX.axisLabel, {formatter: v => pct ? v+'%' : v})}, {splitLine:AX.splitLine}),
+    dataZoom: compact ? [] : [{type:'inside'}, {type:'slider', height:18, bottom:14, borderColor:'#2a2a2a', fillerColor:'rgba(210,142,5,.15)', handleStyle:{color:'#d28e05'}, textStyle:{color:'#8e8e8e'}, dataBackground:{lineStyle:{color:'#444'}, areaStyle:{color:'#222'}}}],
+    series
+  }), true);
+}
+
+/* ---------- results ---------- */
+const MM = {
+  eff_n: ['깊이 안 캐릭터들의 그달 자료 비율로 1/Σs²를 계산. 몇 명이 독차지하면 작고, 고르게 나누면 크다.', '시장이 커지는데 이 값이 평평하면 "동시에 인기를 나눠 갖는 자리 수"가 늘지 않는다는 뜻(H1).', '노란 음영 = 데이터가 판정한 평평 구간. 회색 = 원값, 색선 = 추세. 드래그·휠로 기간 확대.'],
+  top_share: ['깊이 안 자료 합계 중 상위 50명(깊이 50 미만이면 10명)이 가진 비율.', '평평하면 상위권 독점이 심해지지도 풀리지도 않는다. 유효 캐릭터 수와 함께 평평해야 지지.', '음영 구간 이름 옆 숫자는 연간 변화(%p).'],
+  threshold: ['100위(깊이가 얕으면 마지막 순위) 캐릭터의 그달 자료 수.', '자리 수가 고정이면 시장이 커질수록 문턱이 오른다. 상승은 H1과 맞는 방향이다.', '자료 수 기준이라 사이트 규모에 따라 함께 움직인다. Fig.2c에서 자료량과 비교.']
+};
+function renderResults(){
+  const s = site(S.site), ser = s.series[S.metric], v = verdictKo(s.verdict);
+  $('r-title').textContent = `${s.name}: ${METRIC[S.metric]} — ${SV[ser.verdict]}`;
+  $('r-fig').textContent = `Fig.2 · ${s.name} · ${METRIC[S.metric]}`;
+  const ch = $('r-verdict'); ch.className = 'chip ' + v.cls; ch.textContent = '사이트 종합: ' + v.text + (v.ref ? ' (참고용)' : '');
+  drawSeries('c-main', S.site, S.metric, S.layer, false);
+  const [a,b,c] = MM[S.metric];
+  $('r-mm').innerHTML = `<div><b>Method</b>${esc(a)} 자료: ${esc(s.how)}.</div><div><b>Meaning</b>${esc(b)}</div><div><b>Read</b>${esc(c)}</div>`;
+  $('t-seg').tBodies[0].innerHTML = ser.segments.map(g => { const d = segDir(g);
+    return `<tr><td>${g.from} ~ ${g.to}</td><td class="n">${g.n}</td><td class="n">${fmt(g.mean, S.metric)}</td><td class="n">${fmtSlope(g.slope, S.metric)}</td><td class="n">${fmtSlope(g.ci[0], S.metric)} ~ ${fmtSlope(g.ci[1], S.metric)}</td><td>${d==='flat' ? '<b class="acc">평평</b>' : SV[d]}</td></tr>`; }).join('');
+  const flat = ser.segments.filter(g => g.flat);
+  $('r-segnote').textContent = `허용폭 ±${fmtSlope(ser.margin, S.metric).replace('+','')}/년. ` + (flat.length ? `평평 구간 최소 길이(검정력 기준): ${flat.map(g=>g.min_len ?? '—').join(', ')}개월.` : '평평 구간 없음.');
+  // seasonal by calendar month (mean of seasonal component)
+  const M = S.sum.months, acc = Array.from({length:12}, () => []);
+  ser.seasonal.forEach((x, i) => { if (x != null) acc[+M[i].slice(5)-1].push(x); });
+  const mean = acc.map(a => a.reduce((p,q)=>p+q,0)/a.length);
+  const pct = S.metric === 'top_share';
+  chart('c-season').setOption(base({grid:{left:52, right:16, top:16, bottom:30},
+    tooltip:Object.assign({}, base().tooltip, {trigger:'item', formatter: p => `${p.dataIndex+1}월 평균 ${p.value >= 0 ? '+' : ''}${pct ? p.value.toFixed(2)+'%p' : p.value.toFixed(1)}`}),
+    xAxis:{type:'category', data:[...Array(12)].map((_,i)=>i+1+'월'), axisLabel:AX.axisLabel, axisLine:AX.axisLine, axisTick:{show:false}},
+    yAxis:{type:'value', axisLabel:AX.axisLabel, splitLine:AX.splitLine},
+    series:[{type:'bar', barWidth:'52%', data:mean.map(v => ({value:+(pct ? v*100 : v).toFixed(3), itemStyle:{color: v >= 0 ? COLOR[S.site] : '#4a4a4a', borderRadius: v>=0 ? [3,3,0,0] : [0,0,3,3]}}))}]
+  }), true);
+  // elasticity indexed chart
+  const ok = !!(s.elasticity && s.elasticity.threshold);
+  $('p-elastic').style.display = ok ? '' : 'none';
+  if (ok){
+    const idx = arr => { const b = arr.slice(0,12).reduce((p,q)=>p+q,0)/12; return arr.map(x => x == null ? null : +(x/b*100).toFixed(2)); };
+    const lines = [['자료량', s.volume, '#ececec'], ['진입 문턱', s.series.threshold.trend, '#eb6263'], ['유효 캐릭터 수', s.series.eff_n.trend, COLOR[S.site]]];
+    chart('c-elastic').setOption(base({grid:{left:52, right:24, top:40, bottom:36},
+      legend:{top:0, left:0, textStyle:{color:'#bdbdbd'}, itemWidth:18, itemHeight:3, icon:'rect'},
+      tooltip:Object.assign({}, base().tooltip, {valueFormatter: v => v == null ? '—' : v.toFixed(0)}),
+      xAxis:monthAxis(M), yAxis:{type:'log', logBase:2, axisLabel:AX.axisLabel, splitLine:AX.splitLine, min:50},
+      series:lines.map(([n, arr, c]) => ({name:n, type:'line', data:idx(arr), showSymbol:false, lineStyle:{width: n==='자료량' ? 1.6 : 2.4, color:c, type: n==='자료량' ? 'dashed' : 'solid'}, itemStyle:{color:c},
+      }))
+    }), true);
+    const e = s.elasticity;
+    $('r-el').innerHTML = `<div><b>Method</b>자료량(깊이 안 자료 합계), 진입 문턱 추세, 유효 캐릭터 수 추세를 같은 기준(첫 12개월 = 100)으로 맞췄다.</div>
+      <div><b>Effect</b>자료량 1% 증가 → 문턱 ${e.threshold.beta.toFixed(2)}% (95% ${e.threshold.ci[0].toFixed(2)}~${e.threshold.ci[1].toFixed(2)}), 캐릭터 수 ${e.eff_n.beta.toFixed(2)}% (${e.eff_n.ci[0].toFixed(2)}~${e.eff_n.ci[1].toFixed(2)}).</div>
+      <div><b>Trend</b>자료와 문턱은 같이 오르고 캐릭터 수는 거의 그대로다. 늘어난 자료는 새 자리 대신 기존 자리 경쟁으로 간다.</div>`;
+  }
+}
+
+/* ---------- compare ---------- */
+function renderCompare(){
+  const M = S.sum.months, m = S.cmetric;
+  const series = S.sum.sites.map(s => {
+    const t = s.series[m].trend, b = t.slice(0,12).filter(x=>x!=null), b0 = b.reduce((p,q)=>p+q,0)/b.length;
+    return {name:s.name, type:'line', data:t.map(x => x == null ? null : +(x/b0*100).toFixed(2)), showSymbol:false,
+      lineStyle:{width:2.4, color:COLOR[s.site], type: s.reference_only ? 'dashed' : 'solid'}, itemStyle:{color:COLOR[s.site]}};
+  });
+  series[0].markLine = {silent:true, symbol:'none', lineStyle:{color:'#5c5c5c', type:'solid'}, label:{show:false}, data:[{yAxis:100}]};
+  chart('c-compare').setOption(base({grid:{left:52, right:24, top:40, bottom:40},
+    legend:{top:0, left:0, textStyle:{color:'#bdbdbd'}, itemWidth:18, itemHeight:3, icon:'rect'},
+    tooltip:Object.assign({}, base().tooltip, {valueFormatter: v => v == null ? '—' : v.toFixed(0)}),
+    xAxis:monthAxis(M), yAxis:{type:'value', scale:true, axisLabel:AX.axisLabel, splitLine:AX.splitLine}, series
+  }), true);
+  $('t-matrix').tBodies[0].innerHTML = S.sum.sites.map(s => { const v = verdictKo(s.verdict);
+    const c = k => { const d = s.series[k].verdict; return d === 'flat' ? '<b class="acc">평평</b>' : SV[d]; };
+    return `<tr><td style="color:${COLOR[s.site]};font-weight:700">${esc(s.name)}${s.reference_only ? ' <span class="note">(참고용)</span>' : ''}</td><td>${c('eff_n')}</td><td>${c('top_share')}</td><td>${c('threshold')}</td><td><span class="chip ${v.ref ? 'na' : v.cls}">${v.text}${v.ref ? ' · 참고용' : ''}</span></td></tr>`; }).join('');
+}
+
+/* ---------- classes ---------- */
+const MEDIA = [['game','게임'],['anime','애니'],['manga','만화'],['vtuber','버튜버'],['vocaloid','보컬로이드']];
+async function renderClasses(){
+  const sid = S.ksite, s = site(sid), lab = $('k-load');
+  $('k-bands').style.display = S.kmode === 'tenure' ? '' : 'none';
+  const d = await chars(sid, lab);
+  if (sid !== S.ksite) return;
+  const M = d.months, N = M.length, C = d.chars;
+  let names, colors, bucket;
+  if (S.kmode === 'tenure'){
+    const a = +$('k-a').value, b = Math.max(+$('k-b').value, a+1), c = Math.max(+$('k-c').value, b+1);
+    names = [`신규 (<${a}개월)`, `단기 (${a}~${b-1})`, `중기 (${b}~${c-1})`, `장기 (${c}+)`];
+    colors = ['#338ced', '#86b3e0', '#8f8f8f', '#d28e05'];
+    bucket = null; // computed per month below
+    var cuts = [a,b,c];
+  } else if (S.kmode === 'media'){
+    names = MEDIA.map(x=>x[1]).concat(['기타·미상']); colors = CAT.slice(0,5).concat([GRAY]);
+    const ix = Object.fromEntries(MEDIA.map((x,i)=>[x[0],i]));
+    bucket = v => ix[v[4]] ?? 5;
+  } else {
+    const tot = {};
+    for (const v of Object.values(C)){ let t = 0; for (let i=1;i<v[6].length;i+=2) t += v[6][i]; if (v[2]) tot[v[2]] = (tot[v[2]]||0) + t; }
+    const top = Object.entries(tot).sort((p,q)=>q[1]-p[1]).slice(0,6).map(x=>x[0]);
+    const ix = Object.fromEntries(top.map((x,i)=>[x,i]));
+    names = top.map(x => s.ipname[x] || x).concat(['기타 작품','작품 미상']); colors = CAT.concat([GRAY, GRAY2]);
+    bucket = v => v[2] ? (ix[v[2]] ?? 6) : 7;
+  }
+  const K = names.length, cnt = Array.from({length:K}, () => new Float64Array(N)), tot = new Float64Array(N);
+  for (const v of Object.values(C)){
+    const r = v[6]; let age = 0;
+    for (let i=0;i<r.length;i+=2) for (let m=r[i]; m<r[i]+r[i+1]; m++){
+      age++;
+      const k = bucket ? bucket(v) : (age < cuts[0] ? 0 : age < cuts[1] ? 1 : age < cuts[2] ? 2 : 3);
+      cnt[k][m]++; tot[m]++;
+    }
+  }
+  const pct = S.kscale === 'pct';
+  const series = names.map((nm, k) => ({name:nm, type:'line', stack:'all', showSymbol:false, data:Array.from(cnt[k], (x,m) => pct ? +(x/tot[m]*100).toFixed(2) : x),
+    lineStyle:{width:0}, areaStyle:{color:colors[k], opacity:.9}, itemStyle:{color:colors[k]}, emphasis:{focus:'series'}}));
+  if (S.kmode === 'tenure') series[K-1].markArea = {silent:true, data:[[{xAxis:M[0], itemStyle:{color:'rgba(0,0,0,.45)'}, label:{show:true, color:'#bdbdbd', position:'insideTop', formatter:'자료 시작 영향', fontSize:12}}, {xAxis:M[Math.min(N-1, cuts[2])]}]]};
+  chart('c-class').setOption(base({grid:{left:52, right:24, top:56, bottom:40},
+    legend:{top:0, left:0, textStyle:{color:'#bdbdbd'}, itemWidth:14, itemHeight:10},
+    tooltip:Object.assign({}, base().tooltip, {valueFormatter: v => pct ? v.toFixed(1)+'%' : v.toFixed(0)+'자리', order:'seriesDesc'}),
+    xAxis:monthAxis(M), yAxis:{type:'value', max: pct ? 100 : null, axisLabel:Object.assign({}, AX.axisLabel, {formatter: v => pct ? v+'%' : v}), splitLine:AX.splitLine},
+    series
+  }), true);
+  $('k-fig').textContent = `Fig.4 · ${s.name} · ${({tenure:'체류 기간', media:'매체', ip:'작품'})[S.kmode]}`;
+  const MMK = {
+    tenure:['캐릭터마다 그달까지 순위 깊이 안에 들어 있던 누적 개월 수로 자리를 나눴다. 구간 경계는 위 슬라이더로 바꾼다.', '장기 비율이 늘면 고참이 자리를 굳히는 것, 신규 비율이 늘면 교체가 빨라지는 것이다.', `왼쪽 어두운 부분은 2014-12 이전 기록이 없어 "신규"가 부풀려진 기간이다.`],
+    media:['캐릭터의 원작 매체(작품 단위 메타데이터)로 자리를 나눴다.', '자리 수가 고정일 때 어떤 매체가 자리를 넓혀 왔는지 보여준다.', '"기타·미상"은 오리지널, 소설, 서양 만화, 매칭 안 된 작품을 묶었다.'],
+    ip:['전체 기간 자리 합계 상위 6개 작품과 나머지로 나눴다.', '한 작품이 자리를 얼마나 가져가는지, 대형 작품이 나온 뒤 구성이 어떻게 바뀌는지 본다(H5 보조).', '범례를 눌러 작품을 끄고 켤 수 있다.']
+  }[S.kmode];
+  $('k-mm').innerHTML = `<div><b>Method</b>${esc(MMK[0])}</div><div><b>Meaning</b>${esc(MMK[1])}</div><div><b>Read</b>${esc(MMK[2])}</div>`;
+  // new settled
+  const start = N - 24, rows = [];
+  for (const [id, v] of Object.entries(C)){ const r = v[6]; if (r[0] < start) continue; let t = 0; for (let i=1;i<r.length;i+=2) t += r[i]; if (t >= 6) rows.push([v, t, M[r[0]]]); }
+  rows.sort((p,q) => q[1]-p[1] || (p[2] < q[2] ? -1 : 1));
+  $('k-new').innerHTML = rows.slice(0,12).map(([v,t,f]) => `<li><div><b>${esc(v[1] || v[0])}</b>${v[1] ? ' <span class="note">'+esc(v[0])+'</span>' : ''}<br><span class="note">${esc(v[3] || v[2] || '작품 미상')} · ${f}부터 · ${t}개월</span></div></li>`).join('') || '<li><div class="note">해당 캐릭터 없음</div></li>';
+  // IP shift
+  const a0 = N-24, a1 = N-12, sh = {};
+  for (const v of Object.values(C)){ if (!v[2]) continue; const r = v[6];
+    for (let i=0;i<r.length;i+=2) for (let m=Math.max(r[i],a0); m<r[i]+r[i+1]; m++){ const o = sh[v[2]] ||= [0,0]; o[m >= a1 ? 1 : 0] += 1/tot[m]; } }
+  const dl = Object.entries(sh).map(([k,[p,q]]) => [k, (q-p)/12*100]).sort((p,q)=>q[1]-p[1]);
+  const pick = dl.slice(0,5).concat(dl.slice(-5).reverse()), mx = Math.max(...pick.map(x=>Math.abs(x[1])), 1e-9);
+  $('k-shift').innerHTML = pick.map(([k, x], i) => `<div class="bar ${x < 0 ? 'dn' : ''}"><i>${x >= 0 ? '▲' : '▼'}</i><div class="t" style="--w:${(Math.abs(x)/mx*100).toFixed(1)}%">${esc(s.ipname[k] || k)}<small>${esc(s.ipname[k] ? k : '')}</small></div><b>${x >= 0 ? '+' : ''}${x.toFixed(2)}%p</b></div>`).join('');
+  // H3 text (tenure share)
+  if (S.kmode === 'tenure'){
+    const lastShare = cnt[3][N-1]/tot[N-1]*100, mid = cnt[3][Math.floor(N/2)]/tot[Math.floor(N/2)]*100;
+    S.h3 = `${s.name} 기준, 누적 ${cuts[2]}개월 이상 머문 장기 캐릭터가 ${M[Math.floor(N/2)]}에는 자리의 ${mid.toFixed(0)}%, ${M[N-1]}에는 ${lastShare.toFixed(0)}%를 차지했다.`;
+  }
+}
+
+/* ---------- linked ---------- */
+async function renderLinked(){
+  if (!S.h3){ const keep = [S.ksite, S.kmode]; S.kmode = 'tenure'; S.ksite = 'danbooru'; await renderClasses(); [S.ksite, S.kmode] = keep; }
+  $('h3-text').textContent = S.h3 + ' 장기·반짝 구분이 유지되는지는 전 사이트 수집 후 검정한다.';
+}
+
+/* ---------- names ---------- */
+async function renderNames(){
+  const s = site(S.nsite), years = Object.keys(s.top).sort();
+  if (!S.nyear || !years.includes(S.nyear)) S.nyear = years[years.length-1];
+  $('n-year').innerHTML = years.map(y => `<button data-v="${y}" aria-pressed="${y===S.nyear}">${y}</button>`).join('');
+  $('n-title').textContent = `${s.name} · ${S.nyear}년 상위 캐릭터`;
+  const d = await chars(S.nsite, $('n-unit'));
+  const t = s.top[S.nyear], mx = t.chars[0] ? t.chars[0][1] : 1;
+  $('n-chars').innerHTML = t.chars.map(([c, n], i) => { const v = d.chars[c] || [c,'','','',''];
+    return `<div class="bar"><i>${String(i+1).padStart(2,'0')}</i><div class="t" style="--w:${(n/mx*100).toFixed(1)}%">${esc(v[1] || v[0])}<small>${esc(v[3] || v[2])}</small></div><b>${n.toLocaleString()}</b></div>`; }).join('');
+  const mi = t.ips[0] ? t.ips[0][1] : 1;
+  $('n-ips').innerHTML = t.ips.map(([k, n], i) => `<div class="bar"><i>${String(i+1).padStart(2,'0')}</i><div class="t" style="--w:${(n/mi*100).toFixed(1)}%">${esc(s.ipname[k] || k)}<small>${esc(s.ipname[k] ? k : '')}</small></div><b>${n.toLocaleString()}</b></div>`).join('');
+  $('n-unit').textContent = `막대 값 = 그해 ${s.unit} 합계 (${s.how}).`;
+}
+
+/* ---------- data table ---------- */
+function renderData(){
+  $('t-data').tBodies[0].innerHTML = S.sum.sites.map(s => `<tr><td style="color:${COLOR[s.site]};font-weight:700">${esc(s.name)}</td><td>${esc(s.how)}</td><td>${esc(s.unit)}</td><td class="n">${s.depth}</td><td class="n">${s.n_chars.toLocaleString()}</td><td><span class="chip yes" style="font-size:13px;padding:4px 8px">완료</span>${s.reference_only ? ' <span class="note">참고용</span>' : ''}</td></tr>`).join('')
+    + PENDING.map(p => `<tr style="color:#8e8e8e"><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td class="n">—</td><td class="n">—</td><td>${esc(p[3])}</td></tr>`).join('');
+}
+
+/* ---------- controls ---------- */
+function seg(id, cur, set, list){
+  const el = $(id);
+  if (list) el.innerHTML = list.map(([v, l, dis]) => `<button data-v="${v}" aria-pressed="${v===cur}" ${dis ? 'disabled' : ''}>${esc(l)}</button>`).join('');
+  el.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (el.dataset.multi){ b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); }
+    else el.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    set(b.dataset.v, b.getAttribute('aria-pressed') === 'true'); });
+}
+function siteList(){ return S.sum.sites.map(s => [s.site, s.name]); }
+
+/* ---------- router ---------- */
+const VIEWS = ['abstract','data','results','compare','classes','linked','names','limits','method'];
+const R = {abstract:renderAbstract, data:renderData, results:renderResults, compare:renderCompare, classes:renderClasses, linked:renderLinked, names:renderNames};
+let cur = null;
+function route(){
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'abstract';
+  if (v === cur) return;
+  const first = cur === null; cur = v;
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.dataset.view === v));
+  document.querySelectorAll('#nav a').forEach(a => { if (a.getAttribute('href') === '#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if (!first){ const w = $('wipe'); w.classList.remove('go'); void w.offsetWidth; w.classList.add('go'); window.scrollTo(0,0); }
+  if (S.sum && R[v]) requestAnimationFrame(() => R[v]());
+}
+
+async function start(){
+  addEventListener('hashchange', route);
+  route();
+  try {
+    S.sum = await getJSON('data/summary.json', n => $('load').textContent = '불러오는 중 ' + (n/1024).toFixed(0) + ' KB');
+  } catch(err){ $('load').textContent = '데이터를 불러오지 못했다: ' + err.message; return; }
+  $('load').textContent = '';
+  S.sum.sites.sort((a,b) => a.reference_only - b.reference_only);
+  if (typeof echarts === 'undefined'){ $('load').textContent = '차트 라이브러리를 불러오지 못했다.'; return; }
+  $('st-sites').textContent = `SITES DONE ${S.sum.sites.length} / PENDING ${PENDING.length}`;
+  seg('r-site', S.site, v => { S.site = v; renderResults(); }, siteList());
+  seg('r-metric', S.metric, v => { S.metric = v; renderResults(); });
+  $('r-layer').dataset.multi = 1;
+  seg('r-layer', null, (v, on) => { S.layer[v] = on ? 1 : 0; renderResults(); });
+  seg('cp-metric', S.cmetric, v => { S.cmetric = v; renderCompare(); });
+  seg('k-site', S.ksite, v => { S.ksite = v; renderClasses(); }, siteList());
+  seg('k-mode', S.kmode, v => { S.kmode = v; renderClasses(); });
+  seg('k-scale', S.kscale, v => { S.kscale = v; renderClasses(); });
+  seg('n-site', S.nsite, v => { S.nsite = v; renderNames(); }, siteList());
+  $('n-year').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.nyear = b.dataset.v; renderNames(); });
+  for (const k of ['a','b','c']) $('k-'+k).addEventListener('input', e => { $('o-'+k).textContent = e.target.value; clearTimeout(S.kt); S.kt = setTimeout(renderClasses, 120); });
+  // event table (all sites)
+  $('t-event').tBodies[0].innerHTML = S.sum.sites.flatMap(s => s.event.map(e => `<tr><td style="color:${COLOR[s.site]}">${esc(s.name)}</td><td>${esc(e.name)}</td><td>${esc(s.ipname[e.ip] || e.ip)}</td><td>${e.peak.map(m => esc(m)+'월').join(', ')}</td><td class="n">${e.months}</td><td class="n">${e.years}</td></tr>`)).join('');
+  if (R[cur]) R[cur]();
+}
+start();
+}
+</script>
+</body>
+</html>
