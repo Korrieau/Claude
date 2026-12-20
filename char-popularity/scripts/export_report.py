@@ -138,9 +138,9 @@ def main():
 
 
 def export_market():
-    """Copy market analyses (analysis_market.py) for the report, trimmed: lifecycle keeps the 30 largest IPs."""
+    """Copy market (analysis_market.py) and lifecycle (analysis_lifecycle.py) analyses for the report, trimmed: lifecycle keeps the 30 largest IPs."""
     for f in sorted(os.listdir(AN)):
-        if not f.startswith("market-"):
+        if not f.startswith(("market-", "life-", "patterns")):
             continue
         with open(os.path.join(AN, f)) as fh:
             d = json.load(fh)
