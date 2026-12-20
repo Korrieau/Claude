@@ -36,7 +36,7 @@ START = datetime(*map(int, FROM.split("-")), 1, tzinfo=timezone.utc).timestamp()
 END = datetime(_y + (_m == 12), _m % 12 + 1, 1, tzinfo=timezone.utc).timestamp()
 CURSOR = "_cursor.json" if TO == "2026-11" else f"_cursor_{FROM}_{TO}.json"
 BANNED = ("temporarily banned", "IP address has been")
-http = Guarded("ehentai", min_interval=2.0, ua=BROWSER_UA)
+http = Guarded("ehentai", min_interval=5.0, ua=BROWSER_UA)
 http.s.cookies.set("sl", "dm_l", domain=".e-hentai.org")   # compact list mode (dm_l): tags are in the row
 
 ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
