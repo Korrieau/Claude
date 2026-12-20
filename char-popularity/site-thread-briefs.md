@@ -1,0 +1,46 @@
+# Per-site thread briefs (stage 2: proper access test, then collection plan)
+
+Environment: Char-popularity (full network). Repo Korrieau/Claude. Base branch `claude/lucid-fermat-skiyfg`.
+Write only to `char-popularity/sites/<site>/` (notes.md, small sample files). Push to your own thread branch; the main spec thread merges.
+
+## Shared rules
+- No collector runs. Never run `scripts/start_all.sh`, `scripts/status.sh`, `scripts/supervise.sh`.
+- No login, no API keys. Browser User-Agent. 2+ s between requests. First 403/429/captcha/-352: stop that endpoint, note it, do not retry in this run.
+- Max ~60 requests per site in this stage. This stage answers questions; it does not collect 144 months.
+- Read `research-spec.md` (sections 1-2) first. Goal: each site's OWN monthly top characters, 2014-12..2026-11, without feeding candidate names.
+- Character names: map to Danbooru names using `data/` dictionary (restore: `mkdir -p data && tar -xJf data-archive/raw-snapshot.tar.xz -C data`; file `data/raw/danbooru_char_names_all.json`).
+- Deliver in notes.md, in Korean, short:
+  1. Works or not, with the exact endpoint
+  2. Unit counted and how a character is identified (tag field vs title text)
+  3. Real samples for 2015-01, 2020-01, 2026-11: item count for the month and top 10 characters if possible
+  4. Requests and hours needed for all 144 months at a safe rate
+  5. Risks (blocks, gaps, name noise) and a proposed collection method
+- Reply to the person with a 5-line summary, then message the main spec thread.
+
+## Sites
+| Thread | Model | Endpoint / starting point | Key question |
+|---|---|---|---|
+| 4chan /a/ | Haiku | desuarchive.org FoolFuuka API (web pages blocked) | API caps 3k-5k results per query: what time slice gets a full month? Is the board filter really applied to totals? |
+| 4chan /v/ /vg/ | Haiku | arch.b4k.dev FoolFuuka API | Same, plus oldest month per board |
+| Pixiv novel ranking | Haiku | daily novel ranking pages (same pattern as existing `scripts/pixiv_ranking.py`) | Tags per work available (JSON `format=json` or per-work ajax)? |
+| VocaDB | Haiku | vocadb.net API (songs by artist/voicebank, publish date) | Monthly songs per voicebank; own top list per month |
+| e-hentai | Haiku | gallery list + `api.e-hentai.org/api.php` gdata; metadata dump (github ccloli/e-hentai-db) | Monthly totals by character tag; dump size and coverage |
+| Bangumi | Haiku | api.bgm.tv v0 (characters, subjects) | Any dated per-character activity (comments, collections) to build monthly counts? |
+| DeviantArt | Haiku | tag browse pages / RSS (backend.deviantart.com/rss.xml) | Can one month's fan art be listed with dates and character tags? |
+| Bilibili | Sonnet | 每周必看 `popular/series/one` (got -352), existing cookie flow in `scripts/count_sources.py` | Get each weekly issue's video list (titles, tags) without login; 2019-03~. Also older 周刊哔哩哔哩排行榜 lists |
+| DCinside | Sonnet | subculture galleries list pages, post numbers | Post numbers are sequential: find month boundaries by number, sample titles, count character names |
+| Booth | Sonnet | item IDs (sequential?), item JSON (`/items/<id>.json`) | Published date + tags per item? Monthly sample by ID range |
+| 5ch | Sonnet | board past logs (kako), subject lists | Thread titles with dates per board; character threads |
+| Google Trends | Sonnet | existing `scripts/trends.py`, `trends_ladder.py` | Start after 24 h cooldown (got 429). Category "Anime & Manga" top/rising queries per month, KR/JP/US/TW, web+YouTube |
+
+## On hold (decide after the above)
+- Ruliweb, Inven: no month filter found; check after DCinside method works
+- Comic Market: find circle-count-by-work source (catalog / news tables); IP level only
+- Lofter: 302 redirect, likely app-only
+
+## Dropped (blocked in stage 1)
+NGA (login), Baidu Tieba (captcha), Tumblr (JS check), rule34 (captcha), warosu (Cloudflare), Skeb (429), MyFigureCollection (403)
+
+## Notes on stage 1
+- Reddit 403 came from reddit.com directly. The project uses arctic-shift (`scripts/reddit.py`), so Reddit stays as is.
+- Stage 1 broke the stop-on-block rule at Google Trends, MyFigureCollection, Skeb. Do not touch those soon.
