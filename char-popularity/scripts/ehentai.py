@@ -25,7 +25,7 @@ F_CATS = 1 + 512 + 32 + 128
 START = datetime(2014, 12, 1, tzinfo=timezone.utc).timestamp()
 END = datetime(2026, 12, 1, tzinfo=timezone.utc).timestamp()
 http = Guarded("ehentai", min_interval=2.0, ua=BROWSER_UA)
-http.s.cookies.set("sl", "dm_1", domain=".e-hentai.org")   # compact list mode: tags are in the row
+http.s.cookies.set("sl", "dm_l", domain=".e-hentai.org")   # compact list mode (dm_l): tags are in the row
 
 ROW = re.compile(r"<tr[^>]*>(.*?)</tr>", re.S)
 GID = re.compile(r"/g/(\d+)/([0-9a-f]+)/")
