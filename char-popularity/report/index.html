@@ -552,8 +552,43 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 <section class="view" id="v-analysis" data-view="analysis">
   <div class="wrap sec">
     <div class="head"><div class="eyebrow blue">4 · Analysis</div><h2>시장 구조 분석</h2><p class="lead">4.1절에서는 개별 캐릭터와 작품의 사례로 12년의 변화를 살펴본다. 4.2절 이후에서는 H1이 지지된 상황에서 순위권의 구성이 어떻게 변하였는지를 캐릭터, 작품, 원작 국가와 매체, 사건, 사이트의 다섯 측면에서 분석하였다. 4.2~4.8절은 아래에서 선택한 사이트를 기준으로 표시한다.</p></div>
-    <h3 class="subh">4.1 사례로 본 10년</h3>
-    <p class="body">12년의 순위 기록을 읽는 사람이 던질 만한 질문 여덟 가지를 골라, 해당 캐릭터와 작품의 자료로 답하였다. 각 사례의 그림은 사이트를 바꿔 볼 수 있으며, 표의 시점은 3.1절과 같은 정의로 자동 계산된다. 원인에 관한 서술은 시기가 겹치는 외부 사건에 근거한 해석이며, 인과 관계를 검정한 결과는 아니다.</p>
+    <h3 class="subh">4.1 12년의 흐름: 누가 오르고, 버티고, 사라졌는가</h3>
+    <p class="body">순위권에 든 모든 작품(6개월 평균 점유율이 한 번이라도 1% 이상)과 한 번이라도 상위 20위에 든 모든 캐릭터에 같은 기준을 적용하여 궤적을 분류하였다. 강도는 작품은 순위권 점유율, 캐릭터는 log₁₀(순위 깊이/순위)로 재고 6개월 평균으로 평활하였다. 정점은 평활값의 최대 시점, 하락 시작은 정점 이후 평활값이 정점의 절반 아래로 처음 내려간 달, 반감 기간은 둘 사이의 개월 수이다. 현재 비율은 최근 6개월 평균을 정점으로 나눈 값이다.</p>
+    <div class="mm" style="margin-bottom:16px"><div><b>궤적 유형</b>장기 유지: 96개월 이상, 기간의 95% 이상 순위권, 현재 비율 0.4 이상. 회복: 정점의 30% 아래로 내려갔다가 60% 이상으로 돌아온 뒤 현재 비율 0.4 이상. 현재 상승: 최근 12개월 안에 정점, 현재 비율 0.6 이상. 반짝: 순위권 18개월 이하, 현재 비율 0.2 미만. 하락: 현재 비율 0.3 미만. 완만한 감소: 나머지.</div><div><b>캐릭터와 작품의 관계</b>작품보다 오래 남음: 캐릭터 현재 비율 0.5 이상, 작품 0.3 미만. 작품 안에서 교체: 캐릭터 0.3 미만, 작품 0.5 이상. 작품과 함께 하락: 둘 다 0.3 미만. 작품과 함께 유지: 그 밖의 경우.</div></div>
+    <div class="ctl">
+      <div><span class="lb">사이트</span><div class="seg" id="h-site"></div></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="eyebrow">그림 11</div><h3>작품 궤적 지도</h3></div><span class="note" id="h-n1" style="margin:0"></span></div>
+      <div class="chart" id="c-hip" style="height:460px" role="img" aria-label="작품별 정점 시점과 현재 비율"></div>
+      <p class="note">가로축은 정점 시점, 세로축은 현재 비율(최근 6개월 평균 ÷ 정점, 1.2에서 자름), 원의 크기는 정점 점유율이다. 원에 커서를 올리면 하락 시작, 반감 기간, 하락기에 점유율이 늘어난 작품이 나온다.</p>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="eyebrow">표 10</div><h3>연도별 선두 작품과 캐릭터</h3></div></div>
+      <div class="scroll"><table id="h-lead"></table></div>
+      <p class="note">작품은 연평균 점유율 상위 3개, 캐릭터는 그해 절반 이상의 달에 순위권에 든 캐릭터 가운데 순위 중앙값 상위 5명이다.</p>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="eyebrow">표 11</div><h3>작품별 궤적</h3></div><div style="display:flex;gap:10px"><select id="h-ik" class="inp sel"></select><input type="search" id="h-iq" class="inp" placeholder="작품 검색"></div></div>
+      <div class="scroll" style="max-height:560px"><table id="h-itbl"></table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="eyebrow">그림 12</div><h3>캐릭터와 작품의 운명</h3></div><span class="note" id="h-n2" style="margin:0"></span></div>
+      <div class="chart" id="c-hch" style="height:460px" role="img" aria-label="캐릭터 현재 비율과 작품 현재 비율"></div>
+      <p class="note">가로축은 작품의 현재 비율, 세로축은 캐릭터의 현재 비율이다. 왼쪽 위는 작품보다 오래 남은 캐릭터, 오른쪽 아래는 작품 안에서 교체된 캐릭터, 왼쪽 아래는 작품과 함께 하락한 캐릭터이다.</p>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="eyebrow">표 12</div><h3>캐릭터별 궤적</h3></div><div style="display:flex;gap:10px"><select id="h-cr" class="inp sel"></select><input type="search" id="h-cq" class="inp" placeholder="캐릭터·작품 검색"></div></div>
+      <div class="scroll" style="max-height:560px"><table id="h-ctbl"></table></div>
+    </div>
+    <div class="card">
+      <div class="ch"><div><div class="eyebrow">표 13</div><h3>집단별 궤적 통계</h3></div><div class="seg" id="h-grp"></div></div>
+      <div class="scroll"><table id="h-gtbl"></table></div>
+      <p class="note">반감 기간과 상승 기간은 중앙값(개월)이다. 상승 기간은 첫 등장부터 평활값이 정점의 절반에 처음 이른 달까지이다. 최근에 정점을 지난 대상은 아직 하락 시작이 관측되지 않아 반감 기간 계산에서 빠지므로, 2023~2026년 값은 짧게 나타날 수 있다.</p>
+    </div>
+    <div class="interp" id="h-interp"><span class="eyebrow">해석</span><div></div></div>
+    <h4 class="subh" style="font-size:17px;margin-top:40px">대표 사례</h4>
+    <p class="body">위의 전체 분류에서 특징적인 궤적을 보인 작품 여덟 개를 골라 시점과 맥락을 자세히 살펴보았다. 각 사례의 그림은 사이트를 바꿔 볼 수 있으며, 표의 시점은 3.1절과 같은 정의로 자동 계산된다. 원인에 관한 서술은 시기가 겹치는 외부 사건에 근거한 해석이며, 인과 관계를 검정한 결과는 아니다.</p>
     <div id="cs-list"></div>
     <div class="card">
       <div class="ch"><div><div class="eyebrow">종합</div><h3>사례에서 나타난 공통 규칙</h3></div></div>
@@ -569,13 +604,13 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div><span class="lb">구분</span><div class="seg" id="a-dim"><button data-v="country" aria-pressed="true">원작 국가</button><button data-v="media">원작 매체</button></div></div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow" id="a-mix-fig" data-n="그림 11">그림 11</div><h3 id="a-mix-sub">원작 국가별 점유율의 월별 추이</h3></div></div>
+      <div class="ch"><div><div class="eyebrow" id="a-mix-fig" data-n="그림 13">그림 13</div><h3 id="a-mix-sub">원작 국가별 점유율의 월별 추이</h3></div></div>
       <div class="chart tall" id="c-mix" role="img" aria-label="원작 국가 또는 매체별 점유율 누적 영역 차트"></div>
       <div class="scroll" style="margin-top:20px"><table id="t-mix"><thead><tr><th>구분</th><th class="n">첫 12개월</th><th class="n">마지막 12개월</th><th class="n">전체 기간 연 변화</th><th class="n">최근 5년 연 변화</th></tr></thead><tbody></tbody></table></div>
       <div class="mm" id="a-mix-mm"></div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">그림 12</div><h3 id="a-ipc-sub">작품 집중도의 월별 추이</h3></div>
+      <div class="ch"><div><div class="eyebrow">그림 14</div><h3 id="a-ipc-sub">작품 집중도의 월별 추이</h3></div>
         <div class="seg" id="a-ipm"><button data-v="eff_ip" aria-pressed="true">유효 작품 수</button><button data-v="top5">상위 5개 작품 점유율</button><button data-v="n_ip">순위권 작품 수</button></div></div>
       <div class="chart" id="c-ipconc" role="img" aria-label="작품 집중도 지표의 월별 추이"></div>
       <div class="mm" id="a-ipc-mm"></div>
@@ -587,18 +622,18 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div><span class="lb">구분</span><div class="seg" id="g-dim"><button data-v="by_media" aria-pressed="true">원작 매체</button><button data-v="by_country">원작 국가</button></div></div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow" id="g-tab" data-n="표 10">표 10</div><h3 id="g-sub">집단별 안착률과 유지 기간</h3></div></div>
+      <div class="ch"><div><div class="eyebrow" id="g-tab" data-n="표 14">표 14</div><h3 id="g-sub">집단별 안착률과 유지 기간</h3></div></div>
       <div class="scroll"><table id="g-tbl"></table></div>
       <p class="note">안착률은 진입 캐릭터 가운데 한 번이라도 안착한 비율이다. 안착 유지 기간은 안착부터 하락(하락하지 않았으면 관측 종료)까지의 개월 수이다. 생존율은 첫 연속 순위권 기간에 대한 Kaplan-Meier 추정값이다.</p>
     </div>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow" id="g-fig1" data-n="그림 13">그림 13</div><h3>집단별 생존 곡선</h3></div></div>
+        <div class="ch"><div><div class="eyebrow" id="g-fig1" data-n="그림 15">그림 15</div><h3>집단별 생존 곡선</h3></div></div>
         <div class="chart" id="c-gkm" role="img" aria-label="집단별 순위권 생존 곡선"></div>
         <p class="note">진입 후 k개월째에도 첫 연속 순위권 기간이 이어지는 비율이다. 위험 집합이 10명 미만이 되면 곡선을 끊었다.</p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow" id="g-fig2" data-n="그림 14">그림 14</div><h3>진입 연도별 신규 진입과 안착의 구성</h3></div>
+        <div class="ch"><div><div class="eyebrow" id="g-fig2" data-n="그림 16">그림 16</div><h3>진입 연도별 신규 진입과 안착의 구성</h3></div>
           <div class="seg" id="g-coh"><button data-v="enter" aria-pressed="true">신규 진입</button><button data-v="settle">안착</button></div></div>
         <div class="chart" id="c-gcoh" role="img" aria-label="진입 연도별 집단 구성 누적 막대"></div>
         <p class="note">막대 높이는 해당 연도에 처음 순위권에 들어온(또는 그중 안착한) 캐릭터 수이다.</p>
@@ -616,18 +651,18 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     </div>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow" id="p-fig" data-n="그림 15">그림 15</div><h3 id="p-sub">특성별 안착률</h3></div></div>
+        <div class="ch"><div><div class="eyebrow" id="p-fig" data-n="그림 17">그림 17</div><h3 id="p-sub">특성별 안착률</h3></div></div>
         <div class="chart" id="c-pat" role="img" aria-label="특성 구간별 안착률 막대"></div>
         <p class="note" id="p-note"></p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow" id="p-tab" data-n="표 11">표 11</div><h3 id="p-lsub">로지스틱 회귀의 오즈비</h3></div></div>
+        <div class="ch"><div><div class="eyebrow" id="p-tab" data-n="표 15">표 15</div><h3 id="p-lsub">로지스틱 회귀의 오즈비</h3></div></div>
         <div class="scroll"><table id="p-or"></table></div>
         <p class="note" id="p-lnote"></p>
       </div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow" id="p-tab2" data-n="표 12">표 12</div><h3>진입 시기별·원작 국가별 안착률</h3></div>
+      <div class="ch"><div><div class="eyebrow" id="p-tab2" data-n="표 16">표 16</div><h3>진입 시기별·원작 국가별 안착률</h3></div>
         <div class="seg" id="p-era"><button data-v="era_country" aria-pressed="true">원작 국가</button><button data-v="era_media">원작 매체</button></div></div>
       <div class="scroll"><table id="p-et"></table></div>
       <p class="note">칸의 값은 안착률, 괄호 안은 진입 캐릭터 수이다. 진입 캐릭터가 15명 미만인 칸은 비웠다.</p>
@@ -640,13 +675,13 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <h3 class="subh">4.5 캐릭터의 유지 기간과 이탈 요인</h3>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 16</div><h3>진입 연도별 생존 곡선</h3></div>
+        <div class="ch"><div><div class="eyebrow">그림 18</div><h3>진입 연도별 생존 곡선</h3></div>
           <div class="seg" id="a-sdepth"><button data-v="all" aria-pressed="true">순위 깊이 전체</button><button data-v="top100">100위 이내</button></div></div>
         <div class="chart" id="c-surv" role="img" aria-label="진입 연도별 Kaplan-Meier 생존 곡선"></div>
         <div class="scroll"><table id="t-surv"><thead><tr><th>진입 연도</th><th class="n">캐릭터</th><th class="n">3개월</th><th class="n">6개월</th><th class="n">12개월</th><th class="n">24개월</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 17</div><h3>이탈 위험비(Cox 비례위험 모형)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 19</div><h3>이탈 위험비(Cox 비례위험 모형)</h3></div></div>
         <div class="chart tall" id="c-cox" role="img" aria-label="변수별 이탈 위험비와 95% 신뢰구간"></div>
         <p class="note" id="a-cox-note"></p>
       </div>
@@ -656,7 +691,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
     <h3 class="subh">4.6 인기 궤적의 유형 (H3)</h3>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">그림 18</div><h3>군집별 평균 궤적(진입 후 36개월, 각자의 최고값 = 1)</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">그림 20</div><h3>군집별 평균 궤적(진입 후 36개월, 각자의 최고값 = 1)</h3></div></div>
       <div class="chart" id="c-shape" role="img" aria-label="궤적 군집별 평균 점유율 곡선"></div>
       <div class="grid g3" id="a-shape-cards" style="margin-top:20px"></div>
       <p class="note" id="a-shape-note"></p>
@@ -664,7 +699,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
     <h3 class="subh">4.7 작품 단위 분석</h3>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">그림 19</div><h3>주요 작품의 점유율 추이(3개월 이동평균)</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">그림 21</div><h3>주요 작품의 점유율 추이(3개월 이동평균)</h3></div></div>
       <div class="seg" id="a-ips" data-multi="1" style="margin-bottom:12px"></div>
       <div class="chart tall" id="c-life" role="img" aria-label="선택한 작품의 점유율 추이"></div>
       <div class="scroll"><table id="t-life"><thead><tr><th>작품</th><th>매체</th><th>등장</th><th>최고 시점</th><th class="n">등장→최고(개월)</th><th class="n">최고→절반(개월)</th><th class="n">최고 점유율</th></tr></thead><tbody></tbody></table></div>
@@ -672,12 +707,12 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     </div>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">표 13</div><h3>작품 하나가 동시에 올린 순위권 캐릭터 수</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">표 17</div><h3>작품 하나가 동시에 올린 순위권 캐릭터 수</h3></div></div>
         <div class="scroll"><table id="t-spread"><thead><tr><th>원작 매체</th><th class="n">작품 수</th><th class="n">중앙값</th><th class="n">상위 10%</th><th class="n">최대</th></tr></thead><tbody></tbody></table></div>
         <p class="note" id="a-spread-note"></p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 20</div><h3>작품 간 점유율 변화의 상관 분포(전체 쌍)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 22</div><h3>작품 간 점유율 변화의 상관 분포(전체 쌍)</h3></div></div>
         <div class="chart" id="c-subst" role="img" aria-label="모든 작품 쌍의 점유율 변화 상관 분포"></div>
         <div class="scroll" style="max-height:300px"><table id="t-subst"><thead><tr><th>작품 A</th><th>작품 B</th><th class="n">상관</th></tr></thead><tbody></tbody></table></div>
         <p class="note" id="a-subst-note"></p>
@@ -687,25 +722,25 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <h3 class="subh">4.8 교체 속도와 급등 사건</h3>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 21</div><h3 id="a-turn-sub">월간 신규 진입률</h3></div>
+        <div class="ch"><div><div class="eyebrow">그림 23</div><h3 id="a-turn-sub">월간 신규 진입률</h3></div>
           <div class="seg" id="a-tm"><button data-v="entry_rate" aria-pressed="true">신규 진입률</button><button data-v="exit_rate">이탈률</button><button data-v="rank_rho">전월 순위 상관</button></div></div>
         <div class="chart" id="c-turn" role="img" aria-label="월간 교체 지표 추이"></div>
         <p class="note" id="a-turn-note"></p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 22</div><h3>작품 급등 전후의 점유율(급등 직전 6개월 평균 = 1)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 24</div><h3>작품 급등 전후의 점유율(급등 직전 6개월 평균 = 1)</h3></div></div>
         <div class="chart" id="c-surge" role="img" aria-label="급등 사건 전후 점유율 중앙값과 사분위 범위"></div>
         <p class="note" id="a-surge-note"></p>
       </div>
     </div>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">표 14</div><h3>급등 배율이 큰 사건</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">표 18</div><h3>급등 배율이 큰 사건</h3></div></div>
         <div class="scroll"><table id="t-surge"><thead><tr><th>작품</th><th>월</th><th class="n">배율</th><th class="n">복귀(개월)</th></tr></thead><tbody></tbody></table></div>
         <p class="note">복귀는 점유율이 급등 직전 평균의 1.25배 미만으로 처음 내려간 시점이다. "—"는 24개월 안에 내려가지 않은 경우이다.</p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 23</div><h3>원작 매체별 달력 월 지수(연평균 = 1)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 25</div><h3>원작 매체별 달력 월 지수(연평균 = 1)</h3></div></div>
         <div class="chart" id="c-seas" role="img" aria-label="원작 매체별 달력 월 점유율 지수 히트맵"></div>
         <p class="note" id="a-seas-note"></p>
       </div>
@@ -714,18 +749,18 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <h3 class="subh">4.9 사이트 간 일치와 선행 관계</h3>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 24</div><h3>Danbooru와 Pixiv 상위 50명의 일치도</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 26</div><h3>Danbooru와 Pixiv 상위 50명의 일치도</h3></div></div>
         <div class="chart" id="c-overlap" role="img" aria-label="사이트 간 상위 목록 자카드 계수와 순위 상관 추이"></div>
         <p class="note" id="a-overlap-note"></p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 25</div><h3>같은 캐릭터의 진입 시점 차이(Pixiv − Danbooru)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 27</div><h3>같은 캐릭터의 진입 시점 차이(Pixiv − Danbooru)</h3></div></div>
         <div class="chart" id="c-lead" role="img" aria-label="두 사이트 진입 월 차이 분포"></div>
         <p class="note" id="a-lead-note"></p>
       </div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">표 15</div><h3>사이트별 원작 국가·매체 구성(전체 기간 점유율)</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">표 19</div><h3>사이트별 원작 국가·매체 구성(전체 기간 점유율)</h3></div></div>
       <div class="scroll"><table id="t-profile"><thead></thead><tbody></tbody></table></div>
       <p class="note">사이트마다 이용자층이 달라 같은 시기에도 구성이 다르다. 이 차이 때문에 사이트별 결과를 합산하지 않고 따로 판정하였다.</p>
     </div>
@@ -743,7 +778,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <label for="k-c">장기 ≥</label><input type="range" id="k-c" min="18" max="96" value="36"><output id="o-c">36</output></div></div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow" id="k-fig" data-n="그림 26">그림 26</div><h3 id="k-sub">월별 순위권 구성</h3></div><span id="k-load" class="note" style="margin:0" aria-live="polite"></span></div>
+      <div class="ch"><div><div class="eyebrow" id="k-fig" data-n="그림 28">그림 28</div><h3 id="k-sub">월별 순위권 구성</h3></div><span id="k-load" class="note" style="margin:0" aria-live="polite"></span></div>
       <div class="chart tall" id="c-class" role="img" aria-label="분류별 월간 순위권 구성 누적 영역 차트"></div>
       <div class="mm" id="k-mm"></div>
     </div>
@@ -760,7 +795,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       </div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">표 16</div><h3>행사형 캐릭터 목록</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">표 20</div><h3>행사형 캐릭터 목록</h3></div></div>
       <div class="scroll"><table id="t-event"><thead><tr><th>사이트</th><th>캐릭터</th><th>작품</th><th>집중 월</th><th class="n">순위권 개월</th><th class="n">연도 수</th></tr></thead><tbody></tbody></table></div>
       <p class="note">3개 연도 이상, 4개월 이상 순위 깊이 안에 들었고 그중 70% 이상이 달력상 2개 이하의 월에 집중된 캐릭터를 행사형으로 분류하였다(이항 검정, 다중 비교 보정 후 p&lt;0.05). 이들은 매월 순위권의 1% 미만이다.</p>
     </div>
@@ -1207,7 +1242,7 @@ function renderSurv(m, name){
   $('t-surv').tBodies[0].innerHTML = ys.map(y => { const v = sv[y]; return `<tr><td>${y}</td><td class="n">${v.n.toLocaleString()}</td><td class="n">${pctf(v.s3)}</td><td class="n">${pctf(v.s6)}</td><td class="n">${pctf(v.s12)}</td><td class="n">${pctf(v.s24)}</td></tr>`; }).join('');
   const s6 = ys.filter(y => sv[y].s12 != null).map(y => sv[y].s6).filter(v => v != null);
   $('a-surv-mm').innerHTML = `<div><b>방법</b>${esc(name)}에서 순위 깊이${S.adepth === 'top100' ? ' 중 100위' : ''} 안에 처음 진입한 캐릭터의 첫 체류 구간을 Kaplan-Meier 방법으로 추정하였다. 선은 진입 연도이며, 색이 밝을수록 최근 연도이다. 관측 기간이 짧은 연도는 해당 시점까지만 표시하였다.</div>
-    <div><b>결과</b>12개월 이상 추적된 진입 연도의 6개월 생존율은 ${pctf(Math.min(...s6))}~${pctf(Math.max(...s6))}였다. 이탈 위험비는 그림 17에 제시하였다.</div>
+    <div><b>결과</b>12개월 이상 추적된 진입 연도의 6개월 생존율은 ${pctf(Math.min(...s6))}~${pctf(Math.max(...s6))}였다. 이탈 위험비는 그림 19에 제시하였다.</div>
     <div><b>해석</b>순위권 진입은 대부분 일시적이며, 장기 유지에 이르는 캐릭터는 소수이다. 진입 연도별 곡선이 겹친다면 최근 캐릭터가 더 빨리 이탈한다고 보기 어렵다.</div>`;
 }
 
@@ -1569,6 +1604,79 @@ function initComp(){
   $('q-yb').addEventListener('change', e => { S.q.yb = e.target.value; renderComp(); });
 }
 
+/* ---------- trajectory atlas (4.1) ---------- */
+const HK = {held:['장기 유지', '#35ed7e'], rising:['현재 상승', '#1597d6'], comeback:['회복', '#c98a0a'], eased:['완만한 감소', '#b9bdf9'], fell:['하락', '#e24fb8'], flash:['반짝', '#4a5190']};
+const HR = {outlived:['작품보다 오래 남음', '#35ed7e'], along:['작품과 함께 유지', '#7c86f6'], replaced:['작품 안에서 교체', '#c98a0a'], with_ip:['작품과 함께 하락', '#e24fb8'], no_ip:['작품 정보 없음', '#4a5190']};
+const HG = [['ip_media','작품 · 원작 매체'], ['ip_country','작품 · 원작 국가'], ['ip_era','작품 · 정점 시기'], ['ch_media','캐릭터 · 원작 매체'], ['ch_era','캐릭터 · 정점 시기'], ['ch_rel','캐릭터 · 작품과의 관계']];
+const HD = {};
+Object.assign(S, {h:{site:'danbooru', ik:'', iq:'', cr:'', cq:'', grp:'ip_media'}});
+async function hdata(site){ return HD[site] ||= await getJSON('data/history-' + site + '.json'); }
+const hn = v => String(v || '').replace(/_/g, ' ');
+const HINT = {
+ danbooru:['연평균 1위 작품은 함대 컬렉션(2014~2017년), Fate(2018~2020년), 홀로라이브(2021년), 원신(2022년), 블루 아카이브(2023~2025년), 동방(2026년) 순으로 바뀌었다. 함대 컬렉션 이후 한 작품이 1위를 지킨 기간은 1~3년이었다. 캐릭터 1위는 2023년 이후 하츠네 미쿠가 유지하고 있다.',
+  '분류 대상 작품 98개 가운데 47개(48%)가 반짝 유형이었고 31개가 하락하였다. 12년 동안 장기 유지 유형으로 분류된 작품은 동방 프로젝트와 보컬로이드뿐이다. 중국 원작은 7개로 수는 적었으나 정점 점유율 중앙값이 10.3%로 일본 원작(2.9%)의 약 3.5배였고, 반감 기간도 8개월로 일본 원작(4개월)보다 길었다.',
+  '캐릭터 636명 가운데 351명(55%)은 작품과 함께 하락하였다. 작품보다 오래 남은 캐릭터는 24명으로 파이널 판타지(티파, 클라우드, 에어리스), 포켓몬스터(피카츄), 마법소녀 마도카 마기카, 원피스 등 오래된 프랜차이즈의 대표 캐릭터와 홀로라이브의 일부 멤버였다. 반대로 작품은 남고 캐릭터만 교체된 20명 중 15명은 젠레스 존 제로와 명조의 캐릭터로, 정점까지 2~3개월 만에 오른 뒤 다음 신규 캐릭터에게 자리를 넘겼다.',
+  '캐릭터의 반감 기간 중앙값은 버튜버가 25개월로 가장 길었고 게임 9개월, 애니메이션 8개월, 만화 5개월 순이었다. 2014~2016년에 정점을 지난 캐릭터의 반감 기간은 25.5개월이었으나, 2017년 이후에 정점을 지난 캐릭터는 7~8.5개월로 짧아졌다.'],
+ pixiv_ranking:['연평균 1위 작품은 러브라이브(2014~2015년), Fate(2016~2020년), 원신(2021~2023년), 붕괴 시리즈(2024년), 블루 아카이브(2025년), 원신(2026년) 순이었다. 캐릭터 1위는 대부분의 해에 하츠네 미쿠였다.',
+  'Pixiv 랭킹은 일간 랭킹을 모은 자료이므로 반짝 유형의 비율이 높다(작품 88개 중 47개). 장기 유지 유형은 Danbooru와 마찬가지로 보컬로이드와 동방 프로젝트뿐이다. 중국 원작은 정점 점유율 중앙값 8.8%, 반감 기간 13개월로 일본 원작(3.4%, 4개월)보다 크고 오래 갔다.',
+  '캐릭터 813명 가운데 447명(55%)이 작품과 함께 하락하였고, 75명(9%)은 작품이 유지되는 동안 교체되었다. 작품보다 오래 남은 캐릭터는 4명에 그쳤다. 신작 캐릭터에 대한 반응이 빠르게 나타나고 빠르게 사라지는 사이트의 성격이 반영된 결과이다.'],
+ nico:['니코니코의 상위 작품과 캐릭터는 그림 사이트와 크게 달랐다. 2014~2016년에는 나루토와 도검난무, 2018~2020년에는 니지산지가 1위였고, 2021년 이후에는 보이스로이드가 1위를 지켰다. 2023년 이후 상위 캐릭터는 즌다몬, 유즈키 유카리, 키즈나 아카리 등 음성 합성 캐릭터가 차지하였다.',
+  '장기 유지 유형은 보이스로이드, 보컬로이드 등이었고, 현재 상승 유형에도 UTAU가 포함되었다. 영상 사이트에서는 실황·해설 영상의 목소리로 쓰이는 음성 합성 캐릭터가 하나의 큰 범주를 이룬다는 점이 그림 사이트와의 가장 큰 차이이다.']
+};
+async function renderHist(){
+  const h = S.h, H = await hdata(h.site), M = H.months, fm = i => (i == null || i < 0) ? '—' : M[i];
+  const ipName = r => hn(r.name);
+  // IP map
+  $('h-n1').textContent = `작품 ${H.ips.length}개`;
+  const c1 = chart('c-hip');
+  c1.setOption({textStyle:{fontFamily:FONT}, legend:Object.assign({}, legendTop, {data:Object.values(HK).map(x => x[0])}), grid:{left:48, right:24, top:48, bottom:44},
+    tooltip:Object.assign({trigger:'item', formatter:p => { const r = p.data.r; return `<b>${esc(ipName(r))}</b> · ${HK[r.kind][0]}<br>${MED[r.media] || r.media} · ${CTRY[r.country] || r.country}<br>`
+      + `진입 ${fm(r.enter)} · 정점 ${fm(r.peak)} (${r.peak_v.toFixed(1)}%)<br>하락 시작 ${fm(r.onset)}${r.half != null ? ` · 반감 ${r.half}개월` : ''}<br>현재 비율 ${r.cur.toFixed(2)}`
+      + (r.gainers && r.gainers.length ? `<br>하락기에 늘어난 작품: ${r.gainers.slice(0, 3).map(g => esc(hn(g[1])) + ' +' + g[2].toFixed(1) + '%p').join(', ')}` : ''); }}, TIP),
+    xAxis:Object.assign({}, AX, {type:'value', min:0, max:M.length - 1, interval:24, axisLabel:Object.assign({}, AX.axisLabel, {formatter:v => M[v] ? M[v].slice(0, 4) : ''})}),
+    yAxis:Object.assign({}, AX, {type:'value', min:0, max:1.2}),
+    series:Object.entries(HK).map(([k, [lab, col]]) => ({name:lab, type:'scatter', itemStyle:{color:col, borderColor:'#14183f', borderWidth:1, opacity:.9},
+      data:H.ips.filter(r => r.kind === k).map(r => ({value:[r.peak, Math.min(1.2, r.cur)], r, symbolSize:Math.max(8, Math.sqrt(r.peak_v) * 7)})),
+      label:{show:true, formatter:p => p.data.r.peak_v >= 8 ? ipName(p.data.r) : '', color:'#dfe1f7', fontSize:11, position:'right'}}))}, true);
+  // leaders
+  $('h-lead').innerHTML = '<thead><tr><th>연도</th><th>1위 작품</th><th>2위</th><th>3위</th><th>상위 캐릭터 (순위 중앙값)</th></tr></thead><tbody>'
+    + H.leaders.map(l => `<tr><td>${l.y}</td>${[0, 1, 2].map(i => `<td>${l.ips[i] ? esc(hn(l.ips[i][1])) + ` <span class="note" style="margin:0">${l.ips[i][2].toFixed(1)}%</span>` : '—'}</td>`).join('')}<td>${l.chars.map(c => esc(hn(c[1])) + ` <span class="note" style="margin:0">${c[2]}</span>`).join(', ')}</td></tr>`).join('') + '</tbody>';
+  // IP table
+  const ik = $('h-ik'); if (!ik.dataset.on){ ik.innerHTML = '<option value="">모든 유형</option>' + Object.entries(HK).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join(''); ik.dataset.on = 1; }
+  const iq = h.iq.trim().toLowerCase();
+  const irows = H.ips.filter(r => (!h.ik || r.kind === h.ik) && (!iq || (r.name + ' ' + r.id).toLowerCase().includes(iq)));
+  $('h-itbl').innerHTML = `<thead><tr><th>작품</th><th>매체</th><th>국가</th><th>유형</th><th class="n">진입</th><th class="n">정점</th><th class="n">정점 점유율</th><th class="n">하락 시작</th><th class="n">반감(개월)</th><th class="n">현재 비율</th><th>하락기에 늘어난 작품</th></tr></thead><tbody>`
+    + irows.map(r => `<tr><td>${esc(ipName(r))}</td><td>${MED[r.media] || r.media}</td><td>${CTRY[r.country] || r.country}</td><td><span class="dot" style="background:${HK[r.kind][1]}"></span>${HK[r.kind][0]}</td><td class="n">${fm(r.enter)}</td><td class="n">${fm(r.peak)}</td><td class="n">${r.peak_v.toFixed(1)}%</td><td class="n">${fm(r.onset)}</td><td class="n">${r.half ?? '—'}</td><td class="n">${r.cur.toFixed(2)}</td><td>${(r.gainers || []).slice(0, 3).map(g => esc(hn(g[1])) + ` <span class="note" style="margin:0">+${g[2].toFixed(1)}</span>`).join(', ') || '—'}</td></tr>`).join('') + '</tbody>';
+  // character map
+  $('h-n2').textContent = `캐릭터 ${H.chars.length}명`;
+  const c2 = chart('c-hch');
+  c2.setOption({textStyle:{fontFamily:FONT}, legend:Object.assign({}, legendTop, {data:Object.values(HR).map(x => x[0])}), grid:{left:60, right:24, top:44, bottom:48},
+    tooltip:Object.assign({trigger:'item', formatter:p => { const r = p.data.r; return `<b>${esc(hn(r.name))}</b> · ${esc(hn(r.ip_name))}<br>${HR[r.rel][0]} · ${HK[r.kind][0]}<br>최고 순위 ${r.best}위 · 정점 ${fm(r.peak)}<br>하락 시작 ${fm(r.onset)}${r.half != null ? ` · 반감 ${r.half}개월` : ''}<br>캐릭터 현재 비율 ${r.cur.toFixed(2)} · 작품 ${r.ip_cur == null ? '—' : r.ip_cur.toFixed(2)}`; }}, TIP),
+    xAxis:Object.assign({}, AX, {type:'value', min:0, max:1.2, name:'작품 현재 비율', nameLocation:'middle', nameGap:28, nameTextStyle:{color:'#a9add6'}}),
+    yAxis:Object.assign({}, AX, {type:'value', min:0, max:1.2, name:'캐릭터 현재 비율', nameLocation:'middle', nameGap:36, nameTextStyle:{color:'#a9add6'}}),
+    series:Object.entries(HR).filter(([k]) => k !== 'no_ip').map(([k, [lab, col]]) => ({name:lab, type:'scatter', symbolSize:8, itemStyle:{color:col, opacity:.8, borderColor:'#14183f', borderWidth:1},
+      data:H.chars.filter(r => r.rel === k).map(r => ({value:[Math.min(1.2, r.ip_cur), Math.min(1.2, r.cur)], r})),
+      label:{show:true, formatter:p => k === 'outlived' ? hn(p.data.r.name) : '', color:'#dfe1f7', fontSize:10, position:'right'}}))}, true);
+  const cr = $('h-cr'); if (!cr.dataset.on){ cr.innerHTML = '<option value="">모든 관계</option>' + Object.entries(HR).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join(''); cr.dataset.on = 1; }
+  const cq = h.cq.trim().toLowerCase();
+  const crows = H.chars.filter(r => (!h.cr || r.rel === h.cr) && (!cq || (r.name + ' ' + r.id + ' ' + r.ip_name).toLowerCase().includes(cq)));
+  $('h-ctbl').innerHTML = `<thead><tr><th>캐릭터</th><th>작품</th><th>매체</th><th class="n">최고 순위</th><th>유형</th><th>작품과의 관계</th><th class="n">진입</th><th class="n">정점</th><th class="n">하락 시작</th><th class="n">반감(개월)</th><th class="n">현재 비율</th></tr></thead><tbody>`
+    + crows.map(r => `<tr><td>${esc(hn(r.name))}</td><td>${esc(hn(r.ip_name))}</td><td>${MED[r.media] || r.media || '—'}</td><td class="n">${r.best}</td><td>${HK[r.kind][0]}</td><td><span class="dot" style="background:${HR[r.rel][1]}"></span>${HR[r.rel][0]}</td><td class="n">${fm(r.enter)}</td><td class="n">${fm(r.peak)}</td><td class="n">${fm(r.onset)}</td><td class="n">${r.half ?? '—'}</td><td class="n">${r.cur.toFixed(2)}</td></tr>`).join('') + '</tbody>';
+  // group stats
+  const G = H.stats[h.grp], lab = g => h.grp.endsWith('media') ? (MED[g] || g) : h.grp.endsWith('country') ? (CTRY[g] || g) : h.grp === 'ch_rel' ? HR[g][0] : g;
+  const kk = Object.keys(HK);
+  $('h-gtbl').innerHTML = `<thead><tr><th>집단</th><th class="n">대상 수</th>${kk.map(k => `<th class="n">${HK[k][0]}</th>`).join('')}<th class="n">반감 기간</th><th class="n">상승 기간</th><th class="n">정점 크기 중앙값</th>${h.grp.startsWith('ch') && h.grp !== 'ch_rel' ? '<th class="n">오래 남음</th><th class="n">교체</th><th class="n">함께 하락</th>' : ''}</tr></thead><tbody>`
+    + G.map(g => `<tr><td>${esc(lab(g.g))}</td><td class="n">${g.n}</td>${kk.map(k => `<td class="n">${g.kinds[k] ? g.kinds[k] + ` <span class="note" style="margin:0">${Math.round(g.kinds[k] / g.n * 100)}%</span>` : '·'}</td>`).join('')}<td class="n">${g.half_med ?? '—'}</td><td class="n">${g.rise_med}</td><td class="n">${h.grp.startsWith('ip') ? g.peak_med.toFixed(1) + '%' : g.peak_med.toFixed(2)}</td>${h.grp.startsWith('ch') && h.grp !== 'ch_rel' ? `<td class="n">${g.outlived}</td><td class="n">${g.replaced}</td><td class="n">${g.with_ip}</td>` : ''}</tr>`).join('') + '</tbody>';
+  const list = k => H.ips.filter(r => r.kind === k).map(r => esc(ipName(r))).join(', ') || '없음';
+  $('h-interp').querySelector('div').innerHTML = (HINT[h.site] || []).map(t => `<p>${t}</p>`).join('')
+    + `<p class="note">자동 집계 · 장기 유지: ${list('held')} / 회복: ${list('comeback')} / 현재 상승: ${list('rising')}</p>`;
+}
+function initHist(){
+  seg('h-site', S.h.site, v => { S.h.site = v; renderHist(); }, QSITES);
+  seg('h-grp', S.h.grp, v => { S.h.grp = v; renderHist(); }, HG);
+  [['h-ik','ik','change'], ['h-cr','cr','change'], ['h-iq','iq','input'], ['h-cq','cq','input']].forEach(([id, k, ev]) => $(id).addEventListener(ev, e => { S.h[k] = e.target.value; clearTimeout(S.ht); S.ht = setTimeout(renderHist, 150); }));
+}
+
 /* ---------- case studies (4.1) ---------- */
 const CASES = [
  {id:'voc', site:'danbooru', q:'보컬로이드 캐릭터의 위치는 10년 동안 어떻게 변하였는가',
@@ -1620,7 +1728,9 @@ const CASES = [
   interp:'애니메이션 캐릭터에 대한 관심은 방영 직후에 모이고 6개월 안팎에서 대부분 줄어든다. 방영 후에도 남는 작품은 소수이며, 후속 시즌이나 극장판이 나오면 단기간 다시 높아진다. 게임과 달리 새 콘텐츠가 정기적으로 공급되지 않으므로, 애니메이션 원작 캐릭터의 장기 안착은 후속 영상이 나오는 간격에 크게 좌우되는 것으로 보인다.'}
 ];
 const RULES = [
-  ['작품 밖에서 콘텐츠가 만들어지는 캐릭터는 작품의 몫이 줄어도 남는다.', '보컬로이드와 동방은 작품 점유율이 줄어든 시기에도 핵심 캐릭터의 순위가 유지되었다. 원작사가 콘텐츠를 공급하는 Fate, 함대 컬렉션, 원신의 캐릭터는 작품과 함께 하락하였다.'],
+  ['12년 동안 장기 유지된 작품은 이용자가 직접 콘텐츠를 만드는 작품뿐이었다.', '세 사이트 모두에서 장기 유지 유형으로 분류된 작품은 동방 프로젝트와 보컬로이드였고, 니코니코에서는 보이스로이드가 더해졌다. 원작사가 콘텐츠를 공급하는 작품 가운데 이 유형에 든 작품은 없었다.'],
+  ['캐릭터의 운명은 대부분 작품에 묶여 있다.', 'Danbooru와 Pixiv 랭킹에서 상위 20위에 든 적 있는 캐릭터의 55%가 작품과 함께 하락하였다. 작품보다 오래 남은 캐릭터는 파이널 판타지, 포켓몬스터, 마도카 마기카처럼 오래된 프랜차이즈의 대표 캐릭터가 많았다.'],
+  ['선두 작품은 1~3년마다 바뀌었다.', 'Danbooru의 연평균 1위 작품은 함대 컬렉션 이후 Fate, 홀로라이브, 원신, 블루 아카이브로 1~3년마다 교체되었다.'],
   ['운영형 게임 캐릭터의 정점은 실장 달에 오고, 장기 유지는 작품·회사 단위에서 나타난다.', '원신과 붕괴: 스타레일 캐릭터는 첫 기원 달에 정점에 이르고 1~3년 안에 하락하였다. 반면 같은 회사 작품들의 점유율 합은 4년 동안 거의 일정하였다.'],
   ['대형작의 퇴장은 수년에 걸쳐 진행되고, 그 몫은 다른 장르의 신작이 이어받는다.', '함대 컬렉션(2014~2021년), Fate(2018~2022년), 홀로라이브(2021~2026년)가 점진적으로 줄어드는 동안 원신과 블루 아카이브가 늘었다. 같은 장르의 후속작(벽람항로)이 이어받는 경우는 짧았다.'],
   ['애니메이션 원작은 방영 후 1~3개월에 정점, 6개월 안팎에서 감소한다.', '후속 시즌이나 극장판이 나올 때만 다시 높아졌다(체인소 맨 2025년, 프리렌 2026년).'],
@@ -1828,7 +1938,7 @@ function initPatterns(){
 }
 /* ---------- router ---------- */
 const VIEWS = ['abstract','introduction','methods','results','analysis','discussion'];
-const R = {abstract:renderAbstract, methods:renderData, results:() => { renderExplore(); renderComp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); }, analysis:async () => { renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); }};
+const R = {abstract:renderAbstract, methods:renderData, results:() => { renderExplore(); renderComp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); }, analysis:async () => { renderHist(); renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); }};
 let cur = null;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'abstract';
@@ -1852,7 +1962,7 @@ async function start(){
   S.sum.sites.sort((a,b) => a.reference_only - b.reference_only);
   if (typeof echarts === 'undefined'){ $('load').textContent = '차트 라이브러리를 불러오지 못했다.'; return; }
   $('st-sites').textContent = `수집 완료 ${S.sum.sites.length}곳 · 수집 중 ${PENDING.length}곳`;
-  initLife(); initExplore(); initComp(); initCases(); initPatterns();
+  initLife(); initExplore(); initComp(); initHist(); initCases(); initPatterns();
   seg('r-site', S.site, v => { S.site = v; renderResults(); }, siteList());
   seg('r-metric', S.metric, v => { S.metric = v; renderResults(); });
   $('r-layer').dataset.multi = 1;
