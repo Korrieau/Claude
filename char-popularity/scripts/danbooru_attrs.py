@@ -30,6 +30,12 @@ def wanted():
     for f in glob.glob(os.path.join(os.path.dirname(RAW), "standard", "*.csv")):
         with open(f, encoding="utf-8") as fh:
             tags |= {r["character"] for r in csv.DictReader(fh) if r.get("character")}
+    master = os.path.join(os.path.dirname(RAW), "csv", "character-master.csv")
+    if os.path.exists(master):
+        with open(master, encoding="utf-8") as fh:
+            tags |= {r["tag"] for r in csv.DictReader(fh) if r.get("tag")}
+    if not tags:
+        raise SystemExit("no character list: run build_standard.py first (data/standard/*.csv missing)")
     return tags
 
 
