@@ -99,9 +99,10 @@ H1이 맞다면 따라 나올 것으로 예상하는 내용입니다. 지금까�
 | 구분 | 사이트 |
 |---|---|
 | 이미 수집 | Danbooru, Pixiv 랭킹, 니코니코, 레딧(arctic-shift 경유. 시험의 403은 reddit.com 직접 접속이라 무관) |
-| 됨 → 사이트별 정밀 시험 | 4chan /a/(desuarchive API), 4chan /v/ /vg/(b4k API), Pixiv 소설 랭킹, VocaDB, e-hentai, Bangumi, DeviantArt |
+| 됨 → 사이트별 정밀 시험 | 4chan /a/(desuarchive API), 4chan /v/ /vg/(b4k API), Pixiv 소설 랭킹, e-hentai, DeviantArt |
 | 일부 막힘 → 방법 찾기 | 빌리빌리 每周必看(목록은 됨, 회차 영상은 -352 차단), 디시(목록 됨, 월 경계 찾기 필요), Booth, 5ch, 구글 트렌드(429, 하루 쉬고) |
 | 보류 | 루리웹, 인벤, 코미케, Lofter |
+| 제외 (사용자 판단) | VocaDB, Bangumi |
 | 제외 (막힘) | NGA, 바이두 티에바, Tumblr, rule34, warosu, Skeb, MyFigureCollection |
 
 - 제외: X, 나무위키, 아카라이브, 네이버, 위키피디아, AO3, Zerochan, anime-pictures, Gelbooru·Safebooru·yande.re
@@ -142,6 +143,7 @@ H1이 맞다면 따라 나올 것으로 예상하는 내용입니다. 지금까�
 | 2026-12-20 | 새 환경 char-popularity(전체 허용), 지역별 Haiku 스레드 5개로 접속 시험부터 |
 | 2026-12-20 | 본 수집 단계에서는 지역별이 아니라 사이트별로 스레드를 하나씩 만듦 |
 | 2026-12-20 | 1단계 시험 결과 반영. NGA·티에바·Tumblr·rule34·warosu·Skeb·MFC 제외. 사이트별 정밀 시험 스레드 12개 |
+| 2026-12-20 | VocaDB, Bangumi 제외(사용자 판단). 정밀 시험 10개로 줄임 |
 | 2026-12-18 | Claude 프로젝트 "서브컬쳐 캐릭터 가설 검증"을 만들었고, 다음 작업은 그 프로젝트의 새 세션에서 이어감 |
 
 ---

@@ -23,9 +23,7 @@ Write only to `char-popularity/sites/<site>/` (notes.md, small sample files). Pu
 | 4chan /a/ | Haiku | desuarchive.org FoolFuuka API (web pages blocked) | API caps 3k-5k results per query: what time slice gets a full month? Is the board filter really applied to totals? |
 | 4chan /v/ /vg/ | Haiku | arch.b4k.dev FoolFuuka API | Same, plus oldest month per board |
 | Pixiv novel ranking | Haiku | daily novel ranking pages (same pattern as existing `scripts/pixiv_ranking.py`) | Tags per work available (JSON `format=json` or per-work ajax)? |
-| VocaDB | Haiku | vocadb.net API (songs by artist/voicebank, publish date) | Monthly songs per voicebank; own top list per month |
 | e-hentai | Haiku | gallery list + `api.e-hentai.org/api.php` gdata; metadata dump (github ccloli/e-hentai-db) | Monthly totals by character tag; dump size and coverage |
-| Bangumi | Haiku | api.bgm.tv v0 (characters, subjects) | Any dated per-character activity (comments, collections) to build monthly counts? |
 | DeviantArt | Haiku | tag browse pages / RSS (backend.deviantart.com/rss.xml) | Can one month's fan art be listed with dates and character tags? |
 | Bilibili | Sonnet | 每周必看 `popular/series/one` (got -352), existing cookie flow in `scripts/count_sources.py` | Get each weekly issue's video list (titles, tags) without login; 2019-03~. Also older 周刊哔哩哔哩排行榜 lists |
 | DCinside | Sonnet | subculture galleries list pages, post numbers | Post numbers are sequential: find month boundaries by number, sample titles, count character names |
@@ -38,7 +36,9 @@ Write only to `char-popularity/sites/<site>/` (notes.md, small sample files). Pu
 - Comic Market: find circle-count-by-work source (catalog / news tables); IP level only
 - Lofter: 302 redirect, likely app-only
 
-## Dropped (blocked in stage 1)
+## Dropped
+- By the person: VocaDB, Bangumi
+- Blocked in stage 1:
 NGA (login), Baidu Tieba (captcha), Tumblr (JS check), rule34 (captcha), warosu (Cloudflare), Skeb (429), MyFigureCollection (403)
 
 ## Notes on stage 1
