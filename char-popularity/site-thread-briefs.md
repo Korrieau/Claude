@@ -55,7 +55,7 @@ Same shared rules. Haiku.
 | Lofter | lofter.com tag pages, follow the 302 once | Tag pages readable without the app? Dated posts? |
 
 ## Wikipedia pageviews (added 2026-12-20, Sonnet)
-Wikimedia REST API (no key; send a descriptive User-Agent; stay well under the documented rate limit).
+Wikimedia REST API (no key; User-Agent `char-popularity-research/1.0 (https://github.com/Korrieau/Claude)` as approved by the person; stay well under the documented rate limit).
 - Enumerate ALL character articles, not chosen candidates: Wikidata SPARQL for items that are instances of fictional character classes (e.g. Q15632617 fictional human, Q95074 fictional character, and subclasses such as anime/manga/video game character, VTuber Q?), with sitelinks to ja/en/ko/zh Wikipedia. Report how many per language and which classes were used.
 - Monthly pageviews per article: `/metrics/pageviews/per-article/{lang}.wikipedia/all-access/user/{title}/monthly/2015070100/2026113000` (one request per article covers all months). Check redirects (aliases) and whether character sections inside list articles are lost (limitation).
 - Also check `/metrics/pageviews/top/{lang}.wikipedia/all-access/{yyyy}/{mm}/all-days` (top 1000 per month) as a cross-check.
