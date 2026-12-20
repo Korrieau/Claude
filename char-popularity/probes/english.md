@@ -43,7 +43,7 @@ Test date: 2026-12-20. Access test only. No collectors run. No login or API keys
 - r/awwnime/about.json: 403. Blocked. Other subreddits were not tested because the block is site-wide.
 
 ## Result by request count
-- Total requests: 9 (8 first-pass, 2 checks on desuarchive and arch.b4k.dev, minus one shared sample). No site was hit more than 3 times.
+- Total requests: 10 (8 first-pass, plus 2 extra checks on desuarchive and arch.b4k.dev). No site was hit more than 2 times.
 - Stop rule: each blocked site was left after its first block sign.
 
 ## Risks
