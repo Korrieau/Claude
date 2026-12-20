@@ -59,9 +59,14 @@ def reddit():
 
 
 def fourchan():
-    a = load(f"{RAW}/fourchan/a.json", {}) or {}
-    s, c = len(a.get("sample", {})), len(a.get("count", {}))
-    return (s + c) / (2 * M144), f"1단계 {s}/144, 2단계 {c}/144개월", mtime(f"{RAW}/fourchan/a.json", f"{RAW}/logs/fourchan_a.json")
+    files = glob.glob(f"{RAW}/fourchan/a.json") + glob.glob(f"{RAW}/fourchan/a_*.json")
+    samp, cnt = set(), set()
+    for f in files:
+        a = load(f, {}) or {}
+        samp |= set(a.get("sample", {}))
+        cnt |= {m for m, v in a.get("count", {}).items() if v}
+    s, c = len(samp), len(cnt)
+    return (s + c) / (2 * M144), f"1단계 {s}/144, 2단계 {c}/144개월 (파일 {len(files)}개)", mtime(*files, f"{RAW}/logs/fourchan_a.json")
 
 
 def ehentai():
