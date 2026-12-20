@@ -389,10 +389,10 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="mm"><div><b>시점 정의</b>진입은 상위 K위(K = 순위 깊이와 100 중 작은 값)에 처음 든 달, 안착은 최근 12개월 중 9개월 이상 상위 K위에 있게 된 첫 달, 하락은 안착 후 그 수가 6개월 미만으로 줄어든 첫 달이다. 작품은 소속 캐릭터가 한 명이라도 상위 K위에 있으면 순위권에 있는 것으로 보았다.</div><div><b>지표</b>캐릭터의 순위는 사이트의 순위 깊이 전체(Danbooru 1,000위)에서 구하였다. 작품의 점유율은 상위 K위 캐릭터 자료 합계 중 해당 작품의 비율이다.</div><div><b>진입 후 개월</b>각 대상의 진입 달을 0으로 맞추어, 출시 시기가 다른 대상의 생애 속도를 직접 비교할 수 있게 하였다.</div></div>
     </div>
     <h3 class="subh">3.2 순위권 구성비의 변화</h3>
-    <p class="body">순위권(사이트별 상위 K명) 게시물이 어느 원작 매체, 원작 국가, 작품에서 나왔는지를 월별 비율로 나타내었다. 모든 분류를 그대로 표시하였으며 작은 분류를 하나로 묶지 않았다. 작품 정보가 없는 캐릭터의 몫은 '작품 미상'으로 따로 표시하였다. '기타'는 원자료의 분류값이다.</p>
+    <p class="body">순위권(사이트별 상위 K명) 게시물이 어느 원작 매체, 원작 국가, 작품에서 나왔는지, 그리고 순위권 캐릭터의 성별, 머리색, 머리 길이, 외형 특성이 어떻게 구성되었는지를 월별 비율로 나타내었다. 모든 분류를 그대로 표시하였으며 작은 분류를 하나로 묶지 않았다. 작품 정보가 없는 캐릭터의 몫은 '작품 미상'으로 따로 표시하였다. '기타'는 원자료의 분류값이다.</p>
     <div class="ctl">
       <div><span class="lb">사이트</span><div class="seg" id="q-site"></div></div>
-      <div><span class="lb">분류 기준</span><div class="seg" id="q-dim"><button data-v="md" aria-pressed="true">원작 매체</button><button data-v="co" aria-pressed="false">원작 국가</button><button data-v="ip" aria-pressed="false">작품</button></div></div>
+      <div><span class="lb">분류 기준</span><div class="seg" id="q-dim"><button data-v="md" aria-pressed="true">원작 매체</button><button data-v="co" aria-pressed="false">원작 국가</button><button data-v="ip" aria-pressed="false">작품</button><button data-v="gender" aria-pressed="false">성별</button><button data-v="hair" aria-pressed="false">머리색</button><button data-v="hairlen" aria-pressed="false">머리 길이</button><button data-v="bin" aria-pressed="false">외형 특성</button></div></div>
     </div>
     <div class="card">
       <div class="ch"><div><div class="eyebrow">그림 3</div><h3 id="q-t1">월별 구성비</h3></div><span class="note" id="q-load" style="margin:0" aria-live="polite"></span></div>
@@ -672,6 +672,16 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="interp"><span class="eyebrow">해석</span><p><b>시기와 원작 국가의 상호작용.</b> 중국·한국 원작의 높은 안착률은 특정 시기에 집중되었다. Danbooru에서 중국 원작은 2018~2020년 진입 집단(원신 출시 시기)에서 37.9%, 한국 원작은 2021~2023년 진입 집단(블루 아카이브 확장 시기)에서 27.6%가 안착하였다. 반면 2024~2026년 진입 집단에서는 중국 7.6%, 한국 4.3%로 같은 시기 일본 원작(13.0%)보다 낮았다. 관측 기간이 짧은 영향은 세 집단에 같게 작용하므로, 최근 진입한 중국·한국 원작 캐릭터는 수가 많아졌으나 안착하는 비율은 낮아진 것으로 볼 수 있다.</p></div>
     <div class="interp"><span class="eyebrow">해석</span><p><b>성인 그림 비율과 진입 분기.</b> Danbooru에서 성인 등급 그림 비율이 10~35%인 캐릭터의 안착률은 20% 내외로, 10% 미만(11.0%)이나 35% 이상(7.3%)보다 높았다. 그러나 다른 특성을 통제하면 유의한 관련은 없었다(10%p당 오즈비 0.91, p=0.13). 성인 그림의 비율은 팬층의 규모를 반영할 뿐 안착의 독립적인 요인은 아니었다. 진입 분기에 따른 차이도 크지 않았다(13.2~16.7%).</p></div>
     <div class="interp"><span class="eyebrow">해석</span><p><b>사이트 간 일치.</b> Danbooru에서 안착한 캐릭터 276명 가운데 214명이 Pixiv 순위권에도 들었고, 그중 119명(56%)은 Pixiv에서도 안착하였다. 니코니코와의 일치는 낮았는데(Danbooru 안착 캐릭터 중 니코니코 순위권 81명, 안착 13명), 니코니코 순위권에는 버튜버와 보컬로이드, 게임 실황 관련 캐릭터의 비중이 크기 때문이다. 진입 시점의 특성만으로 안착 여부를 구분하는 모형의 AUC는 0.77~0.84였다.</p></div>
+    <div class="card" id="t-card">
+      <div class="ch"><div><div class="eyebrow">표 17</div><h3>캐릭터 외형 특성별 안착률</h3></div><div class="seg" id="t-site"></div></div>
+      <p class="body" style="margin:0 0 12px">캐릭터의 외형은 사이트와 관계없이 같으므로, Safebooru에서 캐릭터마다 단독 그림을 최대 100장 받아 태그 비율로 특성을 판정하고 세 사이트에 함께 적용하였다. 이진 특성은 태그가 붙은 그림이 40% 이상일 때, 성별·머리색·눈 색·머리 길이는 가장 많은 값이 30% 이상일 때 해당 값으로 보았다.</p>
+      <div class="scroll" style="max-height:520px"><table id="t-out"></table></div>
+      <p class="note" id="t-base"></p>
+      <div class="eyebrow" data-n="표 15" style="margin-top:20px">표 15</div><h3 style="margin:4px 0 10px">안착 여부의 로지스틱 회귀 (외형 특성과 통제 변수)</h3>
+      <div class="scroll"><table id="t-reg"></table></div>
+      <p class="note" id="t-regn"></p>
+    </div>
+    <div class="interp"><span class="eyebrow">해석</span><p>원작 매체, 진입 시기, 진입 당시 순위를 통제한 뒤에도 남성 캐릭터가 안착할 오즈는 여성 캐릭터의 0.53배(Danbooru), 0.61배(Pixiv 랭킹)로 낮았다. 장갑을 낀 캐릭터도 두 사이트에서 모두 안착 오즈가 낮았다(0.66배, 0.68배). 안경, 무기, 가면, 수염처럼 얼굴을 가리거나 전투 요소가 강한 특성은 단순 안착률도 전체 평균의 절반 이하였다. Pixiv 랭킹에서는 헤일로(1.83배)와 아호게(1.54배)가 높았고, 뿔(0.45배)과 큰 가슴(0.55배)은 낮았다.</p><p>외형 특성을 모두 넣어도 설명력(의사 R² 0.11~0.12)은 크게 높아지지 않았고, 진입 당시 순위와 진입 시기의 영향이 가장 컸다. 외형은 장기 안착을 좌우하는 주된 요인이라기보다, 성별과 일부 특성에서 일관된 차이를 만드는 보조 요인으로 해석된다. 반면 3.2절에서 보듯 순위권 전체의 외형 구성은 시기에 따라 크게 바뀌었으므로, 외형은 개별 캐릭터의 수명보다 시기별 유행을 설명하는 데 더 유용하다.</p></div>
     <h3 class="subh">4.5 캐릭터의 유지 기간과 이탈 요인</h3>
     <div class="grid g2">
       <div class="card">
@@ -707,7 +717,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     </div>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">표 17</div><h3>작품 하나가 동시에 올린 순위권 캐릭터 수</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">표 18</div><h3>작품 하나가 동시에 올린 순위권 캐릭터 수</h3></div></div>
         <div class="scroll"><table id="t-spread"><thead><tr><th>원작 매체</th><th class="n">작품 수</th><th class="n">중앙값</th><th class="n">상위 10%</th><th class="n">최대</th></tr></thead><tbody></tbody></table></div>
         <p class="note" id="a-spread-note"></p>
       </div>
@@ -735,7 +745,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     </div>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">표 18</div><h3>급등 배율이 큰 사건</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">표 19</div><h3>급등 배율이 큰 사건</h3></div></div>
         <div class="scroll"><table id="t-surge"><thead><tr><th>작품</th><th>월</th><th class="n">배율</th><th class="n">복귀(개월)</th></tr></thead><tbody></tbody></table></div>
         <p class="note">복귀는 점유율이 급등 직전 평균의 1.25배 미만으로 처음 내려간 시점이다. "—"는 24개월 안에 내려가지 않은 경우이다.</p>
       </div>
@@ -760,7 +770,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       </div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">표 19</div><h3>사이트별 원작 국가·매체 구성(전체 기간 점유율)</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">표 20</div><h3>사이트별 원작 국가·매체 구성(전체 기간 점유율)</h3></div></div>
       <div class="scroll"><table id="t-profile"><thead></thead><tbody></tbody></table></div>
       <p class="note">사이트마다 이용자층이 달라 같은 시기에도 구성이 다르다. 이 차이 때문에 사이트별 결과를 합산하지 않고 따로 판정하였다.</p>
     </div>
@@ -795,7 +805,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       </div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">표 20</div><h3>행사형 캐릭터 목록</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">표 21</div><h3>행사형 캐릭터 목록</h3></div></div>
       <div class="scroll"><table id="t-event"><thead><tr><th>사이트</th><th>캐릭터</th><th>작품</th><th>집중 월</th><th class="n">순위권 개월</th><th class="n">연도 수</th></tr></thead><tbody></tbody></table></div>
       <p class="note">3개 연도 이상, 4개월 이상 순위 깊이 안에 들었고 그중 70% 이상이 달력상 2개 이하의 월에 집중된 캐릭터를 행사형으로 분류하였다(이항 검정, 다중 비교 보정 후 p&lt;0.05). 이들은 매월 순위권의 1% 미만이다.</p>
     </div>
@@ -1541,14 +1551,26 @@ function qdata(D, site, dim){
 function qcolor(keys){ const c = {}; let i = 0; for (const k of keys) c[k] = k === '__none' ? '#6b7099' : k === 'unknown' ? GRAY : QPAL[i++ % QPAL.length]; return c; }
 async function renderComp(){
   const q = S.q; $('q-load').textContent = '불러오는 중';
-  const D = await xdata(q.site); $('q-load').textContent = '';
-  const Q = qdata(D, q.site, q.dim), col = qcolor(Q.keys), lab = k => qlabel(D, q.dim, k);
+  const isT = TRAITDIMS.includes(q.dim);
+  const D = await xdata(q.site), Q = isT ? await traitComp(q.site, q.dim) : qdata(D, q.site, q.dim); $('q-load').textContent = '';
+  const col = q.dim === 'hair' ? HAIRCOL : qcolor(Q.keys), lab = k => isT ? ((TLAB[q.dim] || {})[k] || k) : qlabel(D, q.dim, k);
   const yi = y => Q.years.indexOf(y);
   for (const id of ['q-ya', 'q-yb']){ const el = $(id), v = id === 'q-ya' ? q.ya : q.yb;
     el.innerHTML = Q.years.map(y => `<option value="${y}" ${y === v ? 'selected' : ''}>${y}${y === '2014' ? '(12월)' : ''}</option>`).join(''); }
   const c = chart('c-qmain');
   c.clear();
-  if (q.dim !== 'ip'){
+  if (q.dim === 'bin'){
+    $('c-qmain').style.height = '460px'; $('q-t1').textContent = '외형 특성별 캐릭터 비율 (월별)';
+    const top = new Set(Q.keys.slice().sort((a, b) => Q.rng(b) - Q.rng(a)).slice(0, 6));
+    c.setOption(base({legend:Object.assign({}, legendTop, {type:'scroll', data:Q.keys.map(lab), selected:Object.fromEntries(Q.keys.map(k => [lab(k), top.has(k)]))}), grid:{left:48, right:20, top:44, bottom:40},
+      tooltip:Object.assign({trigger:'axis', formatter:ps => { const v = ps.filter(p => p.value != null).sort((a, b) => b.value - a.value);
+        return `<b>${ps[0].axisValue}</b><br>` + v.map(p => `${p.marker}${esc(p.seriesName)} ${p.value.toFixed(1)}%`).join('<br>'); }}, TIP),
+      xAxis:monthAxis(D.M), yAxis:Object.assign({}, AX, {type:'value', axisLabel:Object.assign({}, AX.axisLabel, {formatter:'{value}%'})}),
+      series:Q.keys.map((k, i) => ({name:lab(k), type:'line', symbol:'none', lineStyle:{width:2}, itemStyle:{color:QPAL[i % QPAL.length]},
+        data:ma3(Q.m[k]).map(v => v == null ? null : +v.toFixed(2))}))}), true);
+    c.resize();
+    $('q-n1').textContent = `순위권 캐릭터 가운데 해당 특성을 가진 캐릭터의 비율(캐릭터 수 기준, 3개월 이동 평균)이다. 변화 폭이 큰 6개 특성을 먼저 표시하였고, 범례를 누르면 나머지 ${Q.keys.length - 6}개 특성도 볼 수 있다.`;
+  } else if (q.dim !== 'ip'){
     $('c-qmain').style.height = '440px'; $('q-t1').textContent = '월별 구성비 (100% 누적)';
     c.setOption(base({legend:Object.assign({}, legendTop, {type:'scroll', data:Q.keys.map(lab)}), grid:{left:48, right:20, top:44, bottom:40},
       tooltip:Object.assign({trigger:'axis', formatter:ps => { const v = ps.filter(p => p.value > 0.05).sort((a, b) => b.value - a.value);
@@ -1557,7 +1579,7 @@ async function renderComp(){
       series:Q.keys.map(k => ({name:lab(k), type:'line', stack:'s', areaStyle:{opacity:.9}, lineStyle:{width:0}, symbol:'none', itemStyle:{color:col[k]},
         data:Q.m[k].map((v, i) => Q.valid[i] ? +v.toFixed(3) : null)}))}), true);
     c.resize();
-    $('q-n1').textContent = `분류 ${Q.keys.length}개. 각 달의 순위권 게시물(또는 영상·작품) 합계를 100으로 하였다. 범례를 누르면 해당 분류를 숨길 수 있다.`;
+    $('q-n1').textContent = isT ? `각 달 순위권 캐릭터 수를 100으로 하였다(캐릭터 수 기준). 특성은 Safebooru 단독 그림의 태그로 판정하였으며, 특성 자료가 있는 캐릭터는 순위권 캐릭터의 ${(Q.cover * 100).toFixed(1)}%이다.` : `분류 ${Q.keys.length}개. 각 달의 순위권 게시물(또는 영상·작품) 합계를 100으로 하였다. 범례를 누르면 해당 분류를 숨길 수 있다.`;
   } else {
     const rows = Q.keys.filter(k => Q.yr[k].some(v => v >= 0.05));
     const peakY = k => { const a = Q.yr[k]; let b = 0; a.forEach((v, i) => { if ((v || 0) > (a[b] || 0)) b = i; }); return b; };
@@ -1579,15 +1601,22 @@ async function renderComp(){
     p.setOption({textStyle:{fontFamily:FONT}, title:{text:Q.years[yIdx] + '년', left:'center', top:0, textStyle:{color:'#fff', fontSize:15, fontFamily:FONT}},
       tooltip:Object.assign({trigger:'item', formatter:x => `${x.marker}${esc(x.name)} ${x.value.toFixed(2)}%`}, TIP),
       series:[{type:'pie', radius:['38%', '68%'], center:['50%', '56%'], data:d, minShowLabelAngle:12, label:{color:'#dfe1f7', fontFamily:FONT, formatter:x => `${x.name}\n${x.value.toFixed(1)}%`}, labelLine:{lineStyle:{color:'rgba(255,255,255,.3)'}}}]}, true); };
-  pie('c-qpa', A); pie('c-qpb', B);
+  const bars = (id, yIdx) => { const p = chart(id), ks = Q.keys.slice().sort((a, b) => (Q.yr[b][yIdx] || 0) - (Q.yr[a][yIdx] || 0)), mx = Math.max(...Q.keys.map(k => Math.max(Q.yr[k][A] || 0, Q.yr[k][B] || 0)));
+    p.setOption({textStyle:{fontFamily:FONT}, title:{text:Q.years[yIdx] + '년', left:'center', top:0, textStyle:{color:'#fff', fontSize:15, fontFamily:FONT}}, grid:{left:150, right:40, top:30, bottom:10},
+      tooltip:Object.assign({trigger:'item', formatter:x => `${esc(x.name)} ${x.value.toFixed(1)}%`}, TIP),
+      xAxis:Object.assign({}, AX, {type:'value', max:Math.ceil(mx), axisLabel:Object.assign({}, AX.axisLabel, {formatter:'{value}%'})}), yAxis:{type:'category', inverse:true, data:ks.map(lab), axisLabel:Object.assign({}, AX.axisLabel, {fontSize:11}), axisLine:AX.axisLine, axisTick:{show:false}},
+      series:[{type:'bar', barWidth:9, data:ks.map(k => +(Q.yr[k][yIdx] || 0).toFixed(2)), itemStyle:{color:'#7c86f6', borderRadius:[0, 4, 4, 0]}}]}, true); };
+  $('c-qpa').style.height = $('c-qpb').style.height = q.dim === 'bin' ? '640px' : '';
+  if (q.dim === 'bin'){ bars('c-qpa', A); bars('c-qpb', B); } else { pie('c-qpa', A); pie('c-qpb', B); }
+  chart('c-qpa').resize(); chart('c-qpb').resize();
   const diff = Q.keys.map(k => [k, (Q.yr[k][B] || 0) - (Q.yr[k][A] || 0), Q.yr[k][A] || 0, Q.yr[k][B] || 0]).filter(x => Math.abs(x[1]) >= 0.01);
   const li = x => `<li>${esc(lab(x[0]))} <span class="note" style="margin:0">${x[2].toFixed(1)}% → ${x[3].toFixed(1)}% (${x[1] >= 0 ? '+' : ''}${x[1].toFixed(1)}%p)</span></li>`;
   $('q-up').innerHTML = diff.filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]).map(li).join('') || '<li>없음</li>';
   $('q-dn').innerHTML = diff.filter(x => x[1] < 0).sort((a, b) => a[1] - b[1]).map(li).join('') || '<li>없음</li>';
   const ord = Q.keys.slice().sort((a, b) => (a === '__none') - (b === '__none') || Math.max(...Q.yr[b].map(v => v || 0)) - Math.max(...Q.yr[a].map(v => v || 0)));
-  $('q-tbl').innerHTML = `<thead><tr><th>${q.dim === 'md' ? '원작 매체' : q.dim === 'co' ? '원작 국가' : '작품'}</th>${Q.years.map(y => `<th class="n">${y}</th>`).join('')}<th class="n">${q.ya}→${q.yb}</th></tr></thead><tbody>`
+  $('q-tbl').innerHTML = `<thead><tr><th>${({md:'원작 매체', co:'원작 국가', ip:'작품', gender:'성별', hair:'머리색', hairlen:'머리 길이', bin:'외형 특성'})[q.dim]}</th>${Q.years.map(y => `<th class="n">${y}</th>`).join('')}<th class="n">${q.ya}→${q.yb}</th></tr></thead><tbody>`
     + ord.map(k => `<tr><td><span class="dot" style="background:${col[k]}"></span>${esc(lab(k))}</td>${Q.yr[k].map(v => `<td class="n">${v == null ? '—' : v < 0.05 ? '·' : v.toFixed(1)}</td>`).join('')}<td class="n">${(((Q.yr[k][B] || 0) - (Q.yr[k][A] || 0)) >= 0 ? '+' : '') + ((Q.yr[k][B] || 0) - (Q.yr[k][A] || 0)).toFixed(1)}</td></tr>`).join('') + '</tbody>';
-  $('q-interp').querySelector('p').innerHTML = QINT[q.site + ':' + q.dim] || QINT[q.dim];
+  const IT = isT ? TINT : QINT; $('q-interp').querySelector('p').innerHTML = IT[q.site + ':' + q.dim] || IT[q.dim];
 }
 const QINT = {
   'danbooru:md':'Danbooru 순위권에서 게임 원작의 비율은 12년 동안 가장 높았고, 2020년 이후 더 높아졌다. 버튜버는 2020~2022년에만 큰 몫을 차지하였다가 2026년에는 다시 작아졌다. 보컬로이드는 비율이 작지만 해마다 꾸준히 늘었다. 애니메이션과 만화 원작은 방영 시기에 따라 해마다 크게 달라졌다.',
@@ -1609,6 +1638,7 @@ const HK = {held:['장기 유지', '#35ed7e'], rising:['현재 상승', '#1597d6
 const HR = {outlived:['작품보다 오래 남음', '#35ed7e'], along:['작품과 함께 유지', '#7c86f6'], replaced:['작품 안에서 교체', '#c98a0a'], with_ip:['작품과 함께 하락', '#e24fb8'], no_ip:['작품 정보 없음', '#4a5190']};
 const HG = [['ip_media','작품 · 원작 매체'], ['ip_country','작품 · 원작 국가'], ['ip_era','작품 · 정점 시기'], ['ch_media','캐릭터 · 원작 매체'], ['ch_era','캐릭터 · 정점 시기'], ['ch_rel','캐릭터 · 작품과의 관계']];
 const HD = {};
+Object.assign(S, {t:{site:'danbooru'}});
 Object.assign(S, {h:{site:'danbooru', ik:'', iq:'', cr:'', cq:'', grp:'ip_media'}});
 async function hdata(site){ return HD[site] ||= await getJSON('data/history-' + site + '.json'); }
 const hn = v => String(v || '').replace(/_/g, ' ');
@@ -1675,6 +1705,49 @@ function initHist(){
   seg('h-site', S.h.site, v => { S.h.site = v; renderHist(); }, QSITES);
   seg('h-grp', S.h.grp, v => { S.h.grp = v; renderHist(); }, HG);
   [['h-ik','ik','change'], ['h-cr','cr','change'], ['h-iq','iq','input'], ['h-cq','cq','input']].forEach(([id, k, ev]) => $(id).addEventListener(ev, e => { S.h[k] = e.target.value; clearTimeout(S.ht); S.ht = setTimeout(renderHist, 150); }));
+}
+
+/* ---------- character traits (3.2 dims, 4.4) ---------- */
+const TDD = {};
+async function tdata(site){ return TDD[site] ||= await getJSON('data/traits-' + site + '.json'); }
+const TLAB = {gender:{female:'여성', male:'남성', unknown:'판별 불가'},
+  hair:{black:'검은색', brown:'갈색', blonde:'금발', red:'빨간색', orange:'주황색', pink:'분홍색', purple:'보라색', blue:'파란색', aqua:'청록색', green:'초록색', white:'흰색', grey:'회색·은색', unknown:'판별 불가'},
+  hairlen:{short:'짧은 머리', medium:'중간 길이', long:'긴 머리', unknown:'판별 불가'},
+  eye:{blue:'파란 눈', red:'빨간 눈', green:'초록 눈', yellow:'노란 눈', purple:'보라 눈', brown:'갈색 눈', pink:'분홍 눈', grey:'회색 눈', orange:'주황 눈', black:'검은 눈', aqua:'청록 눈', unknown:'판별 불가'},
+  bin:{animal_ears:'동물 귀', tail:'꼬리', horns:'뿔', wings:'날개', halo:'헤일로', pointy_ears:'뾰족한 귀', glasses:'안경', twintails:'트윈테일', ponytail:'포니테일', braid:'땋은 머리', hair_over_one_eye:'한쪽 눈을 가린 앞머리', ahoge:'아호게', heterochromia:'오드아이', multicolored_hair:'두 가지 이상 색의 머리', dark_skin:'어두운 피부', large_breasts:'큰 가슴', small_breasts:'작은 가슴', school_uniform:'교복', japanese_clothes:'일본 전통 의상', armor:'갑옷', military_uniform:'군복', maid:'메이드복', hat:'모자', weapon:'무기', gloves:'장갑', mole:'점', fang:'송곳니', 'symbol-shaped_pupils':'기호 모양 눈동자', mask:'가면', scar:'흉터', facial_hair:'수염', chibi:'SD 체형'}};
+const HAIRCOL = {black:'#3a3f5c', brown:'#8a5a3b', blonde:'#e8c766', red:'#d9443a', orange:'#f08a3c', pink:'#f39ac7', purple:'#9b6ad6', blue:'#4a7fe0', aqua:'#3fc7c0', green:'#4caf6a', white:'#eef0ff', grey:'#9aa0b8', unknown:GRAY};
+const TRAITDIMS = ['gender', 'hair', 'hairlen', 'bin'];
+async function traitComp(site, dim){
+  const D = await tdata(site), mat = D.comp[dim], yr = D.yearly[dim];
+  const rng = k => { const v = yr[k].filter(x => x != null); return Math.max(...v) - Math.min(...v); };
+  const mean = k => { const v = yr[k].filter(x => x != null); return v.reduce((s, x) => s + x, 0) / (v.length || 1); };
+  const keys = Object.keys(mat).sort((a, b) => (a === 'unknown') - (b === 'unknown') || mean(b) - mean(a));
+  return {m:mat, valid:D.months.map((_, i) => Object.values(mat)[0][i] != null), years:D.years, yr, keys, M:D.months, rng, cover:D.cover, n:D.n};
+}
+const TINT = {
+  'danbooru:gender':'Danbooru 순위권에서 남성 캐릭터의 비율은 2014년 1%에서 2021~2023년 13%, 2024년 18%로 높아졌다. 원신, 붕괴: 스타레일, 젠레스 존 제로 등 남성 캐릭터를 비중 있게 내세운 게임이 늘어난 시기와 겹친다.',
+  'pixiv_ranking:gender':'Pixiv 랭킹에서는 반대로 남성 캐릭터의 비율이 2014~2023년 13~21%에서 2026년 7%로 낮아졌다. 같은 시기 Danbooru에서는 남성 비율이 높아졌으므로, 남성 캐릭터 수요의 변화는 사이트에 따라 다른 방향으로 나타났다.',
+  'danbooru:hair':'갈색 머리 캐릭터의 비율은 2014~2015년 18~20%에서 2023년 이후 9~10%로 낮아졌고, 분홍 머리는 6%에서 12%로 높아졌다. 금발(17~21%)과 검은 머리(12~20%)는 12년 동안 큰 변화가 없었다.',
+  'pixiv_ranking:hair':'Pixiv 랭킹에서도 분홍 머리(8%→12%)와 흰 머리(5%→13%)가 늘었고, 갈색과 파란 머리는 줄었다.',
+  'pixiv_ranking:hairlen':'Pixiv 랭킹에서 긴 머리 캐릭터의 비율은 2014년 50%에서 2026년 71%로 높아졌고, 짧은 머리는 28%에서 14%로 줄었다.',
+  'danbooru:bin':'외형 특성에서 가장 큰 변화는 헤일로(2022년 7%→2023년 23%, 블루 아카이브), 두 가지 이상 색의 머리(2014년 2%→2021년 이후 13~16%), 동물 귀(2%→2021~2022년 14~16%)의 증가와 교복(19%→2~7%), 일본 전통 의상(9~12%→3%)의 감소였다. 가챠 게임 캐릭터의 디자인이 학원물·전통 의상 중심에서 판타지·SF 요소가 섞인 디자인으로 바뀐 흐름으로 해석된다.',
+  'pixiv_ranking:bin':'Pixiv 랭킹에서도 헤일로(0%→12~18%), 두 가지 이상 색의 머리(1%→16~18%), 기호 모양 눈동자(0%→4~6%)가 늘었고, 교복(11~14%→2~6%)이 줄었다. 두 사이트에서 같은 방향의 변화가 나타났다.',
+  gender:'성별 구성은 사이트마다 다르게 움직였다. 연도를 바꿔 가며 비교할 수 있다.', hair:'머리색별 비율의 변화이다.', hairlen:'머리 길이별 비율의 변화이다.', bin:'각 외형 특성을 가진 캐릭터의 비율이다. 범례를 눌러 다른 특성을 표시할 수 있다.'
+};
+async function renderTraitOut(){
+  const site = S.t.site, D = await tdata(site), base = D.base_settle;
+  const lab = o => o.dim === 'bin' ? TLAB.bin[o.k] : `${({gender:'성별', hair:'머리색', eye:'눈 색', hairlen:'머리 길이'})[o.dim]}: ${(TLAB[o.dim] || {})[o.k] || o.k}`;
+  const rows = D.outcomes.filter(o => o.n >= 30).sort((a, b) => b.settle - a.settle);
+  $('t-out').innerHTML = `<thead><tr><th>특성</th><th class="n">캐릭터 수</th><th class="n">안착률</th><th class="n">전체 대비</th><th class="n">순위권 개월 중앙값</th><th class="n">상위 20위 경험</th><th class="n">반감 기간 중앙값</th></tr></thead><tbody>`
+    + rows.map(o => { const lift = o.settle / base; return `<tr><td>${esc(lab(o))}</td><td class="n">${o.n}</td><td class="n">${(o.settle * 100).toFixed(1)}%</td><td class="n" style="color:${lift >= 1.25 ? '#35ed7e' : lift <= 0.75 ? '#f39ac7' : 'inherit'}">${lift.toFixed(2)}배</td><td class="n">${o.months}</td><td class="n">${o.n20}</td><td class="n">${o.half ?? '—'}</td></tr>`; }).join('') + '</tbody>';
+  $('t-base').textContent = `전체 ${D.n}명의 안착률은 ${(base * 100).toFixed(1)}%이다. 특성 자료가 있는 캐릭터는 순위권 캐릭터의 ${(D.cover * 100).toFixed(1)}%이다. 해당 캐릭터가 30명 이상인 특성만 표시하였다.`;
+  const R = D.reg, nm = n => n === 'male' ? '남성 (기준: 여성)' : n === 'gender_unknown' ? '성별 판별 불가 (기준: 여성)' : n.startsWith('media:') ? '원작 매체: ' + (MED[n.slice(6)] || n.slice(6)) + ' (기준: 게임)' : n === 'enter>=2020' ? '2020년 이후 진입' : n === 'log_entry_rank' ? '진입 당시 순위(로그)' : TLAB.bin[n] || n;
+  $('t-reg').innerHTML = R && R.names ? `<thead><tr><th>변수</th><th class="n">오즈비</th><th class="n">95% 신뢰구간</th><th class="n">p</th></tr></thead><tbody>`
+    + R.names.map((n, i) => i === 0 ? '' : `<tr${R.p[i] < 0.05 ? ' style="font-weight:700"' : ''}><td>${esc(nm(n))}</td><td class="n">${Math.exp(R.coef[i]).toFixed(2)}</td><td class="n">${Math.exp(R.lo[i]).toFixed(2)}~${Math.exp(R.hi[i]).toFixed(2)}</td><td class="n">${R.p[i] < 0.001 ? '<0.001' : R.p[i].toFixed(3)}${star(R.p[i])}</td></tr>`).join('') + `</tbody>` : '<tbody><tr><td>회귀 결과 없음</td></tr></tbody>';
+  $('t-regn').textContent = R && R.names ? `로지스틱 회귀, 종속변수는 안착 여부. n = ${R.n}, McFadden 의사 R² = ${R.pseudo_r2}. 30명 이상이 가진 외형 특성과 원작 매체(30명 이상), 진입 시기, 진입 당시 순위를 함께 넣었다. 굵은 행은 p < 0.05이다.` : '';
+}
+function initTraits(){
+  seg('t-site', S.t.site, v => { S.t.site = v; renderTraitOut(); }, QSITES);
 }
 
 /* ---------- case studies (4.1) ---------- */
@@ -1938,7 +2011,7 @@ function initPatterns(){
 }
 /* ---------- router ---------- */
 const VIEWS = ['abstract','introduction','methods','results','analysis','discussion'];
-const R = {abstract:renderAbstract, methods:renderData, results:() => { renderExplore(); renderComp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); }, analysis:async () => { renderHist(); renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); }};
+const R = {abstract:renderAbstract, methods:renderData, results:() => { renderExplore(); renderComp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); }, analysis:async () => { renderHist(); renderTraitOut(); renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); }};
 let cur = null;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'abstract';
@@ -1962,7 +2035,7 @@ async function start(){
   S.sum.sites.sort((a,b) => a.reference_only - b.reference_only);
   if (typeof echarts === 'undefined'){ $('load').textContent = '차트 라이브러리를 불러오지 못했다.'; return; }
   $('st-sites').textContent = `수집 완료 ${S.sum.sites.length}곳 · 수집 중 ${PENDING.length}곳`;
-  initLife(); initExplore(); initComp(); initHist(); initCases(); initPatterns();
+  initLife(); initExplore(); initComp(); initHist(); initTraits(); initCases(); initPatterns();
   seg('r-site', S.site, v => { S.site = v; renderResults(); }, siteList());
   seg('r-metric', S.metric, v => { S.metric = v; renderResults(); });
   $('r-layer').dataset.multi = 1;
