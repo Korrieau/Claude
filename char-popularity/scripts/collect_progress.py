@@ -127,6 +127,11 @@ def main():
             eta = (NOW + timedelta(seconds=(1 - frac) / rate)).astimezone(KST).strftime("%m-%d %H:%M")
             if status == "stopped":
                 eta += " (재개 시)"
+        log = load(f"{RAW}/logs/{key}.json", {}) or {}
+        errs = [e for e in log.get("events", []) if e.get("t") and NOW - datetime.fromisoformat(e["t"].replace("Z", "+00:00")) < timedelta(hours=2)]
+        if errs:
+            e = errs[-1]
+            detail += f" · 최근 2시간 오류 {len(errs)}건 (마지막 {e.get('kind')} {datetime.fromisoformat(e['t'].replace('Z', '+00:00')).astimezone(KST):%H:%M})"
         rows.append(dict(site=key, name=name, frac=frac, detail=detail, status=status, eta=eta,
                          last=last.astimezone(KST).strftime("%m-%d %H:%M") if last else None))
     with open(hist_p, "a", newline="") as fh:
