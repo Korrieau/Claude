@@ -120,7 +120,7 @@ def export_site(site):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    sites = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(AN) if f.endswith(".json"))
+    sites = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(AN) if f.endswith(".json") and not f.startswith("market-"))
     out = {"months": None, "sites": []}
     for s in sites:
         sm, ch = export_site(s)
@@ -134,6 +134,21 @@ def main():
         print(s, "chars", len(ch["chars"]))
     with open(os.path.join(OUT, "summary.json"), "w") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    export_market()
+
+
+def export_market():
+    """Copy market analyses (analysis_market.py) for the report, trimmed: lifecycle keeps the 30 largest IPs."""
+    for f in sorted(os.listdir(AN)):
+        if not f.startswith("market-"):
+            continue
+        with open(os.path.join(AN, f)) as fh:
+            d = json.load(fh)
+        if "lifecycle" in d:
+            d["lifecycle"]["ips"] = d["lifecycle"]["ips"][:30]
+        with open(os.path.join(OUT, f), "w") as fh:
+            json.dump(d, fh, ensure_ascii=False, separators=(",", ":"))
+        print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, "KB")
 
 
 if __name__ == "__main__":
