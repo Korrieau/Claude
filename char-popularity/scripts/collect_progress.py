@@ -6,9 +6,11 @@ Progress per site (fraction of the planned work that is saved in the shared fold
   fourchan_a     step 1 (sample) months / 144 counts half, step 2 (exact counts) months / 144 the other half
   ehentai        months saved / 144 (collected newest first)
   dc             step 1 (gallery sizes) counts 10%, step 2 (monthly counts per gallery) 90%
+  char_traits    characters looked up / 4,063 characters in the report
   nico           done (2026-12-20)
 Status: done (100%), running (shared files or log changed in the last 30 minutes), stopped otherwise.
-ETA: from the progress rate between the two latest history rows that differ, KST.
+ETA (KST): rate from the latest history row at least 10 minutes old with less progress, else since the first logged run.
+  A stopped site's ETA assumes it resumes now at that rate.
 usage: python collect_progress.py   (then: node progress_shot.js <out.png>)
 """
 import csv
@@ -77,8 +79,21 @@ def dc():
     return 0.1 * step1 + 0.9 * min(done / total, 1), f"1단계 갤러리 {len(g):,}개 확인, 2단계 {done:,}개 집계", mtime(f"{RAW}/raw/dc_all_galleries.json", *files)
 
 
+def traits():
+    d = load(f"{RAW}/char_traits.json", {}) or {}
+    plan = 4063
+    return min(len(d) / plan, 1), f"{len(d):,}/{plan:,}명 (Safebooru 1회 조회)", mtime(f"{RAW}/char_traits.json", f"{RAW}/logs/char_traits.json")
+
+
+def first_start(key):
+    log = load(f"{RAW}/logs/{key}.json", {}) or {}
+    runs = [r for r in log.get("runs", []) if "--smoke" not in r.get("argv", [])]
+    return datetime.fromisoformat(runs[0]["started"].replace("Z", "+00:00")) if runs else None
+
+
 SITES = [("pixiv_ranking", "Pixiv 랭킹 보강", pixiv), ("reddit", "레딧 보강", reddit), ("fourchan_a", "4chan /a/", fourchan),
          ("ehentai", "e-hentai", ehentai), ("dc", "디시인사이드", dc),
+         ("char_traits", "캐릭터 속성", traits),
          ("nico", "니코니코 보강", lambda: (1.0, "144/144개월", None))]
 
 
@@ -97,13 +112,21 @@ def main():
         else:
             status = "stopped"
         eta = None
-        prev = [h for h in hist if h["site"] == key and float(h["frac"]) < frac]
-        if status != "done" and prev:
+        rate = None
+        prev = [h for h in hist if h["site"] == key and float(h["frac"]) < frac
+                and (NOW - datetime.fromisoformat(h["t"])).total_seconds() >= 600]
+        if prev:  # rate from the latest earlier snapshot with less progress
             p = prev[-1]
-            dt = (NOW - datetime.fromisoformat(p["t"])).total_seconds()
-            rate = (frac - float(p["frac"])) / dt if dt > 0 else 0
-            if rate > 0:
-                eta = (NOW + timedelta(seconds=(1 - frac) / rate)).astimezone(KST).strftime("%m-%d %H:%M")
+            rate = (frac - float(p["frac"])) / (NOW - datetime.fromisoformat(p["t"])).total_seconds()
+        elif frac > 0 and first_start(key):  # no usable history yet: rate since the first real run
+            rate = frac / max((NOW - first_start(key)).total_seconds(), 1)
+        if key == "char_traits" and not rate:  # planned pace before any history: about 2 requests of 1 s per character
+            rate = 1 / (4063 * 2.0)
+            status = "running" if status == "stopped" else status
+        if status != "done" and rate and rate > 0:
+            eta = (NOW + timedelta(seconds=(1 - frac) / rate)).astimezone(KST).strftime("%m-%d %H:%M")
+            if status == "stopped":
+                eta += " (재개 시)"
         rows.append(dict(site=key, name=name, frac=frac, detail=detail, status=status, eta=eta,
                          last=last.astimezone(KST).strftime("%m-%d %H:%M") if last else None))
     with open(hist_p, "a", newline="") as fh:
@@ -124,7 +147,7 @@ def html(res):
     bars = []
     for r in res["sites"]:
         lab, col = ST[r["status"]]
-        eta = "완료" if r["status"] == "done" else (f"예상 완료 {r['eta']}" if r["eta"] else "예상 시각 계산 전")
+        eta = "완료" if r["status"] == "done" else (f"예상 완료 {r['eta']}" if r["eta"] else "아직 진척 없음, 시작 후 계산")
         bars.append(f'''<div class="row"><div class="nm">{r["name"]}<small>{r["detail"]}</small></div>
 <div class="g"><i style="width:{r["frac"] * 100:.1f}%;background:{col}"></i></div>
 <div class="pc">{r["frac"] * 100:.1f}%</div><div class="st" style="color:{col}">{lab}<small>{eta}</small></div></div>''')
