@@ -53,3 +53,12 @@ Same shared rules. Haiku.
 | Postype | postype.com tag and search pages | Korean fan creation: posts with dates and character tags without login? Month listing? |
 | FANZA doujin | dmm.co.jp doujin list (age gate is a cookie, not a login) | Release date + character/work tags per item; list by month? |
 | Lofter | lofter.com tag pages, follow the 302 once | Tag pages readable without the app? Dated posts? |
+
+## Wikipedia pageviews (added 2026-12-20, Sonnet)
+Wikimedia REST API (no key; send a descriptive User-Agent; stay well under the documented rate limit).
+- Enumerate ALL character articles, not chosen candidates: Wikidata SPARQL for items that are instances of fictional character classes (e.g. Q15632617 fictional human, Q95074 fictional character, and subclasses such as anime/manga/video game character, VTuber Q?), with sitelinks to ja/en/ko/zh Wikipedia. Report how many per language and which classes were used.
+- Monthly pageviews per article: `/metrics/pageviews/per-article/{lang}.wikipedia/all-access/user/{title}/monthly/2015070100/2026113000` (one request per article covers all months). Check redirects (aliases) and whether character sections inside list articles are lost (limitation).
+- Also check `/metrics/pageviews/top/{lang}.wikipedia/all-access/{yyyy}/{mm}/all-days` (top 1000 per month) as a cross-check.
+- Samples: top 10 character articles per language for 2016-01, 2020-01, 2026-11.
+- Estimate total requests/time, and bot/spider traffic handling (agent=user).
+- Note: data starts 2015-07 (months 2014-12..2015-06 are blank).
