@@ -89,12 +89,12 @@ def export_site(site):
                     1 if c in ev else 0,
                     runs(sorted(int(x) for x in g.mi.unique()))]
 
-    # top 10 per year by summed items, and top IPs per year by seats
+    # top 100 characters per year by summed items, and every IP per year by seats
     d["year"] = d.month.str[:4]
     top = {}
     for y, g in d.groupby("year"):
-        t = g.groupby("character")["items"].sum().sort_values(ascending=False).head(10)
-        ips = g[g.ip.notna()].groupby("ip")["character"].count().sort_values(ascending=False).head(5)
+        t = g.groupby("character")["items"].sum().sort_values(ascending=False).head(100)
+        ips = g[g.ip.notna()].groupby("ip")["character"].count().sort_values(ascending=False)
         top[y] = {"chars": [[c, int(v)] for c, v in t.items()],
                   "ips": [[i, int(v)] for i, v in ips.items()]}
     ipname = d.dropna(subset=["ip"]).drop_duplicates("ip").set_index("ip")["ip_name_ko"].to_dict()
@@ -120,7 +120,7 @@ def export_site(site):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    sites = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(AN) if f.endswith(".json"))
+    sites = sys.argv[1:] or sorted(f[:-5] for f in os.listdir(AN) if f.endswith(".json") and not f.startswith("market-"))
     out = {"months": None, "sites": []}
     for s in sites:
         sm, ch = export_site(s)
@@ -134,6 +134,19 @@ def main():
         print(s, "chars", len(ch["chars"]))
     with open(os.path.join(OUT, "summary.json"), "w") as f:
         json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+    export_market()
+
+
+def export_market():
+    """Copy market (analysis_market.py) and lifecycle (analysis_lifecycle.py) analyses for the report (full lists, no trimming)."""
+    for f in sorted(os.listdir(AN)):
+        if not f.startswith(("market-", "life-", "patterns", "explore-")):
+            continue
+        with open(os.path.join(AN, f)) as fh:
+            d = json.load(fh)
+        with open(os.path.join(OUT, f), "w") as fh:
+            json.dump(d, fh, ensure_ascii=False, separators=(",", ":"))
+        print(f, os.path.getsize(os.path.join(OUT, f)) // 1024, "KB")
 
 
 if __name__ == "__main__":

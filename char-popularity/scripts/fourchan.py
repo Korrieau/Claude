@@ -10,7 +10,11 @@ Months are UTC; FoolFuuka takes US Eastern time strings, so boundaries are conve
 Output: data/raw/fourchan/<board>.json
   {"total": {month: n}, "sample": {month: {"posts": n, "hours": [...], "hits": {tag: n}}},
    "count": {month: {tag: [n, query]}}, "meta": {...}}
-usage: python fourchan.py a|v|vg [sample|count|all] [--smoke]
+usage: python fourchan.py a|v|vg [sample|count|all] [--from YYYY-MM --to YYYY-MM] [--pages 4] [--cand 100] [--smoke]
+Parallel runs: each --from/--to range writes its own file (<board>_<from>_<to>.json; the range starting at the
+board's first month keeps <board>.json). Candidates look at neighbouring months across all range files.
+2026-12-20: sample pages per hour 8 -> 4 and candidates 200 -> 100 to finish in time; months sampled earlier
+with 8 pages keep their larger sample (candidates only; counts are exact either way).
 """
 import collections
 import os
@@ -25,10 +29,13 @@ STEP = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") els
 SMOKE = "--smoke" in sys.argv
 HOST = {"a": "https://desuarchive.org", "v": "https://arch.b4k.dev", "vg": "https://arch.b4k.dev"}[BOARD]
 API = HOST + "/_/api/chan/search/"
-PAGES = 8
-MAX_CAND = 200
+PAGES = int(sys.argv[sys.argv.index("--pages") + 1]) if "--pages" in sys.argv else 4
+MAX_CAND = int(sys.argv[sys.argv.index("--cand") + 1]) if "--cand" in sys.argv else 100
 ET = ZoneInfo("America/New_York")
-OUT = os.path.join(RAW, "fourchan", f"{BOARD}.json")
+FROM = sys.argv[sys.argv.index("--from") + 1] if "--from" in sys.argv else None
+TO = sys.argv[sys.argv.index("--to") + 1] if "--to" in sys.argv else None
+# a range that starts at the board's first month keeps the original file (earlier progress); others get their own
+OUT = os.path.join(RAW, "fourchan", f"{BOARD}.json" if FROM in (None, "2014-12", "2015-10", "2019-08") else f"{BOARD}_{FROM}_{TO}.json")
 http = Guarded(f"fourchan_{BOARD}", min_interval=2.0, ua=BROWSER_UA)
 FIRST = {"a": "2014-12", "v": "2015-10", "vg": "2019-08"}[BOARD]
 
@@ -84,11 +91,24 @@ def query_for(tag):
     return f'"{name}"' + (" " + sorted(q, key=len)[-1] if q else "")
 
 
+def all_samples(st):
+    """Samples from every range file of this board, so a range's first and last month see their neighbours."""
+    import glob
+    out = {}
+    for f in glob.glob(os.path.join(RAW, "fourchan", f"{BOARD}*.json")):
+        if os.path.basename(f) in (f"{BOARD}.json",) or os.path.basename(f).startswith(f"{BOARD}_"):
+            out.update(load_json(f, {}).get("sample", {}))
+    out.update(st["sample"])
+    return out
+
+
 def candidates(st, m, ms):
-    i = ms.index(m)
+    allm = months()
+    i = allm.index(m)
+    samp = all_samples(st)
     c = collections.Counter()
-    for mm in ms[max(0, i - 1): i + 2]:
-        for t, n in st["sample"].get(mm, {}).get("hits", {}).items():
+    for mm in allm[max(0, i - 1): i + 2]:
+        for t, n in samp.get(mm, {}).get("hits", {}).items():
             if n >= 2:
                 c[t] += n if mm == m else 0.5 * n
     return [t for t, _ in c.most_common(MAX_CAND)]
@@ -97,7 +117,7 @@ def candidates(st, m, ms):
 def main():
     st = load_json(OUT, {"total": {}, "sample": {}, "count": {}, "meta": {
         "board": BOARD, "host": HOST, "pages_per_hour": PAGES, "max_candidates": MAX_CAND, "tz": "UTC months"}})
-    ms = [m for m in months() if m >= FIRST]
+    ms = [m for m in months() if m >= FIRST and (FROM is None or m >= FROM) and (TO is None or m <= TO)]
     if SMOKE:
         ms = ["2020-01"]
     if STEP in ("sample", "all"):
