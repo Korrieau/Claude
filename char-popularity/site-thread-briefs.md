@@ -28,7 +28,6 @@ Write only to `char-popularity/sites/<site>/` (notes.md, small sample files). Pu
 | Bilibili | Sonnet | 每周必看 `popular/series/one` (got -352), existing cookie flow in `scripts/count_sources.py` | Get each weekly issue's video list (titles, tags) without login; 2019-03~. Also older 周刊哔哩哔哩排行榜 lists |
 | DCinside | Sonnet | subculture galleries list pages, post numbers | Post numbers are sequential: find month boundaries by number, sample titles, count character names |
 | Booth | Sonnet | item IDs (sequential?), item JSON (`/items/<id>.json`) | Published date + tags per item? Monthly sample by ID range |
-| 5ch | Sonnet | board past logs (kako), subject lists | Thread titles with dates per board; character threads |
 | Google Trends | Sonnet | existing `scripts/trends.py`, `trends_ladder.py` | Start after 24 h cooldown (got 429). Category "Anime & Manga" top/rising queries per month, KR/JP/US/TW, web+YouTube |
 
 ## On hold (decide after the above)
@@ -37,7 +36,7 @@ Write only to `char-popularity/sites/<site>/` (notes.md, small sample files). Pu
 - Lofter: 302 redirect, likely app-only
 
 ## Dropped
-- By the person: VocaDB, Bangumi
+- By the person: VocaDB, Bangumi, 5ch
 - Blocked in stage 1:
 NGA (login), Baidu Tieba (captcha), Tumblr (JS check), rule34 (captcha), warosu (Cloudflare), Skeb (429), MyFigureCollection (403)
 
