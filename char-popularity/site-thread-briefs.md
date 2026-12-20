@@ -43,3 +43,13 @@ NGA (login), Baidu Tieba (captcha), Tumblr (JS check), rule34 (captcha), warosu 
 ## Notes on stage 1
 - Reddit 403 came from reddit.com directly. The project uses arctic-shift (`scripts/reddit.py`), so Reddit stays as is.
 - Stage 1 broke the stop-on-block rule at Google Trends, MyFigureCollection, Skeb. Do not touch those soon.
+
+## Round 2 candidates (2026-12-20)
+Same shared rules. Haiku.
+| Thread | Endpoint / starting point | Key question |
+|---|---|---|
+| Hameln (syosetu.org) | Japanese fan fiction site: search by 原作 and tags, posted dates, rankings | Can a month's new works be listed with original-work and character tags? Oldest month? |
+| Steam Workshop (Wallpaper Engine) | steamcommunity.com/workshop/browse/?appid=431960 sorted by date, item pages | Items per month with dates; character in title or tags; can a month be fully listed? |
+| Postype | postype.com tag and search pages | Korean fan creation: posts with dates and character tags without login? Month listing? |
+| FANZA doujin | dmm.co.jp doujin list (age gate is a cookie, not a login) | Release date + character/work tags per item; list by month? |
+| Lofter | lofter.com tag pages, follow the 302 once | Tag pages readable without the app? Dated posts? |
