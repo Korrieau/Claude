@@ -10,7 +10,9 @@ Step 2 count: exact monthly counts from list pages (100 posts per page, newest f
   Also stored: post number at each boundary (number difference includes deleted posts).
 Output: data/raw/dc_all/<id>.json {"type","name","boundaries": {T: [pos, post_no]}, "monthly": {month: n},
         "first_post": date, "fetched": utc}
-usage: python dc_all.py discover|count [--smoke]
+usage: python dc_all.py discover|sizes|count [--smoke]
+  discover = list all game + manga/anime galleries; sizes = lifetime size per gallery (1 request each);
+  count = monthly counts, largest lifetime first, stops when the rest cannot reach any month's top 200.
 """
 import os
 import re
@@ -53,7 +55,7 @@ def last_page(t, gid):
     return int(m.group(1)) if m else 1
 
 
-def position(t, gid, T, npages, cache):
+def position(t, rid, T, npages, cache):
     """Number of visible posts newer than T (posts sorted newest first) and the post no at the boundary."""
     def rows(p):
         if p not in cache:
@@ -75,11 +77,12 @@ def position(t, gid, T, npages, cache):
 
 def count(gid, t, name):
     path = os.path.join(D, f"{gid}.json")
+    rid = gid.split("__", 1)[-1]
     st = load_json(path, {"type": t, "name": name, "boundaries": {}})
     if st.get("monthly") and not SMOKE:
         return st
-    npages = last_page(t, gid)
-    oldest = page_rows(t, gid, npages)
+    npages = last_page(t, rid)
+    oldest = page_rows(t, rid, npages)
     st["first_post"] = oldest[-1][1].isoformat() if oldest else None
     cache = {}
     ms = months() + ["2026-12"]
@@ -91,7 +94,7 @@ def count(gid, t, name):
         if st["first_post"] and T < datetime.fromisoformat(st["first_post"]):
             st["boundaries"][m] = [None, None]
             continue
-        st["boundaries"][m] = list(position(t, gid, T, npages, cache))
+        st["boundaries"][m] = list(position(t, rid, T, npages, cache))
     b = st["boundaries"]
     st["monthly"] = {}
     for i, m in enumerate(ms[:-1]):
@@ -106,36 +109,104 @@ def count(gid, t, name):
     return st
 
 
-DIRECTORY = [  # category directory pages to try; the collection thread fixes these if the site differs
-    ("board", "https://gall.dcinside.com/"),
-    ("mgallery", "https://gall.dcinside.com/m"),
-    ("mini", "https://gall.dcinside.com/n"),
-]
+TARGET = {"21": "게임", "39": "만화/애니"}  # DCinside category numbers kept (same numbers on main, minor, mini)
+LINK = re.compile(r'href="https?://gall\.dcinside\.com/(?:(mgallery|mini)/)?board/lists/?\?id=(\w+)"')
+
+
+def polite_post(url, data, referer):
+    import time
+    wait = http.min_interval - (time.time() - http.last)
+    if wait > 0:
+        time.sleep(wait)
+    http.last = time.time()
+    r = http.s.post(url, data=data, timeout=120, headers={"X-Requested-With": "XMLHttpRequest", "Referer": referer})
+    http.log.requests += 1
+    return r
 
 
 def discover():
+    """List ALL galleries of categories 21 (game) and 39 (manga/anime): minor and mini through the
+    get_under_gall ajax call (returns the full list), main from the hidden list inside the page."""
     gal = load_json(GAL, {})
-    for t, url in DIRECTORY:
-        page = http.get(url).text
-        for gid, name in re.findall(r'href="[^"]*?/lists/?\?id=([A-Za-z0-9_]+)"[^>]*>([^<]{1,40})<', page):
-            gal.setdefault(gid, [t, name.strip(), None, url])
+    for t, ajax, ref, layer in [("mgallery", "minor_ajax", "https://gall.dcinside.com/m", "LayerM_"),
+                                ("mini", "mini_ajax", "https://gall.dcinside.com/n", "LayerMI_")]:
+        http.get(ref)
+        for cno, cname in TARGET.items():
+            r = polite_post(f"https://gall.dcinside.com/ajax/{ajax}/get_under_gall", {"under_name": layer + cno}, ref)
+            found = {}
+            for gid, name in re.findall(r'class="list_title" href="[^"]*?/lists/?\?id=(\w+)"[^>]*>\s*<span class="name"[^>]*>([^<]*)<', r.text):
+                found[gid] = name.strip()
+            print(t, cname, len(found), flush=True)
+            for gid, name in found.items():
+                gal.setdefault(f"{t}__{gid}", [t, name, cname, ref])
+    page = http.get("https://gall.dcinside.com/").text
+    for cno, cname in TARGET.items():
+        i = page.find(f'data-cateno="{cno}"')
+        j = page.find("data-cateno", i + 50)
+        seg = page[i:j if j > 0 else i + 60000]
+        ids = dict.fromkeys(re.findall(r'board/lists/?\?id=(\w+)"[^>]*>\s*([^<]*)', seg)[:0])
+        for gid, name in re.findall(r'board/lists/?\?id=(\w+)"[^>]*>\s*([^<]*)', seg):
+            gal.setdefault(f"board__{gid}", ["board", name.strip(), cname, "https://gall.dcinside.com/"])
+        print("board", cname, len(set(re.findall(r'board/lists/?\?id=(\w+)', seg))), flush=True)
+    # keep only the two target categories (drops the old uncategorised junk)
+    gal = {k: v for k, v in gal.items() if v[2] in TARGET.values()}
     save_json(GAL, gal)
-    print("galleries", len(gal), "- categories still need to be filled and filtered with KEEP")
+    http.log.save()
+    print("galleries", len(gal))
+
+
+def sizes():
+    """Stage 1: lifetime visible size = last page number x 100, one request per gallery. Checkpointed."""
+    gal = load_json(GAL, {})
+    todo = [g for g, v in gal.items() if len(v) < 5]
+    for n, gid in enumerate(todo, 1):
+        t, name = gal[gid][0], gal[gid][1]
+        try:
+            gal[gid].append(last_page(t, gid.split("__", 1)[1]))
+        except Exception as e:
+            http.log.event("size_error", gid=gid, error=repr(e)[:150])
+            gal[gid].append(0)
+        if n % 200 == 0:
+            save_json(GAL, gal); http.log.save(); print("sized", n, "/", len(todo), flush=True)
+    save_json(GAL, gal)
+    http.log.save()
+    print("sized all", len(todo))
 
 
 def main():
     if STEP == "discover":
         return discover()
+    if STEP == "sizes":
+        return sizes()
     gal = load_json(GAL, {})
     if SMOKE and not gal:
         gal = {"projectmx": ["mgallery", "블루 아카이브", "게임", "test"]}
-    for gid, (t, name, cat, _src) in gal.items():
-        if cat and not KEEP.search(cat):
+    ranked = sorted(gal.items(), key=lambda kv: -(kv[1][4] if len(kv[1]) > 4 else 0))
+    for gid, v in ranked:
+        t, name, cat = v[0], v[1], v[2]
+        if cat and cat not in TARGET.values() and not KEEP.search(cat):
             continue
+        life = (v[4] * PER) if len(v) > 4 else 0
+        if not SMOKE and stop_below() and life < stop_below():
+            print("STOP: lifetime", life, "<", stop_below(), "at", gid, flush=True)
+            break
         count(gid, t, name)
         if SMOKE:
             break
     print("done", http.log.requests, "requests")
+
+
+def stop_below():
+    """Smallest rank-200 month value over months that already have >=200 galleries counted.
+    A gallery whose whole lifetime is below it can never enter any month's top 200."""
+    vals = {}
+    for f in os.listdir(D) if os.path.isdir(D) else []:
+        d = load_json(os.path.join(D, f), {})
+        for m, n in (d.get("monthly") or {}).items():
+            if n and n > 0:
+                vals.setdefault(m, []).append(n)
+    r200 = [sorted(v, reverse=True)[199] for v in vals.values() if len(v) >= 200]
+    return min(r200) if r200 else 0
 
 
 run_guarded(main)
