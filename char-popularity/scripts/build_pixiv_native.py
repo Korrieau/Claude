@@ -48,6 +48,8 @@ for f in sorted(glob.glob(os.path.join(RAW, "pixiv_ranking", "*.json"))):
     best = {}
     um = collections.Counter()
     for day, items in d.items():
+        if day.startswith("_"):
+            continue
         for it in items:
             rank, _id, tags = it[0], it[1], it[2]
             hit = set()
