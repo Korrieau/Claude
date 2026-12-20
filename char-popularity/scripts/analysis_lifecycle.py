@@ -140,7 +140,7 @@ def run(site):
     for y in years:
         s_ = df[df.s.notna() & (df.s.map(lambda t: yr(t) if pd.notna(t) else "") == y)].sort_values("ps", ascending=False)
         d_ = df[df.dc.notna() & (df.dc.map(lambda t: yr(t) if pd.notna(t) else "") == y)].sort_values("ps", ascending=False)
-        events[y] = {"settled": s_.c.tolist()[:40], "declined": d_.c.tolist()[:40]}
+        events[y] = {"settled": s_.c.tolist(), "declined": d_.c.tolist()}
 
     keep = df[(df.mo >= 3) | df.s.notna()].copy()
     rows = [[r.c, r.n, r.ip, r.ipn, r.md, r.co, r.f, (None if pd.isna(r.s) else int(r.s)), r.p,

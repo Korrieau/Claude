@@ -13,7 +13,7 @@ A. Characters
              (IP seats share in the return month >= 1.5x its mean over the 6 months before).
 B. IPs
   ip_conc    Effective number of IPs (1/sum s^2 over IP shares), top-5 IP share, IPs inside the depth.
-  lifecycle  Debut = first month the 3-month mean reaches 5% of the IP's own peak. IPs debuting after the first 6 months and reaching the IP top 20: months debut->peak,
+  lifecycle  Debut = first month the 3-month mean reaches 5% of the IP's own peak. IPs debuting after the first 6 months and reaching the IP top 50: months debut->peak,
              months peak->half (share below half the peak for 3 months running).
   spread     Characters inside the depth per IP-month; elasticity of IP character count to IP share;
              max concurrent characters by media.
@@ -183,7 +183,7 @@ def shapes(d, sp, months):
     for c in range(k):
         idx = np.where(lab == c)[0]
         cen = model.cluster_centers_[c]
-        mem = sorted(idx, key=lambda i: np.linalg.norm(X[i] - cen))[:8]
+        mem = sorted(idx, key=lambda i: np.linalg.norm(X[i] - cen))  # all members, closest to centroid first
         ex = []
         for i in mem:
             ch = keys[i][0]
@@ -196,7 +196,7 @@ def shapes(d, sp, months):
                          "peak_month": int(np.argmax(cen)) + 1, "at12": r(cen[11]), "at36": r(cen[35]),
                          "median_dur": int(np.median(durs)), "examples": ex,
                          "media_mix": {m: r(v) for m, v in names.loc[[keys[i][0] for i in idx], "media"]
-                                       .value_counts(normalize=True).head(5).items()}})
+                                       .value_counts(normalize=True).items()}})
     return {"k": k, "silhouette": r(sc), "n": int(len(X)), "clusters": clusters}
 
 
@@ -247,7 +247,7 @@ def lifecycle(d, months):
     ip = d[d.ip != "unknown"].groupby(["ip", "t"]).share.sum().unstack(fill_value=0)
     ip = ip.reindex(columns=range(len(months)), fill_value=0)
     rank = ip.rank(axis=0, ascending=False)
-    top = ip.index[(rank <= 20).any(axis=1)]
+    top = ip.index[(rank <= 50).any(axis=1)]
     names = d.drop_duplicates("ip").set_index("ip")
     rows = []
     for k in top:
@@ -284,7 +284,7 @@ def spread(d):
     for m, v in mx.groupby(med.reindex(mx.index)):
         if len(v) >= 10:
             by[m] = {"ips": int(len(v)), "median": r(v.median(), 1), "p90": r(v.quantile(.9), 1), "max": int(v.max())}
-    top = mx.sort_values(ascending=False).head(12)
+    top = mx.sort_values(ascending=False)
     names = d.drop_duplicates("ip").set_index("ip").ip_name_ko
     return {"beta": r(f.params.iloc[1]), "ci": [r(x) for x in f.conf_int().iloc[1]],
             "by_media": by, "top": [{"ip": k, "ko": names.get(k) if isinstance(names.get(k), str) else k,
@@ -294,7 +294,8 @@ def spread(d):
 def substitute(d, months):
     ip = d[d.ip != "unknown"].groupby(["ip", "t"]).share.sum().unstack(fill_value=0)
     ip = ip.reindex(columns=range(len(months)), fill_value=0)
-    top = ip.sum(axis=1).sort_values(ascending=False).head(25).index
+    pres = (ip > 0).sum(axis=1)
+    top = ip[pres >= 24].sum(axis=1).sort_values(ascending=False).index  # every IP present in 24+ months
     x = ip.loc[top].T.rolling(3, min_periods=1).mean().diff().dropna()
     c = x.corr(method="spearman")
     names = d.drop_duplicates("ip").set_index("ip").ip_name_ko
@@ -306,6 +307,8 @@ def substitute(d, months):
     pairs.sort()
     return {"labels": lab, "matrix": [[r(v, 2) for v in row] for row in c.values],
             "most_negative": [{"a": a, "b": b, "rho": r(v, 2)} for v, a, b in pairs[:8]],
+            "most_positive": [{"a": a, "b": b, "rho": r(v, 2)} for v, a, b in pairs[::-1][:8]],
+            "rho_hist": np.histogram([p[0] for p in pairs], bins=np.linspace(-1, 1, 41))[0].tolist(), "pairs": len(pairs),
             "mean_rho": r(np.mean([p[0] for p in pairs]))}
 
 
@@ -375,7 +378,7 @@ def surges(d, months):
     bk = [b for b in back if b is not None]
     return {"n": len(ev), "median_path": med, "q1": q1, "q3": q3,
             "back_median": r(np.median(bk), 1) if bk else None, "never_back24": int(sum(b is None for b in back)),
-            "top": sorted(ev, key=lambda e: -e["x"])[:15]}
+            "top": sorted(ev, key=lambda e: -e["x"])}
 
 
 def season(d, months):

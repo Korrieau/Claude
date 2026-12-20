@@ -156,6 +156,11 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 .list.sm li{grid-template-columns:28px minmax(0,1fr);padding:8px 12px;font-size:14px}.list.sm li small{display:block;color:var(--muted);font-size:12.5px}
 .inp{height:40px;border:0;border-radius:12px;background:var(--card2);color:#fff;padding:0 14px;font:400 14px var(--f);min-width:240px}
 #l-tbl td{white-space:nowrap}#l-tbl th{cursor:pointer}#l-tbl th:hover{color:#fff}
+
+#k-new,#l-ev-s,#l-ev-d,.list.scrolly{max-height:420px;overflow-y:auto;padding-right:6px}
+#n-chars,#n-ips,#k-shift{max-height:520px;overflow-y:auto;padding-right:6px}
+#a-ips{max-height:132px;overflow-y:auto}
+.scroll:has(#t-life),.scroll:has(#t-surge){max-height:480px;overflow-y:auto}
 </style>
 </head>
 <body>
@@ -349,8 +354,8 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div><span class="lb">연도</span><div class="seg" id="n-year"></div></div>
     </div>
     <div class="grid g2">
-      <div class="card"><div class="ch"><div><div class="eyebrow">상위 10명</div><h3>캐릭터</h3></div></div><div class="bars" id="n-chars"></div><p class="note" id="n-unit"></p></div>
-      <div class="card"><div class="ch"><div><div class="eyebrow">상위 5개</div><h3>작품</h3></div></div><div class="bars" id="n-ips"></div><p class="note">해당 연도에 순위 깊이 안에 포함된 캐릭터-월의 합계이다.</p></div>
+      <div class="card"><div class="ch"><div><div class="eyebrow">상위 100명</div><h3>캐릭터</h3></div></div><div class="bars" id="n-chars"></div><p class="note" id="n-unit"></p></div>
+      <div class="card"><div class="ch"><div><div class="eyebrow">전체 작품</div><h3>작품</h3></div></div><div class="bars" id="n-ips"></div><p class="note">해당 연도에 순위 깊이 안에 캐릭터가 한 번이라도 포함된 작품 전체이다. 값은 순위 깊이 안에 포함된 캐릭터-월의 합계이다.</p></div>
     </div>
     <div class="lg-host" data-part="ci"></div>
     <div class="interp"><span class="eyebrow">해석</span><p>2014~2016년의 상위권은 함대 컬렉션과 동방 프로젝트가 차지하였다. 2014년에는 두 작품이 Danbooru 상위 1,000명 게시물의 절반을 차지하였으나, 2026년에는 9개 작품이 있어야 절반에 이른다. 2020년 이후에는 원신, 홀로라이브, 블루 아카이브 등 2020년 전후에 출시된 작품이 상위권에 진입하였다. 상위권의 교체는 개별 캐릭터보다 작품 단위로 일어났다.</p></div>
@@ -365,7 +370,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="card">
       <div class="ch"><div><div class="eyebrow" id="l-fig1" data-n="그림 2">그림 2</div><h3 id="l-sub1">안착 캐릭터의 순위권 기간</h3></div><span class="note" id="l-cnt" style="margin:0"></span></div>
       <div class="chart" id="c-swim" role="img" aria-label="안착 캐릭터별 순위권 기간 막대"></div>
-      <div class="mm"><div><b>읽는 법</b>흐린 막대는 순위권에 있었던 기간, 진한 막대는 안착부터 하락(또는 현재)까지의 기간이다. 흰 점은 점유율 정점이다.</div><div><b>정렬</b>안착 시점 순서이며, 정점 점유율이 높은 상위 80명까지 표시한다.</div><div><b>조작</b>막대에 커서를 올리면 다섯 시점과 최고 순위가 표시된다.</div></div>
+      <div class="mm"><div><b>읽는 법</b>흐린 막대는 순위권에 있었던 기간, 진한 막대는 안착부터 하락(또는 현재)까지의 기간이다. 흰 점은 점유율 정점이다.</div><div><b>정렬</b>안착 시점 순서이며, 조건에 맞는 캐릭터를 모두 표시한다. 36명을 넘으면 휠이나 오른쪽 막대로 나머지를 볼 수 있다.</div><div><b>조작</b>막대에 커서를 올리면 다섯 시점과 최고 순위가 표시된다.</div></div>
     </div>
     <div class="grid g2">
       <div class="card">
@@ -377,7 +382,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <div class="ch"><div><div class="eyebrow">목록</div><h3>연도별 안착·하락 캐릭터</h3></div></div>
         <div class="seg" id="l-year" style="margin-bottom:14px"></div>
         <div class="g2 grid" style="gap:14px"><div><div class="eyebrow">안착</div><ol class="list sm" id="l-ev-s"></ol></div><div><div class="eyebrow">하락</div><ol class="list sm" id="l-ev-d"></ol></div></div>
-        <p class="note">해당 연도에 안착 또는 하락 판정을 받은 캐릭터를 정점 점유율 순으로 최대 12명 표시하였다.</p>
+        <p class="note">해당 연도에 안착 또는 하락 판정을 받은 캐릭터를 정점 점유율 순으로 모두 표시하였다.</p>
       </div>
     </div>
     <div class="card">
@@ -593,8 +598,9 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <p class="note" id="a-spread-note"></p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 17</div><h3>작품 간 점유율 변화의 상관</h3></div></div>
-        <div class="chart tall" id="c-subst" role="img" aria-label="상위 25개 작품 간 점유율 변화 상관 히트맵"></div>
+        <div class="ch"><div><div class="eyebrow">그림 17</div><h3>작품 간 점유율 변화의 상관 분포(전체 쌍)</h3></div></div>
+        <div class="chart" id="c-subst" role="img" aria-label="모든 작품 쌍의 점유율 변화 상관 분포"></div>
+        <div class="scroll" style="max-height:300px"><table id="t-subst"><thead><tr><th>작품 A</th><th>작품 B</th><th class="n">상관</th></tr></thead><tbody></tbody></table></div>
         <p class="note" id="a-subst-note"></p>
       </div>
     </div>
@@ -671,7 +677,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="card">
         <div class="ch"><div><div class="eyebrow">점유 변화</div><h3>최근 12개월간 작품별 점유율 변화</h3></div></div>
         <div class="bars" id="k-shift"></div>
-        <p class="note">2025년 12월~2026년 11월의 평균 점유율에서 직전 12개월의 평균 점유율을 뺀 값(%p)이다. 보라색은 증가, 분홍색은 감소를 나타낸다.</p>
+        <p class="note">2025년 12월~2026년 11월의 평균 점유율에서 직전 12개월의 평균 점유율을 뺀 값(%p)이다. 변화량이 0.005%p 이상인 작품을 모두 표시하였다. 보라색은 증가, 분홍색은 감소를 나타낸다.</p>
       </div>
     </div>
     <div class="card">
@@ -1010,13 +1016,13 @@ async function renderClasses(){
   const start = N - 24, rows = [];
   for (const [id, v] of Object.entries(C)){ const r = v[6]; if (r[0] < start) continue; let t = 0; for (let i=1;i<r.length;i+=2) t += r[i]; if (t >= 6) rows.push([v, t, M[r[0]]]); }
   rows.sort((p,q) => q[1]-p[1] || (p[2] < q[2] ? -1 : 1));
-  $('k-new').innerHTML = rows.slice(0,12).map(([v,t,f], i) => `<li><span>${String(i+1).padStart(2,'0')}</span><div><b>${esc(v[1] || v[0])}</b>${v[1] ? ' <span class="note">'+esc(v[0])+'</span>' : ''}<br><span class="note">${esc(v[3] || v[2] || '작품 미상')} · ${f}부터 · ${t}개월</span></div></li>`).join('') || '<li><div class="note">해당 캐릭터 없음</div></li>';
+  $('k-new').innerHTML = rows.map(([v,t,f], i) => `<li><span>${String(i+1).padStart(2,'0')}</span><div><b>${esc(v[1] || v[0])}</b>${v[1] ? ' <span class="note">'+esc(v[0])+'</span>' : ''}<br><span class="note">${esc(v[3] || v[2] || '작품 미상')} · ${f}부터 · ${t}개월</span></div></li>`).join('') || '<li><div class="note">해당 캐릭터 없음</div></li>';
   // IP shift
   const a0 = N-24, a1 = N-12, sh = {};
   for (const v of Object.values(C)){ if (!v[2]) continue; const r = v[6];
     for (let i=0;i<r.length;i+=2) for (let m=Math.max(r[i],a0); m<r[i]+r[i+1]; m++){ const o = sh[v[2]] ||= [0,0]; o[m >= a1 ? 1 : 0] += 1/tot[m]; } }
   const dl = Object.entries(sh).map(([k,[p,q]]) => [k, (q-p)/12*100]).sort((p,q)=>q[1]-p[1]);
-  const pick = dl.slice(0,5).concat(dl.slice(-5).reverse()), mx = Math.max(...pick.map(x=>Math.abs(x[1])), 1e-9);
+  const pick = dl.filter(x => Math.abs(x[1]) >= 0.005), mx = Math.max(...pick.map(x=>Math.abs(x[1])), 1e-9);
   $('k-shift').innerHTML = pick.map(([k, x], i) => `<div class="bar ${x < 0 ? 'dn' : ''}"><i>${x >= 0 ? '+' : '−'}</i><div class="t" style="--w:${(Math.abs(x)/mx*100).toFixed(1)}%">${esc(s.ipname[k] || k)}<small>${esc(s.ipname[k] ? k : '')}</small></div><b>${x >= 0 ? '+' : ''}${x.toFixed(2)}%p</b></div>`).join('');
   // H3 text (tenure share)
   if (S.kmode === 'tenure'){
@@ -1115,9 +1121,9 @@ function renderSurv(m, name){
   const sv = S.adepth === 'top100' ? m.survival_top100 : m.survival, ys = Object.keys(sv).sort();
   chart('c-surv').setOption(base({grid:{left:52, right:24, top:64, bottom:44}, legend:Object.assign({}, legendTop, {icon:'rect', itemHeight:3, itemWidth:14}),
     tooltip:tipFmt(v => v == null ? '—' : (v*100).toFixed(1)+'%'),
-    xAxis:{type:'category', data:[...Array(36)].map((_, i) => i+1), name:'개월', nameLocation:'end', nameTextStyle:{color:'#a9add6'}, axisLabel:Object.assign({}, AX.axisLabel, {interval:5}), axisLine:AX.axisLine, axisTick:{show:false}},
+    xAxis:{type:'category', data:[...Array(Math.max(...ys.map(y => sv[y].curve.length)))].map((_, i) => i+1), name:'개월', nameLocation:'end', nameTextStyle:{color:'#a9add6'}, axisLabel:Object.assign({}, AX.axisLabel, {interval:5}), axisLine:AX.axisLine, axisTick:{show:false}},
     yAxis:{type:'value', max:1, axisLabel:Object.assign({}, AX.axisLabel, {formatter:v => (v*100)+'%'}), splitLine:AX.splitLine},
-    series:ys.map((y, i) => ({name:y, type:'line', showSymbol:false, step:'end', data:sv[y].curve.slice(0,36), lineStyle:{width:1.8, color:rampColor(i, ys.length)}, itemStyle:{color:rampColor(i, ys.length)}}))}), true);
+    series:ys.map((y, i) => ({name:y, type:'line', showSymbol:false, step:'end', data:sv[y].curve, lineStyle:{width:1.8, color:rampColor(i, ys.length)}, itemStyle:{color:rampColor(i, ys.length)}}))}), true);
   $('t-surv').tBodies[0].innerHTML = ys.map(y => { const v = sv[y]; return `<tr><td>${y}</td><td class="n">${v.n.toLocaleString()}</td><td class="n">${pctf(v.s3)}</td><td class="n">${pctf(v.s6)}</td><td class="n">${pctf(v.s12)}</td><td class="n">${pctf(v.s24)}</td></tr>`; }).join('');
   const s6 = ys.filter(y => sv[y].s12 != null).map(y => sv[y].s6).filter(v => v != null);
   $('a-surv-mm').innerHTML = `<div><b>방법</b>${esc(name)}에서 순위 깊이${S.adepth === 'top100' ? ' 중 100위' : ''} 안에 처음 진입한 캐릭터의 첫 체류 구간을 Kaplan-Meier 방법으로 추정하였다. 선은 진입 연도이며, 색이 밝을수록 최근 연도이다. 관측 기간이 짧은 연도는 해당 시점까지만 표시하였다.</div>
@@ -1167,13 +1173,13 @@ function renderShapes(m, name){
   const tot = cl.reduce((p, c) => p + c.n, 0);
   $('a-shape-cards').innerHTML = cl.map((c, i) => `<div class="card" style="background:var(--card2)"><div class="eyebrow" style="color:${cols[i % 3]}">${esc(c.label)}</div>
     <h3 style="margin:6px 0 4px">${(c.n/tot*100).toFixed(0)}% · 유지 중앙값 ${c.median_dur}개월</h3>
-    <p class="note" style="margin:0 0 10px">12개월 시점 ${c.at12.toFixed(2)}, 36개월 시점 ${c.at36.toFixed(2)}(최고값 = 1). 매체: ${esc(Object.entries(c.media_mix).filter(([k]) => k !== 'unknown').slice(0,3).map(([k, v]) => (MED[k] || k) + ' ' + (v*100).toFixed(0) + '%').join(', '))}</p>
-    <ol class="list">${c.examples.slice(0,5).map((e, j) => `<li><span>${String(j+1).padStart(2,'0')}</span><div><b>${esc(e.ko || e.name)}</b><br><span class="note">${esc(e.ip || '')} · ${e.from}</span></div></li>`).join('')}</ol></div>`).join('');
+    <p class="note" style="margin:0 0 10px">12개월 시점 ${c.at12.toFixed(2)}, 36개월 시점 ${c.at36.toFixed(2)}(최고값 = 1). 매체: ${esc(Object.entries(c.media_mix).filter(([k]) => k !== 'unknown').map(([k, v]) => (MED[k] || k) + ' ' + (v*100).toFixed(0) + '%').join(', '))}</p>
+    <p class="note" style="margin:0 0 6px">소속 체류 구간 ${c.examples.length.toLocaleString()}건 (중심에 가까운 순)</p><ol class="list scrolly">${c.examples.map((e, j) => `<li><span>${String(j+1).padStart(2,'0')}</span><div><b>${esc(e.ko || e.name)}</b><br><span class="note">${esc(e.ip || '')} · ${e.from}</span></div></li>`).join('')}</ol></div>`).join('');
   $('a-shape-note').textContent = `${name}, 6개월 이상 유지된 체류 구간 ${sh.n.toLocaleString()}건을 군집화하였다. 실루엣 계수가 ${sh.silhouette.toFixed(2)}로 낮아 유형 간 경계는 뚜렷하지 않으며, 유형은 연속적인 분포를 세 구간으로 요약한 것이다. 예시는 군집 중심에 가장 가까운 캐릭터이다.`;
 }
 
 function renderLife(m, M){
-  const ips = m.lifecycle.ips.slice(0, 12);
+  const ips = m.lifecycle.ips;
   if (!S.alife || S.alife.site !== S.asite) S.alife = {site:S.asite, on:new Set(ips.slice(0, 6).map(x => x.ip))};
   const el = $('a-ips');
   el.innerHTML = ips.map(x => `<button data-v="${esc(x.ip)}" aria-pressed="${S.alife.on.has(x.ip)}">${esc(x.ko)}</button>`).join('');
@@ -1183,9 +1189,9 @@ function renderLife(m, M){
     tooltip:tipFmt(v => v == null ? '—' : (v*100).toFixed(2)+'%'), xAxis:monthAxis(M),
     yAxis:{type:'value', axisLabel:Object.assign({}, AX.axisLabel, {formatter:v => (v*100).toFixed(0)+'%'}), splitLine:AX.splitLine},
     series:sel.map(([x, c]) => ({name:x.ko, type:'line', showSymbol:false, data:x.series, lineStyle:{width:2.2, color:c}, itemStyle:{color:c}}))}), true);
-  $('t-life').tBodies[0].innerHTML = m.lifecycle.ips.slice(0, 15).map(x => `<tr><td style="color:#fff;font-weight:700">${esc(x.ko)}</td><td>${esc(MED[x.media] || x.media || '—')}</td><td>${x.censored_debut ? '관측 이전' : x.debut}</td><td>${x.peak}</td><td class="n">${x.censored_debut ? '—' : x.to_peak}</td><td class="n">${x.to_half ?? '유지 중'}</td><td class="n">${pctf(x.peak_share, 1)}</td></tr>`).join('');
+  $('t-life').tBodies[0].innerHTML = m.lifecycle.ips.map(x => `<tr><td style="color:#fff;font-weight:700">${esc(x.ko)}</td><td>${esc(MED[x.media] || x.media || '—')}</td><td>${x.censored_debut ? '관측 이전' : x.debut}</td><td>${x.peak}</td><td class="n">${x.censored_debut ? '—' : x.to_peak}</td><td class="n">${x.to_half ?? '유지 중'}</td><td class="n">${pctf(x.peak_share, 1)}</td></tr>`).join('');
   const lc = m.lifecycle;
-  $('a-life-mm').innerHTML = `<div><b>방법</b>한 번이라도 작품 점유율 상위 20위에 든 작품을 대상으로, 등장 시점(최고값의 5%에 처음 도달한 달)부터 최고 시점까지의 기간과 최고값의 절반 아래로 3개월 연속 내려가기까지의 기간을 측정하였다.</div>
+  $('a-life-mm').innerHTML = `<div><b>방법</b>한 번이라도 작품 점유율 상위 50위에 든 작품을 대상으로, 등장 시점(최고값의 5%에 처음 도달한 달)부터 최고 시점까지의 기간과 최고값의 절반 아래로 3개월 연속 내려가기까지의 기간을 측정하였다.</div>
     <div><b>결과</b>관측 기간 중 등장한 ${lc.new_n}개 작품의 등장→최고 기간 중앙값은 ${lc.to_peak_median}개월, 전체 작품의 최고→절반 기간 중앙값은 ${lc.to_half_median}개월이었다. ${lc.never_half}개 작품은 관측 종료 시점까지 최고값의 절반 아래로 내려가지 않았다.</div>
     <div><b>해석</b>대부분의 작품은 짧은 기간에 정점에 도달하고 빠르게 감소한다. 정점 이후에도 점유율을 유지한 작품은 소수이며, 표에서 "유지 중"으로 표시하였다.</div>`;
 }
@@ -1197,16 +1203,15 @@ function renderSpread(m, name){
 }
 
 function renderSubst(m, name){
-  const s = m.substitute, n = s.labels.length, data = [];
-  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (i !== j) data.push([j, i, s.matrix[i][j]]);
-  const short = l => l.length > 9 ? l.slice(0, 8) + '…' : l;
-  chart('c-subst').setOption({textStyle:{fontFamily:FONT}, grid:{left:110, right:16, top:10, bottom:110},
-    tooltip:Object.assign({}, TIP, {formatter:p => `${esc(s.labels[p.value[1]])} × ${esc(s.labels[p.value[0]])}<br>상관 ${p.value[2].toFixed(2)}`}),
-    xAxis:{type:'category', data:s.labels.map(short), axisLabel:Object.assign({}, AX.axisLabel, {rotate:60, fontSize:11}), axisLine:{show:false}, axisTick:{show:false}},
-    yAxis:{type:'category', data:s.labels.map(short), axisLabel:Object.assign({}, AX.axisLabel, {fontSize:11}), axisLine:{show:false}, axisTick:{show:false}},
-    visualMap:{show:false, min:-0.4, max:0.4, inRange:{color:['#ec48bd', '#262c63', '#7c86f6']}},
-    series:[{type:'heatmap', data, itemStyle:{borderColor:'#1e2353', borderWidth:1}, emphasis:{itemStyle:{borderColor:'#fff', borderWidth:1}}}]}, true);
-  $('a-subst-note').textContent = `${name}, 누적 점유율 상위 25개 작품. 분홍색은 한 작품의 점유율이 늘 때 다른 작품이 줄어드는 관계(음의 상관), 보라색은 함께 늘거나 줄어드는 관계이다. 전체 쌍의 평균 상관은 ${sgn(s.mean_rho)}로 나타났으며, 음의 상관이 가장 큰 쌍은 ${s.most_negative.slice(0,3).map(x => `${x.a}–${x.b}(${x.rho.toFixed(2)})`).join(', ')}의 순이었다. 평균 상관이 0에 가까워 작품 간 일대일 대체 관계는 약하다.`;
+  const s = m.substitute, h = s.rho_hist || [], bins = h.map((_, i) => -1 + i*0.05);
+  chart('c-subst').setOption(base({grid:{left:52, right:16, top:24, bottom:44},
+    tooltip:Object.assign({}, TIP, {trigger:'axis', axisPointer:{type:'shadow'}, formatter:p => `상관 ${bins[p[0].dataIndex].toFixed(2)} ~ ${(bins[p[0].dataIndex]+0.05).toFixed(2)}<br>작품 쌍 ${p[0].value.toLocaleString()}개`}),
+    xAxis:{type:'category', data:bins.map(v => v.toFixed(2)), name:'상관계수', nameLocation:'middle', nameGap:28, nameTextStyle:{color:'#a9add6'}, axisLabel:Object.assign({}, AX.axisLabel, {interval:3}), axisLine:AX.axisLine, axisTick:{show:false}},
+    yAxis:{type:'value', name:'작품 쌍 수', nameTextStyle:{color:'#a9add6'}, axisLabel:AX.axisLabel, splitLine:AX.splitLine},
+    series:[{type:'bar', barCategoryGap:'8%', data:h.map((v, i) => ({value:v, itemStyle:{color:bins[i] < -0.0001 ? '#ec48bd' : '#7c86f6', borderRadius:[3,3,0,0]}}))}]}), true);
+  const row = x => `<tr><td>${esc(x.a)}</td><td>${esc(x.b)}</td><td class="n">${x.rho.toFixed(2)}</td></tr>`;
+  $('t-subst').tBodies[0].innerHTML = '<tr><td colspan="3" class="eyebrow">음의 상관이 큰 쌍</td></tr>' + s.most_negative.map(row).join('') + '<tr><td colspan="3" class="eyebrow">양의 상관이 큰 쌍</td></tr>' + (s.most_positive || []).map(row).join('');
+  $('a-subst-note').textContent = `${name}, 24개월 이상 점유율이 있었던 작품 ${s.labels.length}개의 모든 쌍 ${(s.pairs || 0).toLocaleString()}개에 대해 3개월 이동평균 점유율의 월간 변화량 간 Spearman 상관을 계산하였다. 분홍색은 한 작품이 늘 때 다른 작품이 줄어드는 음의 상관이다. 전체 쌍의 평균 상관은 ${sgn(s.mean_rho)}였고 분포가 0 부근에 모여 있어, 작품 간 일대일 대체 관계는 약하다.`;
 }
 
 function renderTurn(m, M, name){
@@ -1235,7 +1240,7 @@ function renderSurge(m, name){
       {name:'중앙값', type:'line', data:s.median_path, showSymbol:false, lineStyle:{width:2.4, color:'#35ed7e'}, itemStyle:{color:'#35ed7e'},
        markLine:{silent:true, symbol:'none', lineStyle:{color:'rgba(255,255,255,.4)'}, label:{show:false}, data:[{yAxis:1}, {xAxis:'0'}]}}]}), true);
   $('a-surge-note').textContent = `${name}, 급등 사건 ${s.n}건. 가로축 0은 급등한 달이다. 점유율은 급등 직전 6개월 평균 대비 배율이다. 급등 후 직전 평균의 1.25배 미만으로 돌아오기까지 걸린 기간의 중앙값은 ${s.back_median ?? '—'}개월이었고, ${s.never_back24}건은 24개월 안에 돌아오지 않았다.`;
-  $('t-surge').tBodies[0].innerHTML = s.top.slice(0, 10).map(e => `<tr><td style="color:#fff;font-weight:700">${esc(e.ip)}</td><td>${e.month}</td><td class="n">×${e.x.toFixed(1)}</td><td class="n">${e.back ?? '—'}</td></tr>`).join('');
+  $('t-surge').tBodies[0].innerHTML = s.top.map(e => `<tr><td style="color:#fff;font-weight:700">${esc(e.ip)}</td><td>${e.month}</td><td class="n">×${e.x.toFixed(1)}</td><td class="n">${e.back ?? '—'}</td></tr>`).join('');
 }
 
 function renderSeason(m, name){
@@ -1303,18 +1308,20 @@ async function renderCharLife(){
   const L = await life(S.lsite), M = L.months, rows = lrows(L), gk = S.lgroup === 'co' ? 'country' : 'media';
   // swimlane
   let sel = rows.filter(r => r.settle != null && (S.lstatus === 'all' || r.status === S.lstatus));
-  sel = sel.sort((a,b) => b.peak_share - a.peak_share).slice(0, 80).sort((a,b) => a.settle - b.settle || b.peak_share - a.peak_share);
+  sel = sel.sort((a,b) => a.settle - b.settle || b.peak_share - a.peak_share);
   const runs = Object.fromEntries(L.swim);
   const data = [], dark = [], peaks = [];
   sel.forEach((r, y) => { (runs[r.tag] || []).forEach(([a,b]) => data.push({value:[y, a, b+1], r}));
     dark.push({value:[y, r.settle, (r.decline ?? M.length)], r}); peaks.push({value:[r.peak+0.5, y], r}); });
-  const H = Math.max(360, sel.length * 18 + 70);
+  const VIS = 36, H = Math.max(360, Math.min(sel.length, VIS) * 18 + 70);
   $('c-swim').style.height = H + 'px';
   const ri = (p, api, op) => { const y = api.value(0), a = api.coord([api.value(1), y]), b = api.coord([api.value(2), y]), h = api.size([0,1])[1] * .62;
     return {type:'rect', shape:{x:a[0], y:a[1]-h/2, width:Math.max(1,b[0]-a[0]), height:h, r:3}, style:{fill:GCOLOR(S.lgroup, sel[y][gk]), opacity:op}}; };
   const tip = r => `<b>${esc(r.name)}</b><br><span style="color:#a9add6">${esc(r.ip_name)} · ${esc(MED[r.media]||r.media)} · ${esc(CTRY[r.country]||r.country)}</span><br>진입 ${M[r.enter]} · 안착 ${r.settle!=null?M[r.settle]:'—'} · 정점 ${M[r.peak]}<br>하락 ${r.decline!=null?M[r.decline]:'—'} · 마지막 ${M[r.last]} · 최고 ${r.best_rank}위 · 순위권 ${r.months}개월`;
   chart('c-swim').resize();
-  chart('c-swim').setOption({animation:false, textStyle:{fontFamily:FONT}, grid:{left:150, right:24, top:10, bottom:36},
+  const dz = sel.length > VIS ? [{type:'slider', yAxisIndex:0, right:6, width:14, top:10, bottom:36, startValue:0, endValue:VIS-1, filterMode:'weakFilter', showDetail:false, brushSelect:false, borderColor:'transparent', backgroundColor:'rgba(255,255,255,.06)', fillerColor:'rgba(124,134,246,.45)', handleSize:0, dataBackground:{lineStyle:{opacity:0}, areaStyle:{opacity:0}}},
+    {type:'inside', yAxisIndex:0, startValue:0, endValue:VIS-1, filterMode:'weakFilter', zoomOnMouseWheel:false, moveOnMouseWheel:true, moveOnMouseMove:false}] : [];
+  chart('c-swim').setOption({animation:false, textStyle:{fontFamily:FONT}, grid:{left:150, right:sel.length > VIS ? 34 : 24, top:10, bottom:36}, dataZoom:dz,
     tooltip:Object.assign({}, TIP, {trigger:'item', formatter:p => tip(p.data.r)}),
     xAxis:{type:'value', min:1, max:M.length, interval:12, axisLabel:Object.assign({}, AX.axisLabel, {formatter:v => M[v] ? M[v].slice(0,4) : ''}), splitLine:AX.splitLine, axisLine:AX.axisLine},
     yAxis:{type:'category', inverse:true, data:sel.map(r => r.name), axisLabel:Object.assign({}, AX.axisLabel, {fontSize:11, width:140, overflow:'truncate'}), axisTick:{show:false}, axisLine:{show:false}},
@@ -1324,7 +1331,7 @@ async function renderCharLife(){
   const site_ = site(S.lsite);
   $('l-fig1').textContent = `${$('l-fig1').dataset.n} · ${site_.name}`;
   $('l-sub1').textContent = `${({settled:'현재 안착 중인', declined:'안착 후 하락한', all:'안착 경험이 있는'})[S.lstatus]} 캐릭터의 순위권 기간(상위 ${L.K}위)`;
-  $('l-cnt').textContent = `대상 ${rows.filter(r => r.settle != null && (S.lstatus === 'all' || r.status === S.lstatus)).length}명 중 ${sel.length}명 표시`;
+  $('l-cnt').textContent = `${sel.length.toLocaleString()}명 전체 (안착 시점순)${sel.length > VIS ? ' · 그림 위에서 휠을 돌리거나 오른쪽 막대를 끌면 나머지 캐릭터가 보인다' : ''}`;
   // stack
   const stk = S.lgroup === 'co' ? L.settled_country : L.settled_media;
   const keys = Object.keys(stk).sort((a,b) => stk[b].reduce((p,v)=>p+v,0) - stk[a].reduce((p,v)=>p+v,0));
@@ -1337,7 +1344,7 @@ async function renderCharLife(){
   if (!S.lyear || !years.includes(S.lyear)) S.lyear = years[years.length-2] || years[0];
   $('l-year').innerHTML = years.map(y => `<button data-v="${y}" aria-pressed="${y===S.lyear}">${y}</button>`).join('');
   const byTag = Object.fromEntries(rows.map(r => [r.tag, r]));
-  const li = tags => tags.slice(0,12).map((t,i) => { const r = byTag[t]; return r ? `<li><span>${String(i+1).padStart(2,'0')}</span><div>${esc(r.name)}<small>${esc(r.ip_name)} · ${esc(MED[r.media]||r.media)}</small></div></li>` : ''; }).join('') || '<li><span>—</span><div>없음</div></li>';
+  const li = tags => tags.map((t,i) => { const r = byTag[t]; return r ? `<li><span>${String(i+1).padStart(2,'0')}</span><div>${esc(r.name)}<small>${esc(r.ip_name)} · ${esc(MED[r.media]||r.media)}</small></div></li>` : ''; }).join('') || '<li><span>—</span><div>없음</div></li>';
   $('l-ev-s').innerHTML = li(L.events[S.lyear].settled); $('l-ev-d').innerHTML = li(L.events[S.lyear].declined);
   // table
   const q = S.lq.trim().toLowerCase();
@@ -1347,8 +1354,8 @@ async function renderCharLife(){
   tr.sort((a,b) => { const x = a[key], y = b[key]; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * sd; });
   const mo = v => v == null ? '—' : M[v];
   $('l-tbl').innerHTML = '<thead><tr>' + cols.map(([k,l],i) => `<th data-i="${i}" class="${['months','best_rank','peak_share'].includes(k)?'n':''}">${l}${i===si?(sd>0?' ▲':' ▼'):''}</th>`).join('') + '</tr></thead><tbody>'
-    + tr.slice(0, 400).map(r => `<tr><td style="color:#fff">${esc(r.name)}</td><td>${esc(r.ip_name)}</td><td>${esc(MED[r.media]||r.media)}</td><td>${esc(CTRY[r.country]||r.country)}</td><td>${mo(r.enter)}</td><td>${mo(r.settle)}</td><td>${mo(r.peak)}</td><td>${mo(r.decline)}</td><td>${mo(r.last)}</td><td class="n">${r.months}</td><td class="n">${r.best_rank}</td><td><span class="vt ${r.status==='settled'?'yes':r.status==='declined'?'no':''}">${ST_KO[r.status]}</span></td><td class="n">${r.peak_share.toFixed(2)}%</td></tr>`).join('') + '</tbody>';
-  $('l-tnote').textContent = `${tr.length.toLocaleString()}명 중 ${Math.min(400, tr.length)}명 표시. 열 제목을 누르면 정렬된다. 순위권에 3개월 이상 있었거나 안착한 캐릭터를 대상으로 하였다. 정점 점유율은 그달 순위권 자료 합계에서 해당 캐릭터가 차지한 비율이다.`;
+    + tr.map(r => `<tr><td style="color:#fff">${esc(r.name)}</td><td>${esc(r.ip_name)}</td><td>${esc(MED[r.media]||r.media)}</td><td>${esc(CTRY[r.country]||r.country)}</td><td>${mo(r.enter)}</td><td>${mo(r.settle)}</td><td>${mo(r.peak)}</td><td>${mo(r.decline)}</td><td>${mo(r.last)}</td><td class="n">${r.months}</td><td class="n">${r.best_rank}</td><td><span class="vt ${r.status==='settled'?'yes':r.status==='declined'?'no':''}">${ST_KO[r.status]}</span></td><td class="n">${r.peak_share.toFixed(2)}%</td></tr>`).join('') + '</tbody>';
+  $('l-tnote').textContent = `${tr.length.toLocaleString()}명 전체. 열 제목을 누르면 정렬된다. 순위권에 3개월 이상 있었거나 안착한 캐릭터를 대상으로 하였다. 정점 점유율은 그달 순위권 자료 합계에서 해당 캐릭터가 차지한 비율이다.`;
 }
 async function renderLifeGroups(){
   const L = await life(S.asite === 'nico' || S.asite === 'pixiv_ranking' || S.asite === 'danbooru' ? S.asite : 'danbooru'), M = L.months;
@@ -1829,7 +1836,7 @@ function areaChart(host,series,opt={}){
 // sortable table; cells: value or {v,t}; opt.name = column index holding a character index (clickable)
 const TBL={};
 function table(host,key,head,rows,num,opt={}){TBL[key]={head,rows};const s=opt.sort||{};
-  const draw=()=>{host.innerHTML='';const t=h('table',null,host),tr=h('tr',null,h('thead',null,t));
+  const draw=()=>{host.innerHTML='';if(rows.length>20){host.style.maxHeight='560px';host.style.overflowY='auto'}const t=h('table',null,host),tr=h('tr',null,h('thead',null,t));
     head.forEach((x,i)=>{const th=h('th',x,tr,(num&&num[i]?'n ':'')+'s');if(s.i===i)h('span',s.d>0?'▲':'▼',th,'ar');th.onclick=()=>{s.d=s.i===i?-s.d:(num&&num[i]?-1:1);s.i=i;rs.sort((a,b)=>{const va=cv(a[i]),vb=cv(b[i]);return(va<vb?-1:va>vb?1:0)*s.d});draw()}});
     const tb=h('tbody',null,t);rs.slice(0,opt.limit||2000).forEach(r=>{const tr=h('tr',null,tb);r.forEach((x,i)=>{const td=h('td',ct(x),tr,(num&&num[i]?'n':'')+(opt.nameCol===i&&x&&x.ci!=null?' nm':''));if(x&&x.cls)td.classList.add(x.cls);if(opt.nameCol===i&&x&&x.ci!=null){td.title='비교 차트에 추가';td.onclick=()=>addSel(x.ci)}})})};
   const rs=rows.slice();draw()}
@@ -1925,8 +1932,8 @@ function renderMonth(){if(!renderMonth.init||!R.have[MI[$('month').value]]){$('m
 // trends
 YEARS.forEach(y=>h('option',y,$('tyear')));$('tyear').value='2024';$('tyear').onchange=renderTrends;
 function renderTrends(){const y=$('tyear').value,p=st.tprop,geos=[['jp','일본'],['kr','한국'],['us','미국'],['tw','대만'],['world','전 세계']];
-  const tops=geos.map(([g])=>{const s=D.src['trends_'+g+'_'+p];if(!s)return[];const sum=new Map();M.filter(m=>m.startsWith(y)).forEach(m=>{const x=s[m];if(!x)return;x[0].forEach((ci,k)=>{const c=C[ci];if(!st.media.has(c[3])||!st.country.has(c[4]))return;sum.set(ci,(sum.get(ci)||0)+x[1][k])})});return[...sum].sort((a,b)=>b[1]-a[1]).slice(0,30).map(([ci])=>ci)});
-  const rows=[];for(let i=0;i<30;i++)rows.push([i+1,...tops.map(t=>t[i]!=null?nameCell(t[i]):'')]);
+  const tops=geos.map(([g])=>{const s=D.src['trends_'+g+'_'+p];if(!s)return[];const sum=new Map();M.filter(m=>m.startsWith(y)).forEach(m=>{const x=s[m];if(!x)return;x[0].forEach((ci,k)=>{const c=C[ci];if(!st.media.has(c[3])||!st.country.has(c[4]))return;sum.set(ci,(sum.get(ci)||0)+x[1][k])})});return[...sum].sort((a,b)=>b[1]-a[1]).slice(0,100).map(([ci])=>ci)});
+  const rows=[];for(let i=0;i<100;i++)rows.push([i+1,...tops.map(t=>t[i]!=null?nameCell(t[i]):'')]);
   table($('ttable'),'trends',['#',...geos.map(g=>g[1])],rows,[1,0,0,0,0,0],{});
   $('ttable').querySelectorAll('tbody td').forEach((td,j)=>{const r=Math.floor(j/6),c=j%6;const x=rows[r]&&rows[r][c];if(c>0&&x&&x.ci!=null){td.classList.add('nm');td.onclick=()=>addSel(x.ci)}})}
 // IP
@@ -2053,8 +2060,8 @@ function drawCI(){const body=$('ciBody'),tools=$('ciTools');body.innerHTML='';to
     const tot=new Map();IPM.forEach(m=>m&&m.forEach((v,k)=>tot.set(k,(tot.get(k)||0)+v)));const top=[...tot].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
     const ser=top.map((ip,k)=>({n:ip,c:ipColor(k),v:IPM.map(m=>{if(!m)return null;let s=0;m.forEach(v=>s+=v);return (m.get(ip)||0)/s})}));
     areaChart(h('div',null,body,'chart'),vis('ciip',ser),{fmt:pct,max:1});legend('ciLeg',ser.slice(0,8).map(s=>[s.n,s.c]),false,'ciip',drawCI);if(ser.length>8)h('span','회색 '+(ser.length-8)+'개 IP는 커서를 올리면 이름이 보인다',$('ciLeg'),'muted');
-    const rows=[];const yt=yrs.map(y=>{const m=new Map();M.forEach((mm,i)=>{if(mm.startsWith(y)&&IPM[i])IPM[i].forEach((v,k)=>m.set(k,(m.get(k)||0)+v))});const s=[...m.values()].reduce((a,b)=>a+b,0);return[...m].sort((a,b)=>b[1]-a[1]).slice(0,30).map(([k,v])=>k+' '+pct(v/s))});
-    for(let r=0;r<30;r++)rows.push([r+1,...yt.map(l=>l[r]||'')]);const sc=h('div',null,body,'scroll');sc.style.marginTop='8px';table(sc,'ci',['#',...yrs],rows,[1,...yrs.map(()=>0)]);return}
+    const rows=[];const yt=yrs.map(y=>{const m=new Map();M.forEach((mm,i)=>{if(mm.startsWith(y)&&IPM[i])IPM[i].forEach((v,k)=>m.set(k,(m.get(k)||0)+v))});const s=[...m.values()].reduce((a,b)=>a+b,0);return[...m].sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+pct(v/s))});
+    for(let r=0;r<Math.max(...yt.map(l=>l.length));r++)rows.push([r+1,...yt.map(l=>l[r]||'')]);const sc=h('div',null,body,'scroll');sc.style.marginTop='8px';table(sc,'ci',['#',...yrs],rows,[1,...yrs.map(()=>0)]);return}
   if(ciTab==='ipprod'){$('ciNote').textContent=`IP마다 ${st.band.replace('-','~')}위에 든 캐릭터 수, 그중 누적 12개월 이상 머문(안착) 캐릭터 수, 누적 ${st.shortN}개월 이하로 끝난(반짝) 캐릭터 수이다. 어떤 IP가 오래가는 캐릭터를 만드는지 본다. 열 제목을 누르면 정렬된다.`;
     const per=new Map();A.per.forEach(x=>{const ip=C[x.ci][2]||'(없음)';if(!per.has(ip))per.set(ip,{n:0,long:0,short:0,first:x.first,best:1e9,names:[]});const p=per.get(ip);p.n++;if(x.tot>=12)p.long++;if(x.tot<=st.shortN)p.short++;if(x.first<p.first)p.first=x.first;p.names.push([x.tot,x.ci])});
     const rows=[...per].map(([ip,p])=>{p.names.sort((a,b)=>b[0]-a[0]);return[ip,C.find(c=>c[2]===ip)?.[3]||'',p.n,p.long,p.short,{v:p.long/p.n,t:pct(p.long/p.n)},p.first,p.names.slice(0,4).map(x=>nm(x[1])+'('+x[0]+')').join(', ')]}).sort((a,b)=>b[3]-a[3]||b[2]-a[2]);
@@ -2166,7 +2173,7 @@ function renderStats(){const host=$('vStat');if(!host.classList.contains('on'))r
       h('td',(k[1]?k[1]+' ':'')+(eff>=1?'×'+eff.toFixed(1)+'배':'×'+eff.toFixed(2)+'배 (줄어듦)'),tr);sig(r[4],h('td',null,tr))});
     const g=h('div',null,c,'grid');g.style.cssText='grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px';
     const lst=(title,arr)=>{const d=h('div',null,g);h('b',title,d);const w=h('div',null,d);arr.forEach(([tg,p,yv])=>{const s=h('span',`${tagName(tg)} ${Math.round(p*100)}%${yv?' ✓':' ✗'}`,w,'chipn');s.onclick=()=>goChar(tg)})};
-    lst('모델이 가장 오래 남을 거라 본 캐릭터 (✓ = 실제로 남음)',L.top_pred.slice(0,16));lst('예상 밖으로 오래 남은 캐릭터 (모델 예상 확률 낮음)',L.surprise.slice(0,12))}
+    lst('모델이 가장 오래 남을 거라 본 캐릭터 (✓ = 실제로 남음)',L.top_pred);lst('예상 밖으로 오래 남은 캐릭터 (모델 예상 확률 낮음)',L.surprise)}
   // 2 unusual years
   const U=S['stats-unusual-years'];if(U){const c=card('2. 진입 연도별 장기·단기 비율의 차이',`전체 평균은 진입 캐릭터 중 장기 ${Math.round(U.pool_long*100)}%, 반짝 ${Math.round(U.pool_short*100)}%이다. 해마다 이 비율과 다른지 검정하였다. 연도 8개를 동시에 보므로 p < ${U.bonferroni}일 때만 확실히 다르다고 본다. 머문 개월 수 분포 전체를 비교하면 p=${U.kruskal_p}${U.kruskal_p<0.05?'로 연도 간 차이가 있다':'로 연도 간 차이가 없다'}.`);
     table(h('div',null,c,'scroll'),'s_unusual',['진입 연도','진입','장기','장기 비율','장기 p','반짝 비율','반짝 p','장기 캐릭터의 IP'],U.rows.map(r=>[r[0],r[1],r[2],{v:r[3],t:pct(r[3]),cls:r[4]<0.05?(r[3]>U.pool_long?'up':'dn'):''},r[4],{v:r[6],t:pct(r[6])},r[7],r[8]]),[0,1,1,1,1,1,1,0])}
@@ -2256,11 +2263,11 @@ function renderMarket(){const host=$('vMkt');if(!host.classList.contains('on'))r
   CI.corr.forEach((row,a)=>{const tr=h('tr',null,bd);h('td',SRCK[srcs[a]]||srcs[a],tr);row.forEach(v=>{const td=h('td',v==null?'':v.toFixed(2),tr);td.style.cssText=`text-align:center;font-size:11px;background:${v==null?'transparent':v>=0?`rgba(46,107,230,${Math.min(1,v)*0.7})`:`rgba(221,53,58,${Math.min(1,-v)*0.7})`};color:${v!=null&&Math.abs(v)>0.6?'#fff':'inherit'}`})});
   // 8 regional reach
   const c8=card('8. 일본 외 지역의 검색 순위가 높은 캐릭터(구글 트렌드)','트렌드 상위 200명 중 일본 외 지역(한국·미국·대만) 검색 순위가 일본보다 높은 캐릭터이다. 일본 외 지역은 검색량이 0인 캐릭터가 많아서, 신호가 있는 캐릭터(3개 지역 이상)만 보여 준다. 참고용이다.');
-  const rr=RR.rows.filter(r=>r[9]>=3).slice(0,40).map(r=>[nameCellTag(r[0]),r[1],{v:r[3],t:Math.round(r[3]*100)},{v:r[4],t:Math.round(r[4]*100)},{v:r[5],t:Math.round(r[5]*100)},{v:r[6],t:Math.round(r[6]*100)},{v:r[8],t:(r[8]>0?'+':'')+Math.round(r[8]*100),cls:r[8]>0.2?'up':r[8]<-0.2?'dn':''}]);
+  const rr=RR.rows.filter(r=>r[9]>=3).map(r=>[nameCellTag(r[0]),r[1],{v:r[3],t:Math.round(r[3]*100)},{v:r[4],t:Math.round(r[4]*100)},{v:r[5],t:Math.round(r[5]*100)},{v:r[6],t:Math.round(r[6]*100)},{v:r[8],t:(r[8]>0?'+':'')+Math.round(r[8]*100),cls:r[8]>0.2?'up':r[8]<-0.2?'dn':''}]);
   const rh=h('div',null,c8,'scroll');rh.style.maxHeight='360px';table(rh,'m_reach',['캐릭터','IP','일본 순위 백분위','한국','미국','대만','해외 − 일본'],rr,[0,0,1,1,1,1,1],{nameCol:0});
   // 9 adult demand
   const c9=card('9. 성인 등급 그림의 비율',`상위 200위 기간의 투고 중 성인 등급 비율이다. 매체별 중앙값: ${AD.by_media.map(r=>(MG[r[0]]||r[0])+' '+pct(r[2])).join(', ')} (차이 p=${AD.p_media}). 성인 비율과 상위 200위 체류 기간의 상관은 ${AD.stay_corr[0]}로 ${Math.abs(AD.stay_corr[0])<0.2?'거의 관계가 없다':'관계가 있다'}. 아래는 상위 200위에 6개월 이상 있었던 캐릭터 중 성인 비율이 높은 순이다.`);
-  const ar=AD.rows.filter(r=>r[4]>=6).slice(0,30).map(r=>[nameCellTag(r[0]),r[1],MG[r[2]]||r[2],{v:r[3],t:pct(r[3])},r[4]]);const ah=h('div',null,c9,'scroll');ah.style.maxHeight='320px';table(ah,'m_adult',['캐릭터','IP','매체','성인 비율','상위 200위 개월'],ar,[0,0,0,1,1],{nameCol:0});
+  const ar=AD.rows.filter(r=>r[4]>=6).map(r=>[nameCellTag(r[0]),r[1],MG[r[2]]||r[2],{v:r[3],t:pct(r[3])},r[4]]);const ah=h('div',null,c9,'scroll');ah.style.maxHeight='320px';table(ah,'m_adult',['캐릭터','IP','매체','성인 비율','상위 200위 개월'],ar,[0,0,0,1,1],{nameCol:0});
   // 10 decline
   const c10=card('10. 인기 감소 속도',`상위 50위에 든 캐릭터가 최고 투고 수의 절반으로 떨어질 때까지 걸린 개월 수이다. 매체 간 차이: ${Object.entries(DS.tests||{}).map(([k,v])=>k.replace('anime/manga/novel','애니·만화').replace('game','게임').replace('vtuber','버튜버')+' p='+v).join(', ')}.`);
   table(h('div',null,c10,'scroll'),'m_decl',['매체','캐릭터 수','절반까지 (중앙값)','평균','다음 달 바로 절반 이하'],DS.rows.map(r=>[MG[r[0]]||r[0],r[1],r[2]+'개월',r[3],{v:r[4],t:pct(r[4])}]),[0,1,1,1,1])}

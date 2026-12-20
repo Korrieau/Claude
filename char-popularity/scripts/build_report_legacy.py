@@ -181,6 +181,21 @@ j = j.replace("document.addEventListener('click',e=>{if(!$('sugg').contains(e.ta
               "document.addEventListener('click',e=>{const tg=e.composedPath()[0];if(!$('sugg').contains(tg)&&tg!==$('q'))")
 j = j.replace("e.target.dispatchEvent(new PointerEvent('pointermove'", "e.composedPath()[0].dispatchEvent(new PointerEvent('pointermove'")
 j = j.replace("document.querySelectorAll(", "LGQA(").replace("document.querySelector(", "LGQ1(")
+# Show full lists instead of short excerpts (user: charts must not cover only a few data points).
+FULL = [
+    (".sort((a,b)=>b[1]-a[1]).slice(0,30).map(([ci])=>ci)});", ".sort((a,b)=>b[1]-a[1]).slice(0,100).map(([ci])=>ci)});"),
+    ("const rows=[];for(let i=0;i<30;i++)rows.push(", "const rows=[];for(let i=0;i<100;i++)rows.push("),
+    (".sort((a,b)=>b[1]-a[1]).slice(0,30).map(([k,v])=>k+' '+pct(v/s))});", ".sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+pct(v/s))});"),
+    ("for(let r=0;r<30;r++)rows.push([r+1,...yt.map(l=>l[r]||'')]);", "for(let r=0;r<Math.max(...yt.map(l=>l.length));r++)rows.push([r+1,...yt.map(l=>l[r]||'')]);"),
+    ("const ar=AD.rows.filter(r=>r[4]>=6).slice(0,30)", "const ar=AD.rows.filter(r=>r[4]>=6)"),
+    ("const rr=RR.rows.filter(r=>r[9]>=3).slice(0,40)", "const rr=RR.rows.filter(r=>r[9]>=3)"),
+    ("L.top_pred.slice(0,16)", "L.top_pred"),
+    ("L.surprise.slice(0,12)", "L.surprise"),
+    ("const draw=()=>{host.innerHTML='';", "const draw=()=>{host.innerHTML='';if(rows.length>20){host.style.maxHeight='560px';host.style.overflowY='auto'}"),
+]
+for a, b in FULL:
+    assert j.count(a) == 1, a
+    j = j.replace(a, b)
 assert "document.getElementById" not in j and "location.hash" not in j, "unpatched DOM access"
 
 RUNTIME = r"""
