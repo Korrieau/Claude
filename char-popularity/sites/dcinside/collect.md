@@ -24,3 +24,9 @@ done 31 requests
 
 ## Decision needed
 Limit the gallery list (see thread message). Full run not started.
+
+## Result (2026-12-20, stopped by decision: not feasible)
+- Discovery done: 25,396 galleries (minor 게임 13,104 / 만화·애니 7,210; mini 3,590 / 1,395; main 66 / 31). Saved in `raw/dc_all_galleries.json` (not in git; copy in `/mnt/project-files/char-popularity-raw/raw/`).
+- Stage 1 (lifetime size, 1 request each): 18,825 of 25,396 done, no blocks, no 404/403/429, 1 network error, 1 failed size (0). Remaining 6,571 not sized.
+- Stage 2 (monthly counts) NOT run. Reason: one gallery needs ~1,500-2,500 requests (~1 h at the safe rate, server latency now 1-1.4 s). The stop rule needs at least 200 galleries counted before it has any threshold; 200 galleries = ~200 h, and 328 galleries have a lifetime above 100,000 visible posts. Not feasible. Smoke test (projectmx 2026-11 = 252,488) shows the method itself works.
+- Lifetime sizes are lifetime *visible* posts (pages x 100), not monthly counts. Cannot be used as a monthly ranking.
