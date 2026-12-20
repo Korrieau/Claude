@@ -20,3 +20,11 @@ Note: many galleries have no `character:` tag (e.g. only language + parody).
 
 ## Full run
 `nohup python3 ehentai.py > ../data/logs/ehentai.out 2>&1 &` (resumes via data/raw/ehentai/_cursor.json)
+
+## 2026-12-20 request-saving change (sequential only, 2s interval kept)
+- Public Internet Archive dump (item `panda-metadata-thumbnails-dump-v1`, CC BY-NC-SA 4.0) holds the same list pages
+  (category, posted time, tags, title) for every gallery up to 2019-07-26. 1 download of 116 MB (1 request to archive.org).
+- `scripts/ehentai_dump_import.py` parses it into `data/raw/ehentai/YYYY-MM.json` with the same schema and category filter.
+  Result: 696,133 rows read, 278,815 kept, months 2014-12 .. 2019-07 (56 files). Source is ExHentai index pages (same database).
+- Live walk now only needs `--from 2019-07 --to 2026-11` (about 16 h instead of 30+ h).
+- Not done (would change the data definition): `-language:translated` search would cut about 39 % of rows.
