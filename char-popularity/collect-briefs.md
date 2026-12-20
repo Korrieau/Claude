@@ -40,3 +40,8 @@ Never run `start_all.sh`, `status.sh`, `supervise.sh`. Never touch other sites' 
 Sonnet threads may fix parsing in their own script if the smoke test shows the site's HTML/JSON differs, and must
 describe the change in collect.md. After collection the main spec thread runs `build_native.py`,
 `build_pixiv_native.py`, `fetch_char_ip.py` and `build_standard.py`.
+
+## Blocked-source rule (user, 2026-12-20)
+- Do not retry a blocked source blindly. After one block (exit 3, 403/429/captcha), look for another route at once: an alternate archive or mirror, a different endpoint of the same site, or a public dump.
+- Try each alternate with at most 3 requests. If one works, switch the collector to it and record the switch in the log.
+- If no route looks viable, drop the source and report it as dropped, with what you tried.
