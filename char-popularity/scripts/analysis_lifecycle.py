@@ -46,10 +46,68 @@ def km_curve(dur, cen, H=36):
     return out
 
 
+
+def milestones(ts, T, gap_months):
+    """Lifecycle points from a boolean in-band series: bridge gaps <= 2, settle = 9 of last 12, decline = < 6 of last 12 after settle."""
+    ts = ts.copy()
+    for i in gap_months:  # outage months: carry previous state
+        if i > 0:
+            ts[i] = ts[i - 1]
+    idx = np.flatnonzero(ts)
+    if not len(idx):
+        return None
+    filled = ts.copy()
+    for a, b in zip(idx[:-1], idx[1:]):
+        if 1 < b - a <= 3:
+            filled[a:b] = True
+    roll = np.convolve(filled.astype(int), np.ones(12, int))[:T]
+    settle = next((t for t in range(11, T) if roll[t] >= 9), None)
+    decline = next((t for t in range(settle + 1, T) if roll[t] < 6), None) if settle is not None else None
+    first, last = int(idx[0]), int(idx[-1])
+    status = ("settled" if settle is not None and decline is None else "declined" if decline is not None else
+              "active" if last >= T - 3 else "left")
+    return dict(f=first, s=settle, dc=decline, l=last, mo=int(ts.sum()), st=status)
+
+
+def explore(site, full, months, K, depth, char_rows, gap_months):
+    """Per-character monthly rank (full depth) and per-IP lifecycle, for the report's comparison explorer."""
+    T = len(months)
+    full = full.copy()
+    rk = {}
+    tags = {r[0] for r in char_rows}
+    for c, g in full[full.character.isin(tags)].groupby("character"):
+        a = np.zeros(T, int)
+        a[g["t"].values] = g["rank"].values
+        rk[c] = a.tolist()
+    band = full[full["rank"] <= K].copy()
+    band["share"] = band["items"] / band.groupby("month")["items"].transform("sum")
+    ipm = band.sort_values("month").groupby("ip").agg(ipn=("ip_name_ko", "last"), md=("media", "last"), co=("ip_country", "last"))
+    ips = []
+    for ip, g in band[band.ip.notna() & (band.ip != "unknown")].groupby("ip"):
+        sh = g.groupby("t")["share"].sum().reindex(range(T), fill_value=0.0)
+        nc = g.groupby("t")["character"].nunique().reindex(range(T), fill_value=0)
+        m = milestones((nc > 0).values, T, gap_months)
+        if m is None:
+            continue
+        sm = sh.rolling(3, center=True, min_periods=1).mean()
+        mt = ipm.loc[ip]
+        ips.append([ip, mt.ipn if isinstance(mt.ipn, str) else ip, grp_media(mt.md), grp_country(mt.co), m["f"], m["s"],
+                    int(sm.values.argmax()), m["dc"], m["l"], m["mo"], round(float(sm.max()) * 100, 3), m["st"],
+                    int(g.character.nunique()), int(nc.max()), [round(float(x) * 100, 3) for x in sh.values], nc.astype(int).tolist(),
+                    g.groupby("character")["share"].sum().sort_values(ascending=False).index.tolist()])
+    ips.sort(key=lambda r: -r[10])
+    res = dict(site=site, K=K, depth=depth, months=months, rank=rk, chars=char_rows,
+               ip_cols=["ip", "ip_name", "media", "country", "enter", "settle", "peak", "decline", "last", "months",
+                        "peak_share", "status", "chars_ever", "max_chars", "share", "nchars", "members"], ips=ips)
+    with open(os.path.join(OUT, f"explore-{site}.json"), "w", encoding="utf-8") as fh:
+        json.dump(res, fh, ensure_ascii=False, separators=(",", ":"), default=lambda o: int(o) if isinstance(o, np.integer) else float(o))
+    print(site, "explore: chars", len(rk), "ips", len(ips))
+
 def run(site):
     d, months = load(site)
     depth = int(d["depth"].iloc[0])
     K = min(depth, 100)
+    full = d[d["rank"] <= depth]
     d = d[d["rank"] <= K]
     T = len(months)
     d["share"] = d["items"] / d.groupby("month")["items"].transform("sum")
@@ -164,6 +222,9 @@ def run(site):
                totals=dict(chars=int(len(df)), entered_known=int(len(ev)), ever_settled=int(df.s.notna().sum()),
                            settled_now=int((df.st == "settled").sum()), declined=int(df.dc.notna().sum())))
     os.makedirs(OUT, exist_ok=True)
+    all_rows = [[r.c, r.n, r.ip, r.ipn, r.md, r.co, r.f, (None if pd.isna(r.s) else int(r.s)), r.p,
+                 (None if pd.isna(r.dc) else int(r.dc)), r.l, r.mo, r.br, r.ps, r.st] for r in df.itertuples()]
+    explore(site, full, months, K, depth, all_rows, gap_months)
     with open(os.path.join(OUT, f"life-{site}.json"), "w", encoding="utf-8") as fh:
         json.dump(res, fh, ensure_ascii=False, separators=(",", ":"), default=lambda o: int(o) if isinstance(o, np.integer) else float(o))
     t = res["totals"]

@@ -161,6 +161,18 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 #n-chars,#n-ips,#k-shift{max-height:520px;overflow-y:auto;padding-right:6px}
 #a-ips{max-height:132px;overflow-y:auto}
 .scroll:has(#t-life),.scroll:has(#t-surge){max-height:480px;overflow-y:auto}
+
+.sel{min-width:0;padding:0 10px;appearance:auto}
+.btn{height:34px;padding:0 14px;border:0;border-radius:10px;background:var(--card2);color:#fff;font:600 13px var(--f);cursor:pointer}
+.btn:hover{background:#323a7c}
+#x-list tr{cursor:pointer}#x-list tr:hover td{background:rgba(124,134,246,.12)}#x-list tr.on td{background:rgba(124,134,246,.22)}
+.xsel{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.xsel button{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:0;border-radius:10px;background:var(--card2);color:#fff;font:500 13px var(--f);cursor:pointer}
+.xsel button i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.xsel button:hover{outline:1px solid rgba(255,255,255,.3)}
+#c-xtl{height:auto;min-height:160px;margin-top:20px}
+#x-list td,#x-list th,#x-tbl td,#x-tbl th{white-space:nowrap}
+#x-tbl .btn{height:30px;font-size:12px}
 </style>
 </head>
 <body>
@@ -392,6 +404,39 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     </div>
     <div class="interp"><span class="eyebrow">해석</span><p>Danbooru 상위 100위에서 한 번이라도 안착한 캐릭터는 355명이었고, 2026년 11월 현재 안착 상태인 캐릭터는 49명이다. 진입 시점을 알 수 있는 안착 캐릭터 276명 가운데 66%는 판정이 가능한 가장 이른 시점(진입 후 9개월 이내)에 안착하였고, 진입 후 2년 이상 지나 안착한 캐릭터는 32명(12%)이었다. 점유율의 정점은 안착 판정보다 중앙값 5개월 앞서 나타났고, 하락 판정 뒤 순위권에서 완전히 빠지기까지는 중앙값 6개월이 걸렸다. Pixiv(이른 안착 63%)와 니코니코(54%)에서도 같은 경향이 확인되었다. 캐릭터의 장기 유지 여부는 진입 직후 몇 달 안에 대부분 결정되며, 진입 초기의 반응이 약했던 캐릭터가 뒤늦게 안착하는 경우는 드물다.</p></div>
     <div class="interp"><span class="eyebrow">해석</span><p>현재 안착 캐릭터는 2015년부터 유지된 동방 프로젝트 캐릭터(하쿠레이 레이무, 키리사메 마리사, 플랑드르 스칼렛 등), 하츠네 미쿠, 아르토리아 펜드래곤을 제외하면 대부분 2022년 이후 안착한 원신, 블루 아카이브, 붕괴: 스타레일, 젠레스 존 제로의 캐릭터이다. 2024년에는 요르 포저, 감우, 티파 록하트, 호두가, 2025년에는 야에 미코, 호쇼 마린, 가우르 구라가 하락하였다. 오래 유지되는 소수의 캐릭터를 제외하면 순위권 상위는 2~3년 주기로 새 작품의 캐릭터로 교체되었다.</p></div>
+    <div class="card" id="xp">
+      <div class="ch"><div><div class="eyebrow" id="x-fig" data-n="그림 4">그림 4</div><h3>캐릭터·작품 생애 비교</h3></div><span class="note" id="x-load" style="margin:0" aria-live="polite"></span></div>
+      <p class="body" style="margin:0 0 16px">비교할 캐릭터나 작품을 최대 8개까지 골라 진입, 안착, 정점, 하락, 마지막 시점과 월별 추이를 나란히 볼 수 있다. 아래 목록은 조건에 맞는 대상 전체이며, 행을 누르면 비교에 추가된다.</p>
+      <div class="ctl" style="background:var(--card2)">
+        <div><span class="lb">사이트</span><div class="seg" id="x-site"></div></div>
+        <div><span class="lb">비교 대상</span><div class="seg" id="x-mode"><button data-v="char" aria-pressed="true">캐릭터</button><button data-v="ip" aria-pressed="false">작품</button></div></div>
+        <div><span class="lb">가로축</span><div class="seg" id="x-axis"><button data-v="date" aria-pressed="true">날짜</button><button data-v="rel" aria-pressed="false">진입 후 개월</button></div></div>
+        <div><span class="lb">지표</span><div class="seg" id="x-metric"></div></div>
+      </div>
+      <div class="ctl" style="background:var(--card2)">
+        <div><span class="lb">검색</span><input type="search" id="x-q" class="inp" placeholder="이름·작품 검색"></div>
+        <div><span class="lb">매체</span><select id="x-md" class="inp sel"></select></div>
+        <div><span class="lb">원작 국가</span><select id="x-co" class="inp sel"></select></div>
+        <div><span class="lb">상태</span><select id="x-st" class="inp sel"><option value="">전체</option><option value="settled">안착 중</option><option value="declined">안착 후 하락</option><option value="active">순위권 (안착 전)</option><option value="left">이탈</option><option value="ever">안착 경험 있음</option></select></div>
+        <div><span class="lb">진입 연도</span><select id="x-y0" class="inp sel"></select> ~ <select id="x-y1" class="inp sel"></select></div>
+        <div id="x-ipw"><span class="lb">작품</span><select id="x-ip" class="inp sel"></select></div>
+      </div>
+      <div class="grid g2" style="gap:16px;align-items:start">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="lb" id="x-cnt" style="margin:0"></span><span><button class="btn" id="x-addtop">상위 8개 비교</button></span></div>
+          <div class="scroll" style="max-height:340px;overflow-y:auto"><table id="x-list"></table></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="lb" style="margin:0">비교 중 (최대 8개)</span><button class="btn" id="x-clear">모두 지우기</button></div>
+          <div id="x-sel" class="xsel"></div>
+          <p class="note" id="x-hint">목록의 행을 누르면 여기에 추가된다. 다시 누르면 빠진다.</p>
+        </div>
+      </div>
+      <div class="chart" id="c-xtl" role="img" aria-label="선택한 대상의 생애 시점 타임라인"></div>
+      <div class="chart" id="c-xln" role="img" aria-label="선택한 대상의 월별 추이"></div>
+      <div class="scroll"><table id="x-tbl"></table></div>
+      <div class="mm"><div><b>시점 정의</b>진입은 상위 K위(K = 순위 깊이와 100 중 작은 값)에 처음 든 달, 안착은 최근 12개월 중 9개월 이상 상위 K위에 있게 된 첫 달, 하락은 안착 후 그 수가 6개월 미만으로 줄어든 첫 달이다. 작품은 소속 캐릭터가 한 명이라도 상위 K위에 있으면 순위권에 있는 것으로 보았다.</div><div><b>지표</b>캐릭터의 순위는 사이트의 순위 깊이 전체(Danbooru 1,000위)에서 구하였다. 작품의 점유율은 상위 K위 캐릭터 자료 합계 중 해당 작품의 비율이다.</div><div><b>진입 후 개월</b>각 대상의 진입 달을 0으로 맞추어, 출시 시기가 다른 대상의 생애 속도를 직접 비교할 수 있게 하였다.</div></div>
+    </div>
     <h3 class="subh">3.4 월별 순위표</h3>
     <div class="lg-host" data-part="month"></div>
 
@@ -431,7 +476,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <button data-v="raw" aria-pressed="true">관측값</button><button data-v="trend" aria-pressed="true">추세</button><button data-v="seg" aria-pressed="true">구간</button></div></div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow" id="r-fig" data-n="그림 4">그림 4</div><h3 id="r-sub"></h3></div><span class="vt" id="r-verdict"></span></div>
+      <div class="ch"><div><div class="eyebrow" id="r-fig" data-n="그림 5">그림 5</div><h3 id="r-sub"></h3></div><span class="vt" id="r-verdict"></span></div>
       <div class="chart tall" id="c-main" role="img" aria-label="선택한 사이트와 지표의 월별 추이"></div>
       <div class="mm" id="r-mm"></div>
     </div>
@@ -442,13 +487,13 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <p class="note" id="r-segnote"></p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 5</div><h3>계절·행사 성분의 달별 평균</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 6</div><h3>계절·행사 성분의 달별 평균</h3></div></div>
         <div class="chart short" id="c-season" role="img" aria-label="달력 월별 계절 성분"></div>
         <p class="note">STL로 분리한 연간 반복 성분을 달별로 평균한 값이다. 이 성분은 제거하지 않고 별도로 분석하였다(4.7절).</p>
       </div>
     </div>
     <div class="card" id="p-elastic">
-      <div class="ch"><div><div class="eyebrow">그림 6</div><h3>자료량, 진입 문턱, 유효 캐릭터 수의 추세 비교</h3></div><span class="note" style="margin:0">첫 12개월 평균 = 100, 로그 척도</span></div>
+      <div class="ch"><div><div class="eyebrow">그림 7</div><h3>자료량, 진입 문턱, 유효 캐릭터 수의 추세 비교</h3></div><span class="note" style="margin:0">첫 12개월 평균 = 100, 로그 척도</span></div>
       <div class="chart" id="c-elastic" role="img" aria-label="자료량, 진입 문턱, 유효 캐릭터 수 지수 비교"></div>
       <div class="mm" id="r-el"></div>
     </div>
@@ -459,7 +504,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <button data-v="eff_n" aria-pressed="true">유효 캐릭터 수</button><button data-v="top_share">상위 점유율</button><button data-v="threshold">진입 문턱</button></div></div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">그림 7</div><h3>사이트별 추세 지수(첫 12개월 평균 = 100)</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">그림 8</div><h3>사이트별 추세 지수(첫 12개월 평균 = 100)</h3></div></div>
       <div class="chart tall" id="c-compare" role="img" aria-label="사이트별 추세 지수 비교"></div>
       <div class="mm">
         <div><b>방법</b>각 사이트의 추세 성분을 첫 12개월 평균이 100이 되도록 지수화하였다. 사이트마다 단위가 달라 관측값은 합산하지 않았다.</div>
@@ -490,13 +535,13 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div><span class="lb">구분</span><div class="seg" id="a-dim"><button data-v="country" aria-pressed="true">원작 국가</button><button data-v="media">원작 매체</button></div></div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow" id="a-mix-fig" data-n="그림 8">그림 8</div><h3 id="a-mix-sub">원작 국가별 점유율의 월별 추이</h3></div></div>
+      <div class="ch"><div><div class="eyebrow" id="a-mix-fig" data-n="그림 9">그림 9</div><h3 id="a-mix-sub">원작 국가별 점유율의 월별 추이</h3></div></div>
       <div class="chart tall" id="c-mix" role="img" aria-label="원작 국가 또는 매체별 점유율 누적 영역 차트"></div>
       <div class="scroll" style="margin-top:20px"><table id="t-mix"><thead><tr><th>구분</th><th class="n">첫 12개월</th><th class="n">마지막 12개월</th><th class="n">전체 기간 연 변화</th><th class="n">최근 5년 연 변화</th></tr></thead><tbody></tbody></table></div>
       <div class="mm" id="a-mix-mm"></div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">그림 9</div><h3 id="a-ipc-sub">작품 집중도의 월별 추이</h3></div>
+      <div class="ch"><div><div class="eyebrow">그림 10</div><h3 id="a-ipc-sub">작품 집중도의 월별 추이</h3></div>
         <div class="seg" id="a-ipm"><button data-v="eff_ip" aria-pressed="true">유효 작품 수</button><button data-v="top5">상위 5개 작품 점유율</button><button data-v="n_ip">순위권 작품 수</button></div></div>
       <div class="chart" id="c-ipconc" role="img" aria-label="작품 집중도 지표의 월별 추이"></div>
       <div class="mm" id="a-ipc-mm"></div>
@@ -514,12 +559,12 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     </div>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow" id="g-fig1" data-n="그림 10">그림 10</div><h3>집단별 생존 곡선</h3></div></div>
+        <div class="ch"><div><div class="eyebrow" id="g-fig1" data-n="그림 11">그림 11</div><h3>집단별 생존 곡선</h3></div></div>
         <div class="chart" id="c-gkm" role="img" aria-label="집단별 순위권 생존 곡선"></div>
         <p class="note">진입 후 k개월째에도 첫 연속 순위권 기간이 이어지는 비율이다. 위험 집합이 10명 미만이 되면 곡선을 끊었다.</p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow" id="g-fig2" data-n="그림 11">그림 11</div><h3>진입 연도별 신규 진입과 안착의 구성</h3></div>
+        <div class="ch"><div><div class="eyebrow" id="g-fig2" data-n="그림 12">그림 12</div><h3>진입 연도별 신규 진입과 안착의 구성</h3></div>
           <div class="seg" id="g-coh"><button data-v="enter" aria-pressed="true">신규 진입</button><button data-v="settle">안착</button></div></div>
         <div class="chart" id="c-gcoh" role="img" aria-label="진입 연도별 집단 구성 누적 막대"></div>
         <p class="note">막대 높이는 해당 연도에 처음 순위권에 들어온(또는 그중 안착한) 캐릭터 수이다.</p>
@@ -537,7 +582,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     </div>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow" id="p-fig" data-n="그림 12">그림 12</div><h3 id="p-sub">특성별 안착률</h3></div></div>
+        <div class="ch"><div><div class="eyebrow" id="p-fig" data-n="그림 13">그림 13</div><h3 id="p-sub">특성별 안착률</h3></div></div>
         <div class="chart" id="c-pat" role="img" aria-label="특성 구간별 안착률 막대"></div>
         <p class="note" id="p-note"></p>
       </div>
@@ -561,13 +606,13 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <h3 class="subh">4.4 캐릭터의 유지 기간과 이탈 요인</h3>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 13</div><h3>진입 연도별 생존 곡선</h3></div>
+        <div class="ch"><div><div class="eyebrow">그림 14</div><h3>진입 연도별 생존 곡선</h3></div>
           <div class="seg" id="a-sdepth"><button data-v="all" aria-pressed="true">순위 깊이 전체</button><button data-v="top100">100위 이내</button></div></div>
         <div class="chart" id="c-surv" role="img" aria-label="진입 연도별 Kaplan-Meier 생존 곡선"></div>
         <div class="scroll"><table id="t-surv"><thead><tr><th>진입 연도</th><th class="n">캐릭터</th><th class="n">3개월</th><th class="n">6개월</th><th class="n">12개월</th><th class="n">24개월</th></tr></thead><tbody></tbody></table></div>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 14</div><h3>이탈 위험비(Cox 비례위험 모형)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 15</div><h3>이탈 위험비(Cox 비례위험 모형)</h3></div></div>
         <div class="chart tall" id="c-cox" role="img" aria-label="변수별 이탈 위험비와 95% 신뢰구간"></div>
         <p class="note" id="a-cox-note"></p>
       </div>
@@ -577,7 +622,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
     <h3 class="subh">4.5 인기 궤적의 유형 (H3)</h3>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">그림 15</div><h3>군집별 평균 궤적(진입 후 36개월, 각자의 최고값 = 1)</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">그림 16</div><h3>군집별 평균 궤적(진입 후 36개월, 각자의 최고값 = 1)</h3></div></div>
       <div class="chart" id="c-shape" role="img" aria-label="궤적 군집별 평균 점유율 곡선"></div>
       <div class="grid g3" id="a-shape-cards" style="margin-top:20px"></div>
       <p class="note" id="a-shape-note"></p>
@@ -585,7 +630,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
     <h3 class="subh">4.6 작품 단위 분석</h3>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">그림 16</div><h3>주요 작품의 점유율 추이(3개월 이동평균)</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">그림 17</div><h3>주요 작품의 점유율 추이(3개월 이동평균)</h3></div></div>
       <div class="seg" id="a-ips" data-multi="1" style="margin-bottom:12px"></div>
       <div class="chart tall" id="c-life" role="img" aria-label="선택한 작품의 점유율 추이"></div>
       <div class="scroll"><table id="t-life"><thead><tr><th>작품</th><th>매체</th><th>등장</th><th>최고 시점</th><th class="n">등장→최고(개월)</th><th class="n">최고→절반(개월)</th><th class="n">최고 점유율</th></tr></thead><tbody></tbody></table></div>
@@ -598,7 +643,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <p class="note" id="a-spread-note"></p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 17</div><h3>작품 간 점유율 변화의 상관 분포(전체 쌍)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 18</div><h3>작품 간 점유율 변화의 상관 분포(전체 쌍)</h3></div></div>
         <div class="chart" id="c-subst" role="img" aria-label="모든 작품 쌍의 점유율 변화 상관 분포"></div>
         <div class="scroll" style="max-height:300px"><table id="t-subst"><thead><tr><th>작품 A</th><th>작품 B</th><th class="n">상관</th></tr></thead><tbody></tbody></table></div>
         <p class="note" id="a-subst-note"></p>
@@ -608,13 +653,13 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <h3 class="subh">4.7 교체 속도와 급등 사건</h3>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 18</div><h3 id="a-turn-sub">월간 신규 진입률</h3></div>
+        <div class="ch"><div><div class="eyebrow">그림 19</div><h3 id="a-turn-sub">월간 신규 진입률</h3></div>
           <div class="seg" id="a-tm"><button data-v="entry_rate" aria-pressed="true">신규 진입률</button><button data-v="exit_rate">이탈률</button><button data-v="rank_rho">전월 순위 상관</button></div></div>
         <div class="chart" id="c-turn" role="img" aria-label="월간 교체 지표 추이"></div>
         <p class="note" id="a-turn-note"></p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 19</div><h3>작품 급등 전후의 점유율(급등 직전 6개월 평균 = 1)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 20</div><h3>작품 급등 전후의 점유율(급등 직전 6개월 평균 = 1)</h3></div></div>
         <div class="chart" id="c-surge" role="img" aria-label="급등 사건 전후 점유율 중앙값과 사분위 범위"></div>
         <p class="note" id="a-surge-note"></p>
       </div>
@@ -626,7 +671,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <p class="note">복귀는 점유율이 급등 직전 평균의 1.25배 미만으로 처음 내려간 시점이다. "—"는 24개월 안에 내려가지 않은 경우이다.</p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 20</div><h3>원작 매체별 달력 월 지수(연평균 = 1)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 21</div><h3>원작 매체별 달력 월 지수(연평균 = 1)</h3></div></div>
         <div class="chart" id="c-seas" role="img" aria-label="원작 매체별 달력 월 점유율 지수 히트맵"></div>
         <p class="note" id="a-seas-note"></p>
       </div>
@@ -635,12 +680,12 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <h3 class="subh">4.8 사이트 간 일치와 선행 관계</h3>
     <div class="grid g2">
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 21</div><h3>Danbooru와 Pixiv 상위 50명의 일치도</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 22</div><h3>Danbooru와 Pixiv 상위 50명의 일치도</h3></div></div>
         <div class="chart" id="c-overlap" role="img" aria-label="사이트 간 상위 목록 자카드 계수와 순위 상관 추이"></div>
         <p class="note" id="a-overlap-note"></p>
       </div>
       <div class="card">
-        <div class="ch"><div><div class="eyebrow">그림 22</div><h3>같은 캐릭터의 진입 시점 차이(Pixiv − Danbooru)</h3></div></div>
+        <div class="ch"><div><div class="eyebrow">그림 23</div><h3>같은 캐릭터의 진입 시점 차이(Pixiv − Danbooru)</h3></div></div>
         <div class="chart" id="c-lead" role="img" aria-label="두 사이트 진입 월 차이 분포"></div>
         <p class="note" id="a-lead-note"></p>
       </div>
@@ -664,7 +709,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <label for="k-c">장기 ≥</label><input type="range" id="k-c" min="18" max="96" value="36"><output id="o-c">36</output></div></div>
     </div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow" id="k-fig" data-n="그림 23">그림 23</div><h3 id="k-sub">월별 순위권 구성</h3></div><span id="k-load" class="note" style="margin:0" aria-live="polite"></span></div>
+      <div class="ch"><div><div class="eyebrow" id="k-fig" data-n="그림 24">그림 24</div><h3 id="k-sub">월별 순위권 구성</h3></div><span id="k-load" class="note" style="margin:0" aria-live="polite"></span></div>
       <div class="chart tall" id="c-class" role="img" aria-label="분류별 월간 순위권 구성 누적 영역 차트"></div>
       <div class="mm" id="k-mm"></div>
     </div>
@@ -895,7 +940,7 @@ function drawSeries(cid, sid, metric, layer, compact){
 const MM = {
   eff_n: ['순위 깊이 안 캐릭터별 월간 자료 비율 s로 1/Σs²를 계산하였다. 소수 캐릭터에 자료가 집중되면 작아지고 고르게 분산되면 커진다.', '시장 규모가 커지는 동안 이 값이 평탄하다면 동시에 인기를 나누어 가지는 캐릭터 수가 늘지 않았음을 뜻한다(H1).', '초록색 음영은 평탄으로 판정된 구간, 흐린 선은 관측값, 색이 있는 선은 추세 성분이다. 드래그하거나 휠을 돌리면 기간을 확대할 수 있다.'],
   top_share: ['순위 깊이 안 자료 합계에서 상위 50명(깊이가 50 미만이면 상위 10명)이 차지하는 비율이다.', '평탄하다면 상위권 집중도가 강화되거나 완화되지 않았음을 뜻한다. 유효 캐릭터 수와 함께 평탄해야 H1 지지로 판정한다.', '구간 이름 옆의 숫자는 연간 변화량(%p)이다.'],
-  threshold: ['100위(깊이가 100보다 얕으면 최하위) 캐릭터의 월간 자료 수이다.', '순위권의 크기가 고정되어 있다면 시장이 커질수록 문턱이 상승한다. 따라서 문턱의 상승은 H1의 예상과 일치한다.', '자료 수를 기준으로 하므로 사이트 규모와 함께 변한다. 자료량과의 관계는 그림 6에서 비교하였다.']
+  threshold: ['100위(깊이가 100보다 얕으면 최하위) 캐릭터의 월간 자료 수이다.', '순위권의 크기가 고정되어 있다면 시장이 커질수록 문턱이 상승한다. 따라서 문턱의 상승은 H1의 예상과 일치한다.', '자료 수를 기준으로 하므로 사이트 규모와 함께 변한다. 자료량과의 관계는 그림 7에서 비교하였다.']
 };
 function renderResults(){
   const s = site(S.site), ser = s.series[S.metric], v = verdictKo(s.verdict);
@@ -1127,7 +1172,7 @@ function renderSurv(m, name){
   $('t-surv').tBodies[0].innerHTML = ys.map(y => { const v = sv[y]; return `<tr><td>${y}</td><td class="n">${v.n.toLocaleString()}</td><td class="n">${pctf(v.s3)}</td><td class="n">${pctf(v.s6)}</td><td class="n">${pctf(v.s12)}</td><td class="n">${pctf(v.s24)}</td></tr>`; }).join('');
   const s6 = ys.filter(y => sv[y].s12 != null).map(y => sv[y].s6).filter(v => v != null);
   $('a-surv-mm').innerHTML = `<div><b>방법</b>${esc(name)}에서 순위 깊이${S.adepth === 'top100' ? ' 중 100위' : ''} 안에 처음 진입한 캐릭터의 첫 체류 구간을 Kaplan-Meier 방법으로 추정하였다. 선은 진입 연도이며, 색이 밝을수록 최근 연도이다. 관측 기간이 짧은 연도는 해당 시점까지만 표시하였다.</div>
-    <div><b>결과</b>12개월 이상 추적된 진입 연도의 6개월 생존율은 ${pctf(Math.min(...s6))}~${pctf(Math.max(...s6))}였다. 이탈 위험비는 그림 14에 제시하였다.</div>
+    <div><b>결과</b>12개월 이상 추적된 진입 연도의 6개월 생존율은 ${pctf(Math.min(...s6))}~${pctf(Math.max(...s6))}였다. 이탈 위험비는 그림 15에 제시하였다.</div>
     <div><b>해석</b>순위권 진입은 대부분 일시적이며, 장기 유지에 이르는 캐릭터는 소수이다. 진입 연도별 곡선이 겹친다면 최근 캐릭터가 더 빨리 이탈한다고 보기 어렵다.</div>`;
 }
 
@@ -1392,6 +1437,126 @@ function initLife(){
   seg('g-coh', S.gcoh = 'enter', v => { S.gcoh = v; renderLifeGroups(); });
 }
 
+
+/* ---------- lifecycle explorer (3.3) ---------- */
+const XP = {}, XPAL = CAT.concat(['#f0603d', '#8fd4ff']);
+const XST = {settled:'안착 중', declined:'안착 후 하락', active:'순위권', left:'이탈'};
+Object.assign(S, {x:{site:'danbooru', mode:'char', axis:'date', metric:{char:'rank', ip:'share'}, q:'', md:'', co:'', st:'', y0:'', y1:'', ip:'', sel:{char:[], ip:[]}}});
+async function xdata(site){
+  if (XP[site]) return XP[site];
+  const X = await getJSON('data/explore-'+site+'.json'), M = X.months, T = M.length, K = X.K;
+  const chars = X.chars.map(r => { const rk = X.rank[r[0]] || Array(T).fill(0);
+    return {id:r[0], name:r[1], sub:String(r[3] ?? '').replace(/_/g,' '), ip:r[2], media:r[4], country:r[5], enter:r[6], settle:r[7], peak:r[8], decline:r[9], last:r[10],
+      months:r[11], best:r[12], ps:r[13], status:r[14], series:rk.map(v => v || null), band:rk.map(v => v > 0 && v <= K)}; });
+  const ips = X.ips.map(r => ({id:r[0], name:String(r[1]).replace(/_/g,' '), sub:`캐릭터 ${r[12]}명`, ip:r[0], media:r[2], country:r[3], enter:r[4], settle:r[5], peak:r[6], decline:r[7], last:r[8],
+    months:r[9], ps:r[10], status:r[11], ever:r[12], maxc:r[13], share:r[14], nchars:r[15], members:r[16], band:r[15].map(v => v > 0)}));
+  chars.sort((a,b) => b.ps - a.ps);
+  return XP[site] = {M, T, K, depth:X.depth, char:chars, ip:ips, byId:{char:Object.fromEntries(chars.map(x => [x.id, x])), ip:Object.fromEntries(ips.map(x => [x.id, x]))}};
+}
+function xfilter(D){
+  const x = S.x, q = x.q.trim().toLowerCase(), y0 = x.y0 ? +x.y0 : -1, y1 = x.y1 ? +x.y1 : 9999;
+  return D[x.mode].filter(r => (!q || (r.name+' '+r.id+' '+r.sub).toLowerCase().includes(q)) && (!x.md || r.media === x.md) && (!x.co || r.country === x.co)
+    && (!x.st || (x.st === 'ever' ? r.settle != null : r.status === x.st)) && (+D.M[r.enter].slice(0,4) >= y0) && (+D.M[r.enter].slice(0,4) <= y1)
+    && (x.mode !== 'char' || !x.ip || r.ip === x.ip));
+}
+function xopts(el, list, cur){ el.innerHTML = list.map(([v,l]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`).join(''); }
+async function renderExplore(){
+  const x = S.x; $('x-load').textContent = '불러오는 중…'; await x.ready;
+  const D = await xdata(x.site), M = D.M, T = D.T; $('x-load').textContent = '';
+  const site_ = site(x.site), mode = x.mode, all = D[mode];
+  $('x-fig').textContent = `${$('x-fig').dataset.n} · ${site_.name}`;
+  // filter options
+  const uniq = k => [...new Set(all.map(r => r[k]))].filter(v => v != null && v !== '');
+  xopts($('x-md'), [['', '전체']].concat(uniq('media').map(v => [v, MED[v] || v])), x.md);
+  xopts($('x-co'), [['', '전체']].concat(uniq('country').map(v => [v, CTRY[v] || v])), x.co);
+  const ys = [...new Set(M.map(m => m.slice(0,4)))];
+  xopts($('x-y0'), [['', '처음']].concat(ys.map(y => [y, y])), x.y0); xopts($('x-y1'), [['', '끝']].concat(ys.map(y => [y, y])), x.y1);
+  $('x-ipw').style.display = mode === 'char' ? '' : 'none';
+  if (mode === 'char') xopts($('x-ip'), [['', '전체']].concat(D.ip.map(r => [r.id, r.name])), x.ip);
+  const mets = mode === 'char' ? [['rank', '순위 (로그)'], ['ranklin', '순위']] : [['share', '점유율'], ['nchars', '순위권 캐릭터 수']];
+  $('x-metric').innerHTML = mets.map(([v,l]) => `<button data-v="${v}" aria-pressed="${v === x.metric[mode]}">${l}</button>`).join('');
+  // candidate list (all matches)
+  const rows = xfilter(D), selIds = x.sel[mode].map(s => s.id);
+  const mo = v => v == null ? '—' : M[v];
+  $('x-cnt').textContent = `조건에 맞는 ${mode === 'char' ? '캐릭터' : '작품'} ${rows.length.toLocaleString()}개`;
+  $('x-list').innerHTML = `<thead><tr><th>${mode === 'char' ? '캐릭터' : '작품'}</th><th>${mode === 'char' ? '작품' : '규모'}</th><th>매체</th><th>진입</th><th>안착</th><th>하락</th><th class="n">${mode === 'char' ? '최고 순위' : '최대 동시'}</th></tr></thead><tbody>`
+    + rows.map(r => `<tr data-id="${esc(r.id)}" class="${selIds.includes(r.id) ? 'on' : ''}"><td style="color:#fff">${esc(r.name)}</td><td>${esc(r.sub)}</td><td>${esc(MED[r.media] || r.media)}</td><td>${mo(r.enter)}</td><td>${mo(r.settle)}</td><td>${mo(r.decline)}</td><td class="n">${mode === 'char' ? r.best : r.maxc}</td></tr>`).join('') + '</tbody>';
+  // selected chips
+  const sel = x.sel[mode].filter(s => D.byId[mode][s.id]);
+  x.sel[mode] = sel;
+  $('x-sel').innerHTML = sel.map(s => `<button data-id="${esc(s.id)}" title="빼기"><i style="background:${s.c}"></i>${esc(D.byId[mode][s.id].name)} ✕</button>`).join('');
+  $('x-hint').style.display = sel.length ? 'none' : '';
+  const items = sel.map(s => Object.assign({c:s.c}, D.byId[mode][s.id]));
+  // timeline
+  const rel = x.axis === 'rel', off = r => rel ? r.enter : 0;
+  const tl = chart('c-xtl'); $('c-xtl').style.height = Math.max(160, items.length * 46 + 90) + 'px'; tl.resize();
+  const bars = [], dark = [], mk = {진입:[], 안착:[], 정점:[], 하락:[], 마지막:[]};
+  items.forEach((r, y) => {
+    let a = null; for (let t = 0; t <= T; t++){ const on = t < T && r.band[t]; if (on && a == null) a = t; if (!on && a != null){ bars.push({value:[y, a - off(r), t - off(r)], c:r.c}); a = null; } }
+    if (r.settle != null) dark.push({value:[y, r.settle - off(r), (r.decline ?? (r.status === 'settled' ? T : r.last + 1)) - off(r)], c:r.c});
+    [['진입', r.enter], ['안착', r.settle], ['정점', r.peak], ['하락', r.decline], ['마지막', r.last]].forEach(([k, t]) => { if (t != null) mk[k].push({value:[t - off(r) + 0.5, y], r, k, t}); });
+  });
+  const xmax = rel ? Math.max(12, ...items.map(r => T - r.enter)) : T;
+  const xaxis = rel ? {type:'value', min:0, max:xmax, interval:12, name:'진입 후 개월', nameLocation:'middle', nameGap:28, nameTextStyle:{color:'#a9add6'}, axisLabel:AX.axisLabel, splitLine:AX.splitLine, axisLine:AX.axisLine}
+    : {type:'value', min:0, max:T, interval:12, axisLabel:Object.assign({}, AX.axisLabel, {formatter:v => M[v] ? M[v].slice(0,4) : ''}), splitLine:AX.splitLine, axisLine:AX.axisLine};
+  const SYM = {진입:'diamond', 안착:'triangle', 정점:'circle', 하락:'path://M0,0 L10,0 L5,9 Z', 마지막:'rect'};
+  tl.setOption({animation:false, textStyle:{fontFamily:FONT}, grid:{left:160, right:24, top:40, bottom:rel ? 48 : 32},
+    legend:{top:0, left:160, data:Object.keys(SYM), textStyle:{color:'#dfe1f7', fontFamily:FONT}, itemWidth:12, itemHeight:12},
+    tooltip:Object.assign({}, TIP, {trigger:'item', formatter:p => { const d = p.data; if (d.r) return `<b>${esc(d.r.name)}</b><br>${d.k} ${M[d.t]}${rel ? ` (진입 후 ${d.t - d.r.enter}개월)` : ''}`; const r = items[d.value[0]]; return `<b>${esc(r.name)}</b><br>${esc(r.sub)}`; }}),
+    xAxis:xaxis, yAxis:{type:'category', inverse:true, data:items.map(r => r.name), axisLabel:Object.assign({}, AX.axisLabel, {width:150, overflow:'truncate'}), axisTick:{show:false}, axisLine:{show:false}},
+    series:[{type:'custom', name:'순위권', clip:true, renderItem:(p, api) => { const d = bars[p.dataIndex], y = api.value(0), a = api.coord([api.value(1), y]), b = api.coord([api.value(2), y]), h = api.size([0,1])[1] * .55;
+        return {type:'rect', shape:{x:a[0], y:a[1]-h/2, width:Math.max(1, b[0]-a[0]), height:h, r:3}, style:{fill:d.c, opacity:.3}}; }, encode:{x:[1,2], y:0}, data:bars},
+      {type:'custom', name:'안착 기간', clip:true, renderItem:(p, api) => { const d = dark[p.dataIndex], y = api.value(0), a = api.coord([api.value(1), y]), b = api.coord([api.value(2), y]), h = api.size([0,1])[1] * .55;
+        return {type:'rect', shape:{x:a[0], y:a[1]-h/2, width:Math.max(1, b[0]-a[0]), height:h, r:3}, style:{fill:d.c, opacity:1}}; }, encode:{x:[1,2], y:0}, data:dark},
+      ...Object.keys(SYM).map(k => ({type:'scatter', name:k, symbol:SYM[k], symbolSize:k === '정점' ? 9 : 11, z:5, itemStyle:{color:'#fff', borderColor:'#0a0d3a', borderWidth:1}, data:mk[k]}))]}, true);
+  // monthly line
+  const met = x.metric[mode], isRank = met === 'rank' || met === 'ranklin';
+  const val = r => mode === 'char' ? r.series : met === 'share' ? r.share.map(v => v || null) : r.nchars.map(v => v || null);
+  const ln = chart('c-xln');
+  const unit = {rank:'순위', ranklin:'순위', share:'점유율(%)', nchars:'순위권 캐릭터 수'}[met];
+  ln.setOption(base({grid:{left:60, right:24, top:56, bottom:rel ? 48 : 40}, legend:Object.assign({}, legendTop, {icon:'rect', itemHeight:3, itemWidth:14}),
+    tooltip:Object.assign({}, TIP, {trigger:'axis', valueFormatter:v => v == null ? '—' : isRank ? v+'위' : met === 'share' ? (+v).toFixed(2)+'%' : v+'명'}),
+    xAxis:rel ? Object.assign({}, xaxis, {type:'value'}) : monthAxis(M),
+    yAxis:{type:met === 'rank' ? 'log' : 'value', inverse:isRank, min:isRank ? 1 : 0, max:isRank ? D.depth : null, name:unit, nameTextStyle:{color:'#a9add6'}, axisLabel:AX.axisLabel, splitLine:AX.splitLine},
+    series:items.map(r => { const v = val(r);
+      return {name:r.name, type:'line', showSymbol:false, connectNulls:false, lineStyle:{width:2, color:r.c}, itemStyle:{color:r.c},
+        data:rel ? v.map((y, t) => [t - r.enter, y]).filter(p => p[0] >= 0) : v,
+        markPoint:{symbolSize:12, label:{show:false}, data:[['안착', r.settle, 'triangle'], ['하락', r.decline, 'path://M0,0 L10,0 L5,9 Z']].filter(p => p[1] != null && v[p[1]] != null)
+          .map(([n, t, sym]) => ({name:n, coord:[rel ? t - r.enter : M[t], v[t]], symbol:sym, itemStyle:{color:r.c, borderColor:'#fff', borderWidth:1}}))}}; })}), true);
+  // comparison table
+  const d = (a, b) => a == null || b == null ? '—' : (b - a) + '개월';
+  $('x-tbl').innerHTML = `<thead><tr><th>${mode === 'char' ? '캐릭터' : '작품'}</th><th>${mode === 'char' ? '작품' : '규모'}</th><th>진입</th><th>안착</th><th>정점</th><th>하락</th><th>마지막</th><th class="n">진입→안착</th><th class="n">진입→정점</th><th class="n">안착 유지</th><th class="n">순위권 개월</th><th class="n">${mode === 'char' ? '최고 순위' : '최대 동시 캐릭터'}</th><th>현재 상태</th>${mode === 'ip' ? '<th></th>' : ''}</tr></thead><tbody>`
+    + items.map(r => `<tr><td style="color:#fff;font-weight:700"><i class="dot" style="background:${r.c}"></i>${esc(r.name)}</td><td>${esc(r.sub)}</td><td>${mo(r.enter)}</td><td>${mo(r.settle)}</td><td>${mo(r.peak)}</td><td>${mo(r.decline)}</td><td>${mo(r.last)}</td>
+      <td class="n">${d(r.enter, r.settle)}</td><td class="n">${d(r.enter, r.peak)}</td><td class="n">${r.settle == null ? '—' : d(r.settle, r.decline ?? (r.status === 'settled' ? T - 1 : r.last)) + (r.decline == null && r.status === 'settled' ? ' (계속)' : '')}</td><td class="n">${r.months}</td><td class="n">${mode === 'char' ? r.best + '위' : r.maxc + '명'}</td><td>${XST[r.status] || r.status}</td>
+      ${mode === 'ip' ? `<td><button class="btn" data-ipchars="${esc(r.id)}">캐릭터 보기</button></td>` : ''}</tr>`).join('') + '</tbody>';
+}
+function xtoggle(id){
+  const x = S.x, L = x.sel[x.mode], i = L.findIndex(s => s.id === id);
+  if (i >= 0) L.splice(i, 1);
+  else { if (L.length >= 8) return; const used = new Set(L.map(s => s.c)); L.push({id, c:XPAL.find(c => !used.has(c))}); }
+  renderExplore();
+}
+function initExplore(){
+  seg('x-site', S.x.site, v => { S.x.site = v; S.x.ip = ''; renderExplore(); }, siteList());
+  seg('x-mode', S.x.mode, v => { S.x.mode = v; renderExplore(); });
+  seg('x-axis', S.x.axis, v => { S.x.axis = v; renderExplore(); });
+  $('x-metric').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; S.x.metric[S.x.mode] = b.dataset.v; renderExplore(); });
+  [['x-md','md'], ['x-co','co'], ['x-st','st'], ['x-y0','y0'], ['x-y1','y1'], ['x-ip','ip']].forEach(([id, k]) => $(id).addEventListener('change', e => { S.x[k] = e.target.value; renderExplore(); }));
+  let qt; $('x-q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { S.x.q = e.target.value; renderExplore(); }, 200); });
+  $('x-list').addEventListener('click', e => { const tr = e.target.closest('tr[data-id]'); if (tr) xtoggle(tr.dataset.id); });
+  $('x-sel').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) xtoggle(b.dataset.id); });
+  $('x-clear').onclick = () => { S.x.sel[S.x.mode] = []; renderExplore(); };
+  $('x-addtop').onclick = async () => { const D = await xdata(S.x.site), rows = xfilter(D).slice().sort((a,b) => b.ps - a.ps).slice(0, 8);
+    S.x.sel[S.x.mode] = rows.map((r, i) => ({id:r.id, c:XPAL[i]})); renderExplore(); };
+  $('x-tbl').addEventListener('click', e => { const b = e.target.closest('button[data-ipchars]'); if (!b) return;
+    Object.assign(S.x, {mode:'char', ip:b.dataset.ipchars, q:'', md:'', co:'', st:'', y0:'', y1:''}); $('x-q').value = '';
+    $('x-mode').querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', z.dataset.v === 'char'));
+    xdata(S.x.site).then(D => { const r = xfilter(D).slice(0, 8); S.x.sel.char = r.map((z, i) => ({id:z.id, c:XPAL[i]})); renderExplore(); }); });
+  // defaults: the four largest settled characters and IPs
+  S.x.ready = xdata(S.x.site).then(D => { S.x.sel.char = D.char.filter(r => r.settle != null).slice(0, 4).map((r, i) => ({id:r.id, c:XPAL[i]}));
+    S.x.sel.ip = D.ip.slice(0, 4).map((r, i) => ({id:r.id, c:XPAL[i]})); });
+}
+
 /* ---------- metadata patterns (4.3) ---------- */
 let PAT = null;
 const FLAB = {entry_rank:'진입 후 3개월 최고 순위', ip_size:'작품의 순위권 캐릭터 수', ip_order:'작품 내 진입 순서', ip_age:'작품 첫 진입 후 경과 기간', adult:'성인 등급 그림 비율', year:'진입 시기', q:'진입 분기', media:'원작 매체', country:'원작 국가'};
@@ -1430,7 +1595,7 @@ function initPatterns(){
 }
 /* ---------- router ---------- */
 const VIEWS = ['abstract','introduction','methods','results','analysis','discussion'];
-const R = {abstract:renderAbstract, methods:renderData, results:() => { renderResults(); renderCompare(); renderNames(); renderCharLife(); }, analysis:async () => { await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); }};
+const R = {abstract:renderAbstract, methods:renderData, results:() => { renderResults(); renderCompare(); renderNames(); renderCharLife(); renderExplore(); }, analysis:async () => { await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); }};
 let cur = null;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'abstract';
@@ -1454,7 +1619,7 @@ async function start(){
   S.sum.sites.sort((a,b) => a.reference_only - b.reference_only);
   if (typeof echarts === 'undefined'){ $('load').textContent = '차트 라이브러리를 불러오지 못했다.'; return; }
   $('st-sites').textContent = `수집 완료 ${S.sum.sites.length}곳 · 수집 중 ${PENDING.length}곳`;
-  initLife(); initPatterns();
+  initLife(); initExplore(); initPatterns();
   seg('r-site', S.site, v => { S.site = v; renderResults(); }, siteList());
   seg('r-metric', S.metric, v => { S.metric = v; renderResults(); });
   $('r-layer').dataset.multi = 1;
