@@ -97,7 +97,6 @@ def first_start(key):
 
 
 SITES = [("pixiv_ranking", "Pixiv 랭킹 보강", pixiv), ("reddit", "레딧 보강", reddit), ("fourchan_a", "4chan /a/", fourchan),
-         ("ehentai", "e-hentai", ehentai), ("dc", "디시인사이드", dc),
          ("char_traits", "캐릭터 속성", traits),
          ("nico", "니코니코 보강", lambda: (1.0, "144/144개월", None))]
 
