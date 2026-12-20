@@ -47,6 +47,15 @@ def km_curve(dur, cen, H=36):
 
 
 
+IPNAME_FIX = {"fate_(series)": "Fate 시리즈", "zenless_zone_zero": "젠레스 존 제로", "honkai_(series)": "붕괴 시리즈",
+              "cho_kaguya-hime!": "초 가구야 공주!"}
+
+
+def raw_cat(v):
+    """Uncollapsed media / country value for the explorer and composition charts (no 'other' bucket)."""
+    return v if isinstance(v, str) and v else "unknown"
+
+
 def milestones(ts, T, gap_months):
     """Lifecycle points from a boolean in-band series: bridge gaps <= 2, settle = 9 of last 12, decline = < 6 of last 12 after settle."""
     ts = ts.copy()
@@ -91,7 +100,7 @@ def explore(site, full, months, K, depth, char_rows, gap_months):
             continue
         sm = sh.rolling(3, center=True, min_periods=1).mean()
         mt = ipm.loc[ip]
-        ips.append([ip, mt.ipn if isinstance(mt.ipn, str) else ip, grp_media(mt.md), grp_country(mt.co), m["f"], m["s"],
+        ips.append([ip, IPNAME_FIX.get(ip) or (mt.ipn if isinstance(mt.ipn, str) else ip), raw_cat(mt.md), raw_cat(mt.co), m["f"], m["s"],
                     int(sm.values.argmax()), m["dc"], m["l"], m["mo"], round(float(sm.max()) * 100, 3), m["st"],
                     int(g.character.nunique()), int(nc.max()), [round(float(x) * 100, 3) for x in sh.values], nc.astype(int).tolist(),
                     g.groupby("character")["share"].sum().sort_values(ascending=False).index.tolist()])
