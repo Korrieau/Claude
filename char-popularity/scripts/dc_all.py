@@ -166,7 +166,7 @@ def sizes():
         except Exception as e:
             http.log.event("size_error", gid=gid, error=repr(e)[:150])
             gal[gid].append(0)
-        if n % 200 == 0:
+        if n % 25 == 0:
             save_json(GAL, gal); http.log.save(); print("sized", n, "/", len(todo), flush=True)
     save_json(GAL, gal)
     http.log.save()
