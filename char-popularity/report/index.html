@@ -4,161 +4,148 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>캐릭터 인기 상한 가설 리포트</title>
-<meta name="claude:search" content="서브컬처 캐릭터 인기에 동시 상한이 있는지(H1)를 사이트별 월간 순위로 검증한 인터랙티브 연구 리포트. 사이트·지표·분류 기준을 골라 차트를 바꾸고, 커서를 올려 월별 값과 구간 기울기를 본다. 흰 바탕에 가는 대형 제목, 각진 카드와 전기 파랑 강조, 짙은 남색 띠를 쓴 컨설팅 보고서풍 디자인. 논문형 구성(초록, 데이터, 결과, 비교, 분류 트렌드, 한계, 부록).">
+<meta name="claude:search" content="서브컬처 캐릭터 인기에 동시 상한이 있는지(H1)를 사이트별 월간 순위로 검증한 인터랙티브 연구 리포트. 사이트·지표·분류 기준을 골라 차트를 바꾸고, 커서를 올려 월별 값과 구간 기울기를 본다. 짙은 남보라 바탕에 보라·분홍 빛, 둥근 카드와 굵고 넓은 제목, 초록 강조를 쓴 게임 커뮤니티풍 디자인. 논문형 구성(초록, 데이터, 결과, 비교, 분류 트렌드, 한계, 부록).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800;900&family=Inter:wght@400;500;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-/* Design base: getdesign.md "McKinsey Analysis" DESIGN.md
-   white canvas, black ink, one electric-blue action color, deep-navy bands,
-   zero-radius chrome, light-weight oversized headlines, hairline separation, no shadows */
-:root{color-scheme:light;
- --primary:#2251ff;--primary-tint:#d9e8fc;--navy:#051c2c;--cyan:#00a9f4;
- --ink:#000;--text:#333;--muted:#666;--hint:#757575;
- --canvas:#fff;--soft:#f7f7f7;--softer:#fafafa;--hover:#f1f3fd;--active:#e3e6fc;
- --hair:#e6e6e6;--hair2:#d0d0d0;--tag:#e6e6e6;--tagon:#4d4d4d;--error:#d51f31;
- --f:Inter,"Noto Sans KR","Helvetica Neue",Helvetica,Arial,sans-serif;--wrap:1312px}
-:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+/* Design base: getdesign.md "Discord Analysis" DESIGN.md (look only, no Discord branding)
+   deep-indigo canvas with a blurple-to-magenta glow, raised indigo cards, soft 16-40px rounding,
+   heavy wide display type, blurple stat cards, magenta badges, electric green for the strongest marks */
+:root{color-scheme:dark;
+ --primary:#5865f2;--green:#35ed7e;--magenta:#ec48bd;--link:#00b0f4;
+ --canvas:#0a0d3a;--card:#1e2353;--card2:#262c63;--onyx:#23272a;
+ --ink:#fff;--text:#dfe1f7;--muted:#a9add6;--hint:#8088c0;--hair:rgba(255,255,255,.09);
+ --disp:Unbounded,"Noto Sans KR",sans-serif;--f:"Noto Sans KR",Inter,system-ui,sans-serif;--wrap:1280px}
+:root[data-theme=dark],:root[data-theme=light]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--canvas);color:var(--text);font:300 16px/24px var(--f);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
-a{color:var(--primary)}
+html{scroll-padding-top:80px;background:var(--canvas)}
+body{margin:0;color:var(--text);font:400 16px/1.6 var(--f);word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased;
+ background:radial-gradient(60% 50% at 85% -5%,rgba(236,72,189,.35),transparent 70%),radial-gradient(70% 60% at 0% 0%,rgba(88,101,242,.45),transparent 70%),var(--canvas);background-repeat:no-repeat}
+a{color:var(--link)}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
 
-/* nav-bar */
-.nav{position:sticky;top:0;z-index:10;background:var(--canvas);border-bottom:1px solid var(--hair)}
-.nav .wrap{display:flex;align-items:center;gap:32px;height:64px}
-.mark{flex:none;font:500 17px/1 var(--f);color:var(--ink);white-space:nowrap;text-decoration:none}
-.mark small{font-weight:400;color:var(--muted);margin-left:10px;font-size:13px}
+.nav{position:sticky;top:0;z-index:10;background:rgba(10,13,58,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:72px}
+.mark{flex:none;font:800 15px/1 var(--disp);color:var(--ink);text-transform:uppercase;text-decoration:none;letter-spacing:.01em}
+.mark small{font:500 13px var(--f);color:var(--muted);margin-left:10px;text-transform:none}
 nav.idx{flex:0 1 auto;display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
 nav.idx::-webkit-scrollbar{display:none}
-nav.idx a{flex:none;position:relative;display:flex;align-items:center;height:64px;padding:0 12px;font:400 15px var(--f);color:var(--text);text-decoration:none;white-space:nowrap}
-nav.idx a:hover{color:var(--primary)}
-nav.idx a[aria-current=page]{color:var(--ink);font-weight:500}
-nav.idx a[aria-current=page]::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--primary)}
+nav.idx a{flex:none;display:flex;align-items:center;height:40px;padding:0 14px;border-radius:12px;font:500 15px var(--f);color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .15s}
+nav.idx a:hover{background:rgba(255,255,255,.08)}
+nav.idx a[aria-current=page]{background:var(--primary)}
 
-.view{display:none}
-.view.on{display:block}
+.view{display:none}.view.on{display:block}
+.subh{margin:48px 0 16px;font:800 18px/1.3 var(--disp);color:#fff;letter-spacing:.005em}
+.head+.subh{margin-top:8px}
 
-/* type */
-.eyebrow{font:700 14px/20px var(--f);letter-spacing:.02em;color:var(--ink)}
-.eyebrow.blue{color:var(--primary)}
-h1{margin:16px 0 0;font:300 clamp(40px,5vw,64px)/1.2 var(--f);color:var(--ink);max-width:22ch;letter-spacing:-.01em;text-wrap:balance}
-h2{margin:12px 0 0;font:300 clamp(32px,3.4vw,44px)/1.18 var(--f);color:var(--ink);max-width:26ch;letter-spacing:-.005em;text-wrap:balance}
-h3{margin:0;font:500 20px/28px var(--f);color:var(--ink)}
-.lead{font:300 18px/28px var(--f);color:var(--text);max-width:68ch;margin:20px 0 0}
-.head{padding:64px 0 40px}
-.note{font:400 14px/20px var(--f);color:var(--muted);margin:12px 0 0}
-.acc{color:var(--primary)}
+.eyebrow{display:inline-block;font:700 13px/1.4 var(--f);color:var(--muted);letter-spacing:.02em}
+.eyebrow.blue{background:var(--magenta);color:#fff;border-radius:16px;padding:4px 12px}
+h1{margin:20px 0 0;font:900 clamp(40px,5.2vw,68px)/1.08 var(--disp);color:var(--ink);max-width:18ch;letter-spacing:-.01em;text-wrap:balance}
+h2{margin:16px 0 0;font:900 clamp(30px,3.4vw,46px)/1.12 var(--disp);color:var(--ink);max-width:24ch;text-wrap:balance}
+h3{margin:4px 0 0;font:700 21px/1.35 var(--f);color:var(--ink)}
+.lead{font:500 19px/1.55 var(--f);color:var(--text);max-width:62ch;margin:24px 0 0}
+.head{padding:72px 0 40px}
+.note{font:400 14px/1.55 var(--f);color:var(--muted);margin:14px 0 0}
+.acc{color:var(--green)}
 
-/* sections & cards */
-.sec{padding-bottom:64px}
-.card{background:var(--canvas);border:1px solid var(--hair);padding:24px}
-.card+.card,.grid+.card,.card+.grid,.grid+.grid{margin-top:24px}
+.sec{padding-bottom:80px}
+.card{background:var(--card);border-radius:28px;padding:28px 32px}
+.card+.card,.grid+.card,.card+.grid,.grid+.grid{margin-top:20px}
 .grid>.card{margin-top:0!important}
-.card>h3+.note{margin-top:4px}
-.ch{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:16px}
-.grid{display:grid;gap:24px}
+.ch{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.grid{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g32{grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
-.chart{width:100%;height:400px}
-.chart.tall{height:460px}
-.chart.short{height:260px}
+.chart{width:100%;height:400px}.chart.tall{height:460px}.chart.short{height:260px}
 
-/* method / meaning / read */
-.mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:24px;padding-top:16px;border-top:1px solid var(--hair)}
-.mm div{font:300 15px/22px var(--f);color:var(--text)}
-.mm b{display:block;font:700 13px/20px var(--f);letter-spacing:.02em;color:var(--ink);margin-bottom:4px}
+.mm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.mm div{background:var(--card2);border-radius:16px;padding:16px 18px;font:400 14.5px/1.55 var(--f);color:var(--text)}
+.mm b{display:block;font:800 12px/1.4 var(--disp);letter-spacing:.04em;color:var(--green);margin-bottom:6px;text-transform:uppercase}
 
-/* key figures */
-.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink)}
-.figs>div{padding:24px 24px 0 0}
-.figs>div+div{padding-left:24px;border-left:1px solid var(--hair)}
-.fig{font:300 clamp(44px,4.6vw,64px)/1 var(--f);color:var(--ink);letter-spacing:-.02em}
-.fig small{font-size:20px;color:var(--muted);margin-left:4px;letter-spacing:0}
-.figl{font:400 14px/20px var(--f);color:var(--text);margin-top:12px;max-width:34ch}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.figs>div{background:var(--primary);border-radius:28px;padding:28px 30px}
+.figs>div:nth-child(2){background:linear-gradient(135deg,var(--primary),var(--magenta))}
+.figs>div:nth-child(3){background:var(--card)}
+.fig{font:900 clamp(40px,4.4vw,60px)/1 var(--disp);color:#fff;letter-spacing:-.02em}
+.fig small{font:700 18px var(--f);color:rgba(255,255,255,.75);margin:0 4px;letter-spacing:0}
+.figl{font:500 15px/1.5 var(--f);color:rgba(255,255,255,.9);margin-top:14px;max-width:34ch}
 
-/* deep-navy band */
-.band{background:var(--navy);color:#fff;margin:64px 0}
-.band .wrap{padding-top:48px;padding-bottom:48px}
-.band .eyebrow{color:#fff}
-.band h2{color:#fff;font-size:clamp(28px,2.8vw,36px)}
-.vrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;border-top:1px solid rgba(255,255,255,.25)}
-.vc{padding:20px 20px 4px 0}
-.vc:not(:nth-child(4n+1)){padding-left:20px;border-left:1px solid rgba(255,255,255,.15)}
-.vc:nth-child(n+5){border-top:1px solid rgba(255,255,255,.15)}
-.vc .site{font:500 18px/24px var(--f)}
-.vc .meta{font:400 13px/20px var(--f);color:rgba(255,255,255,.65);margin-top:2px}
-.vc .v{font:300 28px/36px var(--f);margin-top:12px}
-.vc .v.yes{color:#7fa2ff}.vc .v.wait{color:rgba(255,255,255,.45)}
-.vc .ref{display:inline-block;margin-top:4px;font:400 12px/16px var(--f);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.35);border-radius:2px;padding:2px 6px}
+.band{margin:20px auto 0;max-width:var(--wrap);padding:0 32px}
+.band .wrap{padding:44px 44px 40px;border-radius:40px;background:linear-gradient(120deg,#5865f2 0%,#8b4fd8 55%,#ec48bd 100%)}
+.band .eyebrow{color:rgba(255,255,255,.85)}
+.band h2{color:#fff;font-size:clamp(26px,2.8vw,38px)}
+.vrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.vc{background:rgba(10,13,58,.38);border-radius:18px;padding:18px 20px}
+.vc .site{font:700 17px/1.3 var(--f);color:#fff}
+.vc .meta{font:400 13px/1.5 var(--f);color:rgba(255,255,255,.7);margin-top:2px}
+.vc .v{display:inline-block;margin-top:12px;font:800 15px/1 var(--f);border-radius:16px;padding:8px 14px;background:rgba(255,255,255,.14);color:#fff}
+.vc .v.yes{background:var(--green);color:#000}.vc .v.wait{background:transparent;padding:8px 0;color:rgba(255,255,255,.6);font-weight:500}
+.vc .ref{display:block;margin-top:8px;font:500 12px/1.4 var(--f);color:rgba(255,255,255,.75)}
 
-/* abstract rows (listing rows) */
-.rows{border-top:1px solid var(--ink)}
-.rows div{display:grid;grid-template-columns:160px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--hair)}
-.rows p{margin:0;font:300 17px/27px var(--f);color:var(--text);max-width:72ch}
+.rows{display:grid;gap:10px;margin-top:20px}
+.rows div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;background:var(--card);border-radius:20px;padding:22px 26px}
+.rows .eyebrow{color:var(--green);font:800 13px/1.6 var(--disp);text-transform:uppercase}
+.rows p{margin:0;font:400 16.5px/1.65 var(--f);color:var(--text);max-width:74ch}
 
-/* verdict tag in light areas */
-.vt{display:inline-block;font:400 13px/16px var(--f);border-radius:2px;padding:4px 8px;background:var(--tag);color:var(--text)}
-.vt.yes{background:var(--primary);color:#fff}
-.vt.part{background:var(--primary-tint);color:var(--navy)}
-.vt.no{background:var(--error);color:#fff}
+.vt{display:inline-block;font:700 13px/1 var(--f);border-radius:16px;padding:7px 12px;background:var(--card2);color:var(--text)}
+.vt.yes{background:var(--green);color:#000}.vt.part{background:var(--primary);color:#fff}.vt.no{background:var(--magenta);color:#fff}
 
-/* controls: filter tags */
-.ctl{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;padding:16px 0 24px;border-bottom:1px solid var(--hair);margin-bottom:24px}
-.lb{display:block;font:700 13px/20px var(--f);letter-spacing:.02em;color:var(--ink);margin-bottom:8px}
-.seg{display:flex;flex-wrap:wrap;gap:4px}
-.seg button{min-height:36px;padding:0 14px;border:0;border-radius:2px;background:var(--tag);color:var(--text);font:400 14px var(--f);cursor:pointer}
-.seg button:hover{background:var(--active)}
-.seg button[aria-pressed=true]{background:var(--tagon);color:#fff}
-.rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:400 14px var(--f)}
-.rng input{accent-color:var(--primary);width:120px;height:28px}
-.rng output{font-weight:500;color:var(--ink);min-width:24px}
+.ctl{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;background:var(--card);border-radius:24px;padding:18px 24px;margin-bottom:20px}
+.lb{display:block;font:800 11px/1.4 var(--disp);letter-spacing:.05em;color:var(--muted);margin-bottom:8px;text-transform:uppercase}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;padding:0 16px;border:0;border-radius:12px;background:var(--card2);color:var(--text);font:500 14px var(--f);cursor:pointer;transition:background .15s}
+.seg button:hover{background:#323a7c}
+.seg button[aria-pressed=true]{background:var(--primary);color:#fff;font-weight:700}
+.rng{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:500 14px var(--f)}
+.rng input{accent-color:var(--green);width:120px;height:28px}
+.rng output{font-weight:800;color:#fff;min-width:24px}
 
-/* table */
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font:400 14px/20px var(--f);color:var(--text)}
-th{background:var(--soft);font:700 13px/20px var(--f);letter-spacing:.02em;color:var(--ink);text-align:left;padding:8px 16px;white-space:nowrap}
-td{padding:10px 16px;border-bottom:1px solid var(--hair);vertical-align:top}
+table{width:100%;border-collapse:separate;border-spacing:0;font:400 14px/1.5 var(--f);color:var(--text)}
+th{background:var(--card2);font:700 13px/1.4 var(--f);color:#fff;text-align:left;padding:12px 16px;white-space:nowrap}
+th:first-child{border-radius:12px 0 0 12px}th:last-child{border-radius:0 12px 12px 0}
+td{padding:12px 16px;border-bottom:1px solid var(--hair);vertical-align:top}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-tr:hover td{background:var(--hover)}
-.dot{display:inline-block;width:10px;height:10px;margin-right:8px;vertical-align:0}
+tr:hover td{background:rgba(255,255,255,.03)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
 
-/* bars */
-.bars{display:grid;gap:4px}
-.bar{display:grid;grid-template-columns:28px minmax(0,1fr) 84px;gap:12px;align-items:center;font:400 14px/20px var(--f)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:28px minmax(0,1fr) 84px;gap:12px;align-items:center;font:500 14px/1.4 var(--f)}
 .bar i{font-style:normal;color:var(--hint);font-variant-numeric:tabular-nums}
-.bar .t{position:relative;isolation:isolate;padding:8px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
-.bar .t::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--primary-tint);z-index:-1}
-.bar .t small{color:var(--muted);margin-left:8px}
-.bar b{font-weight:500;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums}
-.bar.dn .t::before{background:#f3d3d7}
+.bar .t{position:relative;isolation:isolate;padding:9px 12px;border-radius:12px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:#fff;background:rgba(255,255,255,.04)}
+.bar .t::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--w);background:var(--primary);border-radius:12px;z-index:-1}
+.bar .t small{color:rgba(255,255,255,.7);margin-left:8px;font-weight:400}
+.bar b{font-weight:800;text-align:right;color:#fff;font-variant-numeric:tabular-nums}
+.bar.dn .t::before{background:var(--magenta)}
 
-.list{margin:0;padding:0;list-style:none;border-top:1px solid var(--hair)}
-.list li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--hair);font:300 15px/22px var(--f)}
-.list li>span{font:400 13px/22px var(--f);color:var(--hint);font-variant-numeric:tabular-nums}
-.list b{font-weight:500;color:var(--ink)}
-dl.def{display:grid;grid-template-columns:220px minmax(0,1fr);margin:0;border-top:1px solid var(--ink)}
-dl.def dt{font:500 16px/24px var(--f);color:var(--ink);padding:16px 0;border-bottom:1px solid var(--hair)}
-dl.def dd{margin:0;padding:16px 0;border-bottom:1px solid var(--hair);font:300 16px/24px var(--f)}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.list li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px 14px;border-radius:14px;background:var(--card2);font:400 15px/1.5 var(--f)}
+.list li>span{font:800 13px/1.6 var(--disp);color:var(--green)}
+.list b{font-weight:700;color:#fff}
+dl.def{display:grid;grid-template-columns:220px minmax(0,1fr);gap:8px;margin:0}
+dl.def dt,dl.def dd{background:var(--card);margin:0;padding:18px 22px}
+dl.def dt{font:700 16px/1.5 var(--f);color:#fff;border-radius:18px 0 0 18px}
+dl.def dd{font:400 16px/1.6 var(--f);border-radius:0 18px 18px 0}
 
-footer{background:var(--navy);color:rgba(255,255,255,.8);font:300 14px/22px var(--f)}
-footer .wrap{padding-top:48px;padding-bottom:48px;display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between}
-footer b{color:#fff;font-weight:500}
-#load{font:400 13px var(--f);color:var(--muted)}
+footer{margin-top:40px;color:var(--muted);font:500 14px/1.6 var(--f);overflow:hidden}
+footer .wrap{padding-top:40px;padding-bottom:20px;display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between;border-top:1px solid var(--hair)}
+footer b{color:#fff;font-weight:700}
+footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(80px,17vw,260px)/.85 var(--disp);color:transparent;background:linear-gradient(180deg,rgba(88,101,242,.55),rgba(236,72,189,.05));-webkit-background-clip:text;background-clip:text;margin-top:16px;letter-spacing:-.03em}
+#load{font:500 13px var(--f);color:var(--muted)}
 
 @media(max-width:1200px){.mark small{display:none}}
-@media(max-width:1100px){.g32,.g3{grid-template-columns:1fr}.vrow{grid-template-columns:repeat(2,minmax(0,1fr))}.vc:not(:nth-child(4n+1)){padding-left:0;border-left:0}.vc:nth-child(2n){padding-left:20px;border-left:1px solid rgba(255,255,255,.15)}.vc:nth-child(n+3){border-top:1px solid rgba(255,255,255,.15)}}
+@media(max-width:1100px){.g32,.g3{grid-template-columns:1fr}.vrow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:768px){
- .wrap{padding:0 16px}.nav .wrap{gap:0}.mark{display:none}nav.idx{margin-left:0}nav.idx a{padding:0 10px}
- .g2,.mm,.figs{grid-template-columns:1fr}.figs>div+div{padding-left:0;border-left:0;border-top:1px solid var(--hair)}.figs>div{padding-bottom:16px}
- .rows div,dl.def{grid-template-columns:1fr}.rows div{gap:4px}dl.def dt{border-bottom:0;padding-bottom:0}
- .chart{height:320px}.chart.tall{height:360px}.head{padding:40px 0 24px}
+ .wrap,.band{padding:0 16px}.band .wrap{padding:28px 20px;border-radius:28px}.nav .wrap{gap:0}.mark{display:none}nav.idx{margin-left:0}nav.idx a{padding:0 12px}
+ .card{padding:20px 18px;border-radius:22px}.g2,.mm,.figs{grid-template-columns:1fr}
+ .rows div,dl.def{grid-template-columns:1fr}.rows div{gap:6px}dl.def{gap:0}dl.def dt{border-radius:18px 18px 0 0;padding-bottom:4px}dl.def dd{border-radius:0 0 18px 18px;margin-bottom:8px}
+ .chart{height:320px}.chart.tall{height:360px}.head{padding:44px 0 28px}
 }
-@media(max-width:600px){table{font-size:13px}th,td{padding:8px 10px}.vrow{grid-template-columns:1fr}.vc,.vc:nth-child(2n){padding-left:0;border-left:0}.vc:nth-child(n+2){border-top:1px solid rgba(255,255,255,.15)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:10px}.vrow{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -166,8 +153,7 @@ footer b{color:#fff;font-weight:500}
   <div class="wrap">
     <a class="mark" href="#abstract">Character Capacity Report<small>서브컬처 캐릭터 인기 상한 가설</small></a>
     <nav class="idx" id="nav">
-      <a href="#abstract">초록</a><a href="#data">데이터</a><a href="#results">H1 결과</a><a href="#compare">사이트 비교</a>
-      <a href="#classes">분류별 트렌드</a><a href="#linked">연계 가설</a><a href="#names">연도별 상위</a><a href="#limits">한계</a><a href="#method">부록</a>
+      <a href="#abstract">Abstract</a><a href="#introduction">Introduction</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#analysis">Analysis</a><a href="#discussion">Discussion</a>
     </nav>
   </div>
 </header>
@@ -177,14 +163,14 @@ footer b{color:#fff;font-weight:500}
 <section class="view" id="v-abstract" data-view="abstract">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow blue">중간 보고서 · 2026-12-20</div>
+      <div class="eyebrow blue">Abstract · 중간 보고서 · 2026-12-20</div>
       <h1>인기 캐릭터가 동시에 차지하는 자리 수는 늘지 않는다</h1>
       <p class="lead" id="abs-lead">시장이 커져도 한 달에 인기를 나눠 갖는 캐릭터 수는 일정 수준에서 멈춘다. 늘어난 그림과 영상은 새 자리를 만들지 않고, 기존 자리의 경쟁을 키운다.</p>
     </div>
     <div class="card">
       <div class="ch"><div><div class="eyebrow">그림 1 · Danbooru</div><h3>유효 캐릭터 수는 2020년 5월 이후 평평하다</h3></div><span id="load" aria-live="polite"></span></div>
       <div class="chart" id="c-hero" role="img" aria-label="Danbooru 유효 캐릭터 수 월별 추이와 평평 구간"></div>
-      <p class="note">회색 = 월별 원값, 파랑 = 추세. 파란 음영은 데이터가 판정한 평평 구간.</p>
+      <p class="note">흐린 선 = 월별 원값, 보라 = 추세. 초록 음영은 데이터가 판정한 평평 구간.</p>
     </div>
     <div class="figs" id="abs-figs" style="margin-top:48px"></div>
   </div>
@@ -204,14 +190,35 @@ footer b{color:#fff;font-weight:500}
     </div>
   </div>
 </section>
-
-<!-- DATA -->
-<section class="view" id="v-data" data-view="data">
-  <div class="wrap">
-    <div class="head"><div class="eyebrow blue">1 · 데이터</div><h2>사이트마다 자체 순위를 만들어 따로 본다</h2>
-      <p class="lead">다른 사이트의 순위를 후보 목록으로 빌려 쓰지 않는다. 표본만으로 순위를 내지 않는다. 사이트끼리 합친 지수는 만들지 않는다.</p></div>
+<section class="view" id="v-introduction" data-view="introduction">
+  <div class="wrap sec">
+    <div class="head"><div class="eyebrow blue">1 · Introduction</div><h2>시장이 커지면 인기 캐릭터도 늘어나는가</h2><p class="lead">서브컬처 게임·애니는 해마다 새 캐릭터를 내놓고, 2차 창작 그림과 영상의 양도 크게 늘었다. 그렇다면 같은 시기에 인기를 나눠 갖는 캐릭터의 수도 함께 늘어날까. 이 보고서는 그 수에 위쪽 한계가 있는지를 확인한다.</p></div>
     <div class="card">
-      <div class="ch"><div><div class="eyebrow">표 1</div><h3>소스와 수집 상태</h3></div></div>
+      <div class="ch"><div><div class="eyebrow">표 1</div><h3>가설 구조: 메인 가설 1개와 연계 가설 3개</h3></div></div>
+      <div class="scroll"><table>
+        <thead><tr><th>가설</th><th>내용</th><th>역할</th><th>상태</th></tr></thead>
+        <tbody>
+          <tr><td style="color:#fff;font-weight:700">H1 (메인)</td><td>시장이 커져도 한 달에 동시에 인기를 나눠 갖는 캐릭터 수에는 위쪽 한계가 있다.</td><td>검증 대상</td><td><span class="vt yes">결과 있음</span></td></tr>
+          <tr><td style="color:#fff;font-weight:700">H2 (연계)</td><td>새 캐릭터가 들어오면 그만큼 기존 캐릭터가 밀려난다.</td><td>H1이 맞을 때 자리가 어떻게 바뀌는지 설명</td><td><span class="vt">검정 전</span></td></tr>
+          <tr><td style="color:#fff;font-weight:700">H3 (연계)</td><td>자리는 오래 머무는 장기 캐릭터와 잠깐 오르는 반짝 캐릭터로 나뉜다.</td><td>자리의 구성 설명</td><td><span class="vt part">탐색 중</span></td></tr>
+          <tr><td style="color:#fff;font-weight:700">H5 (연계)</td><td>대형 작품이 나온 해에 장기 캐릭터가 몰린다.</td><td>작품 단위 설명</td><td><span class="vt">검정 전</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="mm">
+        <div><b>판정 기준</b>H1은 사이트마다 따로 판정하고, 2곳 이상에서 같은 결론이면 지지로 본다.</div>
+        <div><b>연계 가설</b>H1을 해석하는 보조 분석이다. H1의 결론을 바꾸지 않는다.</div>
+        <div><b>범위</b>2014-12 ~ 2026-11, 144개월. 월 단위, UTC 기준.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-methods" data-view="methods">
+  <div class="wrap sec">
+    <div class="head"><div class="eyebrow blue">2 · Methods</div><h2>사이트마다 자체 순위를 만들고, 판정 규칙은 결과 전에 정했다</h2><p class="lead">다른 사이트의 순위를 후보 목록으로 빌려 쓰지 않는다. 표본만으로 순위를 내지 않는다. 사이트끼리 합친 지수는 만들지 않는다.</p></div>
+    <h3 class="subh">2.1 데이터</h3>
+    <div class="card">
+      <div class="ch"><div><div class="eyebrow">표 2</div><h3>소스와 수집 상태</h3></div></div>
       <div class="scroll"><table id="t-data">
         <thead><tr><th>사이트</th><th>무엇을 셌나</th><th>단위</th><th class="n">깊이</th><th class="n">등장 캐릭터</th><th>상태</th></tr></thead>
         <tbody></tbody>
@@ -222,13 +229,26 @@ footer b{color:#fff;font-weight:500}
         <div><b>품질 확인</b>완료된 3곳 모두 144개월, 빠진 달 0, 중복 0, 순위 오류 0. 니코니코 2024-06~07은 서비스 장애 기간으로 표시.</div>
       </div>
     </div>
+    <h3 class="subh">2.2 지표와 판정 규칙</h3>
+    <dl class="def">
+      <dt>유효 캐릭터 수</dt><dd>그달 깊이 안 캐릭터들의 자료 비율 s로 계산한 1 / Σs². 자료를 고르게 나눠 가지면 커지고, 몇 명이 독차지하면 작아진다. H1의 핵심 지표.</dd>
+      <dt>상위 점유율</dt><dd>깊이 안 자료 합계 중 상위 50명(깊이 50 미만이면 10명)의 비율.</dd>
+      <dt>진입 문턱</dt><dd>100위(깊이가 더 얕으면 마지막 순위) 캐릭터의 자료 수. 상한이 있으면 시장이 커질수록 오른다.</dd>
+      <dt>분모</dt><dd>사이트 전체 투고가 아니라 깊이 안 캐릭터 자료의 합계. 캐릭터 없는 그림을 빼기 위해서다.</dd>
+      <dt>성분 분리</dt><dd>STL로 월별 값을 추세, 해마다 반복(계절·행사), 나머지로 나눈다. 판정은 추세로 한다.</dd>
+      <dt>변화 시점</dt><dd>PELT로 구간 수와 위치를 데이터가 정한다(최소 12개월). 사람이 고르지 않는다.</dd>
+      <dt>평평 판정</dt><dd>구간 기울기의 95% 범위(Newey-West)가 ±허용폭 안에 모두 들어오면 평평. 허용폭은 그 사이트에서 이미 본 뚜렷한 증가 속도의 1/4(최소 평균의 2%).</dd>
+      <dt>최소 길이</dt><dd>그 증가 속도가 있었다면 5% 수준, 검정력 80%로 잡혔을 길이(AR(1) 보정). 평평 구간이 이보다 짧으면 판정하지 않는다. 사이트마다 다르다.</dd>
+      <dt>사이트 판정</dt><dd>유효 캐릭터 수와 상위 점유율이 모두 평평하면 지지. 2곳 이상에서 같으면 H1 지지.</dd>
+      <dt>자료량 탄력성</dt><dd>log(문턱), log(유효 캐릭터 수)를 log(자료량)에 회귀한 기울기. 문턱이 1에 가깝고 캐릭터 수가 0에 가까우면 늘어난 자료는 기존 자리 경쟁으로 간다.</dd>
+    </dl>
   </div>
 </section>
 
-<!-- RESULTS -->
 <section class="view" id="v-results" data-view="results">
   <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">2 · H1 결과</div><h2 id="r-title">사이트별 H1 결과</h2></div>
+    <div class="head"><div class="eyebrow blue">3 · Results</div><h2>H1: 판정에 쓰는 두 사이트 모두 자리 수가 늘지 않았다</h2></div>
+    <h3 class="subh" id="r-title">3.1 사이트별 결과</h3>
     <div class="ctl">
       <div><span class="lb">사이트</span><div class="seg" id="r-site"></div></div>
       <div><span class="lb">지표</span><div class="seg" id="r-metric">
@@ -258,13 +278,8 @@ footer b{color:#fff;font-weight:500}
       <div class="chart" id="c-elastic" role="img" aria-label="자료량, 진입 문턱, 유효 캐릭터 수 지수 비교"></div>
       <div class="mm" id="r-el"></div>
     </div>
-  </div>
-</section>
-
-<!-- COMPARE -->
-<section class="view" id="v-compare" data-view="compare">
-  <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">3 · 사이트 비교</div><h2>Danbooru는 2020년까지 오른 뒤 멈췄고, Pixiv·니코니코는 처음부터 크게 늘지 않았다</h2></div>
+    <h3 class="subh">3.2 사이트 간 비교</h3>
+    <p class="note" style="margin:-4px 0 16px">Danbooru는 2020년까지 오른 뒤 멈췄고, Pixiv·니코니코는 처음부터 크게 늘지 않았다.</p>
     <div class="ctl">
       <div><span class="lb">지표</span><div class="seg" id="cp-metric">
         <button data-v="eff_n" aria-pressed="true">유효 캐릭터 수</button><button data-v="top_share">상위 점유율</button><button data-v="threshold">진입 문턱</button></div></div>
@@ -286,11 +301,10 @@ footer b{color:#fff;font-weight:500}
   </div>
 </section>
 
-<!-- CLASSES -->
-<section class="view" id="v-classes" data-view="classes">
+<section class="view" id="v-analysis" data-view="analysis">
   <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">4 · 분류별 트렌드</div><h2>누가 자리를 차지하는가</h2>
-      <p class="lead">자리 수는 그대로여도 그 안의 구성은 바뀔 수 있다. 오래 머문 캐릭터, 매체, 작품 기준으로 나눠 본다.</p></div>
+    <div class="head"><div class="eyebrow blue">4 · Analysis</div><h2>자리 수는 그대로지만, 그 안의 구성은 바뀐다</h2><p class="lead">H1을 해석하기 위한 추가 분석이다. 누가 자리를 차지하는지, 연계 가설이 어디까지 확인됐는지, 실제 이름은 누구인지를 본다.</p></div>
+    <h3 class="subh">4.1 분류별 트렌드 (H3)</h3>
     <div class="ctl">
       <div><span class="lb">사이트</span><div class="seg" id="k-site"></div></div>
       <div><span class="lb">분류 기준</span><div class="seg" id="k-mode">
@@ -316,7 +330,7 @@ footer b{color:#fff;font-weight:500}
       <div class="card">
         <div class="ch"><div><div class="eyebrow">자리 이동</div><h3>최근 12개월 작품별 점유 변화</h3></div></div>
         <div class="bars" id="k-shift"></div>
-        <p class="note">2025-12~2026-11 평균 점유 비율에서 그 전 12개월을 뺀 값(%p). 파랑 증가, 빨강 감소.</p>
+        <p class="note">2025-12~2026-11 평균 점유 비율에서 그 전 12개월을 뺀 값(%p). 보라 증가, 분홍 감소.</p>
       </div>
     </div>
     <div class="card">
@@ -324,13 +338,7 @@ footer b{color:#fff;font-weight:500}
       <div class="scroll"><table id="t-event"><thead><tr><th>사이트</th><th>캐릭터</th><th>작품</th><th>몰리는 달</th><th class="n">깊이 안 개월</th><th class="n">해</th></tr></thead><tbody></tbody></table></div>
       <p class="note">3개 해 이상, 4개월 이상 깊이 안에 들었고, 그중 70% 이상이 달력상 2개 달 이하에 몰린 캐릭터(이항 검정, 다중 비교 보정 후 p&lt;0.05). 차지하는 자리는 매달 1% 미만이다.</p>
     </div>
-  </div>
-</section>
-
-<!-- LINKED -->
-<section class="view" id="v-linked" data-view="linked">
-  <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">5 · 연계 가설</div><h2>연계 가설은 H1을 해석하는 보조 분석이다</h2></div>
+    <h3 class="subh">4.2 연계 가설 현황</h3>
     <div class="grid g3">
       <div class="card"><div class="eyebrow">H2 · 대체 · 검정 전</div><h3 style="margin-top:8px">새 캐릭터가 들어오면 기존 캐릭터가 밀려난다</h3>
         <p class="note">깊이가 고정된 순위표에서는 들어온 만큼 나가는 것이 당연해 검정이 안 된다. 깊이를 고정하지 않은 전체 자료(Danbooru, e-hentai)로 "신규 자료 증가 → 기존 캐릭터 자료 감소"를 본다.</p></div>
@@ -339,13 +347,7 @@ footer b{color:#fff;font-weight:500}
       <div class="card"><div class="eyebrow">H5 · 대형 작품 · 검정 전</div><h3 style="margin-top:8px">대형 작품이 나온 해에 장기 캐릭터가 몰린다</h3>
         <p class="note">"작품 수에도 한계" 부분은 이미 반대 결과다(Danbooru 상위 50의 작품 수 연 +7.1%, p=0.0001). 남은 부분은 4chan·e-hentai·디시 수집 뒤 작품 단위로 본다.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- NAMES -->
-<section class="view" id="v-names" data-view="names">
-  <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">6 · 연도별 상위</div><h2 id="n-title">연도별 상위 캐릭터</h2></div>
+    <h3 class="subh" id="n-title">4.3 연도별 상위 캐릭터</h3>
     <div class="ctl">
       <div><span class="lb">사이트</span><div class="seg" id="n-site"></div></div>
       <div><span class="lb">연도</span><div class="seg" id="n-year"></div></div>
@@ -357,10 +359,15 @@ footer b{color:#fff;font-weight:500}
   </div>
 </section>
 
-<!-- LIMITS -->
-<section class="view" id="v-limits" data-view="limits">
+<section class="view" id="v-discussion" data-view="discussion">
   <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">7 · 한계와 오류 기록</div><h2>결론을 읽을 때 알아야 할 것</h2></div>
+    <div class="head"><div class="eyebrow blue">5 · Discussion</div><h2>늘어난 자료는 새 자리가 아니라 기존 자리 경쟁으로 간다</h2></div>
+    <div class="grid g3">
+      <div class="card"><div class="eyebrow">해석 1</div><h3>입구는 좁아지고 있다</h3><p class="note" id="d-1">Danbooru의 100위 진입 문턱은 2020년 이후 3배 넘게 올랐지만 자리 수는 그대로다. 새 캐릭터가 상위권에 들려면 기존 캐릭터의 자리를 빼앗아야 한다.</p></div>
+      <div class="card"><div class="eyebrow">해석 2</div><h3>성장기 뒤에 정체기가 온다</h3><p class="note">Danbooru는 2015~2020년에 자리 수가 늘다가 멈췄다. 한계는 처음부터가 아니라 시장이 일정 크기를 넘은 뒤 드러났다.</p></div>
+      <div class="card"><div class="eyebrow">해석 3</div><h3>랭킹형 사이트는 집중도만 말해 준다</h3><p class="note">Pixiv·니코니코는 랭킹 칸 수가 정해져 있어 "시장 확대"를 직접 볼 수 없다. 이 두 곳의 평평함은 독점 정도가 변하지 않았다는 뜻이다.</p></div>
+    </div>
+    <h3 class="subh">5.1 한계와 오류 기록</h3>
     <div class="grid g2">
       <div class="card"><div class="ch"><h3>한계</h3></div><ol class="list">
         <li><span>01</span><div><b>지역 공백.</b> 중국(티에바, NGA, 웨이보)과 한국 캐릭터 순위를 만들 곳이 없었다. 결론은 일본·영어권 기준이다.</div></li>
@@ -377,27 +384,15 @@ footer b{color:#fff;font-weight:500}
         <li><span>05</span><div>표본만으로 순위를 내지 않는다. 4chan은 표본으로 후보만 찾고 전체 검색 수로 다시 센다.</div></li>
       </ol></div>
     </div>
+    <h3 class="subh">5.2 다음 단계</h3>
+    <div class="card"><ol class="list">
+      <li><span>01</span><div><b>사이트 추가.</b> 4chan, e-hentai, 디시, 레딧 보강 수집이 끝나면 같은 방식으로 판정을 추가한다.</div></li>
+      <li><span>02</span><div><b>H2 검정.</b> 깊이를 고정하지 않은 전체 자료로 "신규 자료 증가 → 기존 캐릭터 자료 감소"를 본다.</div></li>
+      <li><span>03</span><div><b>H5 검정.</b> 디시 갤러리별 글 수와 함께 작품 단위로 본다.</div></li>
+    </ol></div>
   </div>
 </section>
 
-<!-- METHOD -->
-<section class="view" id="v-method" data-view="method">
-  <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">부록 · 정의와 판정 규칙</div><h2>결과를 보기 전에 정한 규칙</h2></div>
-    <dl class="def">
-      <dt>유효 캐릭터 수</dt><dd>그달 깊이 안 캐릭터들의 자료 비율 s로 계산한 1 / Σs². 자료를 고르게 나눠 가지면 커지고, 몇 명이 독차지하면 작아진다. H1의 핵심 지표.</dd>
-      <dt>상위 점유율</dt><dd>깊이 안 자료 합계 중 상위 50명(깊이 50 미만이면 10명)의 비율.</dd>
-      <dt>진입 문턱</dt><dd>100위(깊이가 더 얕으면 마지막 순위) 캐릭터의 자료 수. 상한이 있으면 시장이 커질수록 오른다.</dd>
-      <dt>분모</dt><dd>사이트 전체 투고가 아니라 깊이 안 캐릭터 자료의 합계. 캐릭터 없는 그림을 빼기 위해서다.</dd>
-      <dt>성분 분리</dt><dd>STL로 월별 값을 추세, 해마다 반복(계절·행사), 나머지로 나눈다. 판정은 추세로 한다.</dd>
-      <dt>변화 시점</dt><dd>PELT로 구간 수와 위치를 데이터가 정한다(최소 12개월). 사람이 고르지 않는다.</dd>
-      <dt>평평 판정</dt><dd>구간 기울기의 95% 범위(Newey-West)가 ±허용폭 안에 모두 들어오면 평평. 허용폭은 그 사이트에서 이미 본 뚜렷한 증가 속도의 1/4(최소 평균의 2%).</dd>
-      <dt>최소 길이</dt><dd>그 증가 속도가 있었다면 5% 수준, 검정력 80%로 잡혔을 길이(AR(1) 보정). 평평 구간이 이보다 짧으면 판정하지 않는다. 사이트마다 다르다.</dd>
-      <dt>사이트 판정</dt><dd>유효 캐릭터 수와 상위 점유율이 모두 평평하면 지지. 2곳 이상에서 같으면 H1 지지.</dd>
-      <dt>자료량 탄력성</dt><dd>log(문턱), log(유효 캐릭터 수)를 log(자료량)에 회귀한 기울기. 문턱이 1에 가깝고 캐릭터 수가 0에 가까우면 늘어난 자료는 기존 자리 경쟁으로 간다.</dd>
-    </dl>
-  </div>
-</section>
 </main>
 <footer><div class="wrap">
   <div><b>Character Capacity Report</b><br>중간 보고서 · 2026-12-20 빌드</div>
@@ -410,9 +405,9 @@ footer b{color:#fff;font-weight:500}
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const COLOR = {danbooru:'#2251ff', pixiv_ranking:'#f47230', nico:'#00b894', reddit:'#f2a600', fourchan_a:'#ee7fac', fourchan_v:'#6a4ce2'};
-const CAT = ['#2251ff','#f47230','#00b894','#f2a600','#ee7fac','#6a4ce2'];
-const GRAY = '#c4c4c4', GRAY2 = '#e6e6e6';
+const COLOR = {danbooru:'#7c86f6', pixiv_ranking:'#24a95d', nico:'#e24fb8', reddit:'#1597d6', fourchan_a:'#c98a0a', fourchan_v:'#b9bdf9'};
+const CAT = ['#7c86f6','#24a95d','#e24fb8','#1597d6','#c98a0a','#b9bdf9'];
+const GRAY = '#4a5190', GRAY2 = '#343a73';
 const PENDING = [
   ['4chan /a/','애니 게시판 글에서 캐릭터 언급','언급 글 수','수집 중 (약 30시간)'],
   ['4chan /v/·/vg/','게임 게시판 글에서 캐릭터 언급','언급 글 수','수집 중'],
@@ -436,9 +431,9 @@ const fmtSlope = (v, m) => v == null ? '—' : (v >= 0 ? '+' : '') + (m === 'top
 const site = id => S.sum.sites.find(s => s.site === id);
 
 /* ---------- echarts base ---------- */
-const FONT = 'Inter, Noto Sans KR, sans-serif';
-const AX = {axisLine:{lineStyle:{color:'#d0d0d0'}}, axisTick:{lineStyle:{color:'#d0d0d0'}}, axisLabel:{color:'#666', fontFamily:FONT, fontSize:12}, splitLine:{lineStyle:{color:'#efefef'}}};
-const TIP = {backgroundColor:'#fff', borderColor:'#d0d0d0', borderWidth:1, padding:[10,12], textStyle:{color:'#333', fontSize:13, fontFamily:FONT}, extraCssText:'border-radius:0;box-shadow:none;'};
+const FONT = 'Noto Sans KR, Inter, sans-serif';
+const AX = {axisLine:{lineStyle:{color:'rgba(255,255,255,.18)'}}, axisTick:{lineStyle:{color:'rgba(255,255,255,.18)'}}, axisLabel:{color:'#a9add6', fontFamily:FONT, fontSize:12}, splitLine:{lineStyle:{color:'rgba(255,255,255,.07)'}}};
+const TIP = {backgroundColor:'#0a0d3a', borderColor:'#5865f2', borderWidth:1, padding:[10,14], textStyle:{color:'#fff', fontSize:13, fontFamily:FONT}, extraCssText:'border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35);'};
 function chart(id){
   if (S.charts[id]) return S.charts[id];
   const el = $(id); const c = echarts.init(el, null, {renderer:'canvas'});
@@ -447,7 +442,7 @@ function chart(id){
 }
 function base(extra){
   return Object.assign({animationDuration:600, animationEasing:'cubicOut', textStyle:{fontFamily:FONT},
-    grid:{left:56, right:24, top:28, bottom:44}, tooltip:Object.assign({trigger:'axis', axisPointer:{type:'line', lineStyle:{color:'#000', width:1}}}, TIP)}, extra);
+    grid:{left:56, right:24, top:28, bottom:44}, tooltip:Object.assign({trigger:'axis', axisPointer:{type:'line', lineStyle:{color:'#35ed7e', width:1}}}, TIP)}, extra);
 }
 function monthAxis(months){ return Object.assign({type:'category', data:months, boundaryGap:false, axisLabel:Object.assign({}, AX.axisLabel, {interval:(i,v)=>v.endsWith('-01') && (+v.slice(0,4))%2===0, formatter:v=>v.slice(0,4)})}, {axisLine:AX.axisLine, axisTick:{show:false}}); }
 
@@ -493,43 +488,43 @@ function drawSeries(cid, sid, metric, layer, compact){
   const val = v => v == null ? null : pct ? +(v*100).toFixed(3) : +v.toFixed(3);
   const areas = layer.seg ? ser.segments.map(g => {
     const dir = segDir(g);
-    return [{xAxis:g.from, itemStyle:{color: dir==='flat' ? 'rgba(34,81,255,.07)' : 'rgba(0,0,0,0)', borderColor: dir==='flat' ? 'rgba(34,81,255,.35)' : '#e6e6e6', borderWidth:1, borderType:'dashed'},
-      label:{show:!compact || dir==='flat', position:'insideTop', color: dir==='flat' ? '#2251ff' : '#666', fontFamily:FONT, fontSize:12, fontWeight:500,
+    return [{xAxis:g.from, itemStyle:{color: dir==='flat' ? 'rgba(53,237,126,.09)' : 'rgba(0,0,0,0)', borderColor: dir==='flat' ? 'rgba(53,237,126,.5)' : 'rgba(255,255,255,.12)', borderWidth:1, borderType:'dashed'},
+      label:{show:!compact || dir==='flat', position:'insideTop', color: dir==='flat' ? '#35ed7e' : '#a9add6', fontFamily:FONT, fontSize:12, fontWeight:700,
         formatter: SV[dir] + (compact ? '' : '  ' + fmtSlope(g.slope, metric) + '/년')}}, {xAxis:g.to}];
   }) : [];
   const series = [];
-  if (layer.raw) series.push({name:'원값', type:'line', data:ser.raw.map(val), showSymbol:false, lineStyle:{width:1.2, color:'#b3b3b3'}, itemStyle:{color:'#b3b3b3'}, emphasis:{disabled:true}, z:2});
+  if (layer.raw) series.push({name:'원값', type:'line', data:ser.raw.map(val), showSymbol:false, lineStyle:{width:1.2, color:'rgba(255,255,255,.32)'}, itemStyle:{color:'#a9add6'}, emphasis:{disabled:true}, z:2});
   if (layer.trend) series.push({name:'추세', type:'line', data:ser.trend.map(val), showSymbol:false, smooth:false, lineStyle:{width:2.5, color:col}, itemStyle:{color:col}, z:3});
   if (!series.length) series.push({name:'추세', type:'line', data:ser.trend.map(val), showSymbol:false, lineStyle:{width:0}});
   series[0].markArea = {silent:true, data:areas};
   const gaps = (s.gaps||[]);
-  if (gaps.length) series[0].markLine = {silent:true, symbol:'none', lineStyle:{color:'#d51f31', type:'dotted'}, label:{color:'#d51f31', formatter:'장애'}, data:gaps.map(m=>({xAxis:m}))};
+  if (gaps.length) series[0].markLine = {silent:true, symbol:'none', lineStyle:{color:'#ec48bd', type:'dotted'}, label:{color:'#ec48bd', formatter:'장애'}, data:gaps.map(m=>({xAxis:m}))};
   chart(cid).setOption(base({
     grid: compact ? {left:44, right:14, top:24, bottom:34} : {left:58, right:24, top:30, bottom:70},
-    legend: compact ? undefined : {top:0, right:0, textStyle:{color:'#333', fontFamily:FONT}, itemWidth:18, itemHeight:3, icon:'rect'},
+    legend: compact ? undefined : {top:0, right:0, textStyle:{color:'#dfe1f7', fontFamily:FONT}, itemWidth:18, itemHeight:3, icon:'rect'},
     tooltip: Object.assign({}, base().tooltip, {formatter: ps => {
       const i = ps[0].dataIndex, m = M[i], g = ser.segments.find(x => m >= x.from && m <= x.to);
-      return `<div style="font-weight:700;color:#000;margin-bottom:2px">${m}</div>`
+      return `<div style="font-weight:800;color:#35ed7e;margin-bottom:2px">${m}</div>`
         + `<div>원값 <b>${fmt(ser.raw[i], metric)}</b></div><div>추세 <b>${fmt(ser.trend[i], metric)}</b></div>`
         + `<div>계절·행사 <b>${ser.seasonal[i] >= 0 ? '+' : ''}${fmt(ser.seasonal[i], metric)}</b></div>`
-        + (g ? `<div style="margin-top:4px;color:#666">구간 ${g.from}~${g.to} · 연 ${fmtSlope(g.slope, metric)} · ${SV[segDir(g)]}</div>` : '');
+        + (g ? `<div style="margin-top:4px;color:#a9add6">구간 ${g.from}~${g.to} · 연 ${fmtSlope(g.slope, metric)} · ${SV[segDir(g)]}</div>` : '');
     }}),
     xAxis: monthAxis(M),
     yAxis: Object.assign({type:'value', scale:true, axisLabel:Object.assign({}, AX.axisLabel, {formatter: v => pct ? v+'%' : v})}, {splitLine:AX.splitLine}),
-    dataZoom: compact ? [] : [{type:'inside'}, {type:'slider', height:18, bottom:14, borderColor:'#e6e6e6', fillerColor:'rgba(34,81,255,.08)', handleStyle:{color:'#2251ff'}, moveHandleStyle:{color:'#d0d0d0'}, textStyle:{color:'#666'}, dataBackground:{lineStyle:{color:'#b3b3b3'}, areaStyle:{color:'#f1f1f1'}}}],
+    dataZoom: compact ? [] : [{type:'inside'}, {type:'slider', height:18, bottom:14, borderColor:'rgba(255,255,255,.12)', fillerColor:'rgba(88,101,242,.3)', handleStyle:{color:'#35ed7e'}, moveHandleStyle:{color:'#5865f2'}, textStyle:{color:'#a9add6'}, dataBackground:{lineStyle:{color:'rgba(255,255,255,.3)'}, areaStyle:{color:'rgba(255,255,255,.05)'}}}],
     series
   }), true);
 }
 
 /* ---------- results ---------- */
 const MM = {
-  eff_n: ['깊이 안 캐릭터들의 그달 자료 비율로 1/Σs²를 계산. 몇 명이 독차지하면 작고, 고르게 나누면 크다.', '시장이 커지는데 이 값이 평평하면 "동시에 인기를 나눠 갖는 자리 수"가 늘지 않는다는 뜻(H1).', '파란 음영 = 데이터가 판정한 평평 구간. 회색 = 원값, 색선 = 추세. 드래그·휠로 기간 확대.'],
+  eff_n: ['깊이 안 캐릭터들의 그달 자료 비율로 1/Σs²를 계산. 몇 명이 독차지하면 작고, 고르게 나누면 크다.', '시장이 커지는데 이 값이 평평하면 "동시에 인기를 나눠 갖는 자리 수"가 늘지 않는다는 뜻(H1).', '초록 음영 = 데이터가 판정한 평평 구간. 흐린 선 = 원값, 색선 = 추세. 드래그·휠로 기간 확대.'],
   top_share: ['깊이 안 자료 합계 중 상위 50명(깊이 50 미만이면 10명)이 가진 비율.', '평평하면 상위권 독점이 심해지지도 풀리지도 않는다. 유효 캐릭터 수와 함께 평평해야 지지.', '구간 이름 옆 숫자는 연간 변화(%p).'],
   threshold: ['100위(깊이가 얕으면 마지막 순위) 캐릭터의 그달 자료 수.', '자리 수가 고정이면 시장이 커질수록 문턱이 오른다. 상승은 H1과 맞는 방향이다.', '자료 수 기준이라 사이트 규모에 따라 함께 움직인다. 그림 4에서 자료량과 비교.']
 };
 function renderResults(){
   const s = site(S.site), ser = s.series[S.metric], v = verdictKo(s.verdict);
-  $('r-title').textContent = `${s.name}의 ${METRIC[S.metric]}: 긴 흐름은 ${SV[ser.verdict]}`;
+  $('r-title').textContent = `3.1 사이트별 결과 — ${s.name}의 ${METRIC[S.metric]}, 긴 흐름은 ${SV[ser.verdict]}`;
   $('r-fig').textContent = `그림 2 · ${s.name}`; $('r-sub').textContent = `${METRIC[S.metric]} 월별 추이와 변화 구간`;
   const ch = $('r-verdict'); ch.className = 'vt ' + (v.ref ? '' : v.cls); ch.textContent = '사이트 종합 ' + v.text + (v.ref ? ' · 참고용' : '');
   drawSeries('c-main', S.site, S.metric, S.layer, false);
@@ -548,16 +543,16 @@ function renderResults(){
     tooltip:Object.assign({}, base().tooltip, {trigger:'item', formatter: p => `${p.dataIndex+1}월 평균 ${p.value >= 0 ? '+' : ''}${pct ? p.value.toFixed(2)+'%p' : p.value.toFixed(1)}`}),
     xAxis:{type:'category', data:[...Array(12)].map((_,i)=>i+1+'월'), axisLabel:AX.axisLabel, axisLine:AX.axisLine, axisTick:{show:false}},
     yAxis:{type:'value', axisLabel:AX.axisLabel, splitLine:AX.splitLine},
-    series:[{type:'bar', barWidth:'52%', data:mean.map(v => ({value:+(pct ? v*100 : v).toFixed(3), itemStyle:{color: v >= 0 ? COLOR[S.site] : '#c4c4c4'}}))}]
+    series:[{type:'bar', barWidth:'52%', data:mean.map(v => ({value:+(pct ? v*100 : v).toFixed(3), itemStyle:{color: v >= 0 ? COLOR[S.site] : 'rgba(255,255,255,.22)', borderRadius: v>=0 ? [6,6,0,0] : [0,0,6,6]}}))}]
   }), true);
   // elasticity indexed chart
   const ok = !!(s.elasticity && s.elasticity.threshold);
   $('p-elastic').style.display = ok ? '' : 'none';
   if (ok){
     const idx = arr => { const b = arr.slice(0,12).reduce((p,q)=>p+q,0)/12; return arr.map(x => x == null ? null : +(x/b*100).toFixed(2)); };
-    const lines = [['자료량', s.volume, '#051c2c'], ['진입 문턱', s.series.threshold.trend, '#f47230'], ['유효 캐릭터 수', s.series.eff_n.trend, '#2251ff']];
+    const lines = [['자료량', s.volume, '#ffffff'], ['진입 문턱', s.series.threshold.trend, '#ec48bd'], ['유효 캐릭터 수', s.series.eff_n.trend, '#35ed7e']];
     chart('c-elastic').setOption(base({grid:{left:52, right:24, top:40, bottom:36},
-      legend:{top:0, left:0, textStyle:{color:'#333', fontFamily:FONT}, itemWidth:18, itemHeight:3, icon:'rect'},
+      legend:{top:0, left:0, textStyle:{color:'#dfe1f7', fontFamily:FONT}, itemWidth:18, itemHeight:3, icon:'rect'},
       tooltip:Object.assign({}, base().tooltip, {valueFormatter: v => v == null ? '—' : v.toFixed(0)}),
       xAxis:monthAxis(M), yAxis:{type:'log', logBase:2, axisLabel:AX.axisLabel, splitLine:AX.splitLine, min:50},
       series:lines.map(([n, arr, c]) => ({name:n, type:'line', data:idx(arr), showSymbol:false, lineStyle:{width: n==='자료량' ? 1.6 : 2.4, color:c, type: n==='자료량' ? 'dashed' : 'solid'}, itemStyle:{color:c},
@@ -578,15 +573,15 @@ function renderCompare(){
     return {name:s.name, type:'line', data:t.map(x => x == null ? null : +(x/b0*100).toFixed(2)), showSymbol:false,
       lineStyle:{width:2.4, color:COLOR[s.site], type: s.reference_only ? 'dashed' : 'solid'}, itemStyle:{color:COLOR[s.site]}};
   });
-  series[0].markLine = {silent:true, symbol:'none', lineStyle:{color:'#999', type:'solid'}, label:{show:false}, data:[{yAxis:100}]};
+  series[0].markLine = {silent:true, symbol:'none', lineStyle:{color:'rgba(255,255,255,.35)', type:'solid'}, label:{show:false}, data:[{yAxis:100}]};
   chart('c-compare').setOption(base({grid:{left:52, right:24, top:40, bottom:40},
-    legend:{top:0, left:0, textStyle:{color:'#333', fontFamily:FONT}, itemWidth:18, itemHeight:3, icon:'rect'},
+    legend:{top:0, left:0, textStyle:{color:'#dfe1f7', fontFamily:FONT}, itemWidth:18, itemHeight:3, icon:'rect'},
     tooltip:Object.assign({}, base().tooltip, {valueFormatter: v => v == null ? '—' : v.toFixed(0)}),
     xAxis:monthAxis(M), yAxis:{type:'value', scale:true, axisLabel:AX.axisLabel, splitLine:AX.splitLine}, series
   }), true);
   $('t-matrix').tBodies[0].innerHTML = S.sum.sites.map(s => { const v = verdictKo(s.verdict);
-    const c = k => { const d = s.series[k].verdict; return d === 'flat' ? '<b class="acc" style="font-weight:500">평평</b>' : SV[d]; };
-    return `<tr><td style="color:#000;font-weight:500"><i class="dot" style="background:${COLOR[s.site]}"></i>${esc(s.name)}${s.reference_only ? ' <span class="note">(참고용)</span>' : ''}</td><td>${c('eff_n')}</td><td>${c('top_share')}</td><td>${c('threshold')}</td><td><span class="vt ${v.ref ? '' : v.cls}">${v.text}${v.ref ? ' · 참고용' : ''}</span></td></tr>`; }).join('');
+    const c = k => { const d = s.series[k].verdict; return d === 'flat' ? '<b class="acc" style="font-weight:700">평평</b>' : SV[d]; };
+    return `<tr><td style="color:#fff;font-weight:700"><i class="dot" style="background:${COLOR[s.site]}"></i>${esc(s.name)}${s.reference_only ? ' <span class="note">(참고용)</span>' : ''}</td><td>${c('eff_n')}</td><td>${c('top_share')}</td><td>${c('threshold')}</td><td><span class="vt ${v.ref ? '' : v.cls}">${v.text}${v.ref ? ' · 참고용' : ''}</span></td></tr>`; }).join('');
 }
 
 /* ---------- classes ---------- */
@@ -601,7 +596,7 @@ async function renderClasses(){
   if (S.kmode === 'tenure'){
     const a = +$('k-a').value, b = Math.max(+$('k-b').value, a+1), c = Math.max(+$('k-c').value, b+1);
     names = [`신규 (<${a}개월)`, `단기 (${a}~${b-1})`, `중기 (${b}~${c-1})`, `장기 (${c}+)`];
-    colors = ['#aac4ff', '#6f93ff', '#2251ff', '#051c2c'];
+    colors = ['#3c459e', '#5865f2', '#9aa2f8', '#35ed7e'];
     bucket = null; // computed per month below
     var cuts = [a,b,c];
   } else if (S.kmode === 'media'){
@@ -627,10 +622,10 @@ async function renderClasses(){
   }
   const pct = S.kscale === 'pct';
   const series = names.map((nm, k) => ({name:nm, type:'line', stack:'all', showSymbol:false, data:Array.from(cnt[k], (x,m) => pct ? +(x/tot[m]*100).toFixed(2) : x),
-    lineStyle:{width:1, color:'#fff'}, areaStyle:{color:colors[k], opacity:1}, itemStyle:{color:colors[k]}, emphasis:{focus:'series'}}));
-  if (S.kmode === 'tenure') series[K-1].markArea = {silent:true, data:[[{xAxis:M[0], itemStyle:{color:'rgba(255,255,255,.55)'}, label:{show:true, color:'#333', position:'insideTop', formatter:'자료 시작 영향', fontSize:12}}, {xAxis:M[Math.min(N-1, cuts[2])]}]]};
+    lineStyle:{width:1, color:'#1e2353'}, areaStyle:{color:colors[k], opacity:1}, itemStyle:{color:colors[k]}, emphasis:{focus:'series'}}));
+  if (S.kmode === 'tenure') series[K-1].markArea = {silent:true, data:[[{xAxis:M[0], itemStyle:{color:'rgba(10,13,58,.55)'}, label:{show:true, color:'#fff', position:'insideTop', formatter:'자료 시작 영향', fontSize:12}}, {xAxis:M[Math.min(N-1, cuts[2])]}]]};
   chart('c-class').setOption(base({grid:{left:52, right:24, top:56, bottom:40},
-    legend:{top:0, left:0, textStyle:{color:'#333', fontFamily:FONT}, itemWidth:14, itemHeight:10},
+    legend:{top:0, left:0, textStyle:{color:'#dfe1f7', fontFamily:FONT}, itemWidth:14, itemHeight:10},
     tooltip:Object.assign({}, base().tooltip, {valueFormatter: v => pct ? v.toFixed(1)+'%' : v.toFixed(0)+'자리', order:'seriesDesc'}),
     xAxis:monthAxis(M), yAxis:{type:'value', max: pct ? 100 : null, axisLabel:Object.assign({}, AX.axisLabel, {formatter: v => pct ? v+'%' : v}), splitLine:AX.splitLine},
     series
@@ -672,7 +667,7 @@ async function renderNames(){
   const s = site(S.nsite), years = Object.keys(s.top).sort();
   if (!S.nyear || !years.includes(S.nyear)) S.nyear = years[years.length-1];
   $('n-year').innerHTML = years.map(y => `<button data-v="${y}" aria-pressed="${y===S.nyear}">${y}</button>`).join('');
-  $('n-title').textContent = `${s.name} · ${S.nyear}년 상위 캐릭터`;
+  $('n-title').textContent = `4.3 연도별 상위 캐릭터 — ${s.name}, ${S.nyear}년`;
   const d = await chars(S.nsite, $('n-unit'));
   const t = s.top[S.nyear], mx = t.chars[0] ? t.chars[0][1] : 1;
   $('n-chars').innerHTML = t.chars.map(([c, n], i) => { const v = d.chars[c] || [c,'','','',''];
@@ -684,8 +679,8 @@ async function renderNames(){
 
 /* ---------- data table ---------- */
 function renderData(){
-  $('t-data').tBodies[0].innerHTML = S.sum.sites.map(s => `<tr><td style="color:#000;font-weight:500"><i class="dot" style="background:${COLOR[s.site]}"></i>${esc(s.name)}</td><td>${esc(s.how)}</td><td>${esc(s.unit)}</td><td class="n">${s.depth}</td><td class="n">${s.n_chars.toLocaleString()}</td><td><span class="vt yes">완료</span>${s.reference_only ? ' <span class="note">참고용</span>' : ''}</td></tr>`).join('')
-    + PENDING.map(p => `<tr style="color:#757575"><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td class="n">—</td><td class="n">—</td><td>${esc(p[3])}</td></tr>`).join('');
+  $('t-data').tBodies[0].innerHTML = S.sum.sites.map(s => `<tr><td style="color:#fff;font-weight:700"><i class="dot" style="background:${COLOR[s.site]}"></i>${esc(s.name)}</td><td>${esc(s.how)}</td><td>${esc(s.unit)}</td><td class="n">${s.depth}</td><td class="n">${s.n_chars.toLocaleString()}</td><td><span class="vt yes">완료</span>${s.reference_only ? ' <span class="note">참고용</span>' : ''}</td></tr>`).join('')
+    + PENDING.map(p => `<tr style="color:#8088c0"><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td>${esc(p[2])}</td><td class="n">—</td><td class="n">—</td><td>${esc(p[3])}</td></tr>`).join('');
 }
 
 /* ---------- controls ---------- */
@@ -700,8 +695,8 @@ function seg(id, cur, set, list){
 function siteList(){ return S.sum.sites.map(s => [s.site, s.name]); }
 
 /* ---------- router ---------- */
-const VIEWS = ['abstract','data','results','compare','classes','linked','names','limits','method'];
-const R = {abstract:renderAbstract, data:renderData, results:renderResults, compare:renderCompare, classes:renderClasses, linked:renderLinked, names:renderNames};
+const VIEWS = ['abstract','introduction','methods','results','analysis','discussion'];
+const R = {abstract:renderAbstract, methods:renderData, results:() => { renderResults(); renderCompare(); }, analysis:async () => { await renderClasses(); renderLinked(); renderNames(); }};
 let cur = null;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'abstract';
