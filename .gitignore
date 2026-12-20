@@ -2,3 +2,5 @@ __pycache__/
 job-radar/artpack/
 char-popularity/data/raw/
 char-popularity/data/standard/
+char-popularity/data/analysis/
+char-popularity/report/data/chars-*.json
