@@ -184,18 +184,18 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
   <div class="band">
     <div class="wrap">
       <div class="eyebrow">사이트별 H1 판정</div>
-      <h2>판정 대상 2개 사이트에서 모두 H1이 지지되었다</h2>
+      <h2>판정 대상 3개 사이트에서 모두 H1이 지지되었다</h2>
       <div class="vrow" id="abs-verdicts"></div>
     </div>
   </div>
   <div class="wrap sec">
     <div class="rows">
-      <div><span class="eyebrow">연구 문제</span><p>그림과 영상의 총량이 늘어나도 한 달 동안 인기를 나누어 가지는 캐릭터 수에는 상한이 있는가(H1). 상한이 있다면 그 안의 구성, 즉 어떤 캐릭터와 작품이 자리를 차지하는지는 어떻게 변하였는가.</p></div>
+      <div><span class="eyebrow">연구 문제</span><p>그림과 영상의 총량이 늘어나도 한 달 동안 인기를 나누어 가지는 캐릭터 수에는 상한이 있는가(H1). 상한이 있다면 그 안의 구성, 즉 순위권에 포함되는 캐릭터와 작품은 어떻게 변하였는가.</p></div>
       <div><span class="eyebrow">방법</span><p>사이트별로 144개월의 월간 캐릭터 순위를 구축하였다. 유효 캐릭터 수의 추세를 계절·행사 성분과 분리한 뒤, 변화 시점과 평탄 구간을 사전에 정한 통계 기준으로 판정하였다. 추가로 생존 분석, 비례위험 회귀, 궤적 군집화, 작품 단위 집중도 분석, 사건 연구를 수행하였다.</p></div>
       <div><span class="eyebrow">H1 결과</span><p id="abs-result">불러오는 중…</p></div>
       <div><span class="eyebrow">시장 구조</span><p>Danbooru에서 유효 캐릭터 수가 정체된 기간에도 상위권을 차지하는 작품은 더 다양해졌다. 유효 작품 수는 관측 첫 12개월 평균 5.9개에서 마지막 12개월 평균 25.4개로 늘었고, 상위 5개 작품의 점유율은 67.8%에서 36.2%로 낮아졌다. 일본 원작의 점유율은 93.6%에서 53.7%로 낮아진 반면, 중국 원작은 19.3%, 한국 원작은 11.7%까지 높아졌다.</p></div>
       <div><span class="eyebrow">캐릭터와 작품</span><p>새로 순위권에 진입한 캐릭터 가운데 6개월 뒤에도 남은 비율은 진입 연도별로 10~17%였다. 진입 순위가 높을수록, 같은 작품의 캐릭터가 함께 순위권에 많을수록 오래 유지되었다. 작품 단위의 급등은 중앙값 기준 2개월 안에 급등 이전 수준 부근으로 돌아갔다.</p></div>
-      <div><span class="eyebrow">한계</span><p>본 보고서는 중간 결과이다. 4chan /a/, e-hentai, 디시인사이드 자료와 레딧 보강 자료는 수집 중이다. 니코니코는 신뢰 가능한 순위 깊이가 12위에 그쳐 참고 자료로만 사용하였다. 중국어권과 한국어권 사이트의 캐릭터 순위는 확보하지 못하였다.</p></div>
+      <div><span class="eyebrow">한계</span><p>본 보고서는 중간 결과이다. 4chan /a/, e-hentai, 디시인사이드 자료와 레딧 보강 자료는 수집 중이다. 니코니코의 2024년 6~7월은 서비스 장애 기간이어서 결측으로 처리하였다. 중국어권과 한국어권 사이트의 캐릭터 순위는 확보하지 못하였다.</p></div>
     </div>
   </div>
 </section>
@@ -248,7 +248,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="ch"><div><div class="eyebrow">표 3</div><h3>사이트별 선정 이유와 수집 방법</h3></div></div>
       <div class="scroll" style="max-height:none"><table>
         <thead><tr><th>사이트</th><th>선정 이유</th><th>집계 대상</th><th>수집 경로</th><th>기간</th><th class="n">순위 깊이</th><th>한계</th></tr></thead>
-        <tbody><tr><td style="color:#fff;font-weight:700">Danbooru</td><td style="white-space:normal">캐릭터 태그의 정확도가 가장 높고 전체 게시물을 셀 수 있다.</td><td style="white-space:normal">게시물(업로드일 기준). 의상 변형 태그는 기본 캐릭터로 합산</td><td style="white-space:normal">공개 API의 태그 검색으로 월별 게시물 수를 집계</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">1,000</td><td style="white-space:normal">영어권 이용자 중심이며 성인 등급 그림의 비중이 크다.</td></tr><tr><td style="color:#fff;font-weight:700">Pixiv 일간 랭킹</td><td style="white-space:normal">일본 창작자의 인기를 반영하는 거의 유일한 공개 과거 순위이다.</td><td style="white-space:normal">일간 랭킹 진입 작품(200위까지). 작품 태그를 캐릭터 사전과 대조</td><td style="white-space:normal">랭킹 페이지 공개 JSON</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">약 90(보강 후 재측정)</td><td style="white-space:normal">로그인 없이 수집하여 R-18 랭킹이 빠지며, 랭킹 칸 수가 고정되어 시장 규모를 반영하지 않는다.</td></tr><tr><td style="color:#fff;font-weight:700">니코니코 동화</td><td style="white-space:normal">일본 동영상 2차 창작의 대표 지표이다.</td><td style="white-space:normal">월 조회수 상위 영상 3,000개. 영상 태그를 캐릭터 사전과 대조</td><td style="white-space:normal">스냅샷 검색 API</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">약 12(보강 중)</td><td style="white-space:normal">깊이가 얕아 H1 판정에는 쓰지 않는다. 2024년 6~7월은 서비스 장애로 결측이다.</td></tr><tr><td style="color:#fff;font-weight:700">레딧</td><td style="white-space:normal">영어권 일반 커뮤니티의 화제를 반영한다.</td><td style="white-space:normal">일반 애니·게임 서브레딧 16곳의 글 제목. 제목을 캐릭터 사전과 대조</td><td style="white-space:normal">Arctic Shift 공개 보관 API</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">수집 후 측정</td><td style="white-space:normal">특정 작품 서브레딧은 후보 편향을 막기 위해 제외하였다. 2023년 6월은 운영 중단으로 결측이다.</td></tr><tr><td style="color:#fff;font-weight:700">4chan /a/</td><td style="white-space:normal">익명 게시판의 대화량으로 영어권 핵심 팬층의 관심을 반영한다.</td><td style="white-space:normal">글 본문의 캐릭터 이름. 표본으로 후보를 찾고 후보 전원의 그달 글 수를 전수 집계</td><td style="white-space:normal">desuarchive 검색 API(total_found)</td><td style="white-space:nowrap">2015-01~2026-11</td><td class="n">수집 후 측정</td><td style="white-space:normal">이름이 흔한 단어인 캐릭터는 같은 글에 작품명이 있을 때만 센다.</td></tr><tr><td style="color:#fff;font-weight:700">e-hentai</td><td style="white-space:normal">성인 2차 창작의 수요를 반영한다.</td><td style="white-space:normal">갤러리의 캐릭터 태그(등록 월 기준), 전수</td><td style="white-space:normal">갤러리 목록 페이지</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">수집 후 측정</td><td style="white-space:normal">성인 동인지에 한정된 자료이다.</td></tr><tr><td style="color:#fff;font-weight:700">디시인사이드</td><td style="white-space:normal">한국 자료 가운데 과거 월별 집계가 가능한 유일한 대형 커뮤니티이다.</td><td style="white-space:normal">애니·게임·만화 분류 갤러리의 월별 글 수. 갤러리를 작품에 대응</td><td style="white-space:normal">갤러리 목록의 글 번호로 월 경계를 찾아 계산</td><td>갤러리별 개설 이후</td><td class="n">작품 단위</td><td style="white-space:normal">캐릭터 단위 순위는 만들지 않는다. 삭제된 글도 글 번호에 포함된다.</td></tr></tbody>
+        <tbody><tr><td style="color:#fff;font-weight:700">Danbooru</td><td style="white-space:normal">캐릭터 태그의 정확도가 가장 높고 전체 게시물을 셀 수 있다.</td><td style="white-space:normal">게시물(업로드일 기준). 의상 변형 태그는 기본 캐릭터로 합산</td><td style="white-space:normal">공개 API의 태그 검색으로 월별 게시물 수를 집계</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">1,000</td><td style="white-space:normal">영어권 이용자 중심이며 성인 등급 그림의 비중이 크다.</td></tr><tr><td style="color:#fff;font-weight:700">Pixiv 일간 랭킹</td><td style="white-space:normal">일본 창작자의 인기를 반영하는 거의 유일한 공개 과거 순위이다.</td><td style="white-space:normal">일간 랭킹 진입 작품(200위까지). 작품 태그를 캐릭터 사전과 대조</td><td style="white-space:normal">랭킹 페이지 공개 JSON</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">88</td><td style="white-space:normal">로그인 없이 수집하여 R-18 랭킹이 빠지며, 랭킹 칸 수가 고정되어 시장 규모를 반영하지 않는다.</td></tr><tr><td style="color:#fff;font-weight:700">니코니코 동화</td><td style="white-space:normal">일본 동영상 2차 창작의 대표 지표이다.</td><td style="white-space:normal">월 조회수 상위 영상 3,000개. 영상 태그를 캐릭터 사전과 대조</td><td style="white-space:normal">스냅샷 검색 API</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">54</td><td style="white-space:normal">2024년 6~7월은 서비스 장애 기간이다. 7월은 영상 885개만 조회되어 결측으로 처리하였다.</td></tr><tr><td style="color:#fff;font-weight:700">레딧</td><td style="white-space:normal">영어권 일반 커뮤니티의 화제를 반영한다.</td><td style="white-space:normal">일반 애니·게임 서브레딧 16곳의 글 제목. 제목을 캐릭터 사전과 대조</td><td style="white-space:normal">Arctic Shift 공개 보관 API</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">수집 후 측정</td><td style="white-space:normal">특정 작품 서브레딧은 후보 편향을 막기 위해 제외하였다. 2023년 6월은 운영 중단으로 결측이다.</td></tr><tr><td style="color:#fff;font-weight:700">4chan /a/</td><td style="white-space:normal">익명 게시판의 대화량으로 영어권 핵심 팬층의 관심을 반영한다.</td><td style="white-space:normal">글 본문의 캐릭터 이름. 표본으로 후보를 찾고 후보 전원의 그달 글 수를 전수 집계</td><td style="white-space:normal">desuarchive 검색 API(total_found)</td><td style="white-space:nowrap">2015-01~2026-11</td><td class="n">수집 후 측정</td><td style="white-space:normal">이름이 흔한 단어인 캐릭터는 같은 글에 작품명이 있을 때만 센다.</td></tr><tr><td style="color:#fff;font-weight:700">e-hentai</td><td style="white-space:normal">성인 2차 창작의 수요를 반영한다.</td><td style="white-space:normal">갤러리의 캐릭터 태그(등록 월 기준), 전수</td><td style="white-space:normal">갤러리 목록 페이지</td><td style="white-space:nowrap">2014-12~2026-11</td><td class="n">수집 후 측정</td><td style="white-space:normal">성인 동인지에 한정된 자료이다.</td></tr><tr><td style="color:#fff;font-weight:700">디시인사이드</td><td style="white-space:normal">한국 자료 가운데 과거 월별 집계가 가능한 유일한 대형 커뮤니티이다.</td><td style="white-space:normal">애니·게임·만화 분류 갤러리의 월별 글 수. 갤러리를 작품에 대응</td><td style="white-space:normal">갤러리 목록의 글 번호로 월 경계를 찾아 계산</td><td>갤러리별 개설 이후</td><td class="n">작품 단위</td><td style="white-space:normal">캐릭터 단위 순위는 만들지 않는다. 삭제된 글도 글 번호에 포함된다.</td></tr></tbody>
       </table></div>
       <p class="note">순위 깊이는 144개월 중 90% 이상의 달에서 해당 순위 캐릭터의 자료가 5건 이상인 가장 깊은 순위이다. 깊이가 50 미만인 사이트는 H1 판정에 사용하지 않았다.</p>
     </div>
@@ -330,7 +330,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     </div>
     <div class="grid g2">
       <div class="card"><div class="ch"><div><div class="eyebrow">상위 10명</div><h3>캐릭터</h3></div></div><div class="bars" id="n-chars"></div><p class="note" id="n-unit"></p></div>
-      <div class="card"><div class="ch"><div><div class="eyebrow">상위 5개</div><h3>작품</h3></div></div><div class="bars" id="n-ips"></div><p class="note">해당 연도에 순위 깊이 안에 포함된 캐릭터-월의 합계(점유 자리 수)이다.</p></div>
+      <div class="card"><div class="ch"><div><div class="eyebrow">상위 5개</div><h3>작품</h3></div></div><div class="bars" id="n-ips"></div><p class="note">해당 연도에 순위 깊이 안에 포함된 캐릭터-월의 합계이다.</p></div>
     </div>
     <div class="lg-host" data-part="ci"></div>
     <div class="interp"><span class="eyebrow">해석</span><p>2014~2016년의 상위권은 함대 컬렉션과 동방 프로젝트가 차지하였다. 2014년에는 두 작품이 Danbooru 상위 1,000명 게시물의 절반을 차지하였으나, 2026년에는 9개 작품이 있어야 절반에 이른다. 2020년 이후에는 원신, 홀로라이브, 블루 아카이브 등 2020년 전후에 출시된 작품이 상위권에 진입하였다. 상위권의 교체는 개별 캐릭터보다 작품 단위로 일어났다.</p></div>
@@ -396,7 +396,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="mm" id="r-el"></div>
     </div>
     <h3 class="subh sm">3.9.2 사이트 간 비교</h3>
-    <p class="note" style="margin:-4px 0 16px">Danbooru의 유효 캐릭터 수는 2020년까지 증가한 뒤 정체되었으며, Pixiv와 니코니코는 관측 기간 전체에 걸쳐 큰 변화가 없었다.</p>
+    <p class="note" style="margin:-4px 0 16px">Danbooru의 유효 캐릭터 수는 2020년까지 증가한 뒤 정체되었다. Pixiv는 관측 기간 전체에 걸쳐 평탄하였고, 니코니코는 2021년 8월 이후 평탄하였다.</p>
     <div class="ctl">
       <div><span class="lb">지표</span><div class="seg" id="cp-metric">
         <button data-v="eff_n" aria-pressed="true">유효 캐릭터 수</button><button data-v="top_share">상위 점유율</button><button data-v="threshold">진입 문턱</button></div></div>
@@ -423,7 +423,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
 <section class="view" id="v-analysis" data-view="analysis">
   <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">4 · Analysis</div><h2>시장 구조 분석</h2><p class="lead">H1이 지지된 상황에서 순위권의 구성이 어떻게 변하였는지를 캐릭터, 작품, 원작 국가와 매체, 사건, 사이트의 다섯 측면에서 분석하였다. 4.1~4.5절은 아래에서 선택한 사이트를 기준으로 표시하며, 니코니코는 순위 깊이가 12위에 그쳐 대상에서 제외하였다.</p></div>
+    <div class="head"><div class="eyebrow blue">4 · Analysis</div><h2>시장 구조 분석</h2><p class="lead">H1이 지지된 상황에서 순위권의 구성이 어떻게 변하였는지를 캐릭터, 작품, 원작 국가와 매체, 사건, 사이트의 다섯 측면에서 분석하였다. 4.1~4.5절은 아래에서 선택한 사이트를 기준으로 표시한다.</p></div>
     <div class="ctl sticky">
       <div><span class="lb">분석 사이트 (4.1~4.5절)</span><div class="seg" id="a-site"></div></div>
     </div>
@@ -543,7 +543,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div><span class="lb">분류 기준</span><div class="seg" id="k-mode">
         <button data-v="tenure" aria-pressed="true">체류 기간</button><button data-v="media">매체</button><button data-v="ip">작품</button></div></div>
       <div><span class="lb">척도</span><div class="seg" id="k-scale">
-        <button data-v="pct" aria-pressed="true">비율</button><button data-v="n">자리 수</button></div></div>
+        <button data-v="pct" aria-pressed="true">비율</button><button data-v="n">캐릭터 수</button></div></div>
       <div id="k-bands"><span class="lb">체류 구간(누적 개월)</span>
         <div class="rng"><label for="k-a">신규 &lt;</label><input type="range" id="k-a" min="2" max="12" value="3"><output id="o-a">3</output>
         <label for="k-b">중기 ≥</label><input type="range" id="k-b" min="6" max="36" value="12"><output id="o-b">12</output>
@@ -551,7 +551,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     </div>
     <div class="card">
       <div class="ch"><div><div class="eyebrow" id="k-fig" data-n="그림 18">그림 18</div><h3 id="k-sub">월별 순위권 구성</h3></div><span id="k-load" class="note" style="margin:0" aria-live="polite"></span></div>
-      <div class="chart tall" id="c-class" role="img" aria-label="분류별 월간 자리 점유 누적 영역 차트"></div>
+      <div class="chart tall" id="c-class" role="img" aria-label="분류별 월간 순위권 구성 누적 영역 차트"></div>
       <div class="mm" id="k-mm"></div>
     </div>
     <div class="grid g2">
@@ -569,7 +569,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="card">
       <div class="ch"><div><div class="eyebrow">표 10</div><h3>행사형 캐릭터 목록</h3></div></div>
       <div class="scroll"><table id="t-event"><thead><tr><th>사이트</th><th>캐릭터</th><th>작품</th><th>집중 월</th><th class="n">순위권 개월</th><th class="n">연도 수</th></tr></thead><tbody></tbody></table></div>
-      <p class="note">3개 연도 이상, 4개월 이상 순위 깊이 안에 들었고 그중 70% 이상이 달력상 2개 이하의 월에 집중된 캐릭터를 행사형으로 분류하였다(이항 검정, 다중 비교 보정 후 p&lt;0.05). 이들이 차지하는 자리는 매월 전체의 1% 미만이다.</p>
+      <p class="note">3개 연도 이상, 4개월 이상 순위 깊이 안에 들었고 그중 70% 이상이 달력상 2개 이하의 월에 집중된 캐릭터를 행사형으로 분류하였다(이항 검정, 다중 비교 보정 후 p&lt;0.05). 이들은 매월 순위권의 1% 미만이다.</p>
     </div>
 
     <h3 class="subh">4.8 장기 유지 캐릭터의 예측 요인과 추가 분석</h3>
@@ -599,12 +599,12 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
 <section class="view" id="v-discussion" data-view="discussion">
   <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">5 · Discussion</div><h2>고찰</h2><p class="lead">순위권의 크기는 일정 수준에서 정체되었으나 그 안을 채우는 작품과 원작 국가는 크게 바뀌었다. 증가한 2차 창작 자료는 새로운 자리를 만들기보다 기존 자리를 둘러싼 경쟁을 심화시킨 것으로 해석된다.</p></div>
+    <div class="head"><div class="eyebrow blue">5 · Discussion</div><h2>고찰</h2><p class="lead">순위권의 크기는 일정 수준에서 정체되었으나 그 안을 채우는 작품과 원작 국가는 크게 바뀌었다. 증가한 2차 창작 자료는 순위권 캐릭터 수를 늘리기보다 순위권 진입에 필요한 자료 수를 높인 것으로 해석된다.</p></div>
     <h3 class="subh">5.1 결과의 해석</h3>
     <div class="grid g2">
-      <div class="card"><div class="eyebrow">해석 1</div><h3>진입 문턱의 상승</h3><p class="note" id="d-1">Danbooru의 100위 진입 문턱은 2020년 이후 3배 이상 상승하였으나 유효 캐릭터 수는 거의 변하지 않았다. 자료량 탄력성도 진입 문턱은 1에 가깝고 유효 캐릭터 수는 0에 가까웠다. 이는 신규 캐릭터가 순위권에 들기 위해서는 기존 캐릭터의 자리를 대체해야 하는 구조임을 시사한다.</p></div>
+      <div class="card"><div class="eyebrow">해석 1</div><h3>진입 문턱의 상승</h3><p class="note" id="d-1">Danbooru의 100위 진입 문턱은 2020년 이후 3배 이상 상승하였으나 유효 캐릭터 수는 거의 변하지 않았다. 자료량 탄력성도 진입 문턱은 1에 가깝고 유효 캐릭터 수는 0에 가까웠다. 이는 신규 캐릭터가 순위권에 진입하려면 기존 캐릭터가 이탈해야 하는 구조임을 시사한다.</p></div>
       <div class="card"><div class="eyebrow">해석 2</div><h3>증가 이후의 정체</h3><p class="note">Danbooru의 유효 캐릭터 수는 2015~2020년에 증가한 뒤 정체되었다. 상한은 관측 초기부터 존재하였다기보다 시장이 일정 규모에 도달한 이후에 나타난 것으로 판단된다.</p></div>
-      <div class="card"><div class="eyebrow">해석 3</div><h3>캐릭터 수의 정체와 작품 분산의 확대</h3><p class="note">유효 캐릭터 수가 정체된 기간에도 유효 작품 수는 증가하였고 상위 5개 작품의 점유율은 낮아졌다. 순위권 전체의 크기는 일정하지만, 소수의 대형 작품이 독점하던 구조에서 다수의 작품이 자리를 나누어 갖는 구조로 바뀐 것이다. 같은 기간 일본 외 원작, 특히 중국과 한국 게임의 점유율이 높아졌으며, 중국 원작의 증가는 최근 5년 동안 유의하게 이어지지 않았다.</p></div>
+      <div class="card"><div class="eyebrow">해석 3</div><h3>캐릭터 수의 정체와 작품 분산의 확대</h3><p class="note">유효 캐릭터 수가 정체된 기간에도 유효 작품 수는 증가하였고 상위 5개 작품의 점유율은 낮아졌다. 순위권 전체의 크기는 일정하지만, 소수의 대형 작품이 독점하던 구조에서 다수의 작품이 순위권을 나누어 차지하는 구조로 바뀐 것이다. 같은 기간 일본 외 원작, 특히 중국과 한국 게임의 점유율이 높아졌으며, 중국 원작의 증가는 최근 5년 동안 유의하게 이어지지 않았다.</p></div>
       <div class="card"><div class="eyebrow">해석 4</div><h3>랭킹형 자료의 해석 범위</h3><p class="note">Pixiv와 니코니코는 랭킹의 칸 수가 고정되어 있어 시장 규모의 변화를 직접 반영하지 못한다. 따라서 두 사이트의 평탄한 추세는 순위권 내부의 집중도가 변하지 않았다는 의미로 한정하여 해석하여야 한다. 사이트 간 상위 목록의 일치도가 낮다는 점(4.6절)도 사이트별 판정을 유지한 근거가 된다.</p></div>
     </div>
     <h3 class="subh">5.2 퍼블리셔 관점의 시사점</h3>
@@ -620,7 +620,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="grid g2">
       <div class="card"><div class="ch"><h3>한계</h3></div><ol class="list">
         <li><span>01</span><div><b>지역 공백.</b> 중국어권(바이두 티에바, NGA, 웨이보)과 한국어권에서는 캐릭터 순위를 구축할 수 있는 자료원을 확보하지 못하였다. 본 연구의 결론은 일본어권과 영어권 자료에 한정된다.</div></li>
-        <li><span>02</span><div><b>순위 깊이의 차이.</b> 신뢰 가능한 순위 깊이는 Pixiv 약 90위, 니코니코 12위에 그쳤다. 니코니코는 판정과 시장 구조 분석에서 제외하였다.</div></li>
+        <li><span>02</span><div><b>순위 깊이의 차이.</b> 신뢰 가능한 순위 깊이는 Pixiv 88위, 니코니코 54위로 Danbooru(1,000위)보다 얕다. 두 사이트의 결과는 상위권에 한정된다.</div></li>
         <li><span>03</span><div><b>제외된 자료원.</b> X는 유료 API만 제공하여 제외하였다. 구글 트렌드, 위키백과 조회수, 4chan /v/·/vg/ 보관소는 접속이 차단되어 수집하지 못하였다.</div></li>
         <li><span>04</span><div><b>출시일 자료의 부재.</b> 작품 출시일과 방영일을 확보하지 못하여 작품 점유율의 급등을 그 대리 지표로 사용하였다. 급등의 원인은 개별적으로 확인하지 않았다.</div></li>
         <li><span>05</span><div><b>궤적 유형의 경계.</b> 궤적 군집의 실루엣 계수가 0.1 안팎으로 낮아 유형 간 경계가 뚜렷하지 않다. 유형은 연속적인 분포를 요약한 것으로 해석하여야 한다.</div></li>
@@ -721,7 +721,7 @@ function renderAbstract(){
   const last = e.segments[e.segments.length-1];
   const M = S.sum.months, n = M.length;
   const support = S.sum.sites.filter(s => verdictKo(s.verdict).cls === 'yes' && !verdictKo(s.verdict).ref).length;
-  $('abs-result').textContent = `판정 대상 ${S.sum.sites.filter(s=>!s.reference_only).length}개 사이트 중 ${support}개에서 H1이 지지되었다. Danbooru의 유효 캐릭터 수는 ${last.from}부터 ${last.n}개월 동안 약 ${last.mean.toFixed(0)}명 수준에서 평탄하였으며(연 기울기 ${fmtSlope(last.slope)}, 95% 신뢰구간 ${last.ci[0].toFixed(1)}~${last.ci[1].toFixed(1)}), 같은 기간 100위 진입 문턱은 월 ${th.raw[M.indexOf(last.from)].toFixed(0)}건에서 ${th.raw[n-1].toFixed(0)}건으로 상승하였다. 증가한 자료는 새로운 캐릭터보다 기존 순위권 캐릭터 간의 경쟁에 흡수된 것으로 해석된다.`;
+  $('abs-result').textContent = `판정 대상 ${S.sum.sites.filter(s=>!s.reference_only).length}개 사이트 중 ${support}개에서 H1이 지지되었다. Danbooru의 유효 캐릭터 수는 ${last.from}부터 ${last.n}개월 동안 약 ${last.mean.toFixed(0)}명 수준에서 평탄하였으며(연 기울기 ${fmtSlope(last.slope)}, 95% 신뢰구간 ${last.ci[0].toFixed(1)}~${last.ci[1].toFixed(1)}), 같은 기간 100위 진입 문턱은 월 ${th.raw[M.indexOf(last.from)].toFixed(0)}건에서 ${th.raw[n-1].toFixed(0)}건으로 상승하였다. 증가한 자료는 새로운 캐릭터의 진입보다 기존 순위권 캐릭터의 자료 증가로 이어진 것으로 해석된다.`;
   const el = d.elasticity;
   $('abs-figs').innerHTML = [
     [`${last.mean.toFixed(0)}<small>명</small>`, `${last.from} 이후 Danbooru 유효 캐릭터 수의 평균(연 기울기 ${fmtSlope(last.slope)}, 평탄 판정)`],
@@ -815,7 +815,7 @@ function renderResults(){
     const e = s.elasticity;
     $('r-el').innerHTML = `<div><b>방법</b>자료량(순위 깊이 안 자료 합계), 진입 문턱 추세, 유효 캐릭터 수 추세를 첫 12개월 평균이 100이 되도록 지수화하였다.</div>
       <div><b>결과</b>자료량이 1% 증가할 때 진입 문턱은 ${e.threshold.beta.toFixed(2)}%(95% 신뢰구간 ${e.threshold.ci[0].toFixed(2)}~${e.threshold.ci[1].toFixed(2)}), 유효 캐릭터 수는 ${e.eff_n.beta.toFixed(2)}%(${e.eff_n.ci[0].toFixed(2)}~${e.eff_n.ci[1].toFixed(2)}) 증가하였다.</div>
-      <div><b>해석</b>자료량과 진입 문턱은 함께 상승하였으나 유효 캐릭터 수는 거의 변하지 않았다. 증가한 자료는 기존 순위권 캐릭터 간의 경쟁에 흡수된 것으로 해석된다.</div>`;
+      <div><b>해석</b>자료량과 진입 문턱은 함께 상승하였으나 유효 캐릭터 수는 거의 변하지 않았다. 증가한 자료는 주로 기존 순위권 캐릭터의 자료 증가로 이어진 것으로 해석된다.</div>`;
   }
 }
 
@@ -886,7 +886,7 @@ async function renderClasses(){
   }), true);
   $('k-fig').textContent = `${$('k-fig').dataset.n} · ${s.name}`; $('k-sub').textContent = `월별 순위권 구성: ${({tenure:'누적 체류 기간', media:'원작 매체', ip:'작품'})[S.kmode]}`;
   const MMK = {
-    tenure:['캐릭터별로 해당 월까지 순위 깊이 안에 포함된 누적 개월 수를 기준으로 구분하였다. 구간 경계는 위의 슬라이더로 조정할 수 있다.', '장기 비율이 증가하면 기존 캐릭터가 순위권을 고착화하고 있음을, 신규 비율이 증가하면 교체가 빨라지고 있음을 뜻한다.', `왼쪽 어두운 구간은 2014년 12월 이전 기록이 없어 신규 비율이 과대 집계된 기간이다.`],
+    tenure:['캐릭터별로 해당 월까지 순위 깊이 안에 포함된 누적 개월 수를 기준으로 구분하였다. 구간 경계는 위의 슬라이더로 조정할 수 있다.', '장기 비율이 증가하면 기존 캐릭터의 유지 기간이 길어졌음을, 신규 비율이 증가하면 교체가 빨라졌음을 뜻한다.', `왼쪽 어두운 구간은 2014년 12월 이전 기록이 없어 신규 비율이 과대 집계된 기간이다.`],
     media:['캐릭터의 원작 매체(작품 단위 메타데이터)를 기준으로 구분하였다.', '순위권의 크기가 고정된 상태에서 어떤 매체가 점유를 넓혀 왔는지 보여 준다.', '"기타·미상"은 오리지널, 소설, 서양 만화, 매칭되지 않은 작품을 합한 것이다.'],
     ip:['전체 기간 점유 합계 기준 상위 6개 작품과 나머지로 구분하였다.', '특정 작품이 순위권을 얼마나 점유하는지, 대형 작품 출시 이후 구성이 어떻게 변하는지 확인할 수 있다(H5 보조 분석).', '범례를 클릭하면 작품별 표시 여부를 바꿀 수 있다.']
   }[S.kmode];
@@ -971,7 +971,7 @@ function renderMix(m, M, name){
   const dn = keys.filter(k => g[k].slope[2] < 0).map(k => `${lab[k] || k}(${pctf(g[k].first12)}→${pctf(g[k].last12)})`);
   $('a-mix-mm').innerHTML = `<div><b>방법</b>순위 깊이 안 자료를 원작 ${dim === 'country' ? '국가' : '매체'}별로 합산한 점유율이다. 연 변화는 계절 성분을 제거한 뒤 추정한 기울기(%p/년, Newey-West 95% 신뢰구간)이며, *는 p&lt;0.05, **는 p&lt;0.01, ***는 p&lt;0.001이다.</div>
     <div><b>결과</b>${esc(name)}에서 점유율이 유의하게 증가한 구분은 ${esc(up.join(', ') || '없음')}이고, 유의하게 감소한 구분은 ${esc(dn.join(', ') || '없음')}이다.</div>
-    <div><b>해석</b>${dim === 'country' ? '순위권의 크기가 일정한 동안 일본 원작의 비중이 줄고 중국·한국 원작이 그 자리를 차지하였다. 최근 5년의 기울기를 함께 보면 증가세가 이어지는지 정체되었는지 구분할 수 있다.' : '게임 원작이 관측 기간 내내 가장 큰 비중을 차지하였다. 매체 간 비중 변화는 순위권 크기가 고정된 상태에서 일어난 재배분이다.'}</div>`;
+    <div><b>해석</b>${dim === 'country' ? '순위권의 크기가 일정한 동안 일본 원작의 비중이 줄고 중국·한국 원작의 비중이 늘었다. 최근 5년의 기울기를 함께 보면 증가세가 이어지는지 정체되었는지 구분할 수 있다.' : '게임 원작이 관측 기간 내내 가장 큰 비중을 차지하였다. 매체 간 비중 변화는 순위권 크기가 고정된 상태에서 일어난 재배분이다.'}</div>`;
 }
 
 function renderIpConc(m, M, name){
@@ -989,7 +989,7 @@ function renderIpConc(m, M, name){
   const s1 = c[k+'_slope'].first, s2 = c[k+'_slope'].second;
   $('a-ipc-mm').innerHTML = `<div><b>방법</b>캐릭터 점유율을 원작 작품별로 합산하여 유효 작품 수(1/Σs²), 상위 5개 작품 점유율, 순위권에 캐릭터가 있는 작품 수를 계산하였다. 기울기는 관측 기간 전반부와 후반부로 나누어 추정하였다.</div>
     <div><b>결과</b>${esc(L)}${k === 'top5' ? '은' : '는'} 첫 12개월 평균 ${fm(f12)}에서 마지막 12개월 평균 ${fm(l12)}로 변하였다. 연 기울기는 전반부 ${isP ? sgn(s1[0]*100, 1) + '%p' : sgn(s1[0], 2)}${star(s1[3])}, 후반부 ${isP ? sgn(s2[0]*100, 1) + '%p' : sgn(s2[0], 2)}${star(s2[3])}로 추정되었다.</div>
-    <div><b>해석</b>유효 작품 수가 늘고 상위 5개 작품 점유율이 낮아졌다면, 캐릭터 자리의 총량은 일정하더라도 그 자리를 더 많은 작품이 나누어 가지게 되었다는 뜻이다.</div>`;
+    <div><b>해석</b>유효 작품 수가 늘고 상위 5개 작품 점유율이 낮아졌다면, 순위권 캐릭터 수는 일정하더라도 더 많은 작품이 순위권을 나누어 차지하게 되었다는 뜻이다.</div>`;
 }
 
 function rampColor(i, n){ const a = [60,69,158], b = [185,189,249], t = n <= 1 ? 1 : i/(n-1); return `rgb(${a.map((x,j)=>Math.round(x+(b[j]-x)*t)).join(',')})`; }
