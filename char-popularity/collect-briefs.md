@@ -8,10 +8,20 @@ One thread per site, environment Char-popularity. Repo Korrieau/Claude, base bra
 3. Run the smoke command below. Paste its output into `char-popularity/sites/<site>/collect.md` and reply to the
    person in 3 short Korean lines. If the smoke output looks wrong (zero rows, parse errors), stop and message
    the main spec thread with the output; do not edit the parsing yourself unless your model is Sonnet.
-4. Run the full command in the background with `nohup ... > ../data/logs/<site>.out 2>&1 &`.
-   Exit code 3 = blocked: wait 1 hour, run the same command again (it resumes). Never lower the request interval.
-5. Schedule your own check every 2 hours (send_later); on each check report nothing unless blocked or done.
-6. When done: `tar -cJf data-archive/<site>-raw.tar.xz -C data raw/<raw folder>` and commit it with
+4. **Do not run collectors in the background.** The container stops a while after your turn ends, and a
+   background process dies with it. Instead run the full command in the foreground, in chunks, inside your turn:
+   `cd char-popularity/scripts && timeout 570 <full command>; echo exit=$?`
+   - exit=124 means the chunk timed out: normal, run the same line again (every collector resumes from its saved state).
+   - exit=0 means done. exit=3 means blocked: save (next point), schedule a send_later in 1 hour, end the turn.
+   - Never lower the request interval.
+5. **Save after every chunk** to the shared project folder, because the container disk is lost when it stops:
+   `mkdir -p /mnt/project-files/char-popularity-raw && rsync -a char-popularity/data/raw/<raw folder> /mnt/project-files/char-popularity-raw/ && rsync -a char-popularity/data/logs/ /mnt/project-files/char-popularity-raw/logs/`
+   At the start of every turn (and after any restart), restore first:
+   `rsync -a /mnt/project-files/char-popularity-raw/<raw folder name> char-popularity/data/raw/` (if it exists).
+6. Keep running chunks one after another in the same turn until the collector finishes. Before each turn ends,
+   also schedule a send_later in 20 minutes as a backup so the run continues if the turn ends early. Report to the
+   person only when blocked or done.
+7. When done: `tar -cJf data-archive/<site>-raw.tar.xz -C data raw/<raw folder>` and commit it with
    `data/logs/<site>.json` to your branch, push, reply to the person with totals, message the main spec thread.
 Never run `start_all.sh`, `status.sh`, `supervise.sh`. Never touch other sites' files.
 
