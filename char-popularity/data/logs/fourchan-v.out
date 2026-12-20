@@ -1,0 +1,31 @@
+Traceback (most recent call last):
+  File "/root/.local/lib/python3.13/site-packages/requests/models.py", line 1116, in json
+    return complexjson.loads(self.text, **kwargs)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/user/claude/char-popularity/scripts/fourchan.py", line 137, in <module>
+    run_guarded(main)
+    ~~~~~~~~~~~^^^^^^
+  File "/home/user/claude/char-popularity/scripts/common.py", line 177, in run_guarded
+    main()
+    ~~~~^^
+  File "/home/user/claude/char-popularity/scripts/fourchan.py", line 107, in main
+    st["total"][m] = search(a, b)[0]
+                     ~~~~~~^^^^^^
+  File "/home/user/claude/char-popularity/scripts/fourchan.py", line 44, in search
+    j = http.get(API, p).json()
+  File "/root/.local/lib/python3.13/site-packages/requests/models.py", line 1120, in json
+    raise RequestsJSONDecodeError(e.msg, e.doc, e.pos)
+requests.exceptions.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
