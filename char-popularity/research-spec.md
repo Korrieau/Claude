@@ -109,6 +109,10 @@ H1이 맞다면 따라 나올 것으로 예상하는 내용입니다. 지금까�
 | DeviantArt | 됨 | 날짜 필터·태그 없음 | - | 수천 요청 | 보류 |
 | 구글 트렌드 | 429 | 분야 인기 검색어 | - | - | 하루 뒤 시험 |
 
+- 보류: 루리웹, 인벤, 코미케, Lofter
+- 제외 (사용자 판단): VocaDB, Bangumi, 5ch
+- 제외 (막힘): NGA, 바이두 티에바, Tumblr, rule34, warosu, Skeb, MyFigureCollection
+
 - 제외: X, 나무위키, 아카라이브, 네이버, 위키피디아, AO3, Zerochan, anime-pictures, Gelbooru·Safebooru·yande.re
 - 자체 순위를 못 만드는 기존 소스(빌리빌리 검색, 구글 트렌드 키워드 방식, 디시 갤러리 글 수, DLsite, AniList)는 분석 단계 비교용으로만 쓴다
 - 한국·중국 소스가 끝내 불가능하면 한계로 적는다
