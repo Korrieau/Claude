@@ -6,7 +6,6 @@ Progress per site (fraction of the planned work that is saved in the shared fold
   fourchan_a     step 1 (sample) months / 144 counts half, step 2 (exact counts) months / 144 the other half
   ehentai        months saved / 144 (collected newest first)
   dc             step 1 (gallery sizes) counts 10%, step 2 (monthly counts per gallery) 90%
-  danbooru_attrs characters fetched / characters planned
   nico           done (2026-12-20)
 Status: done (100%), running (shared files or log changed in the last 30 minutes), stopped otherwise.
 ETA: from the progress rate between the two latest history rows that differ, KST.
@@ -78,14 +77,8 @@ def dc():
     return 0.1 * step1 + 0.9 * min(done / total, 1), f"1단계 갤러리 {len(g):,}개 확인, 2단계 {done:,}개 집계", mtime(f"{RAW}/raw/dc_all_galleries.json", *files)
 
 
-def attrs():
-    d = load(f"{RAW}/danbooru_attrs.json", {}) or {}
-    plan = 32126
-    return min(len(d) / plan, 1), f"{len(d):,}/{plan:,}명", mtime(f"{RAW}/danbooru_attrs.json")
-
-
 SITES = [("pixiv_ranking", "Pixiv 랭킹 보강", pixiv), ("reddit", "레딧 보강", reddit), ("fourchan_a", "4chan /a/", fourchan),
-         ("ehentai", "e-hentai", ehentai), ("dc", "디시인사이드", dc), ("danbooru_attrs", "Danbooru 캐릭터 속성", attrs),
+         ("ehentai", "e-hentai", ehentai), ("dc", "디시인사이드", dc),
          ("nico", "니코니코 보강", lambda: (1.0, "144/144개월", None))]
 
 
