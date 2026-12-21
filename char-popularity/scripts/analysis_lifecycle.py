@@ -47,7 +47,7 @@ def km_curve(dur, cen, H=36):
 
 
 
-IPNAME_FIX = {"fate_(series)": "Fate 시리즈", "zenless_zone_zero": "젠레스 존 제로", "honkai_(series)": "붕괴 시리즈",
+IPNAME_FIX = {"fate_(series)": "Fate 시리즈", "zenless_zone_zero": "젠레스 존 제로", "honkai_impact_3rd": "붕괴3rd", "honkai:_star_rail": "붕괴 스타레일",
               "cho_kaguya-hime!": "초 가구야 공주!"}
 
 

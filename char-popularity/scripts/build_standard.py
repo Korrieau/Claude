@@ -15,6 +15,7 @@ import json
 import os
 
 from common import CSV, RAW, load_json, save_json
+import cleaning
 
 ROOT = os.path.dirname(RAW)
 OUT = os.path.join(ROOT, "standard")
@@ -37,15 +38,27 @@ if os.path.exists(os.path.join(ROOT, "ip_meta_extra.tsv")):
             extra[r["ip"]] = r
 
 
+def _known(v):
+    return v if v and v != "unknown" else ""
+
+
 def info(tag):
-    m = master.get(tag, {})
-    ip = m.get("ip") or (char_ip.get(tag) or {}).get("ip") or ""
+    ip, _src, m = cleaning.resolve(tag)
+    m = m if (m and m.get("tag") == tag) else (cleaning.MASTER.get(tag) or {})
     meta = ip_meta.get(ip, {})
     ex = extra.get(ip, {})
+    fill = cleaning.FILL.get(ip, {})
+    same_ip = m.get("ip") == ip  # master media/country describe the master IP only
     return {"name_en": m.get("name_en") or tag.split("_(")[0].replace("_", " ").title(),
             "name_ja": m.get("name_ja", ""), "name_ko": m.get("name_ko", ""), "ip": ip,
-            "ip_name_ko": meta.get("ko", ""), "media": m.get("media") or meta.get("media") or ex.get("media", ""),
-            "ip_country": m.get("ip_country") or meta.get("country") or ex.get("country", "")}
+            "ip_name_ko": meta.get("ko", ""),
+            "media": (same_ip and _known(m.get("media"))) or _known(meta.get("media")) or _known(ex.get("media"))
+            or _known(fill.get("media")) or ("unknown" if ip else ""),
+            "ip_country": (same_ip and _known(m.get("ip_country"))) or _known(meta.get("country"))
+            or _known(ex.get("country")) or _known(fill.get("country")) or ("unknown" if ip else "")}
+
+
+CLEAN_LOG = {}
 
 
 def depth_of(table):
@@ -66,6 +79,9 @@ def depth_of(table):
 
 def emit(site, table, method, version, unit="character", month_tz="UTC"):
     """table: list of dicts with subsource, month, character, items, month_total, score_sum, adult_items."""
+    if unit == "character":
+        table, log = cleaning.clean_table(site, table)
+        CLEAN_LOG[site] = dict(log)
     depth = depth_of(table)
     first = {}
     for r in sorted(table, key=lambda r: r["month"]):
@@ -202,4 +218,5 @@ if files:
                               unit="work")
 
 save_json(os.path.join(OUT, "_depth.json"), depths)
+save_json(os.path.join(OUT, "_clean_log.json"), CLEAN_LOG)
 print(json.dumps(depths))
