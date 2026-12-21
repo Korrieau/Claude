@@ -22,7 +22,7 @@ from analysis_traits import load_traits
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
-RD = os.path.join(ROOT, "report", "data")
+RD = os.environ.get("RD_DIR") or os.path.join(ROOT, "report", "data")
 SITES = ["danbooru", "pixiv_ranking", "nico"]
 GENRE = {r["ip"]: r["genre"] for r in csv.DictReader(open(os.path.join(ROOT, "data", "csv", "ip-game-genre.csv"), encoding="utf-8"))}
 COLS = ["tag", "name", "ip", "ip_name", "media", "country", "enter", "settle", "peak", "decline", "last", "months",

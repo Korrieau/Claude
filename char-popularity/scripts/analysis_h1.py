@@ -39,7 +39,7 @@ from common import RAW
 
 ROOT = os.path.dirname(RAW)
 STD = os.path.join(ROOT, "standard")
-OUT = os.path.join(ROOT, "analysis")
+OUT = os.environ.get("H1_OUT") or os.path.join(ROOT, "analysis")
 os.makedirs(OUT, exist_ok=True)
 FULL_VOLUME = {"danbooru", "reddit", "fourchan_a", "fourchan_v", "fourchan_vg", "ehentai", "dcinside"}
 
@@ -179,7 +179,7 @@ def event_type(rows, depth):
 
 def run(site):
     rows = load(site)
-    depth = int(next(iter(rows.values()))[0]["depth"])
+    depth = min(int(next(iter(rows.values()))[0]["depth"]), int(os.environ.get("DEPTH_CAP", 10**6)))
     res = {"site": site, "depth": depth, "reference_only": depth < 50}
     if depth < 10:
         res["note"] = "depth below 10: no H1 metrics"

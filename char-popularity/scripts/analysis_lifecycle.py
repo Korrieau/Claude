@@ -20,7 +20,7 @@ import pandas as pd
 from analysis_market import load
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "data", "analysis")
+OUT = os.environ.get("LIFE_OUT") or os.path.join(ROOT, "data", "analysis")
 MEDIA = {"game": "game", "anime": "anime", "manga": "manga", "novel": "novel", "vtuber": "vtuber"}  # rest -> other
 COUNTRY = {"JP": "JP", "CN": "CN", "KR": "KR", "US": "US"}
 
@@ -115,7 +115,7 @@ def explore(site, full, months, K, depth, char_rows, gap_months):
 def run(site):
     d, months = load(site)
     depth = int(d["depth"].iloc[0])
-    K = min(depth, 100)
+    K = min(depth, int(os.environ.get("BAND_K", 100)))  # BAND_K: robustness runs only
     full = d[d["rank"] <= depth]
     d = d[d["rank"] <= K]
     T = len(months)

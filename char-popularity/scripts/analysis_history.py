@@ -13,7 +13,7 @@ import json, os, statistics as st
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA = os.path.join(HERE, "..", "report", "data")
+DATA = os.environ.get("RD_DIR") or os.path.join(HERE, "..", "report", "data")
 SITES = ["danbooru", "pixiv_ranking", "nico"]
 GAP = {"nico": {"2024-06", "2024-07"}}
 ERAS = [("2014~2016", 2014, 2016), ("2017~2019", 2017, 2019), ("2020~2022", 2020, 2022), ("2023~2026", 2023, 2026)]
@@ -74,7 +74,7 @@ def era_of(year):
 
 def run(site):
     X = json.load(open(os.path.join(DATA, f"explore-{site}.json")))
-    M = X["months"]; T = len(M); depth = X["depth"]
+    M = X["months"]; T = len(M); depth = min(X["depth"], int(os.environ.get("DEPTH_CAP", 10**6)))
     valid = [m not in GAP.get(site, set()) for m in M]
     ic = {c: i for i, c in enumerate(X["ip_cols"])}
     ips = {}
