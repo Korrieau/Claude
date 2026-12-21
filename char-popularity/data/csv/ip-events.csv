@@ -10,6 +10,7 @@ ip,month,type,label
 프리큐어,2023-02,anime_tv,히로가루 스카이 프리큐어 방영
 프리큐어,2024-02,anime_tv,원더풀 프리큐어 방영
 프리큐어,2025-02,anime_tv,키미토 아이돌 프리큐어 방영
+프리큐어,2026-02,anime_tv,명탐정 프리큐어 방영
 포켓몬스터,2016-07,game_launch,포켓몬 GO 출시
 포켓몬스터,2016-11,game_launch,썬·문 발매
 포켓몬스터,2018-11,game_launch,레츠고 피카츄·이브이 발매
@@ -47,10 +48,10 @@ ip,month,type,label
 홀로라이브,2024-06,other,EN Justice 데뷔
 니지산지,2018-02,other,니지산지 1기생 데뷔
 니지산지,2021-05,other,NIJISANJI EN 데뷔
-페이트 그랜드 오더,2015-07,game_launch,FGO 일본 출시
-페이트 그랜드 오더,2017-06,game_global,FGO 북미 출시
-페이트 그랜드 오더,2018-04,game_update,제2부 시작
-페이트 그랜드 오더,2019-10,anime_tv,절대마수전선 바빌로니아 방영
+페이트 시리즈,2015-07,game_launch,FGO 일본 출시
+페이트 시리즈,2017-06,game_global,FGO 북미 출시
+페이트 시리즈,2018-04,game_update,제2부 시작
+페이트 시리즈,2019-10,anime_tv,절대마수전선 바빌로니아 방영
 주문은 토끼입니까,2015-10,anime_tv,2기 방영
 주문은 토끼입니까,2017-11,anime_film,극장판 개봉
 주문은 토끼입니까,2020-10,anime_tv,3기 방영

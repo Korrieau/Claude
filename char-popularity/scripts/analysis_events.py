@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RD = os.path.join(ROOT, "report", "data")
 SITES = ["danbooru", "pixiv_ranking", "nico"]
 # live-service games: yearly anniversary in the month of the first launch
-LIVE = {"페이트 그랜드 오더": "2015-07", "우마무스메": "2021-02", "그랑블루 판타지": "2014-03", "명일방주": "2019-05",
+LIVE = {"페이트 시리즈": "2015-07", "우마무스메": "2021-02", "그랑블루 판타지": "2014-03", "명일방주": "2019-05",
         "벽람항로": "2017-09", "블루 아카이브": "2021-02", "원신": "2020-09", "붕괴 스타레일": "2023-04",
         "프로젝트 세카이": "2020-09", "소녀전선": "2016-05", "goddess_of_victory:_nikke": "2022-11",
         "wuthering_waves": "2024-05", "프린세스 커넥트": "2018-02", "도검난무": "2015-01", "포켓몬스터": None}
