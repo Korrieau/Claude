@@ -51,6 +51,28 @@ nav.idx a:hover{background:rgba(255,255,255,.08)}
 nav.idx a[aria-current=page]{background:var(--primary)}
 
 .view{display:none}.view.on{display:block}
+.wrap.wide{max-width:1600px;padding-top:24px;padding-bottom:48px}
+.xbtn{flex:none;margin-left:12px;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:var(--green);color:#0a0d3a;font:700 14px var(--f);text-decoration:none;white-space:nowrap}.xbtn[aria-current=page]{background:var(--primary);color:#fff}:root[data-theme=light] .xbtn{color:#fff}.xbtn+.themebtn{margin-left:8px}
+@media(max-width:1500px){.mark small{display:none}}
+.cxhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}.cxhead>div{display:flex;align-items:center;gap:12px}.cxh{font-size:clamp(18px,2vw,24px);margin:0;max-width:none}
+.cxbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.cxsearch{position:relative;flex:1 1 360px;min-width:0}.cxsearch .inp{width:100%;height:48px;font-size:16px;padding:0 16px}
+.cxres{position:absolute;z-index:20;left:0;right:0;top:52px;max-height:min(60vh,480px);overflow-y:auto;background:var(--card);border:1px solid var(--hair);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.35);padding:6px}
+.cxres button{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:500 15px var(--f);text-align:left;cursor:pointer}
+.cxres button:hover,.cxres button.act{background:var(--card2)}.cxres small{color:var(--muted);font-size:12px;margin-left:auto;white-space:nowrap}
+.cxres .ty{flex:none;font:700 11px var(--f);padding:2px 8px;border-radius:8px;background:var(--card2);color:var(--muted)}.cxres .ty.i{background:rgba(88,101,242,.25);color:var(--ink)}.cxres .ty.g{background:rgba(53,237,126,.18);color:var(--green)}
+.cxctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cxopts{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;padding:14px 16px;background:var(--card);border-radius:16px}.cxopts[hidden]{display:none}.cxopts>div{display:flex;align-items:center;gap:8px}
+.cxpre{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.cxpre #cx-pre{display:flex;flex-wrap:wrap;gap:6px}
+.cxpre button{height:32px;padding:0 12px;border:1px solid var(--hair);border-radius:16px;background:transparent;color:var(--text);font:500 13px var(--f);cursor:pointer}.cxpre button:hover{background:var(--card2)}
+.cxchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;min-height:36px}
+.cxchips .chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 4px 0 12px;border-radius:18px;background:var(--card);border:1px solid var(--hair);color:var(--ink);font:600 14px var(--f)}
+.cxchips .chip.off{opacity:.4}.cxchips .chip i{width:14px;height:4px;border-radius:2px;flex:none}.cxchips .chip button{border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:0 4px;height:32px}
+.cxchips .chip .nm{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cxchips .chip .x{width:28px;border-radius:14px;color:var(--muted)}.cxchips .chip .x:hover{background:var(--card2)}
+.cxchips .chip .add{font-size:12px;color:var(--muted);border-left:1px solid var(--hair);border-radius:0}.cxchips .clr{height:36px;padding:0 12px;border:0;background:transparent;color:var(--muted);font:500 13px var(--f);cursor:pointer;text-decoration:underline}
+.cxchart{width:100%;height:max(520px,calc(100vh - 110px));background:var(--card);border-radius:20px;padding:8px 4px 0;box-sizing:border-box}
+.cxsum,.cxhelp{margin-top:20px}.cxsum h3,.cxhelp h3{margin:0;font:800 16px var(--disp);color:var(--ink)}
+#cx-tbl td:first-child{white-space:nowrap}
+@media(max-width:768px){.wrap.wide{padding-top:14px}.cxhead{margin-bottom:10px}.cxhead .eyebrow{display:none}.cxsearch{flex-basis:100%}.cxsearch .inp{height:44px}.cxbar{gap:8px}.cxctl{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cxctl::-webkit-scrollbar,.cxpre #cx-pre::-webkit-scrollbar,.cxchips::-webkit-scrollbar{display:none}.cxctl .seg{flex:none;flex-wrap:nowrap}.cxctl .seg button{height:34px;padding:0 10px;font-size:13px;white-space:nowrap}.cxctl .btn{flex:none;height:34px}.cxpre{margin-top:10px;flex-wrap:nowrap}.cxpre>.lb{display:none}.cxpre #cx-pre{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cxpre button{flex:none}.cxchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px 0 6px}.cxchips .chip{flex:none}.cxchips .chip .nm{max-width:140px}.cxopts{flex-direction:column;gap:10px}.cxchart{height:max(420px,calc(100svh - 130px));border-radius:16px;padding:4px 0 0}.xbtn{height:32px;padding:0 10px;font-size:13px}.themebtn{padding:0 8px}}
 .subh{margin:48px 0 16px;font:800 18px/1.3 var(--disp);color:#fff;letter-spacing:.005em}
 .head+.subh{margin-top:8px}
 
@@ -208,6 +230,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <nav class="idx" id="nav">
       <a href="#abstract">Abstract</a><a href="#introduction">Introduction</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#discussion">Discussion</a><a href="#conclusion">Conclusion</a>
     </nav>
+    <a href="#explore" class="xbtn" id="xbtn">📈 직접 비교</a>
     <button class="themebtn" id="themebtn" type="button" aria-label="화면 밝기 전환">☀ 밝게</button>
   </div>
 </header>
@@ -397,40 +420,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="ctl sticky"><div><span class="lb">분석 사이트 <small>(사이트 선택이 따로 없는 그림)</small></span><div class="seg" id="a-site"></div></div></div>
     <div class="part" id="part-data"><div class="eyebrow">자료 개요</div><h2>가설을 검토하기 전에 자료의 모습부터 본다</h2><p class="body">가설을 검토하기에 앞서, 분석에 사용한 순위 자료가 어떤 모습인지를 먼저 제시한다. 이 부분의 그림과 표는 어떤 가설도 판정하지 않으며, 이후의 결과를 읽을 때 기준이 되는 기초 자료이다. 첫 절의 탐색 도구에서는 캐릭터나 작품을 직접 골라 순위권 진입, 안착, 정점, 하락 시점을 비교할 수 있다. 이어지는 절들은 Danbooru 상위 1,000명의 기술 통계, 연도별 상위 캐릭터와 작품, 월별 순위표와 캐릭터별 순위 추이를 차례로 제시한다.</p></div>
 <h3 class="subh">3.1 캐릭터·작품 생애 비교</h3>
-    <p class="body">캐릭터나 작품을 골라 순위권에 들어오고, 안착하고, 정점에 이르고, 하락한 시점을 나란히 비교한다. 이 도구는 아래의 조건 필터와 관계없이 각 사이트의 순위권 전체를 사용한다.</p>
-    <div class="card" id="xp">
-      <div class="ch"><div><div class="eyebrow" id="x-fig" data-n="그림 2">그림 2</div><h3>선택한 대상의 월별 추이와 생애 시점</h3></div><span class="note" id="x-load" style="margin:0" aria-live="polite"></span></div>
-      <p class="body" style="margin:0 0 16px">비교할 캐릭터나 작품을 최대 8개까지 골라 진입, 안착, 정점, 하락, 마지막 시점과 월별 추이를 나란히 볼 수 있다. 아래 목록은 조건에 맞는 대상 전체이며, 행을 누르면 비교에 추가된다.</p>
-      <div class="ctl" style="background:var(--card2)">
-        <div><span class="lb">사이트</span><div class="seg" id="x-site"></div></div>
-        <div><span class="lb">비교 대상</span><div class="seg" id="x-mode"><button data-v="char" aria-pressed="true">캐릭터</button><button data-v="ip" aria-pressed="false">작품</button></div></div>
-        <div><span class="lb">가로축</span><div class="seg" id="x-axis"><button data-v="date" aria-pressed="true">날짜</button><button data-v="rel" aria-pressed="false">진입 후 개월</button></div></div>
-        <div><span class="lb">지표</span><div class="seg" id="x-metric"></div></div>
-      </div>
-      <div class="ctl" style="background:var(--card2)">
-        <div><span class="lb">검색</span><input type="search" id="x-q" class="inp" placeholder="이름·작품 검색"></div>
-        <div><span class="lb">매체</span><select id="x-md" class="inp sel"></select></div>
-        <div><span class="lb">원작 국가</span><select id="x-co" class="inp sel"></select></div>
-        <div><span class="lb">상태</span><select id="x-st" class="inp sel"><option value="">전체</option><option value="settled">안착 중</option><option value="declined">안착 후 하락</option><option value="active">순위권 (안착 전)</option><option value="left">이탈</option><option value="ever">안착 경험 있음</option></select></div>
-        <div><span class="lb">진입 연도</span><select id="x-y0" class="inp sel"></select> ~ <select id="x-y1" class="inp sel"></select></div>
-        <div id="x-ipw"><span class="lb">작품</span><select id="x-ip" class="inp sel"></select></div>
-      </div>
-      <div class="grid g2" style="gap:16px;align-items:start">
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="lb" id="x-cnt" style="margin:0"></span><span><button class="btn" id="x-addtop">상위 8개 비교</button></span></div>
-          <div class="scroll" style="max-height:340px;overflow-y:auto"><table id="x-list"></table></div>
-        </div>
-        <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="lb" style="margin:0">비교 중 (최대 8개)</span><button class="btn" id="x-clear">모두 지우기</button></div>
-          <div id="x-sel" class="xsel"></div>
-          <p class="note" id="x-hint">목록의 행을 누르면 여기에 추가된다. 다시 누르면 빠진다.</p>
-        </div>
-      </div>
-      <div class="chart" id="c-xln" role="img" aria-label="선택한 대상의 월별 추이"></div>
-      <p class="note">선 위의 표시는 ◆ 진입, ● 정점, ▲ 안착, ▼ 하락 시점이다. 선이 끊긴 달은 그 대상이 순위권 밖에 있었던 달이다. 그래프 아래 막대를 끌거나 화면을 두 손가락으로 벌리면 기간을 확대할 수 있다.</p>
-      <div class="scroll"><table id="x-tbl"></table></div>
-      <div class="mm"><div><b>시점 정의</b>진입은 상위 K위(K = 순위 깊이와 100 중 작은 값)에 처음 든 달, 안착은 최근 12개월 중 9개월 이상 상위 K위에 있게 된 첫 달, 하락은 안착 후 그 수가 6개월 미만으로 줄어든 첫 달이다. 작품은 소속 캐릭터가 한 명이라도 상위 K위에 있으면 순위권에 있는 것으로 보았다.</div><div><b>지표</b>캐릭터의 순위는 사이트의 순위 깊이 전체(Danbooru 1,000위)에서 구하였다. 작품의 점유율은 상위 K위 캐릭터 자료 합계 중 해당 작품의 비율이다.</div><div><b>진입 후 개월</b>각 대상의 진입 달을 0으로 맞추어, 출시 시기가 다른 대상의 생애 속도를 직접 비교할 수 있게 하였다.</div></div>
-    </div>
+    <p class="body">이 절에서 쓰던 비교 기능은 위쪽 메뉴의 <a href="#explore">직접 비교</a> 탭으로 옮겼다. 그 탭에서는 캐릭터, 작품, 매체·게임 장르·원작 국가 집단을 여러 개 골라 하나의 큰 그래프에 겹쳐 볼 수 있고, 점유율·게시물 수·순위·순위권 캐릭터 수를 바꾸어 볼 수 있다. 진입, 안착, 정점, 하락 시점을 나란히 비교하는 표도 같은 탭 아래쪽에 있다. 본문의 각 절에 나오는 캐릭터와 작품의 흐름을 독자가 직접 확인할 때 이 탭을 사용하면 된다.</p>
 
 <details class="card filt"><summary><b>조건을 바꾸어 다시 계산하기</b> <span class="note">선택 사항 · 기본값은 전체 자료</span></summary>
       <p class="note">순위 구간, 공백 허용, 등급, 기간, 매체, 원작 국가를 바꾸면 3.2~3.5절, 3.9절, 3.13절, 3.16절, 3.19절, 3.22절, 3.30절의 그림과 표가 조건에 맞는 캐릭터만으로 다시 계산된다. 캐릭터 이름을 누르면 3.5절의 비교 그림에 추가된다. 가설 판정에 쓴 수치는 모두 기본값 기준이다.</p>
@@ -1032,7 +1022,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="card">
       <div class="ch"><div><div class="eyebrow">표 36</div><h3>작품 안의 캐릭터</h3></div><div class="seg" id="ipp-site3"></div></div>
       <div class="scroll" style="max-height:480px"><table id="ipp-chars"><thead><tr><th>캐릭터</th><th>진입</th><th>안착</th><th>정점</th><th>하락</th><th>마지막</th><th class="n">순위권 개월</th><th class="n">최고 순위</th><th>상태</th><th></th></tr></thead><tbody></tbody></table></div>
-      <p class="note">해당 사이트 순위권에 든 적 있는 이 작품의 캐릭터 전부를 최고 순위 순으로 나열하였다. "비교"를 누르면 3.1절 비교 기능에 추가된다.</p>
+      <p class="note">해당 사이트 순위권에 든 적 있는 이 작품의 캐릭터 전부를 최고 순위 순으로 나열하였다. "비교"를 누르면 위쪽 메뉴의 직접 비교 탭에 추가된다.</p>
     </div>
     <div class="card">
       <div class="ch"><div><div class="eyebrow">그림 40</div><h3>캐릭터 외형: 작품과 사이트 평균의 차이</h3></div></div>
@@ -1344,6 +1334,72 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
   </div>
 </section>
 
+
+<section class="view" id="v-explore" data-view="explore">
+  <div class="wrap wide">
+    <div class="cxhead"><div><div class="eyebrow blue">직접 비교</div><h2 class="cxh">캐릭터·작품·집단 추이 비교</h2></div>
+      <p class="note" id="cx-load" aria-live="polite"></p></div>
+    <div class="cxbar">
+      <div class="cxsearch"><input type="search" id="cx-q" class="inp" placeholder="캐릭터·작품·장르 검색 (예: 원신, 호시노, 가챠)" autocomplete="off" aria-label="비교할 대상 검색"><div id="cx-res" class="cxres" role="listbox" hidden></div></div>
+      <div class="cxctl">
+        <div class="seg" id="cx-site" aria-label="사이트"></div>
+        <div class="seg" id="cx-met" aria-label="지표"><button data-v="share" aria-pressed="true">점유율</button><button data-v="items" aria-pressed="false">게시물 수</button><button data-v="rank" aria-pressed="false">순위</button><button data-v="nchars" aria-pressed="false">순위권 캐릭터 수</button></div>
+        <button class="btn" id="cx-more" aria-expanded="false">옵션 ▾</button>
+      </div>
+    </div>
+    <div class="cxopts" id="cx-opts" hidden>
+      <div><span class="lb">값</span><div class="seg" id="cx-norm"><button data-v="raw" aria-pressed="true">원값</button><button data-v="peak" aria-pressed="false">정점=100</button></div></div>
+      <div><span class="lb">평균</span><div class="seg" id="cx-sm"><button data-v="1" aria-pressed="false">월별</button><button data-v="3" aria-pressed="true">3개월</button><button data-v="6" aria-pressed="false">6개월</button></div></div>
+      <div><span class="lb">세로축</span><div class="seg" id="cx-scale"><button data-v="lin" aria-pressed="true">일반</button><button data-v="log" aria-pressed="false">로그</button></div></div>
+      <div><span class="lb">가로축</span><div class="seg" id="cx-axis"><button data-v="date" aria-pressed="true">날짜</button><button data-v="rel" aria-pressed="false">첫 등장 후 개월</button></div></div>
+      <div><span class="lb">이름표</span><div class="seg" id="cx-lab"><button data-v="on" aria-pressed="true">선 끝에 표시</button><button data-v="off" aria-pressed="false">끄기</button></div></div>
+    </div>
+    <div class="cxpre"><span class="lb">빠른 선택</span><div id="cx-pre"></div></div>
+    <div class="cxchips" id="cx-chips"></div>
+    <div class="cxchart" id="c-cx" role="img" aria-label="선택한 대상의 월별 추이"></div>
+    <p class="note" id="cx-note"></p>
+    <div class="card cxsum"><h3>선택한 대상의 요약</h3><p class="note" style="margin:4px 0 12px">현재 지표와 사이트 기준이다. 정점은 월별 값 기준(평균 적용 전), 최근은 마지막 달 값이다. 선이 비어 있는 달은 그 대상이 수집된 순위 목록 밖에 있었던 달이다.</p>
+      <div class="scroll"><table id="cx-tbl"></table></div></div>
+    <div class="card cxhelp"><h3>읽는 법</h3>
+      <p class="body"><b>점유율</b>은 그 달 순위 목록 전체의 게시물(Pixiv는 랭킹 작품, 니코니코는 영상) 가운데 해당 대상이 차지한 비율이다. 전체 그림 수가 해마다 늘었기 때문에 시기를 비교할 때는 게시물 수보다 점유율이 공정하다. <b>게시물 수</b>는 절대량이며, 같은 시기 안에서 크기를 비교할 때 쓴다. <b>순위</b>는 캐릭터에만 있고, <b>순위권 캐릭터 수</b>는 작품과 집단에만 있다. 작품 점유율은 그 작품 캐릭터들의 점유율 합이고, 집단(매체·게임 장르·원작 국가)은 해당 작품들의 합이다.</p>
+      <p class="body"><b>정점=100</b>을 고르면 대상마다 자기 정점을 100으로 맞추어 크기가 다른 대상의 오르내림 모양을 비교할 수 있다. <b>첫 등장 후 개월</b>을 고르면 대상마다 처음 순위에 든 달을 0으로 맞추어, 출시 시기가 다른 작품의 초반 흐름을 겹쳐 볼 수 있다. 칩을 누르면 선을 잠시 숨기고, ✕를 누르면 뺀다. 작품 칩의 "캐릭터 +"는 그 작품의 상위 캐릭터를 함께 추가한다. 그래프 아래 막대를 끌거나 두 손가락으로 벌리면 기간을 확대할 수 있다.</p>
+      <p class="note">한 번에 최대 10개까지 겹쳐 볼 수 있다. 고른 대상은 이 기기에 저장되어 다음에 열 때 유지된다. 자료는 한 사이트에서 3개월 미만이면서 300위 안에 든 적이 없는 캐릭터와 3개월 미만 작품을 제외하였다.</p></div>
+    <div style="margin-top:24px"><div class="card" id="xp">
+      <div class="ch"><div><div class="eyebrow" id="x-fig" data-n="생애 시점 비교">생애 시점 비교</div><h3>선택한 대상의 월별 추이와 생애 시점</h3></div><span class="note" id="x-load" style="margin:0" aria-live="polite"></span></div>
+      <p class="body" style="margin:0 0 16px">비교할 캐릭터나 작품을 최대 8개까지 골라 진입, 안착, 정점, 하락, 마지막 시점과 월별 추이를 나란히 볼 수 있다. 아래 목록은 조건에 맞는 대상 전체이며, 행을 누르면 비교에 추가된다.</p>
+      <div class="ctl" style="background:var(--card2)">
+        <div><span class="lb">사이트</span><div class="seg" id="x-site"></div></div>
+        <div><span class="lb">비교 대상</span><div class="seg" id="x-mode"><button data-v="char" aria-pressed="true">캐릭터</button><button data-v="ip" aria-pressed="false">작품</button></div></div>
+        <div><span class="lb">가로축</span><div class="seg" id="x-axis"><button data-v="date" aria-pressed="true">날짜</button><button data-v="rel" aria-pressed="false">진입 후 개월</button></div></div>
+        <div><span class="lb">지표</span><div class="seg" id="x-metric"></div></div>
+      </div>
+      <div class="ctl" style="background:var(--card2)">
+        <div><span class="lb">검색</span><input type="search" id="x-q" class="inp" placeholder="이름·작품 검색"></div>
+        <div><span class="lb">매체</span><select id="x-md" class="inp sel"></select></div>
+        <div><span class="lb">원작 국가</span><select id="x-co" class="inp sel"></select></div>
+        <div><span class="lb">상태</span><select id="x-st" class="inp sel"><option value="">전체</option><option value="settled">안착 중</option><option value="declined">안착 후 하락</option><option value="active">순위권 (안착 전)</option><option value="left">이탈</option><option value="ever">안착 경험 있음</option></select></div>
+        <div><span class="lb">진입 연도</span><select id="x-y0" class="inp sel"></select> ~ <select id="x-y1" class="inp sel"></select></div>
+        <div id="x-ipw"><span class="lb">작품</span><select id="x-ip" class="inp sel"></select></div>
+      </div>
+      <div class="grid g2" style="gap:16px;align-items:start">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="lb" id="x-cnt" style="margin:0"></span><span><button class="btn" id="x-addtop">상위 8개 비교</button></span></div>
+          <div class="scroll" style="max-height:340px;overflow-y:auto"><table id="x-list"></table></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span class="lb" style="margin:0">비교 중 (최대 8개)</span><button class="btn" id="x-clear">모두 지우기</button></div>
+          <div id="x-sel" class="xsel"></div>
+          <p class="note" id="x-hint">목록의 행을 누르면 여기에 추가된다. 다시 누르면 빠진다.</p>
+        </div>
+      </div>
+      <div class="chart" id="c-xln" role="img" aria-label="선택한 대상의 월별 추이"></div>
+      <p class="note">선 위의 표시는 ◆ 진입, ● 정점, ▲ 안착, ▼ 하락 시점이다. 선이 끊긴 달은 그 대상이 순위권 밖에 있었던 달이다. 그래프 아래 막대를 끌거나 화면을 두 손가락으로 벌리면 기간을 확대할 수 있다.</p>
+      <div class="scroll"><table id="x-tbl"></table></div>
+      <div class="mm"><div><b>시점 정의</b>진입은 상위 K위(K = 순위 깊이와 100 중 작은 값)에 처음 든 달, 안착은 최근 12개월 중 9개월 이상 상위 K위에 있게 된 첫 달, 하락은 안착 후 그 수가 6개월 미만으로 줄어든 첫 달이다. 작품은 소속 캐릭터가 한 명이라도 상위 K위에 있으면 순위권에 있는 것으로 보았다.</div><div><b>지표</b>캐릭터의 순위는 사이트의 순위 깊이 전체(Danbooru 1,000위)에서 구하였다. 작품의 점유율은 상위 K위 캐릭터 자료 합계 중 해당 작품의 비율이다.</div><div><b>진입 후 개월</b>각 대상의 진입 달을 0으로 맞추어, 출시 시기가 다른 대상의 생애 속도를 직접 비교할 수 있게 하였다.</div></div>
+    </div>
+    </div>
+  </div>
+</section>
 
 </main>
 <footer><div class="wrap">
@@ -2874,7 +2930,170 @@ async function initIpp(){
     if (x.site !== S.ipp.site){ x.site = S.ipp.site; x.sel = {char:[], ip:[]}; x.ip = ''; $('x-site').querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', z.dataset.v === x.site)); }
     x.mode = 'char'; $('x-mode').querySelectorAll('button').forEach(z => z.setAttribute('aria-pressed', z.dataset.v === 'char'));
     if (!x.sel.char.some(s => s.id === id)) xtoggle(id); else renderExplore();
-    b.textContent = '추가됨'; });
+    if (S.cx.site !== S.ipp.site){ S.cx.site = S.ipp.site; cxSegSync(); } cxAdd('c:' + id, true);
+    b.textContent = '직접 비교 탭에 추가됨'; });
+}
+
+/* ---------- free compare tab ---------- */
+const CXPAL = ['#7c86f6','#24a95d','#e24fb8','#1597d6','#c98a0a','#f0603d','#8fd4ff','#9be36b','#ff9ecb','#b9bdf9'];
+const CXMAX = 10, CXD = {};
+const CXTY = {c:'캐릭터', i:'작품', g:'집단'};
+S.cx = {site:'danbooru', met:'share', norm:'raw', sm:3, scale:'lin', axis:'date', lab:'on', sel:[], off:{}};
+try { const sv = JSON.parse(localStorage.getItem('ccr-cx') || 'null'); if (sv && Array.isArray(sv.sel)) Object.assign(S.cx, sv, {off:{}}); } catch(e){}
+const cxSave = () => { try { localStorage.setItem('ccr-cx', JSON.stringify({site:S.cx.site, met:S.cx.met, norm:S.cx.norm, sm:S.cx.sm, scale:S.cx.scale, axis:S.cx.axis, lab:S.cx.lab, sel:S.cx.sel})); } catch(e){} };
+const cxUnsparse = (a, T) => { const v = Array(T).fill(0); if (!a || a.length < 2) return v; for (let k = 1; k < a.length; k++) v[a[0] + k - 1] = a[k]; return v; };
+async function cxdata(site){
+  if (CXD[site]) return CXD[site];
+  $('cx-load').textContent = '자료 불러오는 중…';
+  const X = await getJSON('data/compare-' + site + '.json', n => $('cx-load').textContent = '자료 불러오는 중 ' + (n/1048576).toFixed(1) + ' MB');
+  $('cx-load').textContent = '';
+  const M = X.months, T = M.length, tot = X.total, ipName = {}, by = {};
+  X.ips.forEach(r => ipName[r[0]] = r[1]);
+  const GEN = {gacha:'수집형 가챠', gacha_idol:'리듬·아이돌 가챠', console:'콘솔·PC', indie:'인디·동인', online:'온라인', fighting:'격투', vn_adult:'비주얼 노벨·성인'};
+  const idx = [];
+  X.chars.forEach(r => { const k = 'c:' + r[0]; by[k] = {key:k, t:'c', id:r[0], name:r[1], ip:r[2], it:r[4], rk:r[5], score:r[3]};
+    idx.push({key:k, t:'c', name:r[1], sub:ipName[r[2]] || hn(r[2]), hay:(r[1] + ' ' + r[0] + ' ' + (ipName[r[2]] || '') + ' ' + r[2]).toLowerCase(), score:r[3]}); });
+  X.ips.forEach(r => { const k = 'i:' + r[0]; by[k] = {key:k, t:'i', id:r[0], name:r[1], media:r[2], co:r[3], genre:r[4], it:r[6], nc:r[7], score:r[5]};
+    idx.push({key:k, t:'i', name:r[1], sub:[MED[r[2]] || r[2], GEN[r[4]] || '', CTRY[r[3]] || ''].filter(Boolean).join(' · '), hay:(r[1] + ' ' + r[0] + ' ' + (GEN[r[4]] || '')).toLowerCase(), score:r[5] * 3}); });
+  X.groups.forEach(r => { const k = 'g:' + r[0]; by[k] = {key:k, t:'g', id:r[0], name:r[1], it:r[3], nc:r[4], score:1e12};
+    idx.push({key:k, t:'g', name:r[1], sub:'작품 묶음', hay:r[1].toLowerCase() + ' ' + r[0], score:1e12}); });
+  return CXD[site] = {M, T, tot, by, idx, chars:X.chars, ips:X.ips};
+}
+function cxSeries(D, o, met){
+  const T = D.T;
+  if (met === 'rank'){ if (o.t !== 'c') return null; return cxUnsparse(o.rk, T).map(v => v || null); }
+  if (met === 'nchars'){ if (o.t === 'c') return null; return cxUnsparse(o.nc, T); }
+  const it = cxUnsparse(o.it, T);
+  const v = met === 'items' ? it : it.map((n, t) => D.tot[t] ? n / D.tot[t] * 100 : 0);
+  return o.t === 'c' ? v.map((x, t) => it[t] ? x : null) : v;
+}
+function cxSmooth(v, w){
+  if (w <= 1) return v.slice();
+  return v.map((x, t) => { if (x == null) return null; let s = 0, n = 0; for (let k = Math.max(0, t - w + 1); k <= t; k++) if (v[k] != null){ s += v[k]; n++; } return n ? s / n : null; });
+}
+function cxSegSync(){
+  [['cx-site','site'],['cx-met','met'],['cx-norm','norm'],['cx-sm','sm'],['cx-scale','scale'],['cx-axis','axis'],['cx-lab','lab']].forEach(([id, k]) =>
+    $(id).querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === String(S.cx[k])))));
+}
+function cxAdd(key, quiet){
+  const x = S.cx; if (x.sel.some(s => s.key === key)) return;
+  if (x.sel.length >= CXMAX){ $('cx-note').textContent = `한 번에 최대 ${CXMAX}개까지 비교할 수 있다. 칩의 ✕로 하나를 뺀 뒤 추가하라.`; return; }
+  const used = new Set(x.sel.map(s => s.c));
+  x.sel.push({key, c:CXPAL.find(c => !used.has(c)) || CXPAL[0]});
+  cxSave(); if (!quiet || cur === 'explore') renderCX();
+}
+function cxRemove(key){ S.cx.sel = S.cx.sel.filter(s => s.key !== key); delete S.cx.off[key]; cxSave(); renderCX(); }
+function cxPresets(D){
+  const has = k => D.by[k];
+  const ipK = ids => ids.map(i => 'i:' + i).filter(has);
+  const recentTop = () => { const T = D.T; return D.chars.map(r => { const it = cxUnsparse(r[4], T); let s = 0; for (let t = T - 12; t < T; t++) s += D.tot[t] ? it[t] / D.tot[t] : 0; return ['c:' + r[0], s]; })
+    .sort((a, b) => b[1] - a[1]).slice(0, 8).map(a => a[0]); };
+  const allTop = () => D.chars.slice(0, 8).map(r => 'c:' + r[0]);
+  return [
+    ['주요 가챠 게임', () => ipK(['genshin_impact','blue_archive','fate_(series)','honkai:_star_rail','arknights','umamusume','goddess_of_victory:_nikke','zenless_zone_zero','azur_lane','wuthering_waves'])],
+    ['오래된 대형 작품', () => ipK(['touhou','kantai_collection','fate_(series)','idolmaster','love_live!','vocaloid','pokemon','precure'])],
+    ['버튜버 그룹', () => ipK(['hololive','nijisanji','indie_virtual_youtuber','.live','vspo!','phase_connect'])],
+    ['애니 원작 화제작', () => ipK(['bocchi_the_rock!','spy_x_family','chainsaw_man','sousou_no_frieren','lycoris_recoil','kimetsu_no_yaiba','jujutsu_kaisen','oshi_no_ko'])],
+    ['매체 비교', () => ['media:game','media:anime','media:manga','media:vtuber','media:vocaloid'].map(k => 'g:' + k).filter(has)],
+    ['게임 장르 비교', () => ['gacha','gacha_idol','console','indie','online','fighting','vn_adult'].map(k => 'g:genre:' + k).filter(has)],
+    ['원작 국가 비교', () => ['JP','CN','KR','US'].map(k => 'g:country:' + k).filter(has)],
+    ['최근 12개월 상위 캐릭터', recentTop],
+    ['12년 누적 상위 캐릭터', allTop],
+  ];
+}
+function cxSearch(D, q){
+  q = q.trim().toLowerCase(); if (!q) return [];
+  const words = q.split(/\s+/);
+  return D.idx.filter(r => words.every(w => r.hay.includes(w))).sort((a, b) => (b.name.toLowerCase().startsWith(q)) - (a.name.toLowerCase().startsWith(q)) || b.score - a.score).slice(0, 40);
+}
+async function renderCX(){
+  const x = S.cx, D = await cxdata(x.site), M = D.M, T = D.T;
+  // presets
+  const P = cxPresets(D);
+  $('cx-pre').innerHTML = P.map(([l], i) => `<button type="button" data-p="${i}">${esc(l)}</button>`).join('');
+  $('cx-pre').onclick = e => { const b = e.target.closest('button[data-p]'); if (!b) return; const keys = P[+b.dataset.p][1]().slice(0, CXMAX);
+    x.sel = keys.map((k, i) => ({key:k, c:CXPAL[i]})); x.off = {};
+    if ((x.met === 'rank' && keys.some(k => !k.startsWith('c:'))) || (x.met === 'nchars' && keys.some(k => k.startsWith('c:')))) x.met = 'share';
+    cxSegSync(); cxSave(); renderCX(); };
+  // chips
+  const sel = x.sel, miss = [];
+  $('cx-chips').innerHTML = sel.map(s => { const o = D.by[s.key]; if (!o) miss.push(s.key);
+    const nm = o ? o.name : s.key.slice(2).replace(/_/g, ' ');
+    return `<span class="chip ${x.off[s.key] || !o ? 'off' : ''}" data-k="${esc(s.key)}"><i style="background:${s.c}"></i><button class="nm" data-tog title="${o ? '눌러서 숨기기/보이기' : '이 사이트에는 없는 대상'}">${esc(nm)}${o ? '' : ' (없음)'}</button>${o && o.t === 'i' ? '<button class="add" data-add title="이 작품의 상위 캐릭터 추가">캐릭터 +</button>' : ''}<button class="x" data-rm aria-label="${esc(nm)} 빼기">✕</button></span>`; }).join('')
+    + (sel.length ? '<button class="clr" id="cx-clr">모두 지우기</button>' : '<span class="note">위 검색창에서 대상을 고르거나 빠른 선택을 누르면 그래프가 그려진다.</span>');
+  // series
+  const met = x.met, isRank = met === 'rank', rel = x.axis === 'rel';
+  const items = sel.map(s => ({s, o:D.by[s.key]})).filter(z => z.o);
+  const skipped = [];
+  const ser = [];
+  const rows = [];
+  items.forEach(({s, o}) => {
+    const raw = cxSeries(D, o, met);
+    if (!raw){ skipped.push(o.name); return; }
+    let v = cxSmooth(raw, +x.sm);
+    const vals = raw.map((y, t) => [y, t]).filter(p => p[0] != null && p[0] !== 0);
+    const pk = vals.length ? vals.reduce((a, b) => (isRank ? b[0] < a[0] : b[0] > a[0]) ? b : a) : null;
+    const first = vals.length ? vals[0][1] : null, last = vals.length ? vals[vals.length - 1][1] : null;
+    if (x.norm === 'peak' && !isRank){ const m = Math.max(...v.filter(y => y != null)); if (m > 0) v = v.map(y => y == null ? null : y / m * 100); }
+    rows.push({o, s, pk, first, last, latest:raw[T - 1], n:vals.length});
+    if (x.off[s.key]) return;
+    const data = rel ? (first == null ? [] : v.map((y, t) => [t - first, y]).filter(p => p[0] >= 0)) : v.map(y => (x.scale === 'log' && y === 0) ? null : y);
+    ser.push({name:o.name, type:'line', showSymbol:false, symbolSize:6, connectNulls:false, smooth:false, sampling:'lttb',
+      lineStyle:{width:sel.length > 6 ? 2 : 2.5, color:s.c}, itemStyle:{color:s.c}, emphasis:{focus:'series', lineStyle:{width:4}},
+      endLabel:{show:x.lab === 'on' && innerWidth >= 768, formatter:'{a}', color:s.c, fontWeight:700, fontSize:12, distance:6}, labelLayout:{moveOverlap:'shiftY'}, data});
+  });
+  const unit = {share:'점유율(%)', items:'게시물 수', rank:'순위', nchars:'순위권 캐릭터 수'}[met] + (x.norm === 'peak' && !isRank ? ' · 정점=100' : '');
+  const fmtV = y => y == null ? '—' : isRank ? Math.round(y) + '위' : x.norm === 'peak' ? (+y).toFixed(0) : met === 'share' ? ((+y) >= 1 ? (+y).toFixed(2) : (+y).toFixed(3)) + '%' : Math.round(y).toLocaleString();
+  const narrow = innerWidth < 768;
+  const right = x.lab === 'on' && !narrow ? 150 : 20;
+  const c = chart('c-cx');
+  c.setOption(base({animation:false,
+    grid:{left:narrow ? 48 : 70, right, top:24, bottom:rel ? 86 : 72},
+    dataZoom:[{type:'inside', filterMode:'none'}, {type:'slider', height:22, bottom:12, borderColor:'transparent', fillerColor:'rgba(88,101,242,.25)', textStyle:{color:'#a9add6'}, filterMode:'none',
+      labelFormatter:rel ? undefined : (i => M[i] || '')}],
+    tooltip:Object.assign({}, TIP, {trigger:'axis', confine:true, order:isRank ? 'valueAsc' : 'valueDesc', valueFormatter:fmtV,
+      axisPointer:{type:'line', lineStyle:{color:'#35ed7e', width:1}}}),
+    xAxis:rel ? {type:'value', min:0, name:'첫 등장 후 개월', nameLocation:'middle', nameGap:30, nameTextStyle:{color:'#a9add6'}, axisLabel:AX.axisLabel, splitLine:AX.splitLine, axisLine:AX.axisLine}
+      : Object.assign(monthAxis(M), {axisLabel:Object.assign({}, AX.axisLabel, {interval:(i, v) => v.endsWith('-01') && (narrow ? (+v.slice(0,4)) % 2 === 0 : true), formatter:v => v.slice(0,4)})}),
+    yAxis:{type:isRank || x.scale === 'log' ? 'log' : 'value', inverse:isRank, min:isRank ? 1 : (x.scale === 'log' ? null : 0), logBase:10, name:unit, nameTextStyle:{color:'#a9add6', align:'left'},
+      axisLabel:Object.assign({}, AX.axisLabel, {formatter:y => isRank ? y + '위' : met === 'items' || met === 'nchars' ? (+y).toLocaleString() : x.norm === 'peak' ? y : y + '%'}), splitLine:AX.splitLine},
+    series:ser}), true);
+  $('cx-note').textContent = [skipped.length ? `${skipped.join(', ')}에는 이 지표가 없다(순위는 캐릭터에만, 순위권 캐릭터 수는 작품·집단에만 있다).` : '',
+    miss.length ? `흐리게 표시된 칩은 이 사이트 자료에 없는 대상이다.` : ''].filter(Boolean).join(' ');
+  // summary table
+  const mo = t => t == null ? '—' : M[t];
+  $('cx-tbl').innerHTML = `<thead><tr><th>대상</th><th>종류</th><th>처음</th><th>마지막</th><th class="n">순위권 개월</th><th class="n">정점</th><th>정점 시기</th><th class="n">최근 (${M[T-1]})</th></tr></thead><tbody>`
+    + rows.map(r => `<tr><td style="color:#fff;font-weight:700"><i class="dot" style="background:${r.s.c}"></i>${esc(r.o.name)}</td><td>${CXTY[r.o.t]}</td><td>${mo(r.first)}</td><td>${mo(r.last)}</td><td class="n">${r.n}</td><td class="n">${r.pk ? fmtV(r.pk[0]) : '—'}</td><td>${r.pk ? M[r.pk[1]] : '—'}</td><td class="n">${fmtV(r.latest || (isRank ? null : 0))}</td></tr>`).join('')
+    + '</tbody>';
+  $('cx-q').placeholder = `${site(x.site).name}에서 캐릭터·작품·장르 검색 (예: 원신, 호시노, 가챠)`;
+}
+function initCX(){
+  seg('cx-site', S.cx.site, v => { S.cx.site = v; cxSave(); renderCX(); }, siteList().filter(([v]) => ['danbooru','pixiv_ranking','nico'].includes(v)));
+  [['cx-met','met'],['cx-norm','norm'],['cx-sm','sm'],['cx-scale','scale'],['cx-axis','axis'],['cx-lab','lab']].forEach(([id, k]) => seg(id, S.cx[k], v => { S.cx[k] = v; cxSave(); renderCX(); }));
+  cxSegSync();
+  $('cx-more').onclick = () => { const o = $('cx-opts'), h = !o.hidden; o.hidden = h; $('cx-more').setAttribute('aria-expanded', String(!h)); $('cx-more').textContent = h ? '옵션 ▾' : '옵션 ▴'; };
+  const res = $('cx-res'), q = $('cx-q'); let act = -1, list = [];
+  const show = async () => { const D = await cxdata(S.cx.site); list = cxSearch(D, q.value); act = -1;
+    if (!list.length){ res.hidden = !q.value.trim(); res.innerHTML = q.value.trim() ? '<p class="note" style="padding:10px 12px;margin:0">결과가 없다. 한국어·영어·태그 이름으로 검색할 수 있다.</p>' : ''; return; }
+    const on = new Set(S.cx.sel.map(s => s.key));
+    res.innerHTML = list.map((r, i) => `<button type="button" role="option" data-i="${i}"><span class="ty ${r.t}">${CXTY[r.t]}</span>${esc(r.name)}${on.has(r.key) ? ' ✓' : ''}<small>${esc(r.sub)}</small></button>`).join(''); res.hidden = false; };
+  let qt; q.addEventListener('input', () => { clearTimeout(qt); qt = setTimeout(show, 150); });
+  q.addEventListener('focus', () => { if (q.value.trim()) show(); });
+  q.addEventListener('keydown', e => { const bs = res.querySelectorAll('button');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp'){ e.preventDefault(); act = Math.max(0, Math.min(bs.length - 1, act + (e.key === 'ArrowDown' ? 1 : -1))); bs.forEach((b, i) => b.classList.toggle('act', i === act)); bs[act] && bs[act].scrollIntoView({block:'nearest'}); }
+    else if (e.key === 'Enter'){ const r = list[act >= 0 ? act : 0]; if (r){ cxAdd(r.key); q.value = ''; res.hidden = true; } }
+    else if (e.key === 'Escape') res.hidden = true; });
+  res.addEventListener('mousedown', e => e.preventDefault());
+  res.addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; cxAdd(list[+b.dataset.i].key); q.value = ''; res.hidden = true; q.blur(); });
+  document.addEventListener('click', e => { if (!e.target.closest('.cxsearch')) res.hidden = true; });
+  $('cx-chips').addEventListener('click', async e => { const ch = e.target.closest('.chip'), k = ch && ch.dataset.k;
+    if (e.target.id === 'cx-clr'){ S.cx.sel = []; S.cx.off = {}; cxSave(); renderCX(); return; }
+    if (!k) return;
+    if (e.target.closest('[data-rm]')) return cxRemove(k);
+    if (e.target.closest('[data-tog]')){ S.cx.off[k] = !S.cx.off[k]; renderCX(); return; }
+    if (e.target.closest('[data-add]')){ const D = await cxdata(S.cx.site), ip = k.slice(2);
+      const top = D.chars.filter(r => r[2] === ip).slice(0, 5); top.forEach(r => cxAdd('c:' + r[0], true)); renderCX(); } });
+  if (!S.cx.sel.length) S.cx.sel = ['genshin_impact','blue_archive','fate_(series)','touhou','hololive'].map((i, n) => ({key:'i:' + i, c:CXPAL[n]}));
 }
 
 /* ---------- lifecycle explorer (3.1) ---------- */
@@ -3033,7 +3252,7 @@ function initPatterns(){
   seg('p-era', S.pera = 'era_country', v => { S.pera = v; renderPatterns(); });
 }
 /* ---------- router ---------- */
-const VIEWS = ['abstract','introduction','methods','results','discussion','conclusion'];
+const VIEWS = ['abstract','introduction','methods','results','discussion','conclusion','explore'];
 function themeLabel(){ const b = $('themebtn'); if (b) b.textContent = isLight() ? '☾ 어둡게' : '☀ 밝게'; }
 function toggleTheme(){
   const l = !isLight(); document.documentElement.dataset.theme = l ? 'light' : 'dark';
@@ -3043,13 +3262,14 @@ function toggleTheme(){
   if (S.sum && R[cur]) R[cur]();
   if (cur === 'results' && window.LG) LG.render();
 }
-const R = {abstract:renderAbstract, methods:renderData, results:async () => { renderExplore(); renderComp(); renderIpp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); renderHist(); renderTraitOut(); renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); renderDeep(); renderEv(); renderConc(); renderGenre(); renderAxes(); renderRb(); renderSeats(); renderH2(); renderH5(); renderMajor(); renderSK(); renderCT(); }};
+const R = {explore:() => { renderCX(); renderExplore(); }, abstract:renderAbstract, methods:renderData, results:async () => { renderComp(); renderIpp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); renderHist(); renderTraitOut(); renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); renderDeep(); renderEv(); renderConc(); renderGenre(); renderAxes(); renderRb(); renderSeats(); renderH2(); renderH5(); renderMajor(); renderSK(); renderCT(); }};
 let cur = null;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'abstract';
   if (v === cur) return;
   const first = cur === null; cur = v;
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.dataset.view === v));
+  $('xbtn').toggleAttribute('aria-current', v === 'explore'); if (v === 'explore') $('xbtn').setAttribute('aria-current','page');
   document.querySelectorAll('#nav a').forEach(a => { if (a.getAttribute('href') === '#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if (!first) window.scrollTo(0,0);
   if (S.sum && R[v]) requestAnimationFrame(() => R[v]());
@@ -3081,7 +3301,7 @@ async function start(){
   S.sum.sites.sort((a,b) => a.reference_only - b.reference_only);
   if (typeof echarts === 'undefined'){ $('load').textContent = '차트 라이브러리를 불러오지 못했다.'; return; }
   $('st-sites').textContent = `수집 완료 ${S.sum.sites.length}곳 · 수집 중 ${PENDING.length}곳`;
-  initLife(); initExplore(); initComp(); initIpp(); initHist(); initTraits(); initCases(); initPatterns(); initDeep(); initEv(); initConc(); initGenre(); initAxes(); initRb(); initMajor(); initSK(); initCT(); $("themebtn").onclick = toggleTheme; themeLabel();
+  initLife(); initExplore(); initCX(); initComp(); initIpp(); initHist(); initTraits(); initCases(); initPatterns(); initDeep(); initEv(); initConc(); initGenre(); initAxes(); initRb(); initMajor(); initSK(); initCT(); $("themebtn").onclick = toggleTheme; themeLabel();
   seg('r-site', S.site, v => { S.site = v; renderResults(); }, siteList());
   seg('r-metric', S.metric, v => { S.metric = v; renderResults(); });
   $('r-layer').dataset.multi = 1;
