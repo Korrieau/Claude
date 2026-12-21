@@ -600,7 +600,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
 <section class="view" id="v-analysis" data-view="analysis">
   <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">4 · Analysis</div><h2>시장 구조 분석</h2><p class="lead">4.1절에서는 개별 캐릭터와 작품의 사례로 12년의 변화를 살펴본다. 4.2절 이후에서는 H1이 지지된 상황에서 순위권의 구성이 어떻게 변하였는지를 캐릭터, 작품, 원작 국가와 매체, 사건, 사이트의 다섯 측면에서 분석하였다. 4.2~4.8절은 아래에서 선택한 사이트를 기준으로 표시한다.</p></div>
+    <div class="head"><div class="eyebrow blue">4 · Analysis</div><h2>시장 구조 분석</h2><p class="lead">4.1절에서는 개별 캐릭터와 작품의 사례로 12년의 변화를 살펴본다. 4.2절 이후에서는 H1이 지지된 상황에서 순위권의 구성이 어떻게 변하였는지를 캐릭터, 작품, 원작 국가와 매체, 사건, 사이트의 다섯 측면에서 분석하였다. 4.2~4.8절은 아래에서 선택한 사이트를 기준으로 표시한다. 4.13~4.15절은 진입 시기별 외형 변화, 사이트 간 선행 관계, 그림 사이트와 토론 사이트의 수요 차이를 다룬다.</p></div>
     <h3 class="subh">4.1 12년의 흐름: 누가 오르고, 버티고, 사라졌는가</h3>
     <p class="body">순위권에 든 모든 작품(6개월 평균 점유율이 한 번이라도 1% 이상)과 한 번이라도 상위 20위에 든 모든 캐릭터에 같은 기준을 적용하여 궤적을 분류하였다. 강도는 작품은 순위권 점유율, 캐릭터는 log₁₀(순위 깊이/순위)로 재고 6개월 평균으로 평활하였다. 정점은 평활값의 최대 시점, 하락 시작은 정점 이후 평활값이 정점의 절반 아래로 처음 내려간 달, 반감 기간은 둘 사이의 개월 수이다. 현재 비율은 최근 6개월 평균을 정점으로 나눈 값이다.</p>
     <div class="mm" style="margin-bottom:16px"><div><b>궤적 유형</b>장기 유지: 96개월 이상, 기간의 95% 이상 순위권, 현재 비율 0.4 이상. 회복: 정점의 30% 아래로 내려갔다가 60% 이상으로 돌아온 뒤 현재 비율 0.4 이상. 현재 상승: 최근 12개월 안에 정점, 현재 비율 0.6 이상. 반짝: 순위권 18개월 이하, 현재 비율 0.2 미만. 하락: 현재 비율 0.3 미만. 완만한 감소: 나머지.</div><div><b>캐릭터와 작품의 관계</b>작품보다 오래 남음: 캐릭터 현재 비율 0.5 이상, 작품 0.3 미만. 작품 안에서 교체: 캐릭터 0.3 미만, 작품 0.5 이상. 작품과 함께 하락: 둘 다 0.3 미만. 작품과 함께 유지: 그 밖의 경우.</div></div>
@@ -870,7 +870,51 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="lg-host" data-part="trends"></div>
     <div class="interp"><span class="eyebrow">해석</span><p>장기 유지 여부와의 상관은 Pixiv 일간 랭킹(0.37), Pixiv 소설(0.32), DLsite(0.23), 니코니코(0.23), Danbooru(0.20) 순으로 높았다. 구글 트렌드 검색량은 상관이 없거나 음의 값을 보였다(일본 웹 −0.18). 검색 관심보다 팬이 직접 그림을 그리고 글을 쓰는 활동이 캐릭터의 지속성과 더 밀접하게 관련되어 있었다.</p></div>
 
-    <h3 class="subh">4.13 부가설 검정 현황</h3>
+    <h3 class="subh">4.13 시기별로 새로 뜨는 캐릭터와 오래 남는 캐릭터</h3>
+    <p class="body">4.4절은 12년 전체를 한꺼번에 보았다. 여기서는 진입 시기를 네 구간으로 나누어, 각 시기에 새로 순위권에 든 캐릭터의 외형 구성과 그중 안착한 캐릭터의 비율이 어떻게 달라졌는지를 비교하였다. 관측 시작 후 6개월 안에 이미 순위권에 있던 캐릭터는 진입 시점을 알 수 없어 제외하였다. 2024~2026년 진입 집단은 관측 기간이 짧아 안착률이 낮게 나타나므로, 시기 간 비교는 해당 시기 전체 안착률에 대한 배수로 하였다.</p>
+    <div class="ctl"><div><span class="lb">사이트</span><div class="seg" id="dA-site"></div></div></div>
+    <div class="grid g2">
+      <div class="card"><div class="ch"><div><div class="eyebrow">그림 32</div><h3>신규 진입 캐릭터의 외형 구성</h3></div></div>
+        <div class="chart" id="c-dA-entr" role="img" aria-label="진입 시기별 신규 캐릭터의 외형 특성 비율"></div>
+        <p class="note">시기마다 새로 순위권에 든 캐릭터 가운데 해당 특성을 가진 비율이다. 네 시기 사이 변화가 큰 특성 6개를 표시하였다. 범례를 눌러 숨길 수 있으며, 전체 특성은 아래 표에 있다.</p></div>
+      <div class="card"><div class="ch"><div><div class="eyebrow">그림 33</div><h3>특성별 안착률 배수</h3></div></div>
+        <div class="chart" id="c-dA-lift" role="img" aria-label="진입 시기별 특성의 안착률 배수"></div>
+        <p class="note">해당 특성을 가진 진입 캐릭터의 안착률을 같은 시기 전체 안착률로 나눈 값이다. 1보다 크면 그 시기에 상대적으로 오래 남았다는 뜻이다. 진입 캐릭터가 15명 미만인 칸은 표시하지 않았다.</p></div>
+    </div>
+    <div class="card"><div class="ch"><div><div class="eyebrow">표 25</div><h3>시기별 신규 진입 비율과 안착률(전체 특성)</h3></div></div>
+      <div class="scroll" style="max-height:520px"><table id="t-dA"></table></div>
+      <p class="note" id="dA-n"></p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p>Danbooru에서 새로 순위권에 든 캐릭터 중 남성의 비율은 2015~2017년 12.4%에서 2024~2026년 23.3%로 높아졌으나, 남성 진입 캐릭터의 안착률은 네 시기 모두 같은 시기 평균의 0.4~0.7배에 머물렀다. 남성 캐릭터의 공급은 늘었지만 오래 남는 비율은 오르지 않은 것이다. Pixiv 랭킹에서는 남성 진입 비율 자체가 21.6%에서 11.6%로 낮아져, 두 사이트의 방향이 달랐다.</p><p>헤일로는 2021~2023년 진입 캐릭터의 14.8%(Danbooru)에 나타났고, 이 시기 헤일로 캐릭터의 안착률은 31.8%로 같은 시기 평균의 약 2배였다. 그러나 2024~2026년에는 진입 비율이 7.3%로 줄고 안착률도 평균 아래로 내려갔다. 한 작품(블루 아카이브)의 디자인 요소가 짧은 기간 순위권 구성을 바꾼 뒤 신규 공급이 줄어든 형태이다. 두 가지 이상 색의 머리는 2018~2020년 안착률이 평균의 약 1.9배였고 이후에도 진입 비율이 17~18%로 유지되어, 일시적 유행이 아니라 정착한 디자인 요소로 보인다. 큰 가슴은 2015~2017년에 안착률이 평균의 1.6배였으나 진입 비율은 10.7%에서 4.0%로 낮아졌다.</p><p>Pixiv 랭킹에서 긴 머리의 진입 비율은 54.6%에서 70.5%로 꾸준히 높아졌다. 3.2절에서 본 긴 머리 비율의 증가는 기존 캐릭터가 남은 결과가 아니라 새로 들어오는 캐릭터의 구성이 바뀐 결과이다.</p></div>
+
+    <h3 class="subh">4.14 어느 사이트에서 먼저 뜨는가</h3>
+    <p class="body">작품 단위로 각 사이트에서 처음 순위권에 든 달과 점유율이 정점에 이른 달을 비교하였다. 순위 깊이가 다른 사이트를 같은 조건에서 비교하기 위해 모든 사이트에서 매달 상위 18명(4chan /a/의 신뢰 깊이)만 사용하였고, 3개월 평균 점유율이 한 번이라도 2% 이상인 작품만 포함하였다. 관측 시작 후 6개월 안에 이미 순위권에 있던 작품은 제외하였다.</p>
+    <div class="card"><div class="ch"><div><div class="eyebrow">표 26</div><h3>사이트 쌍별 선행 비율</h3></div></div>
+      <div class="scroll"><table id="t-dB"></table></div>
+      <p class="note">"먼저 진입"은 A 사이트가 B 사이트보다 먼저 순위권에 든 작품의 비율, "같은 달"은 같은 달에 진입한 비율이다. 차이는 A − B(개월)이며 음수이면 A가 빠르다.</p></div>
+    <div class="card"><div class="ch"><div><div class="eyebrow">표 27</div><h3>작품별 사이트 진입 월</h3></div><input id="dB-q" class="inp" placeholder="작품 검색" style="width:180px"></div>
+      <div class="scroll" style="max-height:480px"><table id="t-dB-ip"></table></div>
+      <p class="note">굵은 글씨는 가장 먼저 진입한 사이트이다. 괄호 안은 정점 월이다. 빈칸은 해당 사이트 상위 18명에 들지 못한 경우이다.</p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p>그림 사이트 두 곳은 대부분 같은 달에 반응하였다. 두 사이트에 모두 나타난 작품 42개 중 57%가 같은 달에 진입하였고, 정점 월의 중앙값 차이도 0개월이었다. 4.9절에서 Pixiv 랭킹이 약간 먼저 반응한 것으로 나타난 차이는 월 단위로 보면 대부분 같은 달 안에 있다. 진입이 가장 이른 사이트는 Danbooru(25개)가 가장 많았고 Pixiv 랭킹(16개), 니코니코(13개), 레딧(10개), 4chan /a/(5개) 순이었다. 레딧의 게임 원작 작품은 정점이 Danbooru보다 중앙값 4개월 빨랐으나 작품 수가 8개로 적다. 영어권 토론 사이트가 그림 사이트보다 늦게 반응한다는 근거는 관찰되지 않았으며, 사이트 간 시차는 대체로 1개월 이내였다.</p></div>
+
+    <h3 class="subh">4.15 그려지는 캐릭터와 이야기되는 캐릭터</h3>
+    <p class="body">그림 사이트(Danbooru, Pixiv 랭킹)와 토론 사이트(레딧, 4chan /a/)에서 같은 캐릭터가 얼마나 다른 비중을 차지하는지 비교하였다. 각 사이트의 월별 상위 18명 안에서 캐릭터별 점유율을 구해 연평균을 내고, 사이트군별로 평균하였다. 토론 사이트는 순위 깊이가 얕아 참고 자료이므로, 개별 캐릭터의 순위보다 분류 단위의 차이를 중심으로 해석하였다.</p>
+    <div class="ctl"><div><span class="lb">기간</span><div class="seg" id="dC-per"></div></div><div><span class="lb">분류</span><div class="seg" id="dC-dim"><button data-v="media" aria-pressed="true">원작 매체</button><button data-v="country" aria-pressed="false">원작 국가</button><button data-v="gender" aria-pressed="false">성별</button></div></div></div>
+    <div class="grid g2">
+      <div class="card"><div class="ch"><div><div class="eyebrow">그림 34</div><h3>사이트군별 구성</h3></div></div>
+        <div class="chart" id="c-dC-agg" role="img" aria-label="그림 사이트와 토론 사이트의 분류별 점유율"></div>
+        <p class="note">각 사이트군 상위권 점유율의 분류별 비율이다. 미상은 원작 정보를 찾지 못한 캐릭터이다.</p></div>
+      <div class="card"><div class="ch"><div><div class="eyebrow">그림 35</div><h3>캐릭터별 그림 점유율과 토론 점유율</h3></div></div>
+        <div class="chart" id="c-dC-sc" role="img" aria-label="캐릭터별 그림 사이트 점유율과 토론 사이트 점유율의 산점도"></div>
+        <p class="note" id="dC-n2"></p></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><div class="ch"><div><div class="eyebrow">표 28</div><h3>토론에 치우친 캐릭터</h3></div></div><div class="scroll" style="max-height:420px"><table id="t-dC-talk"></table></div></div>
+      <div class="card"><div class="ch"><div><div class="eyebrow">표 29</div><h3>그림에 치우친 캐릭터</h3></div></div><div class="scroll" style="max-height:420px"><table id="t-dC-draw"></table></div></div>
+    </div>
+    <p class="note">두 표는 한쪽 사이트군 점유율이 0.3% 이상인 캐릭터를 두 점유율의 비(log₂)로 정렬한 것이다. 모든 캐릭터는 그림 4에 있다.</p>
+    <div class="interp"><span class="eyebrow">해석</span><p>그림 사이트 상위권의 64.1%는 게임 원작 캐릭터였으나, 토론 사이트에서는 게임 원작이 7.7%에 그치고 만화 원작이 46.0%를 차지하였다(2015~2026년). 남성 캐릭터의 비율도 그림 사이트 6.8%, 토론 사이트 25.3%로 차이가 컸다. 토론 사이트 상위권은 드래곤볼(베지터, 피콜로, 프리저), 나의 히어로 아카데미아, 헌터×헌터처럼 소년 만화의 남성 캐릭터가 차지하였고, 그림 사이트 상위권은 동방 프로젝트, Fate, 블루 아카이브 등 게임 원작의 여성 캐릭터가 차지하였다.</p><p>두 사이트군에 함께 나타난 캐릭터의 순위 상관은 2015~2020년 0.09에서 2021~2026년 0.53으로 높아졌다. 같은 기간 토론 사이트에서 중국 원작의 비율은 0.4%에서 8.3%로, 게임 원작은 4.3%에서 11.6%로 늘었다. 원신 캐릭터(감우, 라이덴 쇼군, 호두 등)와 프리렌, 요르 포저처럼 두 사이트군에서 모두 비중이 큰 캐릭터가 늘어난 결과이다. 그림 2차 창작의 수요와 작품에 대한 대화의 수요는 서로 다른 캐릭터를 향해 왔으나, 최근에는 두 수요가 겹치는 캐릭터가 늘고 있다.</p></div>
+
+    <h3 class="subh">4.16 부가설 검정 현황</h3>
     <div class="grid g3">
       <div class="card"><div class="eyebrow">H2 · 대체 · 검정 예정</div><h3 style="margin-top:8px">신규 캐릭터의 진입과 기존 캐릭터의 이탈</h3>
         <p class="note">순위 깊이가 고정된 순위표에서는 진입한 수만큼 이탈이 발생하므로 이 관계를 검정할 수 없다. 깊이를 고정하지 않은 전체 자료(Danbooru)로 신규 캐릭터 자료의 증가가 기존 캐릭터 자료의 감소로 이어지는지 검정할 예정이다. 작품 수준에서는 점유율 변화의 평균 상관이 0에 가까워 뚜렷한 대체 관계가 관찰되지 않았다(4.7절).</p></div>
@@ -1794,6 +1838,82 @@ function initTraits(){
   seg('t-site', S.t.site, v => { S.t.site = v; renderTraitOut(); }, QSITES);
 }
 
+/* ---------- deep analyses (4.13-4.15) ---------- */
+let DEEP = null;
+async function deepdata(){ return DEEP ||= await getJSON('data/deep.json'); }
+const DSN = {danbooru:'Danbooru', pixiv_ranking:'Pixiv 랭킹', nico:'니코니코', reddit:'레딧', fourchan_a:'4chan /a/'};
+function dlab(k){ const [d, v] = k.split(':'); if (d === 'bin') return TLAB.bin[v] || v;
+  return ({gender:'성별', hair:'머리색', hairlen:'머리 길이'})[d] + ': ' + ((TLAB[d] || {})[v] || v); }
+async function renderDeepA(){
+  const D = (await deepdata()).A[S.d.site], E = D.eras;
+  const spread = r => { const v = E.map(e => r.entr[e]); return Math.max(...v) - Math.min(...v); };
+  const top = D.rows.filter(r => !r.k.endsWith(':unknown')).sort((a, b) => spread(b) - spread(a)).slice(0, 6);
+  chart('c-dA-entr').setOption(base({color:CAT, legend:Object.assign({}, legendTop, {type:'scroll'}), grid:{left:48, right:24, top:56, bottom:36},
+    tooltip:Object.assign({trigger:'axis', valueFormatter:v => v == null ? '—' : v + '%'}, TIP),
+    xAxis:Object.assign({type:'category', data:E}, AX), yAxis:Object.assign({type:'value'}, AX, {axisLabel:Object.assign({}, AX.axisLabel, {formatter:'{value}%'})}),
+    series:top.map(r => ({name:dlab(r.k), type:'line', symbolSize:8, lineStyle:{width:2}, data:E.map(e => r.entr[e])}))}), true);
+  const lt = top.filter(r => E.some(e => r.rate[e] != null));
+  chart('c-dA-lift').setOption(base({color:CAT, legend:Object.assign({}, legendTop, {type:'scroll'}), grid:{left:48, right:24, top:56, bottom:36},
+    tooltip:Object.assign({trigger:'axis', valueFormatter:v => v == null ? '—' : v + '배'}, TIP),
+    xAxis:Object.assign({type:'category', data:E}, AX), yAxis:Object.assign({type:'value', name:'배', nameTextStyle:{color:'#a9add6'}}, AX),
+    series:lt.map(r => ({name:dlab(r.k), type:'line', symbolSize:8, lineStyle:{width:2}, connectNulls:false,
+      data:E.map(e => r.rate[e] == null ? null : +(r.rate[e] / D.base[e]).toFixed(2)),
+      markLine:{silent:true, symbol:'none', lineStyle:{color:'rgba(255,255,255,.35)', type:'dashed'}, label:{show:false}, data:[{yAxis:1}]}}))}), true);
+  const cell = (r, e) => { const x = r.rate[e]; if (x == null) return '<td class="n">—</td>'; const l = x / D.base[e];
+    return `<td class="n" style="color:${l >= 1.25 ? '#35ed7e' : l <= 0.75 ? '#f39ac7' : 'inherit'}">${l.toFixed(2)}배</td>`; };
+  const rows = D.rows.filter(r => !r.k.endsWith(':unknown')).sort((a, b) => spread(b) - spread(a));
+  $('t-dA').innerHTML = `<thead><tr><th rowspan="2">특성</th><th colspan="${E.length}" style="text-align:center">신규 진입 비율</th><th colspan="${E.length}" style="text-align:center">안착률 배수</th></tr><tr>${E.map(e => `<th class="n">${e}</th>`).join('')}${E.map(e => `<th class="n">${e}</th>`).join('')}</tr></thead><tbody>`
+    + rows.map(r => `<tr><td>${esc(dlab(r.k))}</td>${E.map(e => `<td class="n">${r.entr[e].toFixed(1)}%</td>`).join('')}${E.map(e => cell(r, e)).join('')}</tr>`).join('') + '</tbody>';
+  $('dA-n').textContent = `${DSN[S.d.site]}의 시기별 신규 진입 캐릭터 수(특성 자료 있음)는 ` + E.map(e => `${e} ${D.n[e][0]}명`).join(', ')
+    + `이고, 같은 시기 전체 안착률은 ` + E.map(e => `${D.base[e]}%`).join(', ') + `이다. 네 시기 사이 진입 비율의 차이가 큰 순서로 정렬하였다. 안착률 배수는 해당 특성 진입 캐릭터가 15명 이상일 때만 표시하였다.`;
+}
+async function renderDeepB(){
+  const B = (await deepdata()).B, M = B.months, mm = i => i == null ? '' : M[i];
+  const pm = v => v == null ? '—' : (v > 0 ? '+' : '') + v;
+  $('t-dB').innerHTML = `<thead><tr><th>A</th><th>B</th><th class="n">작품 수</th><th class="n">A 먼저 진입</th><th class="n">같은 달</th><th class="n">진입 차이 중앙값</th><th class="n">A 먼저 정점</th><th class="n">정점 차이 중앙값</th></tr></thead><tbody>`
+    + B.pairs.map(p => `<tr><td>${DSN[p.a]}</td><td>${DSN[p.b]}</td><td class="n">${p.n}</td><td class="n">${p.a_first}%</td><td class="n">${p.same}%</td><td class="n">${pm(p.enter_med)}개월</td><td class="n">${p.a_peak_first}%</td><td class="n">${pm(p.peak_med)}개월</td></tr>`).join('')
+    + `</tbody>`;
+  const q = ($('dB-q').value || '').trim().toLowerCase(), ks = Object.keys(DSN);
+  const ips = B.ips.filter(x => !q || (x.name + ' ' + x.ip).toLowerCase().includes(q));
+  $('t-dB-ip').innerHTML = `<thead><tr><th>작품</th><th>매체</th><th>국가</th>${ks.map(k => `<th class="n">${DSN[k]}</th>`).join('')}</tr></thead><tbody>`
+    + ips.map(x => `<tr><td>${esc(x.name)}</td><td>${MED[x.media] || x.media || '미상'}</td><td>${CTRY[x.country] || x.country || '미상'}</td>${ks.map(k => { const s = x.sites[k];
+      return s ? `<td class="n"${x.first === k ? ' style="font-weight:700;color:#fff"' : ''}>${mm(s.enter)} <span style="color:#a9add6">(${mm(s.peak)})</span></td>` : '<td class="n"></td>'; }).join('')}</tr>`).join('') + '</tbody>';
+}
+const CDIM = {media:MED, country:CTRY, gender:TLAB.gender};
+async function renderDeepC(){
+  const C = (await deepdata()).C[S.d.per], dim = S.d.dim, L = CDIM[dim];
+  const agg = C.agg[dim].slice().sort((a, b) => (a.k === 'unknown') - (b.k === 'unknown') || (b.draw + b.talk) - (a.draw + a.talk));
+  const name = k => k === 'unknown' ? '미상' : (L[k] || k);
+  chart('c-dC-agg').setOption(base({color:[CAT[0], CAT[1]], legend:legendTop, grid:{left:110, right:40, top:40, bottom:30},
+    tooltip:Object.assign({trigger:'axis', axisPointer:{type:'shadow'}, valueFormatter:v => v + '%'}, TIP),
+    yAxis:Object.assign({type:'category', inverse:true, data:agg.map(a => name(a.k))}, AX), xAxis:Object.assign({type:'value'}, AX, {axisLabel:Object.assign({}, AX.axisLabel, {formatter:'{value}%'})}),
+    series:[['그림 사이트', 'draw'], ['토론 사이트', 'talk']].map(([n, f]) => ({name:n, type:'bar', barMaxWidth:12, barGap:'20%', itemStyle:{borderRadius:[0, 4, 4, 0]},
+      label:{show:true, position:'right', color:'#a9add6', fontSize:11, formatter:p => p.value >= 1 ? p.value + '%' : ''}, data:agg.map(a => a[f])}))}), true);
+  const fl = v => Math.max(v, 0.01), grp = {};
+  C.rows.forEach(r => { const g = r[dim] || 'unknown'; (grp[g] ||= []).push(r); });
+  const gk = agg.map(a => a.k).filter(k => grp[k]);
+  chart('c-dC-sc').setOption(base({color:gk.map((k, i) => k === 'unknown' ? GRAY : CAT[i % CAT.length]), legend:Object.assign({}, legendTop, {type:'scroll'}), grid:{left:60, right:24, top:56, bottom:48},
+    tooltip:Object.assign({trigger:'item', formatter:p => { const r = p.data.r; return `<b>${esc(r.name)}</b><br>${esc(r.ip || '')}<br>그림 ${r.draw}% · 토론 ${r.talk}%`; }}, TIP),
+    xAxis:Object.assign({type:'log', min:0.01, name:'그림 사이트 점유율(%)', nameLocation:'middle', nameGap:30, nameTextStyle:{color:'#a9add6'}}, AX),
+    yAxis:Object.assign({type:'log', min:0.01, name:'토론 사이트 점유율(%)', nameTextStyle:{color:'#a9add6'}}, AX),
+    series:gk.map((k, i) => ({name:name(k), type:'scatter', symbol:i >= CAT.length && k !== 'unknown' ? 'diamond' : 'circle', symbolSize:i >= CAT.length ? 10 : 8, itemStyle:{borderColor:'#1e1f4b', borderWidth:1, opacity:.85},
+      data:grp[k].map(r => ({value:[fl(r.draw), fl(r.talk)], r}))}))}), true);
+  $('dC-n2').textContent = `점 하나가 캐릭터 하나이며, 총 ${C.rows.length}명이다. 한쪽 사이트군에만 나타난 캐릭터는 다른 축의 최솟값(0.01%)에 표시하였다. 두 사이트군에 모두 나타난 ${C.n_both}명의 순위 상관(스피어만)은 ${C.rho}이다. 로그 축이다.`;
+  const tb = (rows) => `<thead><tr><th>캐릭터</th><th>작품</th><th class="n">그림</th><th class="n">토론</th></tr></thead><tbody>`
+    + rows.map(r => `<tr><td>${esc(r.name)}</td><td>${esc(r.ip || '')}</td><td class="n">${r.draw.toFixed(2)}%</td><td class="n">${r.talk.toFixed(2)}%</td></tr>`).join('') + '</tbody>';
+  const big = C.rows.filter(r => Math.max(r.draw, r.talk) >= 0.3);
+  $('t-dC-talk').innerHTML = tb(big.filter(r => r.lr > 1).sort((a, b) => b.lr - a.lr));
+  $('t-dC-draw').innerHTML = tb(big.filter(r => r.lr < -1).sort((a, b) => a.lr - b.lr));
+}
+function renderDeep(){ return Promise.all([renderDeepA(), renderDeepB(), renderDeepC()]); }
+function initDeep(){
+  S.d = {site:'danbooru', per:'2015~2026', dim:'media'};
+  seg('dA-site', S.d.site, v => { S.d.site = v; renderDeepA(); }, [['danbooru','Danbooru'], ['pixiv_ranking','Pixiv 랭킹']]);
+  seg('dC-per', S.d.per, v => { S.d.per = v; renderDeepC(); }, [['2015~2026','2015~2026'], ['2015~2020','2015~2020'], ['2021~2026','2021~2026']]);
+  seg('dC-dim', S.d.dim, v => { S.d.dim = v; renderDeepC(); });
+  let t; $('dB-q').addEventListener('input', () => { clearTimeout(t); t = setTimeout(renderDeepB, 150); });
+}
+
 /* ---------- case studies (4.1) ---------- */
 const CASES = [
  {id:'voc', site:'danbooru', q:'보컬로이드 캐릭터의 위치는 10년 동안 어떻게 변하였는가',
@@ -1866,7 +1986,7 @@ async function renderCase(cs){
   const c1 = chart('cs-' + cs.id + '-ip');
   c1.setOption(base({legend:Object.assign({}, legendTop, {type:'scroll'}), grid:{left:52, right:20, top:44, bottom:40},
     tooltip:Object.assign({trigger:'axis', valueFormatter:v => v == null ? '—' : v.toFixed(1) + '%'}, TIP),
-    xAxis:monthAxis(M), yAxis:Object.assign({type:'value', axisLabel:Object.assign({}, AX.axisLabel, {formatter:'{value}%'})}, AX),
+    xAxis:monthAxis(M), yAxis:Object.assign({type:'value'}, AX, {axisLabel:Object.assign({}, AX.axisLabel, {formatter:'{value}%'})}),
     series:ipRows.map((r, i) => ({name:r.name, type:'line', symbol:'none', smooth:false, lineStyle:{width:2}, itemStyle:{color:XPAL[i]},
       data:ma3(r.share.map((v, j) => site === 'nico' && NIGAP.has(M[j]) ? null : v)).map(v => v == null ? null : +v.toFixed(2)),
       markLine:i === 0 ? csEvents(cs.ev, M) : undefined}))}), true);
@@ -2198,7 +2318,7 @@ function initPatterns(){
 }
 /* ---------- router ---------- */
 const VIEWS = ['abstract','introduction','methods','results','analysis','discussion'];
-const R = {abstract:renderAbstract, methods:renderData, results:() => { renderExplore(); renderComp(); renderIpp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); }, analysis:async () => { renderHist(); renderTraitOut(); renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); }};
+const R = {abstract:renderAbstract, methods:renderData, results:() => { renderExplore(); renderComp(); renderIpp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); }, analysis:async () => { renderHist(); renderTraitOut(); renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); renderDeep(); }};
 let cur = null;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'abstract';
@@ -2222,7 +2342,7 @@ async function start(){
   S.sum.sites.sort((a,b) => a.reference_only - b.reference_only);
   if (typeof echarts === 'undefined'){ $('load').textContent = '차트 라이브러리를 불러오지 못했다.'; return; }
   $('st-sites').textContent = `수집 완료 ${S.sum.sites.length}곳 · 수집 중 ${PENDING.length}곳`;
-  initLife(); initExplore(); initComp(); initIpp(); initHist(); initTraits(); initCases(); initPatterns();
+  initLife(); initExplore(); initComp(); initIpp(); initHist(); initTraits(); initCases(); initPatterns(); initDeep();
   seg('r-site', S.site, v => { S.site = v; renderResults(); }, siteList());
   seg('r-metric', S.metric, v => { S.metric = v; renderResults(); });
   $('r-layer').dataset.multi = 1;
