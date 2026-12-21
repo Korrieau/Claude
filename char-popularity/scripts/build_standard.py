@@ -133,12 +133,16 @@ for site, f, col in [("nico", "nico-native-monthly-ranks.csv", "score"), ("reddi
             "video tags, dictionary" if site == "nico" else "post titles, dictionary", "v2 2026-12-20")
 
 # 4chan: candidates from a daily one-hour sample, exact monthly counts by text search
+GENERIC = load_json(os.path.join(RAW, "fourchan", "generic_exclude.json"), {}) or {}  # from fourchan_generic.py
 for board in ("a", "v", "vg"):
     st = load_json(os.path.join(RAW, "fourchan", f"{board}.json"), None)
     if st and st.get("count"):
         table = []
+        skip = GENERIC.get(board, {})
         for m, d in st["count"].items():
             for tag, (n, q) in d.items():
+                if tag in skip or not n:  # ordinary-English search phrase, or no hits
+                    continue
                 table.append({"subsource": board, "month": m, "character": tag, "items": n,
                               "month_total": st["total"].get(m, ""), "flag": f"query={q}"})
         depths[f"fourchan_{board}"] = emit(f"fourchan_{board}", table,
