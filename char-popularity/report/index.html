@@ -337,6 +337,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <dt>작품 간 대체</dt><dd>누적 점유율 상위 25개 작품의 월간 점유율 변화(3개월 이동평균의 1차 차분) 사이의 스피어만 상관을 계산하였다. 음의 상관은 한 작품이 늘 때 다른 작품이 줄어드는 관계를 뜻한다.</dd>
       <dt>교체율</dt><dd>매월 순위 깊이 안에 새로 들어온 캐릭터와 빠진 캐릭터의 비율, 전월 대비 순위의 스피어만 상관, 상위 100명의 전년 대비 중복률을 계산하였다.</dd>
       <dt>급등 사건</dt><dd>작품 점유율이 직전 6개월 평균의 2배 이상이 된 달을 급등 사건으로 정의하였다(직전 평균 0.3% 이상, 같은 작품은 12개월 간격). 출시일 자료를 확보하지 못하여 급등을 신작 출시, 애니메이션 방영, 대형 업데이트의 대리 지표로 사용하였다.</dd>
+      <dt>다중 비교 보정</dt><dd>여러 특성을 동시에 비교한 표(4.4절, 4.13절)에는 피셔 정확 검정 또는 카이제곱 검정의 p값과 함께 Benjamini-Hochberg 방법으로 보정한 q값을 제시하였다. 유의 여부는 q &lt; 0.05로 판정하였다. 이는 비교 수가 많아 우연히 유의하게 나오는 결과를 걸러내기 위한 것이다.</dd>
       <dt>사이트 간 비교</dt><dd>같은 달 상위 K명(두 사이트 중 얕은 깊이, 최대 50)의 자카드 계수와 공통 캐릭터의 순위 상관을 계산하였다. 선행·후행은 같은 깊이 K 안에 처음 진입한 달의 차이로 측정하였다.</dd>
     </dl>
 
@@ -730,7 +731,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="scroll"><table id="t-reg"></table></div>
       <p class="note" id="t-regn"></p>
     </div>
-    <div class="interp"><span class="eyebrow">해석</span><p>원작 매체, 진입 시기, 진입 당시 순위를 통제한 뒤에도 남성 캐릭터가 안착할 오즈는 여성 캐릭터의 0.53배(Danbooru), 0.55배(Pixiv 랭킹)로 낮았다. 장갑을 낀 캐릭터도 두 사이트에서 모두 안착 오즈가 낮았다(0.66배, 0.70배). 안경, 무기, 가면, 수염처럼 얼굴을 가리거나 전투 요소가 강한 특성은 단순 안착률도 전체 평균의 절반 이하였다. Pixiv 랭킹에서는 헤일로(2.14배)와 아호게(1.62배)가 높았고, 뿔(0.33배)과 큰 가슴(0.55배)은 낮았다.</p><p>외형 특성을 모두 넣어도 설명력(의사 R² 0.11~0.12)은 크게 높아지지 않았고, 진입 당시 순위와 진입 시기의 영향이 가장 컸다. 외형은 장기 안착을 좌우하는 주된 요인이라기보다, 성별과 일부 특성에서 일관된 차이를 만드는 보조 요인으로 해석된다. 반면 3.2절에서 보듯 순위권 전체의 외형 구성은 시기에 따라 크게 바뀌었으므로, 외형은 개별 캐릭터의 수명보다 시기별 유행을 설명하는 데 더 유용하다.</p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p>원작 매체, 진입 시기, 진입 당시 순위를 통제한 뒤에도 남성 캐릭터가 안착할 오즈는 여성 캐릭터의 0.53배(Danbooru), 0.55배(Pixiv 랭킹)로 낮았고, 다중 비교를 보정한 뒤에도 유의하였다(q = 0.021, 0.008). 니코니코에서는 성별 차이가 없었다(0.98배). Pixiv 랭킹의 헤일로(2.14배, q = 0.013)와 뿔(0.33배, q = 0.015)도 보정 후 유의하였다.</p><p>보정 전에는 유의하였으나 보정 후 유의 수준에 이르지 못한 특성도 있다. 장갑은 두 사이트에서 모두 오즈가 낮았으나(Danbooru 0.66배, q = 0.0499; Pixiv 랭킹 0.70배, q = 0.070) Danbooru에서만 경계선에 걸쳤고, Pixiv 랭킹의 아호게(1.62배, q = 0.058)와 큰 가슴(0.55배, q = 0.066)은 보정 후 유의하지 않았다. 안경, 무기, 수염 캐릭터는 단순 안착률이 전체 평균의 절반 이하였으나 해당 캐릭터가 31~69명으로 적어 보정 후 유의하지 않았다(q = 0.10~0.14). 이 특성들은 우연에 의한 차이일 가능성을 배제할 수 없다.</p><p>외형 특성을 모두 넣어도 설명력(의사 R² 0.11~0.12)은 크게 높아지지 않았고, 진입 당시 순위와 진입 시기의 영향이 가장 컸다. 외형은 장기 안착을 좌우하는 주된 요인이라기보다, 성별과 일부 특성에서 일관된 차이를 만드는 보조 요인으로 해석된다. 반면 3.2절에서 보듯 순위권 전체의 외형 구성은 시기에 따라 크게 바뀌었으므로, 외형은 개별 캐릭터의 수명보다 시기별 유행을 설명하는 데 더 유용하다.</p></div>
     <h3 class="subh">4.5 캐릭터의 유지 기간과 이탈 요인</h3>
     <div class="grid g2">
       <div class="card">
@@ -884,7 +885,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="card"><div class="ch"><div><div class="eyebrow">표 25</div><h3>시기별 신규 진입 비율과 안착률(전체 특성)</h3></div></div>
       <div class="scroll" style="max-height:520px"><table id="t-dA"></table></div>
       <p class="note" id="dA-n"></p></div>
-    <div class="interp"><span class="eyebrow">해석</span><p>Danbooru에서 새로 순위권에 든 캐릭터 중 남성의 비율은 2015~2017년 12.4%에서 2024~2026년 23.3%로 높아졌으나, 남성 진입 캐릭터의 안착률은 네 시기 모두 같은 시기 평균의 0.4~0.7배에 머물렀다. 남성 캐릭터의 공급은 늘었지만 오래 남는 비율은 오르지 않은 것이다. Pixiv 랭킹에서는 남성 진입 비율 자체가 21.6%에서 11.6%로 낮아져, 두 사이트의 방향이 달랐다.</p><p>헤일로는 2021~2023년 진입 캐릭터의 14.8%(Danbooru)에 나타났고, 이 시기 헤일로 캐릭터의 안착률은 31.8%로 같은 시기 평균의 약 2배였다. 그러나 2024~2026년에는 진입 비율이 7.3%로 줄고 안착률도 평균 아래로 내려갔다. 한 작품(블루 아카이브)의 디자인 요소가 짧은 기간 순위권 구성을 바꾼 뒤 신규 공급이 줄어든 형태이다. 두 가지 이상 색의 머리는 2018~2020년 안착률이 평균의 약 1.9배였고 이후에도 진입 비율이 17~18%로 유지되어, 일시적 유행이 아니라 정착한 디자인 요소로 보인다. 큰 가슴은 2015~2017년에 안착률이 평균의 1.6배였으나 진입 비율은 10.7%에서 4.0%로 낮아졌다.</p><p>Pixiv 랭킹에서 긴 머리의 진입 비율은 54.6%에서 70.5%로 꾸준히 높아졌다. 3.2절에서 본 긴 머리 비율의 증가는 기존 캐릭터가 남은 결과가 아니라 새로 들어오는 캐릭터의 구성이 바뀐 결과이다.</p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p>Danbooru에서 새로 순위권에 든 캐릭터 중 남성의 비율은 2015~2017년 12.4%에서 2024~2026년 23.3%로 높아졌다(시기 간 차이 q = 0.007). 남성 진입 캐릭터의 안착률은 네 시기 모두 같은 시기 평균의 0.4~0.7배였다. 시기별로 나누면 캐릭터 수가 적어 개별 시기의 차이는 보정 후 유의하지 않았으나(q ≥ 0.083), 네 시기 모두 같은 방향이었고 전체 기간을 합친 4.4절의 분석에서는 유의하였다. 남성 캐릭터의 공급은 늘었지만 오래 남는 비율은 오르지 않은 것이다. Pixiv 랭킹에서는 남성 진입 비율이 21.6%에서 11.6%로 낮아져(q = 0.001) 두 사이트의 방향이 달랐다.</p><p>헤일로는 2021~2023년 Danbooru 진입 캐릭터의 14.8%에 나타났고, 이 시기 헤일로 캐릭터의 안착률은 같은 시기 평균의 2.0배였다(q = 0.016). 2024~2026년에는 진입 비율이 7.3%로 줄고 안착률도 평균의 0.64배로 낮아졌다. 한 작품(블루 아카이브)의 디자인 요소가 짧은 기간 순위권 구성을 바꾼 뒤 신규 공급이 줄어든 형태이다. 두 가지 이상 색의 머리는 진입 비율이 11.2%에서 17~18%로 높아진 뒤 유지되었다(q = 0.007). 다만 2018~2020년의 안착률 배수(1.92배)는 보정 후 유의하지 않아(q = 0.083), 이 특성이 오래 남는 데 유리하였다고 단정할 수는 없다. 큰 가슴의 진입 비율은 10.7%에서 4.0%로 낮아졌다(q &lt; 0.001).</p><p>Pixiv 랭킹에서 긴 머리의 진입 비율은 54.6%에서 70.5%로 꾸준히 높아졌다(q &lt; 0.001). 3.2절에서 본 긴 머리 비율의 증가는 기존 캐릭터가 남은 결과가 아니라 새로 들어오는 캐릭터의 구성이 바뀐 결과이다.</p></div>
 
     <h3 class="subh">4.14 어느 사이트에서 먼저 뜨는가</h3>
     <p class="body">작품 단위로 각 사이트에서 처음 순위권에 든 달과 점유율이 정점에 이른 달을 비교하였다. 순위 깊이가 다른 사이트를 같은 조건에서 비교하기 위해 모든 사이트에서 매달 상위 18명(4chan /a/의 신뢰 깊이)만 사용하였고, 3개월 평균 점유율이 한 번이라도 2% 이상인 작품만 포함하였다. 관측 시작 후 6개월 안에 이미 순위권에 있던 작품은 제외하였다.</p>
@@ -965,7 +966,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <li><span>06</span><div><b>관측 시작 시점.</b> 2014년 12월 이전 기록이 없어 관측 초기 몇 년간은 신규 캐릭터의 비율이 실제보다 높게 나타난다. 진입 분석에서는 첫 달에 이미 포함된 캐릭터를 제외하였다.</div></li>
         <li><span>07</span><div><b>이름 사전.</b> 사전에 등록되지 않은 신규 캐릭터는 집계되지 않는다. 이를 보완하기 위해 매칭되지 않은 고빈도 단어를 사이트별로 기록하였다.</div></li>
 <li><span>08</span><div><b>외형 특성 판정.</b> 외형 특성은 Safebooru 단독 그림 최대 100장의 태그 비율로 판정하였다. Safebooru는 성인 등급 그림을 받지 않으므로, 성인 등급 그림에서 주로 붙는 특성(예: 큰 가슴)은 실제보다 적게 판정될 수 있다. 의상이나 머리 모양이 버전마다 다른 캐릭터는 가장 많이 그려진 버전의 특성으로 판정된다. 4,063명 중 46명은 찾지 못하였고 32명은 별칭으로 연결하였다. 성격 유형이나 서사상 역할은 다루지 못하였다.</div></li>
-        <li><span>09</span><div><b>다중 비교.</b> 4.4절과 4.13절은 30여 개 특성을 동시에 비교하였으며 다중 비교 보정을 하지 않았다. 개별 특성의 차이는 탐색적 결과로 보아야 하며, 여러 시기와 두 사이트에서 같은 방향으로 나타난 결과(헤일로, 두 가지 이상 색의 머리, 남성 캐릭터의 낮은 안착률)를 중심으로 해석하였다.</div></li>
+        <li><span>09</span><div><b>다중 비교.</b> 4.4절과 4.13절은 49~134개의 비교를 동시에 하였으므로 Benjamini-Hochberg 방법으로 보정한 q값을 함께 제시하고, q < 0.05인 결과만 유의하다고 기술하였다. 보정 전에만 유의하였던 결과(아호게, 큰 가슴, 안경, 무기 등)는 우연에 의한 차이일 가능성을 배제할 수 없다. 원작 국가·매체별 점유율 추세(4.2절)와 생존 분석(4.5절)은 사전에 정한 소수의 변수만 넣은 모형이므로 보정하지 않은 p값을 제시하였다.</div></li>
         <li><span>10</span><div><b>토론 사이트의 이름 매칭.</b> 레딧과 4chan /a/는 글 제목에서 캐릭터 이름을 찾아 집계하였다. 이름이 독특한 캐릭터(베지터, 쿠라피카 등)가 흔한 이름의 캐릭터보다 더 많이 잡힐 수 있어, 4.15절의 토론 사이트 구성에는 남성 소년 만화 캐릭터 쪽으로 치우침이 있을 수 있다.</div></li>
         <li><span>11</span><div><b>니코니코 2024년 공백.</b> 니코니코는 2024년 6월 8일 사이버 공격으로 서비스가 중단되었다가 8월 5일 재개되었다. 2024년 6~7월은 영상 수가 크게 적어 그래프에 공백으로 표시하였고, 이 기간의 변화는 추세로 해석하지 않았다.</div></li>
       </ol></div>
@@ -1827,17 +1828,18 @@ const TINT = {
   'pixiv_ranking:bin':'Pixiv 랭킹에서도 헤일로(0%→2023년 이후 19~25%), 두 가지 이상 색의 머리(1%→16~18%), 기호 모양 눈동자(0%→4~6%)가 늘었고, 교복(2014년 11%→2026년 3%)이 줄었다. 두 사이트에서 같은 방향의 변화가 나타났다.',
   gender:'성별 구성은 사이트마다 다르게 움직였다. 연도를 바꿔 가며 비교할 수 있다.', hair:'머리색별 비율의 변화이다.', hairlen:'머리 길이별 비율의 변화이다.', bin:'각 외형 특성을 가진 캐릭터의 비율이다. 범례를 눌러 다른 특성을 표시할 수 있다.'
 };
+const fp = v => v == null ? '—' : v < 0.001 ? '<0.001' : v > 0.04 && v < 0.06 ? v.toFixed(4) : v.toFixed(3);
 async function renderTraitOut(){
   const site = S.t.site, D = await tdata(site), base = D.base_settle;
   const lab = o => o.dim === 'bin' ? TLAB.bin[o.k] : `${({gender:'성별', hair:'머리색', eye:'눈 색', hairlen:'머리 길이'})[o.dim]}: ${(TLAB[o.dim] || {})[o.k] || o.k}`;
   const rows = D.outcomes.filter(o => o.n >= 30).sort((a, b) => b.settle - a.settle);
-  $('t-out').innerHTML = `<thead><tr><th>특성</th><th class="n">캐릭터 수</th><th class="n">안착률</th><th class="n">전체 대비</th><th class="n">순위권 개월 중앙값</th><th class="n">상위 20위 경험</th><th class="n">반감 기간 중앙값</th></tr></thead><tbody>`
-    + rows.map(o => { const lift = o.settle / base; return `<tr><td>${esc(lab(o))}</td><td class="n">${o.n}</td><td class="n">${(o.settle * 100).toFixed(1)}%</td><td class="n" style="color:${lift >= 1.25 ? '#35ed7e' : lift <= 0.75 ? '#f39ac7' : 'inherit'}">${lift.toFixed(2)}배</td><td class="n">${o.months}</td><td class="n">${o.n20}</td><td class="n">${o.half ?? '—'}</td></tr>`; }).join('') + '</tbody>';
-  $('t-base').textContent = `전체 ${D.n}명의 안착률은 ${(base * 100).toFixed(1)}%이다. 특성 자료가 있는 캐릭터는 순위권 캐릭터의 ${(D.cover * 100).toFixed(1)}%이다. 해당 캐릭터가 30명 이상인 특성만 표시하였다.`;
+  $('t-out').innerHTML = `<thead><tr><th>특성</th><th class="n">캐릭터 수</th><th class="n">안착률</th><th class="n">전체 대비</th><th class="n">순위권 개월 중앙값</th><th class="n">상위 20위 경험</th><th class="n">반감 기간 중앙값</th><th class="n">p</th><th class="n">q</th></tr></thead><tbody>`
+    + rows.map(o => { const lift = o.settle / base; return `<tr><td>${esc(lab(o))}</td><td class="n">${o.n}</td><td class="n">${(o.settle * 100).toFixed(1)}%</td><td class="n" style="color:${lift >= 1.25 ? '#35ed7e' : lift <= 0.75 ? '#f39ac7' : 'inherit'}">${lift.toFixed(2)}배</td><td class="n">${o.months}</td><td class="n">${o.n20}</td><td class="n">${o.half ?? '—'}</td><td class="n">${fp(o.p)}</td><td class="n"${o.q < 0.05 ? ' style="font-weight:700;color:#fff"' : ''}>${fp(o.q)}</td></tr>`; }).join('') + '</tbody>';
+  $('t-base').textContent = `전체 ${D.n}명의 안착률은 ${(base * 100).toFixed(1)}%이다. 특성 자료가 있는 캐릭터는 순위권 캐릭터의 ${(D.cover * 100).toFixed(1)}%이다. 해당 캐릭터가 30명 이상인 특성만 표시하였다. p는 해당 특성 보유 여부와 안착 여부의 피셔 정확 검정, q는 사이트 안의 모든 특성 비교(${D.outcomes.length}개)에 Benjamini-Hochberg 보정을 한 값이며, 굵은 q는 0.05 미만이다.`;
   const R = D.reg, nm = n => n === 'male' ? '남성 (기준: 여성)' : n === 'gender_unknown' ? '성별 판별 불가 (기준: 여성)' : n.startsWith('media:') ? '원작 매체: ' + (MED[n.slice(6)] || n.slice(6)) + ' (기준: 게임)' : n === 'enter>=2020' ? '2020년 이후 진입' : n === 'log_entry_rank' ? '진입 당시 순위(로그)' : TLAB.bin[n] || n;
-  $('t-reg').innerHTML = R && R.names ? `<thead><tr><th>변수</th><th class="n">오즈비</th><th class="n">95% 신뢰구간</th><th class="n">p</th></tr></thead><tbody>`
-    + R.names.map((n, i) => i === 0 ? '' : `<tr${R.p[i] < 0.05 ? ' style="font-weight:700"' : ''}><td>${esc(nm(n))}</td><td class="n">${Math.exp(R.coef[i]).toFixed(2)}</td><td class="n">${Math.exp(R.lo[i]).toFixed(2)}~${Math.exp(R.hi[i]).toFixed(2)}</td><td class="n">${R.p[i] < 0.001 ? '<0.001' : R.p[i].toFixed(3)}${star(R.p[i])}</td></tr>`).join('') + `</tbody>` : '<tbody><tr><td>회귀 결과 없음</td></tr></tbody>';
-  $('t-regn').textContent = R && R.names ? `로지스틱 회귀, 종속변수는 안착 여부. n = ${R.n}, McFadden 의사 R² = ${R.pseudo_r2}. 30명 이상이 가진 외형 특성과 원작 매체(30명 이상), 진입 시기, 진입 당시 순위를 함께 넣었다. 굵은 행은 p < 0.05이다.` : '';
+  $('t-reg').innerHTML = R && R.names ? `<thead><tr><th>변수</th><th class="n">오즈비</th><th class="n">95% 신뢰구간</th><th class="n">p</th><th class="n">q</th></tr></thead><tbody>`
+    + R.names.map((n, i) => i === 0 ? '' : `<tr${R.q[i] < 0.05 ? ' style="font-weight:700"' : ''}><td>${esc(nm(n))}</td><td class="n">${Math.exp(R.coef[i]).toFixed(2)}</td><td class="n">${Math.exp(R.lo[i]).toFixed(2)}~${Math.exp(R.hi[i]).toFixed(2)}</td><td class="n">${R.p[i] < 0.001 ? '<0.001' : R.p[i].toFixed(3)}</td><td class="n">${fp(R.q[i])}</td></tr>`).join('') + `</tbody>` : '<tbody><tr><td>회귀 결과 없음</td></tr></tbody>';
+  $('t-regn').textContent = R && R.names ? `로지스틱 회귀, 종속변수는 안착 여부. n = ${R.n}, McFadden 의사 R² = ${R.pseudo_r2}. 30명 이상이 가진 외형 특성과 원작 매체(30명 이상), 진입 시기, 진입 당시 순위를 함께 넣었다. q는 상수를 제외한 모든 계수에 Benjamini-Hochberg 보정을 한 값이며, 굵은 행은 q < 0.05이다.` : '';
 }
 function initTraits(){
   seg('t-site', S.t.site, v => { S.t.site = v; renderTraitOut(); }, QSITES);
@@ -1865,12 +1867,13 @@ async function renderDeepA(){
       data:E.map(e => r.rate[e] == null ? null : +(r.rate[e] / D.base[e]).toFixed(2)),
       markLine:{silent:true, symbol:'none', lineStyle:{color:'rgba(255,255,255,.35)', type:'dashed'}, label:{show:false}, data:[{yAxis:1}]}}))}), true);
   const cell = (r, e) => { const x = r.rate[e]; if (x == null) return '<td class="n">—</td>'; const l = x / D.base[e];
-    return `<td class="n" style="color:${l >= 1.25 ? '#35ed7e' : l <= 0.75 ? '#f39ac7' : 'inherit'}">${l.toFixed(2)}배</td>`; };
+    const q = (r.q || {})[e], sig = q != null && q < 0.05;
+    return `<td class="n" title="p = ${fp((r.p || {})[e])}, q = ${fp(q)}" style="color:${l >= 1.25 ? '#35ed7e' : l <= 0.75 ? '#f39ac7' : 'inherit'}${sig ? ';font-weight:700' : ''}">${l.toFixed(2)}배${sig ? '*' : ''}</td>`; };
   const rows = D.rows.filter(r => !r.k.endsWith(':unknown')).sort((a, b) => spread(b) - spread(a));
-  $('t-dA').innerHTML = `<thead><tr><th rowspan="2">특성</th><th colspan="${E.length}" style="text-align:center">신규 진입 비율</th><th colspan="${E.length}" style="text-align:center">안착률 배수</th></tr><tr>${E.map(e => `<th class="n">${e}</th>`).join('')}${E.map(e => `<th class="n">${e}</th>`).join('')}</tr></thead><tbody>`
-    + rows.map(r => `<tr><td>${esc(dlab(r.k))}</td>${E.map(e => `<td class="n">${r.entr[e].toFixed(1)}%</td>`).join('')}${E.map(e => cell(r, e)).join('')}</tr>`).join('') + '</tbody>';
+  $('t-dA').innerHTML = `<thead><tr><th rowspan="2">특성</th><th colspan="${E.length}" style="text-align:center">신규 진입 비율</th><th rowspan="2" class="n">변화 q</th><th colspan="${E.length}" style="text-align:center">안착률 배수</th></tr><tr>${E.map(e => `<th class="n">${e}</th>`).join('')}${E.map(e => `<th class="n">${e}</th>`).join('')}</tr></thead><tbody>`
+    + rows.map(r => `<tr><td>${esc(dlab(r.k))}</td>${E.map(e => `<td class="n">${r.entr[e].toFixed(1)}%</td>`).join('')}<td class="n"${r.qe < 0.05 ? ' style="font-weight:700;color:#fff"' : ''}>${fp(r.qe)}</td>${E.map(e => cell(r, e)).join('')}</tr>`).join('') + '</tbody>';
   $('dA-n').textContent = `${DSN[S.d.site]}의 시기별 신규 진입 캐릭터 수(특성 자료 있음)는 ` + E.map(e => `${e} ${D.n[e][0]}명`).join(', ')
-    + `이고, 같은 시기 전체 안착률은 ` + E.map(e => `${D.base[e]}%`).join(', ') + `이다. 네 시기 사이 진입 비율의 차이가 큰 순서로 정렬하였다. 안착률 배수는 해당 특성 진입 캐릭터가 15명 이상일 때만 표시하였다.`;
+    + `이고, 같은 시기 전체 안착률은 ` + E.map(e => `${D.base[e]}%`).join(', ') + `이다. 네 시기 사이 진입 비율의 차이가 큰 순서로 정렬하였다. 안착률 배수는 해당 특성 진입 캐릭터가 15명 이상일 때만 표시하였다. 변화 q는 네 시기의 진입 비율이 같은지에 대한 카이제곱 검정(${D.tests.entry_traits}개 특성), 별표(*)는 해당 시기 안에서 특성 보유 여부와 안착 여부의 피셔 정확 검정(${D.tests.settle_cells}개 칸)에 Benjamini-Hochberg 보정을 한 q가 0.05 미만인 칸이다. 칸에 커서를 올리면 p와 q가 보인다.`;
 }
 async function renderDeepB(){
   const B = (await deepdata()).B, M = B.months, mm = i => i == null ? '' : M[i];

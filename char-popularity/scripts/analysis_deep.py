@@ -10,6 +10,7 @@ different ranking depth are compared on equal terms.
 Inputs: data/standard/*.csv, report/data/explore-*.json, report/data/traits-*.json,
 report/data/ipprof.json. Output: report/data/deep.json
 """
+from scipy.stats import fisher_exact, chi2_contingency
 import json
 import math
 import os
@@ -81,6 +82,16 @@ MANUAL = {
 }
 
 
+def bh(ps):
+    """Benjamini-Hochberg adjusted p-values (None stays None)."""
+    idx = [i for i, p in enumerate(ps) if p is not None]
+    m = len(idx); out = [None] * len(ps)
+    order = sorted(idx, key=lambda i: ps[i]); prev = 1.0
+    for rank in range(m, 0, -1):
+        i = order[rank - 1]; prev = min(prev, ps[i] * m / rank); out[i] = prev
+    return out
+
+
 def cmeta(c):
     m = dict(CHARMETA.get(c, {}))
     if c in MANUAL:
@@ -149,7 +160,19 @@ def part_a(site):
             rec["sett"][lab] = round(sum(1 for x in S if x[2].get(k)) / len(S) * 100, 1) if S else None
             rec["rate"][lab] = round(sum(1 for x in has if x[1]) / len(has) * 100, 1) if len(has) >= 15 else None
             rec["n"][lab] = len(has)
+            if len(has) >= 15 and len(R) > len(has):
+                a1 = sum(1 for x in has if x[1]); a0 = sum(1 for x in R if x[1]) - a1
+                rec.setdefault("p", {})[lab] = float(fisher_exact([[a1, len(has) - a1], [a0, len(R) - len(has) - a0]])[1])
+        tab = [[sum(1 for x in rows if x[0] == lab and x[2].get(k)), sum(1 for x in rows if x[0] == lab and not x[2].get(k))] for lab, _, _ in ERAS]
+        rec["pe"] = float(chi2_contingency(tab)[1]) if all(sum(c) for c in zip(*tab)) else None
         out["rows"].append(rec)
+    # Benjamini-Hochberg across all settle-rate cells, and separately across entry-share tests
+    cells = [(r, lab) for r in out["rows"] for lab in r.get("p", {})]
+    for (r, lab), q in zip(cells, bh([r["p"][lab] for r, lab in cells])):
+        r.setdefault("q", {})[lab] = q
+    for r, q in zip(out["rows"], bh([r["pe"] for r in out["rows"]])):
+        r["qe"] = q
+    out["tests"] = {"settle_cells": len(cells), "entry_traits": sum(r["pe"] is not None for r in out["rows"])}
     return out
 
 

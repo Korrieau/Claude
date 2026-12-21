@@ -9,6 +9,7 @@ A binary trait is present when its tag is on at least 40% of the character's sam
 A categorical trait (gender, hair colour, eye colour, hair length) takes the value with the
 highest ratio, if that ratio is at least 30%; otherwise "unknown".
 """
+from scipy.stats import fisher_exact
 import csv, json, os, collections, statistics as st
 import numpy as np
 
@@ -29,6 +30,21 @@ BIN = ["animal_ears", "tail", "horns", "wings", "halo", "pointy_ears", "glasses"
        "military_uniform", "maid", "hat", "weapon", "gloves", "mole", "fang", "symbol-shaped_pupils", "mask", "scar", "facial_hair", "chibi"]
 ALIAS = {"dark_skin": ["dark_skin", "dark-skinned_female", "dark-skinned_male"], "small_breasts": ["small_breasts", "flat_chest"], "maid": ["maid", "maid_headdress"]}
 
+
+
+def bh(ps):
+    """Benjamini-Hochberg adjusted p-values (None stays None)."""
+    idx = [i for i, p in enumerate(ps) if p is not None]
+    m = len(idx); out = [None] * len(ps)
+    if not m:
+        return out
+    order = sorted(idx, key=lambda i: ps[i])
+    prev = 1.0
+    for rank in range(m, 0, -1):
+        i = order[rank - 1]
+        prev = min(prev, ps[i] * m / rank)
+        out[i] = prev
+    return out
 
 def load_traits():
     tags = collections.defaultdict(dict); n = {}
@@ -96,7 +112,10 @@ def run(site, TR):
             return None
         hs = [hist[r[0]] for r in s if r[0] in hist]
         hl = [h["half"] for h in hs if h["half"] is not None]
-        return dict(n=len(s), settle=round(sum(r[7] is not None for r in s) / len(s), 3), months=st.median(r[11] for r in s),
+        a1 = sum(r[7] is not None for r in s); b1 = len(s) - a1
+        a0 = sum(r[7] is not None for r in rows) - a1; b0 = len(rows) - len(s) - a0
+        p = float(fisher_exact([[a1, b1], [a0, b0]])[1]) if a0 + b0 > 0 else None
+        return dict(n=len(s), p=p, settle=round(a1 / len(s), 3), months=st.median(r[11] for r in s),
                     n20=len(hs), half=st.median(hl) if hl else None, outlived=sum(h["rel"] == "outlived" for h in hs),
                     fell=sum(h["kind"] in ("fell", "flash") for h in hs))
     out_rows = []
@@ -109,6 +128,9 @@ def run(site, TR):
         o = outcome(lambda f, b=b: f[b] == 1)
         if o:
             out_rows.append(dict(dim="bin", k=b, **o))
+    qs = bh([o["p"] for o in out_rows])
+    for o, q in zip(out_rows, qs):
+        o["q"] = q
     # logistic regression: settled ~ traits + media + entry era + log(entry rank)
     reg = None
     try:
@@ -127,6 +149,7 @@ def run(site, TR):
         ci = res.conf_int()
         reg = dict(n=len(y), names=names, lo=[round(float(v), 4) for v in ci[:, 0]], hi=[round(float(v), 4) for v in ci[:, 1]], coef=[round(float(v), 4) for v in res.params], p=[float(v) for v in res.pvalues],
                    pseudo_r2=round(float(res.prsquared), 4))
+        reg["q"] = [None] + bh(reg["p"][1:])
     except Exception as e:
         reg = dict(error=str(e))
     out = dict(site=site, months=M, years=years, K=K, cover=round(cover, 3), n=len(rows), base_settle=round(base_settle, 3),
