@@ -31,6 +31,7 @@ with open(os.path.join(CSV, "character-master.csv"), encoding="utf-8") as fh:
         master[r["tag"]] = r
 char_ip = load_json(os.path.join(RAW, "char_ip.json"), {})
 ip_meta = load_json(os.path.join(ROOT, "ip_meta.json"), {})
+ko_extra = load_json(os.path.join(ROOT, "ip-name-ko-extra.json"), {})
 extra = {}
 if os.path.exists(os.path.join(ROOT, "ip_meta_extra.tsv")):
     with open(os.path.join(ROOT, "ip_meta_extra.tsv"), encoding="utf-8") as fh:
@@ -51,7 +52,7 @@ def info(tag):
     same_ip = m.get("ip") == ip  # master media/country describe the master IP only
     return {"name_en": m.get("name_en") or tag.split("_(")[0].replace("_", " ").title(),
             "name_ja": m.get("name_ja", ""), "name_ko": m.get("name_ko", ""), "ip": ip,
-            "ip_name_ko": meta.get("ko", ""),
+            "ip_name_ko": meta.get("ko", "") or ko_extra.get(ip, ""),
             "media": (same_ip and _known(m.get("media"))) or _known(meta.get("media")) or _known(ex.get("media"))
             or _known(fill.get("media")) or ("unknown" if ip else ""),
             "ip_country": (same_ip and _known(m.get("ip_country"))) or _known(meta.get("country"))
