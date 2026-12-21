@@ -51,9 +51,17 @@ nav.idx a:hover{background:rgba(255,255,255,.08)}
 nav.idx a[aria-current=page]{background:var(--primary)}
 
 .view{display:none}.view.on{display:block}
+@media(max-width:768px){
+ .toc{display:block;margin:0 0 20px}.toc button.tocbtn{display:flex}.toc:not(.open) button[data-go]{display:none}.toc.open button[data-go]{display:block;width:100%;text-align:left;margin-top:6px;min-height:40px;padding:8px 12px;font-size:13.5px;border-radius:12px}
+ .seg button,.btn,select.inp,.inp{min-height:40px}.xsel button{min-height:40px}#ipp-chars .btn,#x-tbl .btn{min-height:36px}
+ .seg{row-gap:6px}
+}
+.toc .tocbtn{display:none;width:100%;align-items:center;justify-content:space-between;height:44px;padding:0 16px;border:1px solid var(--hair);border-radius:14px;background:var(--card);color:var(--ink);font:700 14px var(--f);cursor:pointer}
 .wrap.wide{max-width:1600px;padding-top:24px;padding-bottom:48px}
 .xbtn{flex:none;margin-left:12px;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:var(--green);color:#0a0d3a;font:700 14px var(--f);text-decoration:none;white-space:nowrap}.xbtn[aria-current=page]{background:var(--primary);color:#fff}:root[data-theme=light] .xbtn{color:#fff}.xbtn+.themebtn{margin-left:8px}
-@media(max-width:1500px){.mark small{display:none}}
+.navsel{display:none}
+@media(max-width:768px){nav.idx{display:none}.navsel{display:block;flex:1 1 auto;min-width:0;height:36px;padding:0 30px 0 12px;border:1px solid var(--hair);border-radius:18px;background:var(--card) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%278%27%3E%3Cpath d=%27M1 1l5 5 5-5%27 stroke=%27%23a9add6%27 stroke-width=%272%27 fill=%27none%27/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);font:700 14px var(--f);-webkit-appearance:none;appearance:none}.xbtn{margin-left:8px}}
+.mark small{display:none}
 .cxhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}.cxhead>div{display:flex;align-items:center;gap:12px}.cxh{font-size:clamp(18px,2vw,24px);margin:0;max-width:none}
 .cxbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.cxsearch{position:relative;flex:1 1 360px;min-width:0}.cxsearch .inp{width:100%;height:48px;font-size:16px;padding:0 16px}
 .cxres{position:absolute;z-index:20;left:0;right:0;top:52px;max-height:min(60vh,480px);overflow-y:auto;background:var(--card);border:1px solid var(--hair);border-radius:16px;box-shadow:0 12px 32px rgba(0,0,0,.35);padding:6px}
@@ -62,6 +70,7 @@ nav.idx a[aria-current=page]{background:var(--primary)}
 .cxres .ty{flex:none;font:700 11px var(--f);padding:2px 8px;border-radius:8px;background:var(--card2);color:var(--muted)}.cxres .ty.i{background:rgba(88,101,242,.25);color:var(--ink)}.cxres .ty.g{background:rgba(53,237,126,.18);color:var(--green)}
 .cxctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .cxopts{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;padding:14px 16px;background:var(--card);border-radius:16px}.cxopts[hidden]{display:none}.cxopts>div{display:flex;align-items:center;gap:8px}
+.cxpre #cx-presel{display:none;width:100%;height:42px;font:600 14px var(--f)}
 .cxpre{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.cxpre #cx-pre{display:flex;flex-wrap:wrap;gap:6px}
 .cxpre button{height:32px;padding:0 12px;border:1px solid var(--hair);border-radius:16px;background:transparent;color:var(--text);font:500 13px var(--f);cursor:pointer}.cxpre button:hover{background:var(--card2)}
 .cxchips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;min-height:36px}
@@ -72,7 +81,7 @@ nav.idx a[aria-current=page]{background:var(--primary)}
 .cxchart{width:100%;height:max(520px,calc(100vh - 110px));background:var(--card);border-radius:20px;padding:8px 4px 0;box-sizing:border-box}
 .cxsum,.cxhelp{margin-top:20px}.cxsum h3,.cxhelp h3{margin:0;font:800 16px var(--disp);color:var(--ink)}
 #cx-tbl td:first-child{white-space:nowrap}
-@media(max-width:768px){.wrap.wide{padding-top:14px}.cxhead{margin-bottom:10px}.cxhead .eyebrow{display:none}.cxsearch{flex-basis:100%}.cxsearch .inp{height:44px}.cxbar{gap:8px}.cxctl{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.cxctl::-webkit-scrollbar,.cxpre #cx-pre::-webkit-scrollbar,.cxchips::-webkit-scrollbar{display:none}.cxctl .seg{flex:none;flex-wrap:nowrap}.cxctl .seg button{height:34px;padding:0 10px;font-size:13px;white-space:nowrap}.cxctl .btn{flex:none;height:34px}.cxpre{margin-top:10px;flex-wrap:nowrap}.cxpre>.lb{display:none}.cxpre #cx-pre{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.cxpre button{flex:none}.cxchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:10px 0 6px}.cxchips .chip{flex:none}.cxchips .chip .nm{max-width:140px}.cxopts{flex-direction:column;gap:10px}.cxchart{height:max(420px,calc(100svh - 130px));border-radius:16px;padding:4px 0 0}.xbtn{height:32px;padding:0 10px;font-size:13px}.themebtn{padding:0 8px}}
+@media(max-width:768px){.wrap.wide{padding-top:14px}.cxhead{margin-bottom:10px}.cxhead .eyebrow{display:none}.cxsearch{flex-basis:100%}.cxsearch .inp{height:44px}.cxbar{gap:8px}.cxctl{width:100%;flex-wrap:wrap;gap:6px}.cxctl::-webkit-scrollbar,.cxpre #cx-pre::-webkit-scrollbar,.cxchips::-webkit-scrollbar{display:none}.cxctl .seg{flex:none;flex-wrap:nowrap;max-width:100%}.cxctl .seg button{min-height:38px;height:38px;padding:0 10px;font-size:13px;white-space:nowrap}.cxctl .btn{flex:none;min-height:38px;height:38px}.cxpre{margin-top:10px}.cxpre>.lb,.cxpre #cx-pre{display:none}.cxpre #cx-presel{display:block}.cxchips{margin:10px 0 6px;gap:6px}.cxchips .chip{height:38px}.cxchips .chip .nm{max-width:140px}.cxopts{flex-direction:column;gap:10px}.cxchart{height:max(420px,calc(100svh - 130px));border-radius:16px;padding:4px 0 0}.xbtn{height:32px;padding:0 10px;font-size:13px}.themebtn{padding:0 8px}}
 .subh{margin:48px 0 16px;font:800 18px/1.3 var(--disp);color:#fff;letter-spacing:.005em}
 .head+.subh{margin-top:8px}
 
@@ -230,6 +239,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <nav class="idx" id="nav">
       <a href="#abstract">Abstract</a><a href="#introduction">Introduction</a><a href="#methods">Methods</a><a href="#results">Results</a><a href="#discussion">Discussion</a><a href="#conclusion">Conclusion</a>
     </nav>
+    <select id="navsel" class="navsel" aria-label="장 이동"><option value="abstract">요약 (Abstract)</option><option value="introduction">1 서론</option><option value="methods">2 방법</option><option value="results">3 결과</option><option value="discussion">4 고찰</option><option value="conclusion">5 결론</option><option value="explore">직접 비교</option></select>
     <a href="#explore" class="xbtn" id="xbtn">📈 직접 비교</a>
     <button class="themebtn" id="themebtn" type="button" aria-label="화면 밝기 전환">☀ 밝게</button>
   </div>
@@ -416,7 +426,6 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 <section class="view" id="v-results" data-view="results">
   <div class="wrap sec">
     <div class="head"><div class="eyebrow blue">3 · Results</div><h2>연구 결과</h2><p class="lead">3장은 1.2절의 가설 순서에 따라 결과를 제시한다. 먼저 자료의 전체 모습을 보인 뒤, 자리 수의 상한(H1), 진입과 이탈(H2), 오래 남는 캐릭터와 잠깐 머무는 캐릭터(H3), 장기 안착의 조건(H4), 대형 작품과 시장 구조(H5)를 차례로 검토하고, 끝으로 사이트 간 차이를 확인한다. 각 부분은 그 분석을 하는 이유로 시작하여 소결로 끝나며, 소결은 다음 부분의 질문으로 이어진다.</p></div>
-    <div class="card keyf" id="res-key"></div>
     <div class="ctl sticky"><div><span class="lb">분석 사이트 <small>(사이트 선택이 따로 없는 그림)</small></span><div class="seg" id="a-site"></div></div></div>
     <div class="part" id="part-data"><div class="eyebrow">자료 개요</div><h2>가설을 검토하기 전에 자료의 모습부터 본다</h2><p class="body">가설을 검토하기에 앞서, 분석에 사용한 순위 자료가 어떤 모습인지를 먼저 제시한다. 이 부분의 그림과 표는 어떤 가설도 판정하지 않으며, 이후의 결과를 읽을 때 기준이 되는 기초 자료이다. 첫 절의 탐색 도구에서는 캐릭터나 작품을 직접 골라 순위권 진입, 안착, 정점, 하락 시점을 비교할 수 있다. 이어지는 절들은 Danbooru 상위 1,000명의 기술 통계, 연도별 상위 캐릭터와 작품, 월별 순위표와 캐릭터별 순위 추이를 차례로 제시한다.</p></div>
 <h3 class="subh">3.1 캐릭터·작품 생애 비교</h3>
@@ -1354,7 +1363,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div><span class="lb">가로축</span><div class="seg" id="cx-axis"><button data-v="date" aria-pressed="true">날짜</button><button data-v="rel" aria-pressed="false">첫 등장 후 개월</button></div></div>
       <div><span class="lb">이름표</span><div class="seg" id="cx-lab"><button data-v="on" aria-pressed="true">선 끝에 표시</button><button data-v="off" aria-pressed="false">끄기</button></div></div>
     </div>
-    <div class="cxpre"><span class="lb">빠른 선택</span><div id="cx-pre"></div></div>
+    <div class="cxpre"><span class="lb">빠른 선택</span><div id="cx-pre"></div><select id="cx-presel" class="inp" aria-label="빠른 선택"></select></div>
     <div class="cxchips" id="cx-chips"></div>
     <div class="cxchart" id="c-cx" role="img" aria-label="선택한 대상의 월별 추이"></div>
     <p class="note" id="cx-note"></p>
@@ -2750,7 +2759,7 @@ const CSN = {danbooru:'Danbooru', pixiv_ranking:'Pixiv 랭킹', nico:'니코니�
 Object.assign(S, {cs:{}});
 function csTag(c, site){ return c.id || c[CSK[site]]; }
 const ma3 = a => a.map((v, i) => { const w = a.slice(Math.max(0, i - 1), i + 2).filter(x => x != null); return w.length ? w.reduce((s, x) => s + x, 0) / w.length : null; });
-function csEvents(ev, M){ return {symbol:'none', silent:false, label:{color:'#a9add6', fontSize:10, fontFamily:FONT, formatter:p => p.name, position:'insideEndTop', backgroundColor:'rgba(20,24,63,.75)', padding:[1,3]}, lineStyle:{color:'rgba(255,255,255,.28)', type:'dashed', width:1},
+function csEvents(ev, M){ return {symbol:'none', silent:false, tooltip:{show:true, formatter:p => p.name}, label:{show:innerWidth >= 768, color:'#a9add6', fontSize:10, fontFamily:FONT, formatter:p => p.name, position:'insideEndTop', backgroundColor:'rgba(20,24,63,.75)', padding:[1,3]}, lineStyle:{color:'rgba(255,255,255,.28)', type:'dashed', width:1},
   data:ev.filter(e => M.includes(e[0])).map(e => ({name:e[1], xAxis:e[0]}))}; }
 async function renderCase(cs){
   const site = S.cs[cs.id] || cs.site, D = await xdata(site), M = D.M, fm = i => (i == null || i < 0) ? '—' : M[i];
@@ -3011,6 +3020,8 @@ async function renderCX(){
   // presets
   const P = cxPresets(D);
   $('cx-pre').innerHTML = P.map(([l], i) => `<button type="button" data-p="${i}">${esc(l)}</button>`).join('');
+  $('cx-presel').innerHTML = '<option value="">빠른 선택: 묶음으로 한 번에 고르기</option>' + P.map(([l], i) => `<option value="${i}">${esc(l)}</option>`).join('');
+  $('cx-presel').onchange = e => { const i = e.target.value; e.target.value = ''; if (i === '') return; const b = $('cx-pre').querySelector(`button[data-p="${i}"]`); b && b.click(); };
   $('cx-pre').onclick = e => { const b = e.target.closest('button[data-p]'); if (!b) return; const keys = P[+b.dataset.p][1]().slice(0, CXMAX);
     x.sel = keys.map((k, i) => ({key:k, c:CXPAL[i]})); x.off = {};
     if ((x.met === 'rank' && keys.some(k => !k.startsWith('c:'))) || (x.met === 'nchars' && keys.some(k => k.startsWith('c:')))) x.met = 'share';
@@ -3253,7 +3264,7 @@ function initPatterns(){
 }
 /* ---------- router ---------- */
 const VIEWS = ['abstract','introduction','methods','results','discussion','conclusion','explore'];
-function themeLabel(){ const b = $('themebtn'); if (b) b.textContent = isLight() ? '☾ 어둡게' : '☀ 밝게'; }
+function themeLabel(){ const b = $('themebtn'); if (b) b.textContent = isLight() ? '🌙 어둡게' : '☀️ 밝게'; }
 function toggleTheme(){
   const l = !isLight(); document.documentElement.dataset.theme = l ? 'light' : 'dark';
   try { localStorage.setItem('ccr-theme', l ? 'light' : 'dark'); } catch(e){}
@@ -3269,7 +3280,7 @@ function route(){
   if (v === cur) return;
   const first = cur === null; cur = v;
   document.querySelectorAll('.view').forEach(s => s.classList.toggle('on', s.dataset.view === v));
-  $('xbtn').toggleAttribute('aria-current', v === 'explore'); if (v === 'explore') $('xbtn').setAttribute('aria-current','page');
+  $('navsel').value = v; $('xbtn').toggleAttribute('aria-current', v === 'explore'); if (v === 'explore') $('xbtn').setAttribute('aria-current','page');
   document.querySelectorAll('#nav a').forEach(a => { if (a.getAttribute('href') === '#'+v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if (!first) window.scrollTo(0,0);
   if (S.sum && R[v]) requestAnimationFrame(() => R[v]());
@@ -3283,15 +3294,16 @@ function buildToc(){
     hs.forEach(h => { h.id = 'sec-' + h.textContent.trim().match(/^\d+(\.\d+)*/)[0].replace(/\./g, '-'); });
     if (hs.length < 4) return;
     const box = document.createElement('div'); box.className = 'toc'; box.setAttribute('aria-label', '이 절의 구성');
-    box.innerHTML = hs.map(h => `<button type="button" data-go="${h.textContent.trim().match(/^\d+(\.\d+)*/)[0]}">${esc(h.textContent.trim())}</button>`).join('');
+    box.innerHTML = `<button type="button" class="tocbtn" aria-expanded="false">이 장의 목차 (${hs.length}개 절) <span>▾</span></button>` + hs.map(h => `<button type="button" data-go="${h.textContent.trim().match(/^\d+(\.\d+)*/)[0]}">${esc(h.textContent.trim())}</button>`).join('');
     const head = v.querySelector('.head'); if (head) head.after(box);
   });
-  document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (!g) return;
+  document.addEventListener('click', e => { const t = e.target.closest('.tocbtn'); if (t){ const box = t.parentElement, o = box.classList.toggle('open'); t.setAttribute('aria-expanded', String(o)); t.querySelector('span').textContent = o ? '▴' : '▾'; return; }
+    const g = e.target.closest('[data-go]'); if (!g) return;
     const el = document.getElementById('sec-' + g.dataset.go.replace(/\./g, '-')); if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); } });
 }
 async function start(){
   buildToc();
-  addEventListener('hashchange', route);
+  addEventListener('hashchange', route); $('navsel').addEventListener('change', e => { location.hash = e.target.value; });
   route();
   try {
     S.sum = await getJSON('data/summary.json', n => $('load').textContent = '불러오는 중 ' + (n/1024).toFixed(0) + ' KB');
