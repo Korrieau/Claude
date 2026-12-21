@@ -58,8 +58,37 @@ for s_ in ALL:
         STDIP.setdefault(c, ip)
 
 
+# Talk-side characters whose title matches are ambiguous or generic words (excluded from C).
+NOISE_C = {"sakamoto", "premiere", "pretty_big", "megalo", "iron_fortress", "lovepon"}
+# Hand-checked origin for talk-side characters that have no IP metadata: (ip, media, country, gender).
+MANUAL = {
+    "kurapika": ("hunter_x_hunter", "manga", "JP", "male"), "meruem": ("hunter_x_hunter", "manga", "JP", "male"),
+    "yhwach": ("bleach", "manga", "JP", "male"), "yamcha": ("dragon_ball", "manga", "JP", "male"),
+    "tenshinhan": ("dragon_ball", "manga", "JP", "male"), "kinemon": ("one_piece", "manga", "JP", "male"),
+    "arlong": ("one_piece", "manga", "JP", "male"), "soul_king": ("one_piece", "manga", "JP", "male"),
+    "tashigi": ("one_piece", "manga", "JP", "female"), "pico_(boku_no_pico)": ("boku_no_pico", "anime", "JP", "male"),
+    "akame_(akame_ga_kill!)": ("akame_ga_kill!", "manga", "JP", "female"), "esdeath": ("akame_ga_kill!", "manga", "JP", "female"),
+    "takagi-san": ("karakai_jouzu_no_takagi-san", "manga", "JP", "female"), "amane_misa": ("death_note", "manga", "JP", "female"),
+    "zero_(zero_kara_hajimeru_mahou_no_sho)": ("zero_kara_hajimeru_mahou_no_sho", "novel", "JP", "female"),
+    "saiki_kusuo": ("saiki_kusuo_no_psi_nan", "manga", "JP", "male"), "kylo_ren": ("star_wars", "other", "US", "male"),
+    "grogu": ("star_wars", "other", "US", "male"), "izetta": ("shuumatsu_no_izetta", "anime", "JP", "female"),
+    "lara_croft": ("tomb_raider", "game", "other", "female"), "luluco": ("uchuu_patrol_luluco", "anime", "JP", "female"),
+    "thanos": ("marvel", "western_comic", "US", "male"), "slime_(megami_tensei)": ("megami_tensei", "game", "JP", "unknown"),
+    "jashin-chan": ("jashin-chan_dropkick", "manga", "JP", "female"), "arslan": ("arslan_senki", "novel", "JP", "male"),
+    "moroha": ("hanyou_no_yashahime", "anime", "JP", "female"), "totoro": ("tonari_no_totoro", "anime", "JP", "unknown"),
+    "discord_(my_little_pony)": ("my_little_pony", "western_anim", "US", "male"), "haze_(black_survival)": ("black_survival", "game", "KR", "female"),
+    "akatsuki_(log_horizon)": ("log_horizon", "novel", "JP", "female"), "the_beast_(over_the_garden_wall)": ("over_the_garden_wall", "western_anim", "US", "male"),
+}
+
+
 def cmeta(c):
     m = dict(CHARMETA.get(c, {}))
+    if c in MANUAL:
+        ip, md, co, g = MANUAL[c]
+        m.setdefault("ip", ip)
+        if m.get("media", "unknown") in ("unknown", None): m["media"] = md
+        if m.get("country", "unknown") in ("unknown", None): m["country"] = co
+        m["gender_manual"] = g
     ip = m.get("ip") or STDIP.get(c)
     if ip:
         m["ip"] = ip
@@ -174,7 +203,9 @@ def part_b():
                      "a_peak_first": round(sum(1 for y in pk if y < 0) / len(pk) * 100), "grp": grp})
     firsts = defaultdict(int)
     for p in ips:
-        firsts[p["first"]] += 1
+        e = [x["enter"] for x in p["sites"].values()]
+        p["tie"] = e.count(min(e)) > 1
+        firsts["tie" if p["tie"] else p["first"]] += 1
     return {"months": months, "pairs": summ, "first_count": dict(firsts), "ips": sorted(ips, key=lambda p: -max(x["peak_v"] for x in p["sites"].values()))}
 
 
@@ -203,12 +234,12 @@ def part_c():
         dv, tv = gmean(groups["draw"], chars, yrs), gmean(groups["talk"], chars, yrs)
         rows = []
         for c, a, b in zip(chars, dv, tv):
-            if a < 0.05 and b < 0.05:
+            if (a < 0.05 and b < 0.05) or c in NOISE_C:
                 continue
             m = cmeta(c)
             t = TRAITS.get(c, {})
             rows.append({"c": c, "name": m.get("name", c.replace("_", " ")), "ip": IPNAME.get(m.get("ip"), (m.get("ip") or "").replace("_", " ")),
-                         "media": m.get("media", "unknown"), "country": m.get("country", "unknown"), "gender": t.get("gender", "unknown"),
+                         "media": m.get("media", "unknown"), "country": m.get("country", "unknown"), "gender": t.get("gender") if t.get("gender") not in (None, "unknown") else m.get("gender_manual", "unknown"),
                          "draw": round(float(a), 3), "talk": round(float(b), 3),
                          "lr": round(math.log2((b + 0.02) / (a + 0.02)), 2)})
         agg = {}
