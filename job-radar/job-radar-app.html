@@ -1967,7 +1967,9 @@ function coTier(j){ const t=[j.title,j.title_original,j.game].join(" ");
 const LIVEPM_RE=/라이브 ?(서비스 ?)?(PM|기획|운영 ?PM)|서비스 ?PM|운영 ?PM|運営 ?PM|Live ?(Ops|Service|Operations) ?(PM|Manager|Producer)|ライブ ?サービス|運営 ?(PM|プロデューサー|ディレクター)|运营 ?(经理|制作人)|发行 ?(经理|制作人)/i;
 const COMMU_RE=/커뮤니티|Community|コミュニティ|社区|社群/i;
 const OPS_RE=/운영|运营|運営|運用|コミュニティ|社区|社群|SNS|社媒|소셜 ?미디어|커뮤니티|community|operations?\b|\bCS\b|고객 ?(지원|상담|서비스)|カスタマー|サポート|客服|player support|customer/i;
+const MIXED_RE=/전 ?분야|전 ?직군|전 ?직무|전 ?부문|각 ?부문|부문별 ?(채용|모집)|채용 ?공고 ?모음|기획.{0,8}프로그래밍.{0,8}아트|全職種|各職種|多数募集|全岗位|多岗位/i;
 function roleTier(j){ const t=[j.title,j.title_original].join(" ");
+  if(MIXED_RE.test(t)) return 10;                     /* mixed "all roles" postings: not a core role */
   if(LIVEPM_RE.test(t)) return 0;                       /* 서비스·라이브·운영 PM */
   if(OPS_RE.test(t)) return 18;                         /* 운영·커뮤니티·SNS·CS·굿즈 운영 */
   if(["bizpm","publish","ip","bd"].includes(j.job_type)) return 0;
@@ -2009,14 +2011,14 @@ function score(j){
   const KO_LIFT = koTitle ? 30 : 20;
   /* user goals 2026-12-13: studying Japanese -> Japanese business caps at 80, conversational and below no cap; Chinese business stays 70 */
   /* language caps (user 2026-12-22): applied before AND after the bonuses, so bonuses never lift a posting above them.
-     Chinese business 55 / conversational 68; Japanese business 68 / conversational 80 (studying Japanese); native-level 20.
-     Korean wanted: +8 on the cap. Preferred-only languages are not capped (only unmet musts are in langMiss). */
+     Chinese business 78 / conversational 85; Japanese business 82 / conversational 89 (studying Japanese); native-level 20.
+     Korean wanted: +4 on the cap. "Any of" languages: one the user has (e.g. English) satisfies it. Preferred-only languages are not capped (only unmet musts are in langMiss). */
   const langCap=r=>{ const any=r.rule.any||[], mn=r.rule.min||"원어민"; if(mn==="원어민") return 20;
     const ja=any.includes("ja"), zh=any.includes("zh");
-    if(ja) return mn==="비즈니스"?68:mn==="일상 회화"?80:100;   /* ja, or ja-or-zh: the easier one */
-    if(zh) return mn==="비즈니스"?55:mn==="일상 회화"?68:100;
+    if(ja) return mn==="비즈니스"?82:mn==="일상 회화"?89:100;   /* ja, or ja-or-zh: the easier one */
+    if(zh) return mn==="비즈니스"?78:mn==="일상 회화"?85:100;
     return LANG_CAP[mn]??45; };
-  const langFinal=langMiss.reduce((c,r)=>{ const other=(r.rule.any||[]).includes("xx"); return Math.min(c, langCap(r)+(koWanted&&!other?8:0)); },100);
+  const langFinal=langMiss.reduce((c,r)=>{ const other=(r.rule.any||[]).includes("xx"); return Math.min(c, langCap(r)+(koWanted&&!other?4:0)); },100);
   cap=Math.min(cap, langFinal);
   if(gap>0) cap=Math.min(cap, gap<=6?75: gap<=18?55: gap<=30?40: 25);
   if(langNo&&gap>0) cap-=5;
