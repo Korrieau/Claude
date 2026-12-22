@@ -2205,8 +2205,16 @@ function score(j){
   const koTitle = /한국|韩国|韩语|韓国|Korea|Korean|\(韩\)|韩服/i.test([j.title,j.title_original].join(" "));
   const KO_LIFT = koTitle ? 30 : 20;
   /* user goals 2026-12-13: studying Japanese -> Japanese business caps at 80, conversational and below no cap; Chinese business stays 70 */
-  const langCap=r=>{ const any=r.rule.any||[], mn=r.rule.min||"원어민"; if(any.includes("ja")&&!any.includes("zh")&&mn!=="원어민") return mn==="비즈니스"?80:100; return LANG_CAP[mn]??45; };
-  langMiss.forEach(r=>{ const other=(r.rule.any||[]).includes("xx"); cap=Math.min(cap, langCap(r)+(koWanted&&!other?KO_LIFT:0)); });
+  /* language caps (user 2026-12-22): applied before AND after the bonuses, so bonuses never lift a posting above them.
+     Chinese business 55 / conversational 68; Japanese business 68 / conversational 80 (studying Japanese); native-level 20.
+     Korean wanted: +8 on the cap. Preferred-only languages are not capped (only unmet musts are in langMiss). */
+  const langCap=r=>{ const any=r.rule.any||[], mn=r.rule.min||"원어민"; if(mn==="원어민") return 20;
+    const ja=any.includes("ja"), zh=any.includes("zh");
+    if(ja) return mn==="비즈니스"?68:mn==="일상 회화"?80:100;   /* ja, or ja-or-zh: the easier one */
+    if(zh) return mn==="비즈니스"?55:mn==="일상 회화"?68:100;
+    return LANG_CAP[mn]??45; };
+  const langFinal=langMiss.reduce((c,r)=>{ const other=(r.rule.any||[]).includes("xx"); return Math.min(c, langCap(r)+(koWanted&&!other?8:0)); },100);
+  cap=Math.min(cap, langFinal);
   if(gap>0) cap=Math.min(cap, gap<=6?75: gap<=18?55: gap<=30?40: 25);
   if(langNo&&gap>0) cap-=5;
   /* bonuses added after the caps (so they also reorder capped postings): Korean asked or welcome (the user's native language),
@@ -2221,7 +2229,7 @@ function score(j){
   const expCap=minM>=36?70:100, expPen=minM>=24&&minM<36?5:0;
   /* above 90 the scale is compressed so strong postings keep their order instead of all reading 100 */
   const soft=v=>v<=90?v:Math.min(100,90+(v-90)*0.3);
-  const fin=v=>Math.round(Math.max(0,Math.min(expCap,soft(v+bonus-rolePen-expPen))));
+  const fin=v=>Math.round(Math.max(0,Math.min(expCap,langFinal,soft(v+bonus-rolePen-expPen))));
   const radj=roleAdj(j); total=Math.max(0,total+radj);
   const capped = total>cap; total=Math.min(total,cap);
   const askGain = conf*reqs.filter(r=>r.status==="ask").reduce((a,r)=>a+(r.kind==="must"?mw:pw),0);
