@@ -57,6 +57,35 @@ nav.idx a[aria-current=page]{background:var(--primary)}
  .seg{row-gap:6px}
 }
 .toc .tocbtn{display:none;width:100%;align-items:center;justify-content:space-between;height:44px;padding:0 16px;border:1px solid var(--hair);border-radius:14px;background:var(--card);color:var(--ink);font:700 14px var(--f);cursor:pointer}
+#readbar{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--primary);transform:scaleX(0);transform-origin:0 50%}
+.xref{all:unset;cursor:pointer;color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;white-space:nowrap}
+.xref:hover{text-decoration-thickness:2px}.xref:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+a[data-go]{cursor:pointer}
+#backbtn{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:9;height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--primary);color:#fff;font:700 14px var(--f);box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+#backbtn[hidden]{display:none}
+@media(max-width:768px){#backbtn{width:48px;height:48px;padding:0;right:14px;font-size:20px}#backbtn span{display:none}}
+#abs-figs .fig{font-size:clamp(34px,3.6vw,50px);white-space:nowrap}
+:root[data-theme=light] #abs-figs>div:nth-child(3){color:var(--ink)}:root[data-theme=light] #abs-figs>div:nth-child(3) :is(.fig,.figl,small){color:var(--ink)}
+.band .note,.band .xref,:root[data-theme=light] .band h2{color:#fff!important}
+#t-null td:first-child,#t-h3n td{white-space:nowrap}#t-null,#t-h3n{margin-top:16px}
+h3.subh{scroll-margin-top:92px}
+.concl{margin-bottom:8px}.concl ol{margin:12px 0 0;padding:0;list-style:none;counter-reset:c}
+.concl li{counter-increment:c;position:relative;padding:14px 0 14px 44px;line-height:1.7;color:var(--text)}
+.concl li+li{border-top:1px solid var(--hair)}
+.concl li::before{content:counter(c);position:absolute;left:0;top:14px;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;font:700 14px/28px var(--f);text-align:center}
+.concl li b{display:block;color:var(--ink);font-size:17px;line-height:1.5}
+.vtab small{display:inline-block;margin-top:6px;color:var(--muted);font-size:12.5px}
+.vtab td{vertical-align:top;white-space:normal}
+@media(max-width:768px){
+ .vtab thead{display:none}.vtab,.vtab tbody,.vtab tr,.vtab td{display:block;width:auto;min-width:0}
+ .vtab tr{padding:14px 0;border-top:1px solid var(--hair)}.vtab tr:first-child{border-top:0}
+ .vtab td{padding:4px 0!important;border:0!important}
+ .concl li{padding-left:38px}.concl li b{font-size:16px}
+}
+.vtab .vt{margin:0 4px 6px 0;line-height:1.2}.vtab .vt.part{margin:0 4px 6px 0}
+.vt.part{margin:0;padding:7px 12px;border:0;border-radius:16px;background:var(--primary)}
+:root[data-theme=light] .vt.yes{color:#fff}:root[data-theme=light] nav.idx a[aria-current=page]{color:#fff}
+@media(max-width:699px){#c-h3n{height:480px}}
 .wrap.wide{max-width:1600px;padding-top:24px;padding-bottom:48px}
 .xbtn{flex:none;margin-left:12px;display:inline-flex;align-items:center;height:36px;padding:0 14px;border-radius:18px;background:var(--green);color:#0a0d3a;font:700 14px var(--f);text-decoration:none;white-space:nowrap}.xbtn[aria-current=page]{background:var(--primary);color:#fff}:root[data-theme=light] .xbtn{color:#fff}.xbtn+.themebtn{margin-left:8px}
 .navsel{display:none}
@@ -250,75 +279,54 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <a href="#explore" class="xbtn" id="xbtn">📈 직접 비교</a>
     <button class="themebtn" id="themebtn" type="button" aria-label="화면 밝기 전환">☀ 밝게</button>
   </div>
+<div id="readbar" aria-hidden="true"></div>
 </header>
+<button type="button" id="backbtn" aria-label="읽던 곳으로 돌아가기" hidden>↩<span> 읽던 곳으로</span></button>
 
 <main>
 <!-- ABSTRACT -->
 <section class="view" id="v-abstract" data-view="abstract">
   <div class="wrap">
     <div class="head">
-      <div class="eyebrow blue">Abstract · 중간 보고서 · 2026-12-21</div>
+      <div class="eyebrow blue">Abstract · 중간 보고서 · 2026-12-22</div>
       <h1>서브컬처 캐릭터 인기의 동시 수용 한계와 시장 구조 변화</h1>
-      <p class="lead" id="abs-lead">2차 창작 그림이 해마다 늘어도, 한 달 동안 인기를 의미 있게 나누어 가지는 캐릭터의 수는 늘지 않는가. 이 리포트는 2014년 12월부터 2026년 11월까지 144개월 동안 Danbooru, Pixiv 랭킹, 니코니코, 레딧, 4chan의 월별 캐릭터 순위를 모아 이 질문과 네 개의 연계 가설을 검증하였다. 가장 큰 사이트인 Danbooru에서 상위 1,000명의 그림 총량은 2019년 이후 5배(12년 첫해 대비 4.2배) 늘었지만, 전체의 0.1% 이상을 차지한 캐릭터는 약 280명, 사실상 인기를 나누어 가진 캐릭터(유효 캐릭터 수)는 약 440명에서 더 늘지 않았다. 새 캐릭터는 기존 캐릭터의 그림을 빼앗지 않고 커진 시장에서 몫을 나누어 가지는 방식으로 들어왔고, 오래 남는 캐릭터는 진입 직후의 성적과 작품의 공급 방식으로 대부분 갈렸다. 12년 동안 바뀐 것은 자리의 수가 아니라, 그 자리를 나누는 작품의 수와 국적, 작품 안의 세대 구성, 그리고 캐릭터의 내용이었다.</p>
+      <p class="lead" id="abs-lead">2차 창작 그림이 늘어나면 인기를 나누어 가지는 캐릭터도 그만큼 늘어나는가. 2014년 12월부터 2026년 11월까지 144개월 동안 5개 사이트의 월별 캐릭터 순위를 모아 이 질문을 검증하였다.</p>
     </div>
-    <div class="grid g2" style="margin-bottom:24px">
-      <div class="card"><div class="eyebrow">1 · 배경과 질문</div><h3 style="margin-top:8px">인기 캐릭터의 "자리 수"에 상한이 있는가</h3>
-        <p class="note">캐릭터 수집형 게임과 애니메이션이 늘면서 매달 새 캐릭터가 쏟아지지만, 팬의 관심과 창작 시간은 한정되어 있다. 주가설(H1)은 "시장이 커져도 한 달 동안 의미 있는 몫을 가지는 캐릭터의 수는 일정 수준 이상 늘지 않는다"이다. 연계 가설로 새 캐릭터의 진입과 기존 캐릭터의 이탈이 짝을 이루는지(H2), 오래 남는 캐릭터와 잠깐 뜨는 캐릭터가 다르게 움직이는지(H3), 장기 안착이 진입 초기에 정해지는지(H4), 대형 작품의 출시가 장기 캐릭터의 공급을 좌우하는지(H5)를 함께 검증하였다.</p></div>
-      <div class="card"><div class="eyebrow">2 · 자료</div><h3 style="margin-top:8px">5개 사이트, 144개월의 월별 캐릭터 순위</h3>
-        <p class="note">Danbooru 월별 상위 1,000명(등장 캐릭터 15,560명, 판정 깊이 999위), Pixiv 일간 랭킹의 월별 집계(186위), 니코니코 동영상(39위), 레딧(20위), 4chan /a/(17위)를 모았다. 실존 인물, 같은 이름의 다른 캐릭터, 일반 단어, 작품 출시 전의 이름 충돌을 걸러 내고, 캐릭터마다 작품, 원작 매체·국가, 게임 장르, 외형 태그(32가지 속성)를 붙였다. 순위 깊이가 50위에 못 미치는 니코니코·레딧·4chan은 판정에 쓰지 않고 참고로만 썼다.</p></div>
-      <div class="card"><div class="eyebrow">3 · 방법</div><h3 style="margin-top:8px">자리 수, 교체, 수명, 작품 구조를 각각 측정</h3>
-        <p class="note">H1은 매달의 유효 캐릭터 수(점유율의 집중도로 계산한 "사실상의 인원")가 12년 동안 공급(그림 총량 또는 새로 순위에 오른 캐릭터 수)에 비해 얼마나 늘었는지로 판정하였다. 처음 정한 기준인 "마지막 구간의 평탄성" 결과도 함께 제시하였다. "12개월 중 9개월 이상 상위 100위"를 안착으로 정의하고 진입·안착·정점·하락 시점을 계산하였다. 비교마다 다중 비교 보정을 하였고, 기준 순위(50~1,000위)와 정의를 바꾸어 결론이 유지되는지 확인하였다. 조기 예측은 해마다 직전 3년 자료로 기준을 만들어 다음 해 캐릭터로 검증하였고, 속성의 효과는 같은 작품의 캐릭터끼리만 비교하여 작품의 효과와 분리하였다.</p></div>
-      <div class="card"><div class="eyebrow">4 · 가설별 판정</div><h3 style="margin-top:8px">H1 지지(Danbooru·Pixiv), H2 몫 기준 지지, H3·H4 지지, H5 부분 지지</h3>
-        <div class="scroll"><table style="font-size:13.5px"><thead><tr><th>가설</th><th>판정</th><th>핵심 수치</th></tr></thead><tbody>
-          <tr><td><b>H1</b> 자리 수 상한</td><td>Danbooru 지지<br>Pixiv 지지</td><td>공급이 1% 늘 때 자리 수 증가: Danbooru −0.01~0.12%(그림 총량 4.2배), Pixiv 0.21~0.51%(캐릭터 수 1.6배). 모든 기준에서 95% 범위 위쪽 끝이 1% 미만. 0.1% 이상 자리 268~288개로 고정</td></tr>
-          <tr><td><b>H2</b> 진입과 이탈의 짝</td><td>몫 기준 지지<br>그림 수 기준 기각</td><td>월 진입 85.1명과 이탈 84.9명의 상관 0.558. 그림 수로는 0.006(관계 없음)</td></tr>
-          <tr><td><b>H3</b> 장기·단기의 다른 움직임</td><td>지지</td><td>상위 50위 신규 진입 연 약 96명(변동 14%), 그중 장기 캐릭터 2~15명(변동 57%)</td></tr>
-          <tr><td><b>H4</b> 초기 결정</td><td>지지</td><td>안착의 66%가 진입 직후. 3개월 안 10위 이내 안착률 40.9% 대 61위 이하 8.4%. 다음 해 예측 AUC 0.76~0.80</td></tr>
-          <tr><td><b>H5</b> 대형 작품의 공급</td><td>부분 지지</td><td>장기 캐릭터가 많은 해와 대형 작품 출시는 겹쳤으나 연도별 상관은 유의하지 않음(연도별 순위 상관 Danbooru −0.16, p = 0.63; Pixiv 0.50, p = 0.10)</td></tr>
-        </tbody></table></div></div>
-    </div>
+    <div class="card concl"><div class="eyebrow">결론</div>
+      <ol>
+        <li><b>인기 자리는 그림보다 훨씬 느리게 늘었다. 다만 "한계가 있다"고 확정할 수는 없다.</b> Danbooru의 그림이 4.2배 늘 동안 유효 캐릭터 수는 311명에서 438명으로 늘었다. 한계가 없는 가상 시장이라면 706~773명이 되었어야 한다. Pixiv 랭킹에서는 한계가 있는 경우와 없는 경우를 구분할 수 없었다.</li>
+        <li><b>오래 남을 캐릭터는 첫 3개월에 상당 부분 드러난다.</b> 진입 후 3개월 내내 상위 100위를 지킨 캐릭터는 24~28%가 그 뒤 1년도 순위권을 지켰고, 한 달만 머문 캐릭터는 0.8%였다.</li>
+        <li><b>바뀐 것은 자리를 채우는 작품과 캐릭터이다.</b> 자리를 나누는 작품은 5.9개에서 25.7개로 늘었고, 일본 원작의 몫은 94.3%에서 58.4%로 줄었다.</li>
+      </ol></div>
+    <h3 class="subh">가설별 판정</h3>
+    <div class="card"><div class="scroll"><table class="vtab"><thead><tr><th>가설</th><th>판정</th><th>핵심 근거</th><th>자세히</th></tr></thead><tbody>
+      <tr><td><b>H1</b> 인기 자리 수에는 한계가 있다</td><td><span class="vt na">판정 유보</span><br><small>Danbooru 부분 지지 · Pixiv 유보</small></td><td>Danbooru는 그림이 1% 늘 때 자리가 0.12% 늘어, 한계가 없는 가상 시장(0.36~0.64%)보다 뚜렷하게 느렸다. Pixiv는 0.51%로 가상 시장(0.06~0.52%)과 구분되지 않았다.</td><td><button type="button" class="xref" data-go="3.6.1">3.6.1절</button></td></tr>
+      <tr><td><b>H2</b> 새 캐릭터가 들어온 만큼 기존 캐릭터가 나간다</td><td><span class="vt yes">몫 기준 지지</span><br><small>그림 수 기준 기각</small></td><td>매달 85.1명이 자리를 얻고 84.9명이 잃었으며 두 수는 함께 움직였다(상관 0.558). 기존 캐릭터의 그림 수 자체는 줄지 않았다(상관 0.006).</td><td><button type="button" class="xref" data-go="3.10">3.10절</button></td></tr>
+      <tr><td><b>H3</b> 장기 캐릭터와 단기 캐릭터는 다르게 움직인다</td><td><span class="vt yes">지지</span></td><td>우연으로 생기는 변동을 뺀 연도별 변동은 장기 캐릭터 44~46%, 단기 캐릭터 3~7%였다(두 사이트 모두 p = 0.008).</td><td><button type="button" class="xref" data-go="3.13">3.13절</button></td></tr>
+      <tr><td><b>H4</b> 오래 남을지는 초기에 정해진다</td><td><span class="vt yes">지지</span></td><td>첫 3개월의 성적만으로 4~15개월째의 유지 여부를 가려낸 정확도(AUC)는 0.81(Danbooru), 0.86(Pixiv)이었다(0.5는 무작위, 1은 완벽).</td><td><button type="button" class="xref" data-go="3.22.1">3.22.1절</button></td></tr>
+      <tr><td><b>H5</b> 대형 작품의 출시가 장기 캐릭터 수를 좌우한다</td><td><span class="vt na">판정 유보</span></td><td>대형 신작 출신 장기 캐릭터 수와 전체 장기 캐릭터 수의 연도별 관계가 유의하지 않았다(Danbooru p = 0.63, Pixiv p = 0.10).</td><td><button type="button" class="xref" data-go="3.33">3.33절</button></td></tr>
+    </tbody></table></div></div>
     <div class="card">
       <div class="ch"><div><div class="eyebrow">그림 1 · Danbooru</div><h3>한 달 동안 인기를 나누어 가진 캐릭터 수(유효 캐릭터 수)</h3></div><span id="load" aria-live="polite"></span></div>
       <div class="chart" id="c-hero" role="img" aria-label="Danbooru 유효 캐릭터 수 월별 추이와 평탄 구간"></div>
-      <p class="note">흐린 선은 매달의 값, 보라색 선은 계절 변동을 뺀 흐름이다. 초록색으로 칠한 기간은 원래 기준(구간 평탄성)에서 "더 늘지 않는다"로 판정된 구간이다. 본 판정은 12년 전체를 공급과 비교한다(3.6.1절).</p>
+      <p class="note">흐린 선은 매달의 값, 보라색 선은 계절 변동을 뺀 흐름이다. 2020년까지 늘어난 뒤, 초록색으로 칠한 기간에는 그림이 3.4배 느는 동안에도 더 늘지 않았다. 유효 캐릭터 수는 인기가 고르게 나뉘었다고 볼 때 몇 명이 나누어 가진 것과 같은지를 나타낸다.</p>
     </div>
     <div class="figs" id="abs-figs" style="margin-top:48px"></div>
+    <h3 class="subh">게임 운영에 주는 시사점</h3>
+    <div class="rows">
+      <div><span class="eyebrow">성과 지표</span><p>신규 캐릭터는 그림 수가 아니라 월 점유율로 평가한다. 그림 수는 시장이 커지면 저절로 늘어난다.</p></div>
+      <div><span class="eyebrow">첫 3개월</span><p>최고 순위보다 3개월 내내 순위권에 남는지를 본다. 몇 위 안이면 유망한지는 해마다 달랐으므로 기준은 매년 다시 맞춘다.</p></div>
+      <div><span class="eyebrow">세대별 몫</span><p>작품 전체 점유율과 함께 초기·최근 캐릭터의 몫을 나누어 본다. 주요 작품 24개 중 16개는 새 캐릭터보다 기존 캐릭터가 작품을 떠받쳤다.</p></div>
+      <div><span class="eyebrow">하락 신호</span><p>하락이 시작된 캐릭터는 중앙값 6개월 뒤 순위권에서 사라졌다. 그 전에 의상, 이야기, 협업 같은 새 콘텐츠를 배치한다.</p></div>
+    </div>
+    <p class="note" style="margin-top:24px">인기는 그림 수와 순위로만 측정하였으며, 모든 결과는 인과가 아니라 함께 나타난 경향이다. 핵심 발견 여덟 가지는 5.2절, 운영 시사점 전체는 5.3절, 한계는 4.14절에 있다.</p>
   </div>
   <div class="band">
     <div class="wrap">
-      <div class="eyebrow">사이트별 판정</div>
-      <h2>두 사이트 모두에서 자리 수는 공급만큼 늘지 않았다</h2>
+      <div class="eyebrow">H1 사이트별 판정</div>
+      <h2>Danbooru는 부분 지지, Pixiv 랭킹은 유보이다</h2>
       <div class="vrow" id="abs-verdicts"></div>
-      <p class="note" style="margin-top:16px">H1 판정 기준: 12년 전체에서 공급(그림 총량 또는 순위에 오른 캐릭터 수)이 1% 늘 때 자리 수(유효 캐릭터 수)가 몇 % 늘었는지 계산하고, 그 95% 범위의 위쪽 끝이 1% 미만이면 "지지"(자리가 공급만큼 늘지 않음)로 본다. 처음에는 "마지막 구간이 평탄한가"로 판정하였으나 결과를 본 뒤 기준을 바꾸었으며, 이유와 원래 결과는 2.4절과 3.6.1절에 밝혔다. 순위가 50위보다 얕은 사이트(니코니코 39위, 레딧 20위, 4chan 17위)는 판정에 쓰지 않고 참고로만 표시하였다.</p>
-    </div>
-  </div>
-  <div class="wrap sec">
-    <h3 class="subh">기준 순위를 바꾸면 결과가 달라지는가</h3>
-    <p class="body">"상위 몇 위까지를 인기 캐릭터로 볼 것인가"를 50위, 100위, 300위, 1,000위로 바꾸어 같은 판정을 다시 하였다. 본 판정(공급 대비 검정)에서는 두 사이트 모두 모든 기준에서 지지였다. 공급이 1% 늘 때 자리 수 증가는 Danbooru에서 −0.01~0.12%, Pixiv에서 0.21~0.51%였고, 95% 범위의 위쪽 끝은 가장 큰 경우에도 0.81%로 1%에 못 미쳤다. 처음 정한 기준(마지막 구간의 평탄성)으로는 Danbooru가 모든 기준에서 지지, Pixiv는 50위에서 지지, 100위와 186위에서 유보였다. Pixiv의 유보는 늘어나는 신호 때문이 아니라 오르내림이 커서 마지막 구간이 짧게 끊겼기 때문이었다(3.6.1절).</p>
-    <div class="card"><div class="scroll"><table>
-      <thead><tr><th>사이트 · 기준</th><th class="n">상위 50위</th><th class="n">상위 100위</th><th class="n">상위 300위</th><th class="n">전체</th></tr></thead>
-      <tbody>
-        <tr><td>Danbooru · 공급 대비(본 판정)</td><td class="n">지지</td><td class="n">지지</td><td class="n">지지</td><td class="n"><b>지지</b> (999위)</td></tr>
-        <tr><td>Pixiv 랭킹 · 공급 대비(본 판정)</td><td class="n">지지</td><td class="n">지지</td><td class="n">–</td><td class="n"><b>지지</b> (186위)</td></tr>
-        <tr><td>Danbooru · 원래 기준(구간 평탄성)</td><td class="n">지지</td><td class="n">지지</td><td class="n">지지</td><td class="n">지지</td></tr>
-        <tr><td>Pixiv 랭킹 · 원래 기준(구간 평탄성)</td><td class="n">지지</td><td class="n">유보</td><td class="n">–</td><td class="n">유보</td></tr>
-      </tbody></table></div>
-      <p class="note">Pixiv 랭킹은 186위까지만 신뢰할 수 있어 300위 기준은 계산하지 않았다.</p></div>
-
-    <h3 class="subh">주요 발견</h3>
-    <div class="rows">
-      <div><span class="eyebrow">교체는 잠식이 아니라 희석</span><p>새 캐릭터가 들어온 달에도 기존 캐릭터의 그림 수는 줄지 않았다. 기존 인기 캐릭터는 덜 그려져서가 아니라 전체가 커지는 동안 몫이 작아져서 자리를 잃는다. 그림 수가 유지되는 캐릭터도 시장 안의 위치는 떨어지고 있을 수 있다(3.7·3.10절).</p></div>
-      <div><span class="eyebrow">최상위권의 독점이 약해졌다</span><p>최상위권에 오래 머무는 캐릭터는 약 30명에서 16명으로, 상위 100명의 연간 잔존율은 66%에서 59%로 줄었다. 교체 속도 자체는 빨라지지 않았다. 바뀐 것은 개별 캐릭터의 수명이 아니라 소수가 최상위권을 독점하는 기간이다(3.11·3.13절).</p></div>
-      <div><span class="eyebrow">처음 3개월이 가장 좋은 신호이지만, 기준은 매년 바뀐다</span><p>해마다 직전 3년 자료로 만든 기준을 다음 해 캐릭터에 적용해도 안착을 꽤 잘 가려냈다(AUC 0.76~0.80, 상위 10%의 안착률은 평균의 3.2~3.6배). 가장 좋은 신호는 최고 순위보다 3개월 내내 순위권에 머무는 것이었다. 그러나 "3개월 안 20위 이내"의 실제 안착률은 해마다 6~47%(Danbooru)로 달랐고, 같은 초기 성적일 때 게임 캐릭터라는 이점은 2022년 이후 사라졌다. 안착 캐릭터의 약 절반은 초기 성적이 낮았다가 뒤늦게 안착하였다(3.22.1절).</p></div>
-      <div><span class="eyebrow">수명은 매체가 아니라 공급 방식이 정한다</span><p>애니메이션 원작 작품은 정점 6개월 뒤 몫이 0%(중앙값)로 줄었지만, 가챠 게임은 6개월 뒤 40%, 24개월 뒤 19%를 유지하였다. 캐릭터 안착률은 리듬·아이돌 가챠 35.5%, 일반 가챠 15.0%, 콘솔·PC 패키지 2.8%(Pixiv 랭킹)였다. 만화·애니메이션 IP는 새 시즌이나 극장판이 나올 때만 순위권으로 돌아왔다(3.24·3.26절, 4.10절).</p></div>
-      <div><span class="eyebrow">작품 안의 세대가 작품의 수명을 가른다</span><p>젠레스 존 제로와 명조는 최근 2년 안의 신규 캐릭터가 작품 몫의 56%, 68%를 이끌었다. 원신은 신규 캐릭터 한 명이 첫 6개월에 얻는 몫이 0.153%(2020년)에서 0.030%(2026년)로 줄었고, 블루 아카이브는 신규 캐릭터 몫이 7%에 그친 채 출시 첫해 캐릭터가 작품 몫의 절반을 지켰다. 주요 24개 작품 중 16개가 이렇게 기존 캐릭터가 버티는 유형이었다(3.34절).</p></div>
-      <div><span class="eyebrow">작품과 국가는 다양해졌다</span><p>사실상 자리를 나눈 작품 수는 5.9개에서 25.7개로 늘고, 상위 5개 작품의 몫은 67.8%에서 36.2%로 줄었다. 일본 원작의 몫은 94.3%에서 58.4%로 줄고 중국 원작 20.1%, 한국 원작 13.0%가 되었으나, 중국 원작의 증가는 최근 5년 동안 정체되었다. 연간 1위 작품은 함대 컬렉션, Fate, 홀로라이브, 원신, 블루 아카이브 순으로 바뀌었다(3.28~3.30절).</p></div>
-      <div><span class="eyebrow">지금 뜨는 캐릭터는 다르다</span><p>2023~2026년에 정점을 맞은 캐릭터는 동물 귀, 뿔, 헤일로 같은 비인간 요소를 가진 비율이 38~42%로 2014~2016년(8~12%)의 3~5배였고, 여러 색 머리는 1%에서 24%로 늘고 학생 교복은 30%에서 10%로 줄었다. 지금 상승 중인 캐릭터의 45%는 중국 원작이다. 성공한 캐릭터 대부분의 수명은 2~6년이었다(3.27절, 4.9절).</p></div>
-      <div><span class="eyebrow">성별과 외형의 차이는 대부분 작품의 차이</span><p>전체로 보면 남성 캐릭터의 안착률은 여성 등 나머지의 절반 이하였다(Danbooru 8.0% 대 20.5%). 그러나 같은 작품의 캐릭터끼리 비교하면 오즈비 0.81(95% 범위 0.52~1.27)로 차이가 유의하지 않았고, 긴 머리·학교 설정·안경의 차이도 사라졌다. 남성 캐릭터가 덜 남는 것처럼 보인 주된 이유는 남성 캐릭터가 많은 애니메이션·만화 원작이 원래 오래 남는 캐릭터를 적게 내기 때문이다(3.22.2절).</p></div>
-      <div><span class="eyebrow">어디서 재느냐에 따라 인기는 다르게 보인다</span><p>Danbooru와 Pixiv 랭킹의 상위 50명은 대부분 달랐고(일치도 0.26), 그림 사이트 상위권의 65.6%가 게임 원작인 반면 토론 사이트에서는 8.6%였다. 장기 유지와의 관련은 창작 활동(Pixiv 일간 랭킹 0.37)에서 높고 검색량(구글 트렌드 −0.18)에서는 없었다. 그럼에도 자리 수 상한, 희석에 의한 교체, 초기 결정이라는 핵심 결론은 두 그림 사이트에서 같은 방향이었다(3.36~3.39절).</p></div>
-      <div><span class="eyebrow">운영 시사점</span><p>신규 캐릭터의 성과는 그림 수가 아니라 월 점유율(0.1% 이상인가)로 본다. 출시 후 3개월에 노출을 집중하고 이 시점의 성적으로 우선순위를 정하되, 기준은 최근 자료로 매년 다시 맞추고 초기 성적만으로 캐릭터를 포기하지 않는다. 작품 점유율과 함께 세대별 몫, 신규 캐릭터의 첫 6개월 점유율, 상위 3명 비중을 본다. 정점 뒤 6개월 안에 공급을 다시 넣는다. 캐릭터의 성별·외형보다 그 캐릭터를 어떤 작품 구조 안에 내놓는가를 먼저 본다(5.3절).</p></div>
-      <div><span class="eyebrow">한계</span><p>인기 지표는 그림 수와 순위에 한정되며, 조회수·북마크 같은 보는 쪽의 관심과 중국어권·한국어권 플랫폼 자료는 확보하지 못하였다. H1은 두 사이트에서 지지되었으나, 판정 기준을 결과를 본 뒤 공급 대비로 바꾸었고 원래 기준으로는 Pixiv가 유보였다. 2024년 이후 진입한 캐릭터는 관측 기간이 짧아 안착 여부가 바뀔 수 있다. 모든 결과는 인과가 아니라 함께 나타난 경향이다(4.14절).</p></div>
-      <div><span class="eyebrow">읽는 순서</span><p>1장은 연구 질문과 가설, 2장은 자료와 방법을 설명한다. 3장은 가설 순서대로 결과를 제시하고 각 부분 끝의 소결이 다음 가설로 이어진다. 4장은 가설별 결론과 다른 설명 가능성을 논의한 뒤 작품, 캐릭터, 애니메이션, 시기별 흐름의 네 관점으로 다시 읽고 하나의 설명으로 종합한다(4.12절). 5장은 발견과 운영 시사점을 정리한다. 캐릭터·작품·장르의 흐름은 위쪽의 "직접 비교" 탭에서 골라 볼 수 있다.</p></div>
+      <p class="note" style="margin-top:16px">실제 자료를 "한계가 없는 가상 시장"과 비교하였다. 자리가 가상 시장보다 뚜렷하게 느리게 늘고 증가도 멈추었으면 지지, 느리지만 조금씩 늘었으면 부분 지지, 가상 시장과 구분되지 않으면 유보이다. 판정 기준은 두 차례 바꾸었으며, 앞선 기준의 결과도 2.4절과 3.6.1절에 남겼다. 순위가 50위보다 얕은 세 사이트는 처음 기준(마지막 구간의 평탄성)의 결과를 참고로만 표시하였다.</p>
     </div>
   </div>
 </section>
@@ -337,11 +345,11 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="scroll"><table>
         <thead><tr><th>가설</th><th>내용</th><th>역할</th><th>상태</th></tr></thead>
         <tbody>
-          <tr><td style="color:#fff;font-weight:700">H1 (주가설)</td><td>시장 규모가 커지더라도 한 달 동안 인기를 나누어 가지는 캐릭터 수에는 상한이 있다.</td><td>검증 대상</td><td><span class="vt yes">지지(Danbooru · Pixiv 랭킹)</span></td></tr>
+          <tr><td style="color:#fff;font-weight:700">H1 (주가설)</td><td>시장 규모가 커지더라도 한 달 동안 인기를 나누어 가지는 캐릭터 수에는 상한이 있다.</td><td>검증 대상</td><td><span class="vt na">판정 유보 (Danbooru 부분 지지 · Pixiv 랭킹 유보)</span></td></tr>
           <tr><td style="color:#fff;font-weight:700">H2 (부가설)</td><td>신규 캐릭터가 순위권에 진입하면 그 수만큼 기존 캐릭터가 이탈한다.</td><td>자리의 교체 방식</td><td><span class="vt part">몫 기준 지지 · 절대량 기준 기각</span></td></tr>
           <tr><td style="color:#fff;font-weight:700">H3 (부가설)</td><td>상위권은 장기간 유지되는 캐릭터와 짧게 머물다 이탈하는 캐릭터로 구성된다.</td><td>자리의 교체 방식</td><td><span class="vt yes">지지</span></td></tr>
           <tr><td style="color:#fff;font-weight:700">H4 (부가설)</td><td>오래 남을 캐릭터는 진입 초기에 대부분 결정된다.</td><td>자리를 차지하는 조건(캐릭터)</td><td><span class="vt yes">지지</span></td></tr>
-          <tr><td style="color:#fff;font-weight:700">H5 (부가설)</td><td>장기 유지 캐릭터는 대형 작품이 출시된 시기에 집중적으로 나타난다.</td><td>자리를 차지하는 조건(작품)</td><td><span class="vt part">부분 지지</span></td></tr>
+          <tr><td style="color:#fff;font-weight:700">H5 (부가설)</td><td>장기 유지 캐릭터는 대형 작품이 출시된 시기에 집중적으로 나타난다.</td><td>자리를 차지하는 조건(작품)</td><td><span class="vt na">판정 유보</span></td></tr>
         </tbody>
       </table></div>
       <div class="mm">
@@ -360,7 +368,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="head"><div class="eyebrow blue">2 · Methods</div><h2>연구 방법</h2><p class="lead">자료원은 로그인 없이 접근할 수 있고, 2014년 12월 이후의 월별 과거 기록이 남아 있으며, 사이트 안의 자료만으로 캐릭터 순위를 산출할 수 있는 곳으로 한정하였다. 각 사이트의 순위는 해당 사이트의 자료로만 계산하였고, 다른 사이트의 순위를 후보 목록으로 사용하지 않았다.</p></div>
 
     <h3 class="subh">2.1 자료원 선정</h3>
-    <p class="body">후보 사이트 40여 곳을 지역과 자료 형태에 따라 검토하였다. 접속 시험은 사이트당 20회 이하의 요청으로 진행하였으며, 차단되거나 과거 기록이 없는 사이트는 다른 경로를 한 차례 시험한 뒤 제외하였다. 그 결과 7개 사이트를 채택하였고, 캐릭터 단위 순위를 만들 수 없는 자료는 보조 지표로만 사용하였다(표 2).</p>
+    <p class="body">후보 사이트 40여 곳을 지역과 자료 형태에 따라 검토하였다. 접속 시험은 사이트당 20회 이하의 요청으로 진행하였으며, 차단되거나 과거 기록이 없는 사이트는 다른 경로를 한 차례 시험한 뒤 제외하였다. 그 결과 5개 사이트를 채택하였고, 캐릭터 단위 순위를 만들 수 없는 자료는 보조 지표로만 사용하였다(표 2).</p>
     <div class="card">
       <div class="ch"><div><div class="eyebrow">표 2</div><h3>검토한 자료원과 채택 여부</h3></div></div>
       <div class="scroll" style="max-height:none"><table>
@@ -405,15 +413,17 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <dt>변화 시점</dt><dd>PELT 알고리즘으로 변화 시점의 수와 위치를 추정하였다(최소 구간 12개월).</dd>
       <dt>평탄 판정</dt><dd>구간 기울기의 95% 신뢰구간(Newey-West 표준오차)이 허용폭 안에 있으면 평탄으로 판정하였다. 허용폭은 해당 사이트에서 관측된 뚜렷한 증가 속도의 1/4로 하되, 구간 평균의 2%를 하한으로 두었다.</dd>
       <dt>최소 길이</dt><dd>위 증가 속도가 실제로 존재할 때 유의수준 5%, 검정력 80%로 검출할 수 있는 구간 길이를 AR(1) 자기상관을 보정하여 계산하였다. 평탄 구간이 이보다 짧으면 판정을 유보하였다.</dd>
-      <dt>사이트 판정 (본 판정)</dt><dd>H1은 "공급이 늘어도 의미 있는 몫을 가진 캐릭터 수는 그만큼 늘지 않는다"는 주장이다. 따라서 12년 전체의 월별 자료로 log(유효 캐릭터 수)를 log(공급)에 회귀하여 탄력성(공급이 1% 늘 때 자리 수가 몇 % 느는가)을 추정하였다. 공급은 Danbooru에서 월 그림 총량, Pixiv 랭킹에서 월 순위에 오른 서로 다른 캐릭터 수로 하였다(Pixiv 랭킹은 칸 수가 고정되어 그림 총량이 공급을 나타내지 못한다). 월별 계절성을 제거하고 자기상관을 고려한 표준오차(Newey-West, 12개월)를 썼다. 탄력성의 95% 범위 위쪽 끝이 1보다 작으면 지지, 아래쪽 끝이 1 이상이면 반대, 그 밖에는 유보로 보았다.</dd>
-      <dt>판정 기준 변경</dt><dd>연구 설계 단계에서는 "구조 변화점으로 나눈 마지막 구간에서 유효 캐릭터 수와 상위 점유율이 모두 평탄하면 지지"를 판정 기준으로 정하였다. 이 기준은 공급의 증가를 고려하지 않고, 마지막 구간만 판정에 쓰기 때문에 오르내림이 큰 사이트에서는 구간이 짧게 끊겨 유보가 나오기 쉽다. 결과를 검토한 뒤 이 기준이 H1의 뜻(공급 대비 자리의 상한)을 직접 묻지 못한다고 판단하여, 2026년 12월 21일 위의 공급 대비 기준으로 바꾸었다. 결과를 본 뒤의 변경이므로 원래 기준의 결과(Danbooru 지지, Pixiv 랭킹 유보)를 3.6절과 3.6.1절에 함께 제시한다.</dd>
+      <dt>사이트 판정 (본 판정)</dt><dd>H1은 시장이 커져도 의미 있는 몫을 가진 캐릭터 수가 일정 수준 이상 늘지 않는다는 주장이다. 이를 확인하려면 "한계가 없었다면 얼마나 늘었을 것인가"가 비교 기준으로 필요하다. 먼저 12년 전체의 월별 자료로 log(유효 캐릭터 수)를 log(공급)에 회귀하여 탄력성(공급이 1% 늘 때 자리 수가 몇 % 느는가)을 추정하였다. 공급은 Danbooru에서 월 그림 총량, Pixiv 랭킹에서 월 순위에 오른 서로 다른 캐릭터 수로 하였다(Pixiv 랭킹은 칸 수가 고정되어 그림 총량이 공급을 나타내지 못한다). 계절성을 제거하고 자기상관을 고려한 표준오차(Newey-West, 12개월)를 썼다. 이어 같은 방법을 한계가 없는 가상 시장에 적용하여 비교하였다.</dd>
+      <dt>한계가 없는 가상 시장</dt><dd>캐릭터끼리 관심을 두고 경쟁하지 않고, 공급은 새 캐릭터가 더해지는 것만으로 늘어난다고 가정한 시장이다. 각 캐릭터의 그림 수는 기준 연도(첫 12개월, 또는 2019년)의 실제 분포에서 뽑았고, 실제 자료와 똑같이 상위 순위만 남긴 뒤 같은 식으로 탄력성을 계산하는 과정을 300번 반복하였다. 상위 50명만 보면 유효 캐릭터 수가 50을 넘을 수 없는 것과 같은 계산상의 천장이 가상 시장에도 똑같이 들어가므로, 천장 때문에 생긴 정체를 시장의 한계로 잘못 읽는 일을 막는다.</dd>
+      <dt>판정 규칙</dt><dd>각 사이트의 가장 깊은 순위에서, 실제 탄력성이 가상 시장의 95% 범위보다 작고 그 95% 신뢰구간이 0을 포함하면(증가 없음) 지지, 범위보다 작지만 0보다 크면(느리게 증가) 부분 지지, 범위와 구분되지 않으면 유보로 보았다. 규칙은 계산 전에 정하였다.</dd>
+      <dt>판정 기준 변경</dt><dd>판정 기준은 두 차례 바꾸었다. 연구 설계 단계의 기준은 "구조 변화점으로 나눈 마지막 구간에서 유효 캐릭터 수와 상위 점유율이 모두 평탄하면 지지"였다(Danbooru 지지, Pixiv 랭킹 유보). 이 기준이 공급의 증가를 고려하지 못하여 2026년 12월 21일 "탄력성이 1보다 작으면 지지"로 바꾸었다(두 사이트 모두 지지). 그러나 이 기준은 통과하기가 너무 쉬웠다. 상위 K명으로 계산한 유효 캐릭터 수는 K를 넘을 수 없어, 한계가 없는 시장에서도 탄력성은 1보다 작게 나온다. 이에 2026년 12월 22일 가상 시장과 비교하는 현재 기준으로 바꾸었다. 모두 결과를 본 뒤의 변경이며, 마지막 변경은 판정을 약하게 만드는 방향이었다. 세 기준의 결과는 3.6.1절에 함께 제시한다.</dd>
       <dt>자료량 탄력성</dt><dd>log(진입 문턱)과 log(유효 캐릭터 수)를 각각 log(자료량)에 회귀한 계수이다.</dd>
     </dl>
     <h3 class="subh">2.5 분석 방법</h3>
     <dl class="def">
       <dt>순위 구간</dt><dd>3장의 기술 분석은 Danbooru 상위 1~50위, 51~200위, 201~1,000위를 구분하여 계산하였다. 구간에 따라 캐릭터의 진입과 이탈 양상이 다르기 때문이다.</dd>
       <dt>신규·복귀·이탈</dt><dd>신규는 해당 구간에 처음 포함된 경우, 복귀는 이전에 포함된 적이 있으나 전월에는 없다가 다시 포함된 경우, 이탈은 전월에 포함되었으나 해당 월에 빠진 경우이다.</dd>
-      <dt>단기·장기 캐릭터</dt><dd>진입 후 24개월 동안 구간 안에 머문 개월 수가 2개월 이하이면 단기, 12개월 이상이면 장기로 분류하였다. 정의에 따른 결과 차이는 민감도 분석(3.10.3절)으로 확인하였다.</dd>
+      <dt>단기·장기 캐릭터</dt><dd>진입 후 24개월 동안 구간 안에 머문 개월 수가 2개월 이하이면 단기, 12개월 이상이면 장기로 분류하였다. 정의에 따른 결과 차이는 민감도 분석(3.13절)으로 확인하였다. 해마다의 수는 몇 명에 불과하여 우연만으로도 크게 흔들리므로, 연도별 변동에서 포아송 분포가 만드는 우연 변동을 뺀 초과 변동(√(분산−평균)/평균)을 비교하였고, 장기와 단기의 초과 변동이 같다는 가설을 우도비 검정(모의실험 p값)으로 검정하였다.</dd>
       <dt>안착 캐릭터</dt><dd>최근 12개월 중 9개월 이상 해당 구간에 포함된 캐릭터이다.</dd>
     </dl>
     <dl class="def">
@@ -481,8 +491,8 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
     <div class="part" id="part-h1"><div class="eyebrow">H1 · 자리 수의 상한</div><h2>그림이 늘어도 인기 캐릭터의 수는 늘지 않는가</h2><p class="body">H1은 시장 전체의 게시물이 늘어도 한 달 동안 의미 있는 몫을 나누어 가지는 캐릭터의 수가 일정 수준 이상 늘지 않는다는 가설이다. 이 가설이 맞다면 두 가지가 함께 관찰되어야 한다. 하나는 점유율 분포로 계산한 유효 캐릭터 수가 게시물 총량과 무관하게 평탄하다는 것이고, 다른 하나는 점유율 기준으로 센 캐릭터 수는 일정한 반면 게시물 수 같은 절대량 기준으로 센 캐릭터 수는 총량을 따라 늘어난다는 것이다. 이 부분에서는 먼저 사전에 정한 판정 절차로 유효 캐릭터 수의 추세를 검정하고, 이어 두 가지 기준의 캐릭터 수를 비교한 뒤, 판정 결과가 상위 몇 위까지를 보느냐에 따라 달라지는지를 확인한다.</p></div>
 <h3 class="subh">3.6 H1 검증</h3>
-    <p class="body">H1은 시장이 커져도 의미 있는 몫을 가진 캐릭터의 수가 일정 수준 이상 늘지 않는다는 가설이다. 이를 검정하기 위해 사이트별로 매달 유효 캐릭터 수(점유율 분포를 하나의 수로 요약한 값, 1/Σs²)와 상위 점유율을 계산하고, 변화 시점 탐지로 추세가 바뀐 구간을 나눈 뒤 마지막 구간의 기울기가 사전에 정한 평탄 기준 안에 드는지를 판정하였다. 이 절에서는 사이트별 결과(3.6.1)와 사이트 간 비교(3.6.2)를 차례로 제시한다.</p>
-<h3 class="subh sm" id="r-title">3.6.1 사이트별 결과</h3>
+    <p class="body">H1은 시장이 커져도 의미 있는 몫을 가진 캐릭터의 수가 일정 수준 이상 늘지 않는다는 가설이다. 이를 검정하기 위해 사이트별로 매달 유효 캐릭터 수(점유율 분포를 하나의 수로 요약한 값, 1/Σs²)와 상위 점유율을 계산하고, 변화 시점 탐지로 추세가 바뀐 구간을 나눈 뒤 마지막 구간의 기울기가 사전에 정한 평탄 기준 안에 드는지를 판정하였다. 이 절에서는 사이트별 결과와 사이트 간 비교를 차례로 제시한다. 이 구간 검정은 연구 설계 단계의 기준이며, 본 판정은 3.6.1절에서 한다.</p>
+<h3 class="subh sm" id="r-title">사이트별 결과</h3>
     <div class="ctl">
       <div><span class="lb">사이트</span><div class="seg" id="r-site"></div></div>
       <div><span class="lb">지표</span><div class="seg" id="r-metric">
@@ -512,8 +522,8 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="chart" id="c-elastic" role="img" aria-label="자료량, 진입 문턱, 유효 캐릭터 수 지수 비교"></div>
       <div class="mm" id="r-el"></div>
     </div>
-    <h3 class="subh sm">3.6.2 사이트 간 비교</h3>
-    <p class="note" style="margin:-4px 0 16px">Danbooru의 유효 캐릭터 수는 2020년까지 증가한 뒤 정체되었다. Pixiv는 2023년 4월 이후 약한 감소 경향을 보였으나(연 −2.7명, 95% 신뢰구간 −5.9~0.4) 평탄 판정 기준을 충족하지 못하였고 구간 길이(44개월)도 최소 길이에 미달하여, 원래 기준으로는 판정이 유보되었다. 추세의 방향은 증가가 아니라 감소 쪽이었으며, 본 판정인 공급 대비 검정(3.6.1절)에서는 지지되었다. 니코니코는 2021년 8월 이후 평탄하였으나, 정제 후 순위 깊이가 39위로 판정 기준(50위)에 못 미쳐 참고 결과로만 제시하였다. 4chan /a/의 판정은 마지막 구간의 증가로 기각으로 바뀌었으나 역시 참고 결과이다.</p>
+    <h3 class="subh sm">사이트 간 비교</h3>
+    <p class="note" style="margin:-4px 0 16px">Danbooru의 유효 캐릭터 수는 2020년까지 증가한 뒤 정체되었다. Pixiv는 2023년 4월 이후 약한 감소 경향을 보였으나(연 −2.7명, 95% 신뢰구간 −5.9~0.4) 평탄 판정 기준을 충족하지 못하였고 구간 길이(44개월)도 최소 길이에 미달하여, 원래 기준으로는 판정이 유보되었다. 추세의 방향은 증가가 아니라 감소 쪽이었으나, 본 판정(3.6.1절)에서도 유보를 벗어나지 못하였다. 니코니코는 2021년 8월 이후 평탄하였으나, 정제 후 순위 깊이가 39위로 판정 기준(50위)에 못 미쳐 참고 결과로만 제시하였다. 4chan /a/의 판정은 마지막 구간의 증가로 기각으로 바뀌었으나 역시 참고 결과이다.</p>
     <div class="ctl">
       <div><span class="lb">지표</span><div class="seg" id="cp-metric">
         <button data-v="eff_n" aria-pressed="true">유효 캐릭터 수</button><button data-v="top_share">상위 점유율</button><button data-v="threshold">진입 문턱</button></div></div>
@@ -530,27 +540,27 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="card">
       <div class="ch"><div><div class="eyebrow">표 6</div><h3>사이트별 판정 결과</h3></div></div>
       <div class="scroll"><table id="t-matrix"><thead><tr><th>사이트</th><th>유효 캐릭터 수</th><th>상위 점유율</th><th>진입 문턱</th><th>종합</th></tr></thead><tbody></tbody></table></div>
-      <p class="note">앞의 세 열은 원래 기준(마지막 구간의 평탄성) 결과이다. 이 기준에서는 유효 캐릭터 수와 상위 점유율이 모두 평탄하면 지지, 유효 캐릭터 수만 평탄하면 부분 지지, 유효 캐릭터 수가 증가하면 기각으로 보았다. "종합" 열은 판정 대상 사이트(Danbooru, Pixiv 랭킹)에 대해 본 판정인 공급 대비 검정(3.6.1절) 결과를 표시한다. Pixiv 랭킹은 원래 기준으로는 유보였다. 진입 문턱은 사이트 전체의 그림 수와 함께 오르므로 판정에는 쓰지 않고 참고로만 표시하였다(3.7절).</p>
+      <p class="note">앞의 세 열은 원래 기준(마지막 구간의 평탄성) 결과이다. 이 기준에서는 유효 캐릭터 수와 상위 점유율이 모두 평탄하면 지지, 유효 캐릭터 수만 평탄하면 부분 지지, 유효 캐릭터 수가 증가하면 기각으로 보았다. "종합" 열은 판정 대상 사이트(Danbooru, Pixiv 랭킹)에 대해 본 판정인 가상 시장과의 비교(3.6.1절) 결과를 표시한다. 원래 기준으로는 Danbooru가 지지, Pixiv 랭킹이 유보였다. 진입 문턱은 사이트 전체의 그림 수와 함께 오르므로 판정에는 쓰지 않고 참고로만 표시하였다(3.7절).</p>
     </div>
 
-        <div class="interp"><span class="eyebrow">해석</span><p>Danbooru의 유효 캐릭터 수는 2020년 5월 이후 79개월 동안 평균 439명, 연 기울기 +1.04명(95% 신뢰구간 −3.48~+5.55)으로 평탄 기준(±12.8명) 안에 머물렀고 상위 점유율도 평탄하여 H1이 지지되었다. Pixiv 랭킹은 마지막 구간이 44개월로 짧고 신뢰구간이 기준을 벗어나 이 구간 검정만으로는 판정이 유보되었다. 그러나 구간 검정은 마지막 구간만 보고 공급의 증가를 고려하지 않으므로, 다음 3.6.1절에서 12년 전체를 공급과 비교하는 본 판정을 제시한다. 니코니코와 4chan /a/는 순위 깊이가 판정 기준에 못 미쳐 참고 결과로만 제시하였다. 다만 유효 캐릭터 수는 직관적으로 읽기 어려운 요약값이므로, 다음 절에서는 같은 질문을 실제 캐릭터 수로 다시 확인한다.</p></div>
-<h3 class="subh">3.6.1 공급 대비 자리 수 검정 (본 판정)</h3>
-    <p class="body">3.6절의 구간 검정은 마지막 안정 구간이 평탄한지만 묻는다. 그러나 H1이 말하는 상한은 "시장이 커져도 자리가 그만큼 늘지 않는다"는 뜻이므로, 자리 수의 변화는 공급의 변화와 비교되어야 한다. 이 절은 12년 전체의 월별 자료로, 공급이 1% 늘 때 유효 캐릭터 수가 몇 % 늘었는지(탄력성)를 추정한다. 탄력성이 1이면 자리가 공급만큼 늘어 상한이 없다는 뜻이고, 0이면 공급과 무관하게 자리가 고정되어 있다는 뜻이다.</p>
-    <div class="card"><div class="scroll"><table>
-      <thead><tr><th>사이트</th><th class="n">기준 순위</th><th class="n">유효 캐릭터 수<br>(첫 해 → 마지막 해)</th><th class="n">공급 1%당 자리 수 증가(%)<br>[95% 범위]</th><th class="n">판정</th></tr></thead>
-      <tbody>
-        <tr><td>Danbooru</td><td class="n">50위</td><td class="n">41.0 → 37.5</td><td class="n">−0.01 [−0.05, 0.03]</td><td class="n">지지</td></tr>
-        <tr><td>Danbooru</td><td class="n">100위</td><td class="n">75.7 → 69.6</td><td class="n">−0.00 [−0.05, 0.05]</td><td class="n">지지</td></tr>
-        <tr><td>Danbooru</td><td class="n">300위</td><td class="n">171.2 → 177.4</td><td class="n">0.03 [−0.01, 0.08]</td><td class="n">지지</td></tr>
-        <tr><td>Danbooru</td><td class="n">999위</td><td class="n">311.0 → 437.6</td><td class="n">0.12 [0.06, 0.19]</td><td class="n"><b>지지</b></td></tr>
-        <tr><td>Pixiv 랭킹</td><td class="n">50위</td><td class="n">30.9 → 29.0</td><td class="n">0.21 [−0.01, 0.42]</td><td class="n">지지</td></tr>
-        <tr><td>Pixiv 랭킹</td><td class="n">100위</td><td class="n">51.0 → 49.0</td><td class="n">0.36 [0.11, 0.62]</td><td class="n">지지</td></tr>
-        <tr><td>Pixiv 랭킹</td><td class="n">186위</td><td class="n">75.8 → 75.9</td><td class="n">0.51 [0.22, 0.81]</td><td class="n"><b>지지</b></td></tr>
-      </tbody></table></div>
-      <p class="note">공급: Danbooru는 월 그림 총량(첫 해 대비 마지막 해 4.19배), Pixiv 랭킹은 월 순위에 오른 서로 다른 캐릭터 수(1.63배). Pixiv 랭킹은 하루 상위 100개 작품만 기록하여 그림 총량이 1.40배밖에 늘지 않으므로, 새 캐릭터의 공급을 나타내는 캐릭터 수를 썼다(그림 총량 기준 탄력성 0.09~0.21, 위쪽 끝 0.38~0.62). 월별 계절성을 제거하였고 범위는 12개월 Newey-West 표준오차로 구하였다. 굵은 행이 본 판정 깊이이다.</p></div>
-    <div class="interp"><span class="eyebrow">해석</span><p>두 사이트 모두에서, 모든 기준 순위에서 탄력성의 95% 범위 위쪽 끝이 1보다 작았다. Danbooru는 그림이 4배 넘게 늘 동안 상위 300위까지의 자리 수가 사실상 변하지 않았고(탄력성 0에 가까움), 999위 전체에서도 그림이 1% 늘 때 자리는 0.12%만 늘었다. Pixiv 랭킹은 새로 순위에 오르는 캐릭터가 63% 늘 동안 유효 캐릭터 수가 75.8명에서 75.9명으로 거의 같았고, 탄력성은 0.21~0.51로 공급의 절반에도 못 미쳤다. 따라서 공급 대비 기준으로 H1은 두 사이트에서 모두 지지된다.</p><p>처음 정한 구간 검정에서 Pixiv가 유보였던 것은 자리 수가 늘어서가 아니었다. Pixiv의 유효 캐릭터 수는 2020년 91명, 2022년 57명, 2024년 83명처럼 해마다 크게 오르내렸고, 이 때문에 구조 변화점이 여러 번 잡혀 마지막 구간이 44개월로 짧아졌다. 12년 전체를 보면 이 오르내림은 일정한 수준 주위의 변동이며, 늘어나는 추세는 아니다. 이 판정 기준은 결과를 본 뒤 바꾼 것이므로(2.4절), 원래 기준의 결과도 이 절과 3.6절에 함께 남긴다.</p></div>
+        <div class="interp"><span class="eyebrow">해석</span><p>Danbooru의 유효 캐릭터 수는 2020년 5월 이후 79개월 동안 평균 439명, 연 기울기 +1.04명(95% 신뢰구간 −3.48~+5.55)으로 평탄 기준(±12.8명) 안에 머물렀고 상위 점유율도 평탄하여 이 기준으로는 지지에 해당하였다. Pixiv 랭킹은 마지막 구간이 44개월로 짧고 신뢰구간이 기준을 벗어나 판정이 유보되었다. 그러나 구간 검정은 마지막 구간만 보고 공급의 증가를 고려하지 않으므로, 다음 3.6.1절에서 12년 전체를 한계가 없는 가상 시장과 비교하는 본 판정을 제시한다. 니코니코와 4chan /a/는 순위 깊이가 판정 기준에 못 미쳐 참고 결과로만 제시하였다. 다만 유효 캐릭터 수는 직관적으로 읽기 어려운 요약값이므로, 이어지는 3.7절에서는 같은 질문을 실제 캐릭터 수로 다시 확인한다.</p></div>
+<h3 class="subh">3.6.1 한계가 없는 가상 시장과의 비교 (본 판정)</h3>
+    <p class="body">자리 수가 공급보다 느리게 늘었다는 사실만으로는 한계가 있다고 말할 수 없다. 새로 들어오는 캐릭터 대부분은 원래 인기가 적고, 자료는 상위 순위만 담고 있으므로, 캐릭터끼리 전혀 경쟁하지 않는 시장에서도 유효 캐릭터 수는 공급보다 느리게 늘어난다. 필요한 질문은 "느리게 늘었는가"가 아니라 "한계가 없을 때보다도 느리게 늘었는가"이다. 이 절은 한계가 없는 가상 시장을 만들어 실제 자료와 같은 방법으로 계산한 뒤, 두 결과를 비교한다(2.4절).</p>
+    <div class="ctl"><div><span class="lb">사이트</span><div class="seg" id="nl-site"></div></div><div><span class="lb">가상 시장의 기준 연도</span><div class="seg" id="nl-base"></div></div></div>
+    <div class="card"><div class="ch"><div><div class="eyebrow">그림 · 실제 자료와 가상 시장</div><h3 id="nl-title">공급이 1% 늘 때 자리 수는 몇 % 늘었는가</h3></div></div>
+      <div class="chart" id="c-null" role="img" aria-label="기준 순위별 실제 탄력성과 한계가 없는 가상 시장의 범위"></div>
+      <p class="note">회색 띠는 한계가 없는 가상 시장에서 나오는 범위(95%)이고, 점과 가로선은 실제 값과 그 95% 신뢰구간이다. 점이 띠보다 왼쪽에 있으면 한계가 없을 때보다 느리게 늘었다는 뜻이다. 점이 0에 있으면 전혀 늘지 않은 것이다.</p>
+      <div class="scroll"><table id="t-null"></table></div>
+      <p class="note">자리 수는 첫 12개월 평균과 마지막 12개월 평균이다. 공급은 Danbooru에서 월 그림 총량(4.19배), Pixiv 랭킹에서 순위에 오른 서로 다른 캐릭터 수(1.63배)이다. "0.1% 이상"은 월 점유율 0.1%를 넘은 캐릭터 수이다.</p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p><b>Danbooru: 부분 지지.</b> 전체 깊이(999위)에서 그림이 1% 늘 때 유효 캐릭터 수는 0.12%(95% 범위 0.06~0.19%) 늘었다. 한계가 없는 시장이었다면 0.55~0.64%(첫해 기준) 또는 0.36~0.40%(2019년 기준) 늘었어야 하므로, 실제 증가는 가상 시장의 3분의 1 이하였다. 인원으로 보면 311명에서 438명이 되었는데, 가상 시장에서는 706명 또는 773명이 되었다. 상위 300위와 점유율 0.1% 이상 자리에서도 같은 결과가 나왔다. 그러나 12년 전체로는 자리가 41% 늘었으므로 "일정 수준 이상 늘지 않는다"는 H1의 주장이 그대로 확인된 것은 아니다. 증가는 2020년 이전에 일어났고, 2020년 5월 이후에는 그림이 3.37배 느는 동안 탄력성이 0.00(−0.05~0.04)으로 멈추었다.</p><p><b>Pixiv 랭킹: 유보.</b> 전체 깊이(186위)의 탄력성은 0.51(0.22~0.81)로, 가상 시장의 범위(첫해 기준 0.16~0.47, 2019년 기준 0.06~0.52)와 겹쳤다. 공급이 1.63배밖에 늘지 않았고 하루 100칸으로 고정된 순위표여서, 한계가 있는 시장과 없는 시장이 같은 모습으로 나타난다. 첫해와 마지막 해의 유효 캐릭터 수가 75.8명과 75.9명으로 같다는 사실도 이 자료에서는 한계의 증거가 되지 못한다.</p><p><b>상위 50위만 보면 판단할 수 없다.</b> 상위 50명으로 계산한 유효 캐릭터 수는 50을 넘을 수 없어, 가상 시장(첫해 기준 −0.02~0.08)도 실제 자료(−0.01)와 똑같이 멈추어 있다. 따라서 얕은 순위의 정체는 H1의 근거로 쓰지 않았다. 종합하면 부분 지지 한 곳과 유보 한 곳이므로, 두 곳 이상에서 지지되어야 한다는 기준에 따라 H1은 유보한다.</p></div>
+    <div class="card"><div class="ch"><div><div class="eyebrow">표 · 판정 기준에 따른 결과</div><h3>기준을 바꾸면서 판정이 어떻게 달라졌는가</h3></div></div><div class="scroll"><table>
+      <thead><tr><th>판정 기준</th><th>묻는 것</th><th>Danbooru</th><th>Pixiv 랭킹</th></tr></thead><tbody>
+      <tr><td>처음 기준: 마지막 구간의 평탄성</td><td>지금 멈추어 있는가</td><td>지지</td><td>유보 (상위 50위만 지지)</td></tr>
+      <tr><td>두 번째 기준: 탄력성이 1보다 작은가</td><td>공급보다 느리게 늘었는가</td><td>지지</td><td>지지</td></tr>
+      <tr><td><b>현재 기준: 가상 시장과의 비교</b></td><td>한계가 없을 때보다도 느리게 늘었는가</td><td><b>부분 지지</b></td><td><b>유보</b></td></tr>
+      </tbody></table></div></div>
     <h3 class="subh">3.7 점유율 기준 자리 수와 절대량 기준 캐릭터 수</h3>
-    <p class="body">유효 캐릭터 수는 점유율 분포 전체를 하나의 수로 요약한 값이어서 직관적으로 읽기 어렵다. 이 절에서는 같은 질문을 두 가지 방식으로 센 캐릭터 수로 다시 확인한다. 하나는 매달 전체 게시물 가운데 일정 비율(Danbooru 0.1%, 0.2%, 0.5%) 이상을 차지한 캐릭터의 수이고, 다른 하나는 매달 일정 건수(50, 100, 200건) 이상 그려진 캐릭터의 수이다. H1이 맞다면 앞의 수는 평탄하고, 뒤의 수는 게시물 총량을 따라 늘어야 한다. 이 비교는 고정된 순위(예: 100위)의 진입 문턱만으로는 구분할 수 없는 두 경우, 즉 그림이 늘어서 문턱이 오른 경우와 자리가 제한되어 문턱이 오른 경우를 구분해 준다.</p>
+    <p class="body">유효 캐릭터 수는 점유율 분포 전체를 하나의 수로 요약한 값이어서 직관적으로 읽기 어렵다. 이 절에서는 같은 질문을 두 가지 방식으로 센 캐릭터 수로 다시 확인한다. 하나는 매달 전체 게시물 가운데 일정 비율(Danbooru 0.1%, 0.2%, 0.5%) 이상을 차지한 캐릭터의 수이고, 다른 하나는 매달 일정 건수(50, 100, 200건) 이상 그려진 캐릭터의 수이다. H1이 맞다면 앞의 수는 평탄하고, 뒤의 수는 게시물 총량을 따라 늘어야 한다. 다만 점유율 분포의 모양이 그대로면 0.1% 이상인 캐릭터 수는 시장의 한계와 무관하게 비슷하게 유지될 수 있으므로, 이 수도 3.6.1절의 가상 시장과 함께 비교한다. 이 비교는 고정된 순위(예: 100위)의 진입 문턱만으로는 구분할 수 없는 두 경우, 즉 그림이 늘어서 문턱이 오른 경우와 자리가 제한되어 문턱이 오른 경우를 구분해 준다.</p>
     <div class="ctl"><div><span class="lb">사이트</span><div class="seg" id="st-site2"></div></div></div>
     <div class="grid g2">
       <div class="card"><div class="ch"><div><div class="eyebrow">그림 7</div><h3>점유율 기준으로 센 캐릭터 수(연평균)</h3></div></div>
@@ -568,9 +578,9 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="card"><div class="ch"><div><div class="eyebrow">표 7</div><h3>기준 순위별 주요 결론</h3></div></div><div class="scroll"><table id="t-rb"></table></div>
       <p class="note">✓는 결론이 그 기준에서도 성립함을, ✗는 성립하지 않음을, –는 해당 집단이 15명 미만이거나 정의상 계산할 수 없음을 뜻한다. 유의성은 사이트별 Benjamini-Hochberg 보정 후 q &lt; 0.05이다.</p></div>
     <div class="interp"><span class="eyebrow">해석</span>
-      <p>기준과 무관하게 유지된 결론은 Danbooru의 H1 지지, 버튜버의 가장 높은 안착률, 여성 캐릭터의 더 높은 안착률, Pixiv 랭킹의 장르 순서(리듬·아이돌 가챠 &gt; 일반 가챠 &gt; 콘솔), 최근 진입 캐릭터의 낮은 안착률, 중국 가챠 작품의 더 높은 정점 점유율이었다.</p>
-      <p>기준에 따라 달라진 결론도 있었다. Pixiv 랭킹의 H1은 상위 50위에서만 지지되었다. 애니메이션 원작 남성 캐릭터의 안착률 0%는 상위 100위 이하에서만 성립하였고, 300위 이상에서는 31~41%였다. 원작 국가 단독으로는 안착률 차이가 없다는 결론은 상위 100위까지만 성립하였으며, 300위 이상에서는 중국·한국 원작(26~31%)이 일본 원작(18~22%)보다 유의하게 높았다. 즉 중국·한국 원작 캐릭터는 최상위권보다 그 아래 넓은 순위권에 오래 머무르는 경향이 있다. 게임과 애니메이션의 안착률 순서는 Danbooru 1,000위 기준과 Pixiv 랭킹 50위 기준에서 뒤집혀, 두 매체 사이의 차이는 기준에 민감한 것으로 보아야 한다. 성인 그림 비중과 머리 길이의 효과는 상위 50위에서 유의하지 않았다.</p></div>
-    <div class="card bridge"><span class="eyebrow">소결 · H1 · 자리 수의 상한</span><p>세 가지 검토는 같은 방향을 가리킨다. Danbooru에서는 2020년 5월 이후 유효 캐릭터 수가 평탄하였고, 점유율 0.1% 이상인 캐릭터 수는 12년 동안 251~288명 범위에 머물렀으며, 이 결론은 기준 순위를 50위에서 1,000위까지 바꾸어도 유지되었다. Pixiv 랭킹은 원래의 구간 검정에서는 마지막 구간이 짧아 유보되었으나, 12년 전체를 공급과 비교한 본 판정에서는 새 캐릭터 공급이 63% 늘 동안 유효 캐릭터 수가 거의 변하지 않아(탄력성 0.51, 95% 범위 위쪽 끝 0.81) 지지되었다. 자리 수가 정해져 있다면 새 캐릭터가 들어오는 만큼 기존 캐릭터가 빠져야 한다. 다음 부분에서는 이 교체 과정을 H2로 검토한다.</p></div>
+      <p>기준과 무관하게 유지된 결론은 Danbooru의 마지막 구간이 평탄하다는 결과(H1의 처음 기준), 버튜버의 가장 높은 안착률, 여성 캐릭터의 더 높은 안착률, Pixiv 랭킹의 장르 순서(리듬·아이돌 가챠 &gt; 일반 가챠 &gt; 콘솔), 최근 진입 캐릭터의 낮은 안착률, 중국 가챠 작품의 더 높은 정점 점유율이었다.</p>
+      <p>기준에 따라 달라진 결론도 있었다. Pixiv 랭킹의 마지막 구간은 상위 50위에서만 평탄하였다. 다만 상위 50위의 유효 캐릭터 수는 계산상 50을 넘을 수 없어 이 결과는 H1의 근거가 되지 못하며(3.6.1절), H1의 본 판정은 각 사이트의 가장 깊은 순위로 하였다. 애니메이션 원작 남성 캐릭터의 안착률 0%는 상위 100위 이하에서만 성립하였고, 300위 이상에서는 31~41%였다. 원작 국가 단독으로는 안착률 차이가 없다는 결론은 상위 100위까지만 성립하였으며, 300위 이상에서는 중국·한국 원작(26~31%)이 일본 원작(18~22%)보다 유의하게 높았다. 즉 중국·한국 원작 캐릭터는 최상위권보다 그 아래 넓은 순위권에 오래 머무르는 경향이 있다. 게임과 애니메이션의 안착률 순서는 Danbooru 1,000위 기준과 Pixiv 랭킹 50위 기준에서 뒤집혀, 두 매체 사이의 차이는 기준에 민감한 것으로 보아야 한다. 성인 그림 비중과 머리 길이의 효과는 상위 50위에서 유의하지 않았다.</p></div>
+    <div class="card bridge"><span class="eyebrow">소결 · H1 · 자리 수의 상한</span><p>Danbooru의 인기 자리는 그림보다 훨씬 느리게 늘었고, 한계가 없는 가상 시장보다도 뚜렷하게 느렸다. 2020년 5월 이후로는 그림이 3.37배 느는 동안 증가가 멈추었다. 그러나 12년 전체로는 311명에서 438명으로 늘었으므로 부분 지지에 그쳤고, Pixiv 랭킹은 가상 시장과 구분되지 않아 유보하였다. 따라서 H1은 확정되지 않았으며, "자리가 쉽게 늘지 않는 시장"이라는 것까지가 확인된 내용이다. 자리가 쉽게 늘지 않는다면 새 캐릭터가 들어올 때 기존 캐릭터가 빠지는 교체가 일어나야 한다. 다음 부분에서는 이 교체 과정을 H2로 검토한다.</p></div>
 
     <div class="part" id="part-h2"><div class="eyebrow">H2 · 진입과 이탈</div><h2>새 캐릭터가 들어온 만큼 기존 캐릭터가 나가는가</h2><p class="body">H2는 자리 수가 정해진 시장에서 신규 캐릭터가 진입한 만큼 기존 캐릭터가 이탈한다는 가설이다. 칸 수가 고정된 순위표에서는 들어온 수와 나간 수가 정의상 같으므로, 이 관계는 칸 수를 고정하지 않은 기준으로 검정하여야 한다. 이 부분에서는 먼저 월별 신규 진입, 복귀, 이탈의 흐름을 기술하고, 점유율 0.1% 이상이라는 고정되지 않은 기준에서 진입과 이탈이 같은 달에 함께 움직이는지를 검정한다. 이어 교체가 얼마나 빠르게 일어나는지, 그리고 상위권 안에서 순위가 얼마나 자주 바뀌는지를 살펴본다.</p></div>
 <h3 class="subh">3.9 신규 진입, 복귀, 이탈</h3>
@@ -644,7 +654,12 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <h3 class="subh">3.13 단기·장기 캐릭터 수의 연도별 변동</h3>
     <p class="body">H3은 순위권에 오래 남는 캐릭터와 잠깐 머무는 캐릭터가 서로 다른 방식으로 움직인다는 가설이다. 이 절에서는 진입 연도별로 단기 캐릭터와 장기 캐릭터의 수를 세어, 두 수가 해마다 함께 늘고 줄었는지 아니면 서로 다르게 변하였는지를 확인한다.</p>
     <div class="lg-host" data-part="hyp"></div>
-    <div class="interp"><span class="eyebrow">해석</span><p>관찰 기간과 단기·장기 기준을 29가지로 바꾸어 다시 계산하여도 단기 캐릭터 수는 해마다 일정하고 장기 캐릭터 수는 연도별 차이가 크다는 결과가 유지되었다.</p></div>
+    <div class="ctl"><div><span class="lb">사이트</span><div class="seg" id="h3n-site"></div></div></div>
+    <div class="card"><div class="ch"><div><div class="eyebrow">그림 · 우연 변동과의 비교</div><h3>진입 연도별 단기·장기 캐릭터 수와 우연으로 생기는 범위</h3></div></div>
+      <div class="chart" id="c-h3n" role="img" aria-label="진입 연도별 단기 및 장기 캐릭터 수와 우연 범위"></div>
+      <p class="note">막대는 그해 상위 50위에 새로 들어온 캐릭터 가운데 24개월 중 2개월 이하(단기) 또는 12개월 이상(장기) 머문 캐릭터 수이다. 회색 띠는 해마다 평균이 같아도 우연만으로 생길 수 있는 범위(평균 ± 표준편차의 2배)이다. 막대 끝이 띠를 벗어난 해는 진한 색으로 표시하였다.</p>
+      <div class="scroll"><table id="t-h3n"></table></div></div>
+    <div class="interp"><span class="eyebrow">해석</span><p>장기 캐릭터 수의 변동계수는 57%로 단기 캐릭터(13%)보다 훨씬 크지만, 이 둘을 그대로 비교할 수는 없다. 장기 캐릭터는 해마다 평균 7명 정도여서 우연만으로도 약 37% 흔들리고, 평균 60명인 단기 캐릭터는 약 13%만 흔들리기 때문이다. 이 우연 변동을 뺀 뒤에도 차이는 남았다. Danbooru에서 장기 캐릭터의 초과 변동은 43.7%, 단기 캐릭터는 3.1%였고, Pixiv 랭킹에서는 46.3%와 7.0%였다. 두 값이 같다는 가설은 두 사이트 모두에서 기각되었다(p = 0.008). 단기 캐릭터 수는 우연 수준으로만 흔들리는 일정한 흐름이고, 장기 캐릭터 수는 해에 따라 실제로 달라진다는 뜻이다.</p><p>단기·장기의 기준을 다섯 가지로 바꾸어도 Danbooru에서는 모두, Pixiv 랭킹에서는 네 가지에서 같은 결과가 나왔다(한 가지는 p = 0.094). 다만 이 근거는 몇몇 해에 많이 기대고 있다. Danbooru에서 띠를 뚜렷하게 벗어난 해는 원신과 홀로라이브가 들어온 2020년뿐이며, 이 해를 빼면 차이의 방향은 같지만(초과 변동 34.2% 대 5.7%) 유의하지 않았다(p = 0.10). 다른 해를 하나씩 뺀 경우에는 모두 유의하였다(p &lt; 0.05). Pixiv 랭킹에서는 어느 한 해를 빼도 유의하였다(p &lt; 0.05). 따라서 H3은 지지하되, 해마다 고르게 달라진다기보다 특정 해에 장기 캐릭터가 몰린다는 뜻으로 읽어야 한다. 한편 장기 캐릭터를 낸 작품의 수는 해마다 2~6개(Danbooru)로, 우연으로 설명되는 범위 안에 있었다. 즉 해마다 달라지는 것은 장기 캐릭터를 내는 작품의 수가 아니라, 한 작품이 한꺼번에 몇 명을 남기는가이다.</p></div>
 
 <h3 class="subh">3.14 인기 궤적의 유형 (H3)</h3>
     <p class="body">3.13절의 단기·장기 구분은 기간의 문턱을 정해야 하므로 자의적일 수 있다. 이 절에서는 문턱을 정하지 않고, 진입 후 36개월 동안의 순위 궤적 모양 자체를 군집으로 나누어 어떤 유형이 나타나는지를 확인한다.</p>
@@ -699,7 +714,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="lg-host" data-part="cohort"></div>
     <div class="lg-host" data-part="surv"></div>
     </div>
-    <div class="interp"><span class="eyebrow">해석</span><p>진입 후 24개월 중 12개월 이상 유지된 캐릭터는 진입 연도에 따라 2~15명(평균 7.4명, 변동계수 57%)으로 차이가 컸다. 같은 비율로 나타난다는 가정은 기각되었다(p=0.013). 장기 유지 캐릭터는 2020년(원신, 홀로라이브)과 2022년(블루 아카이브)에 집중되었다. 단기 캐릭터의 수는 해마다 비슷하였으나 장기 캐릭터의 수는 대형 작품의 출시 시기에 따라 달라졌다.</p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p>진입 후 24개월 중 12개월 이상 유지된 캐릭터는 진입 연도에 따라 2~15명(평균 7.4명)으로 차이가 컸다. 평균이 작아 우연만으로도 약 37% 흔들리지만, 이를 뺀 초과 변동도 43.7%였다(3.13절). 같은 비율로 나타난다는 가정은 기각되었다(p=0.013). 장기 유지 캐릭터는 2020년(원신, 홀로라이브)과 2022년(블루 아카이브)에 집중되었다. 단기 캐릭터의 수는 해마다 비슷하였으나 장기 캐릭터의 수는 대형 작품의 출시 시기에 따라 달라졌다.</p></div>
 
 <h3 class="subh">3.17 시기별로 새로 뜨는 캐릭터와 오래 남는 캐릭터</h3>
     <p class="body">3.20절은 12년 전체를 한꺼번에 보았다. 여기서는 진입 시기를 네 구간으로 나누어, 각 시기에 새로 순위권에 든 캐릭터의 외형 구성과 그중 안착한 캐릭터의 비율이 어떻게 달라졌는지를 비교하였다. 관측 시작 후 6개월 안에 이미 순위권에 있던 캐릭터는 진입 시점을 알 수 없어 제외하였다. 2024~2026년 진입 집단은 관측 기간이 짧아 안착률이 낮게 나타나므로, 시기 간 비교는 해당 시기 전체 안착률에 대한 배수로 하였다.</p>
@@ -716,7 +731,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="scroll" style="max-height:520px"><table id="t-dA"></table></div>
       <p class="note" id="dA-n"></p></div>
     <div class="interp"><span class="eyebrow">해석</span><p>Danbooru에서 새로 순위권에 든 캐릭터 중 남성의 비율은 2015~2017년 12.4%에서 2024~2026년 23.1%로 높아졌다(시기 간 차이 q = 0.007). 남성 진입 캐릭터의 안착률은 네 시기 모두 같은 시기 평균의 0.4~0.7배였다. 시기별로 나누면 캐릭터 수가 적어 개별 시기의 차이는 보정 후 유의하지 않았으나(q ≥ 0.083), 네 시기 모두 같은 방향이었고 전체 기간을 합친 3.20절의 분석에서는 유의하였다. 남성 캐릭터의 공급은 늘었지만 오래 남는 비율은 오르지 않은 것이다. Pixiv 랭킹에서는 남성 진입 비율이 21.8%에서 11.6%로 낮아져(q &lt; 0.001) 두 사이트의 방향이 달랐다.</p><p>헤일로는 2021~2023년 Danbooru 진입 캐릭터의 14.8%에 나타났고, 이 시기 헤일로 캐릭터의 안착률은 같은 시기 평균의 2.0배였다(q = 0.016). 2024~2026년에는 진입 비율이 7.3%로 줄고 안착률도 평균의 0.64배로 낮아졌다. 한 작품(블루 아카이브)의 디자인 요소가 짧은 기간 순위권 구성을 바꾼 뒤 신규 공급이 줄어든 형태이다. 두 가지 이상 색의 머리는 진입 비율이 11.2%에서 17~18%로 높아진 뒤 유지되었다(q = 0.007). 다만 2018~2020년의 안착률 배수(1.92배)는 보정 후 유의하지 않아(q = 0.083), 이 특성이 오래 남는 데 유리하였다고 단정할 수는 없다. 큰 가슴의 진입 비율은 10.7%에서 4.1%로 낮아졌다(q &lt; 0.001).</p><p>Pixiv 랭킹에서 긴 머리의 진입 비율은 54.4%에서 70.4%로 꾸준히 높아졌다(q &lt; 0.001). 3.28절에서 본 긴 머리 비율의 증가는 기존 캐릭터가 남은 결과가 아니라 새로 들어오는 캐릭터의 구성이 바뀐 결과이다.</p></div>
-    <div class="card bridge"><span class="eyebrow">소결 · H3 · 오래 남는 캐릭터와 잠깐 머무는 캐릭터</span><p>상위권은 두 층으로 나뉘었다. 짧게 머무는 캐릭터의 수는 해마다 비슷하였지만(상위 50위 신규 진입 연 약 96명, 변동계수 14%), 오래 남는 캐릭터의 수는 진입 연도에 따라 2~15명으로 크게 달랐다(변동계수 57%). 교체는 주로 아래층에서 반복되고, 위층의 자리는 특정 시기에 한꺼번에 채워졌다. 다음 부분에서는 어떤 캐릭터가 위층에 남는지, 즉 장기 안착을 가르는 조건을 H4로 검토한다.</p></div>
+    <div class="card bridge"><span class="eyebrow">소결 · H3 · 오래 남는 캐릭터와 잠깐 머무는 캐릭터</span><p>상위권은 두 층으로 나뉘었다. 짧게 머무는 캐릭터의 수는 우연 수준으로만 흔들렸지만(연평균 60명, 초과 변동 3.1%), 오래 남는 캐릭터의 수는 진입 연도에 따라 2~15명으로 우연보다 크게 달랐다(초과 변동 43.7%). Pixiv 랭킹에서도 같았다(7.0% 대 46.3%). 교체는 주로 아래층에서 반복되고, 위층의 자리는 특정 시기에 한꺼번에 채워졌다. 다음 부분에서는 어떤 캐릭터가 위층에 남는지, 즉 장기 안착을 가르는 조건을 H4로 검토한다.</p></div>
 
     <div class="part" id="part-h4"><div class="eyebrow">H4 · 장기 안착의 조건</div><h2>오래 남을 캐릭터는 언제, 무엇으로 정해지는가</h2><p class="body">H4는 일부 캐릭터가 작품의 흥망과 별개로 수년 동안 상위권에 남으며, 그 여부는 진입 초기에 대부분 결정된다는 가설이다. 이 부분에서는 먼저 캐릭터별 진입, 안착, 하락 시점과 장기 안착 캐릭터의 목록을 제시한다. 이어 안착 여부와 관련된 캐릭터·작품 특성, 유지 기간과 이탈 위험, 원작 매체와 국가에 따른 차이를 분석하고, 게임 장르와 성별을 포함한 모든 비교 축을 같은 지표로 다시 정리한다.</p></div>
 <h3 class="subh">3.18 캐릭터의 진입, 안착, 하락</h3>
@@ -749,7 +764,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="scroll" style="max-height:560px"><table id="l-tbl"></table></div>
       <p class="note" id="l-tnote">열 제목을 누르면 정렬된다. 순위권에 3개월 이상 있었거나 안착한 캐릭터를 대상으로 하였다.</p>
     </div>
-    <div class="interp"><span class="eyebrow">해석</span><p>Danbooru 상위 100위에서 한 번이라도 안착한 캐릭터는 355명이었고, 2026년 11월 현재 안착 상태인 캐릭터는 49명이다. 진입 시점을 알 수 있는 안착 캐릭터 276명 가운데 66%는 판정이 가능한 가장 이른 시점(진입 후 9개월 이내)에 안착하였고, 진입 후 2년 이상 지나 안착한 캐릭터는 32명(12%)이었다. 점유율의 정점은 안착 판정보다 중앙값 5개월 앞서 나타났고, 하락 판정 뒤 순위권에서 완전히 빠지기까지는 중앙값 6개월이 걸렸다. Pixiv(이른 안착 64%)와 니코니코(58%, 참고 자료)에서도 같은 경향이 확인되었다. 캐릭터의 장기 유지 여부는 진입 직후 몇 달 안에 대부분 결정되며, 진입 초기의 반응이 약했던 캐릭터가 뒤늦게 안착하는 경우는 드물다.</p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p>Danbooru 상위 100위에서 한 번이라도 안착한 캐릭터는 355명이었고, 2026년 11월 현재 안착 상태인 캐릭터는 49명이다. 진입 시점을 알 수 있는 안착 캐릭터 276명 가운데 66%는 판정이 가능한 가장 이른 시점(진입 후 9개월 이내)에 안착하였고, 진입 후 2년 이상 지나 안착한 캐릭터는 32명(12%)이었다. 점유율의 정점은 안착 판정보다 중앙값 5개월 앞서 나타났고, 하락 판정 뒤 순위권에서 완전히 빠지기까지는 중앙값 6개월이 걸렸다. Pixiv(이른 안착 64%)와 니코니코(58%, 참고 자료)에서도 같은 경향이 확인되었다. 다만 안착은 12개월 중 9개월 이상 순위권에 있었는지로 판정하므로, 가장 이른 안착에는 진입 직후의 몇 달이 포함된다. 따라서 이 비율만으로 초기 성적이 장기 유지를 정한다고 말할 수는 없으며, 기간이 겹치지 않는 검증은 3.22.1절에서 한다.</p></div>
     <div class="interp"><span class="eyebrow">해석</span><p>현재 안착 캐릭터는 2015년부터 유지된 동방 프로젝트 캐릭터(하쿠레이 레이무, 키리사메 마리사, 플랑드르 스칼렛 등), 하츠네 미쿠, 아르토리아 펜드래곤을 제외하면 대부분 2022년 이후 안착한 원신, 블루 아카이브, 붕괴: 스타레일, 젠레스 존 제로의 캐릭터이다. 2024년에는 요르 포저, 감우, 티파 록하트, 호두가, 2025년에는 야에 미코, 호쇼 마린, 가우르 구라가 하락하였다. 오래 유지되는 소수의 캐릭터를 제외하면 순위권 상위는 2~3년 주기로 새 작품의 캐릭터로 교체되었다.</p></div>
 
 <h3 class="subh">3.19 장기 안착 캐릭터</h3>
@@ -781,7 +796,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <div class="scroll"><table id="p-et"></table></div>
       <p class="note">칸의 값은 안착률, 괄호 안은 진입 캐릭터 수이다. 진입 캐릭터가 15명 미만인 칸은 비웠다.</p>
     </div>
-    <div class="interp"><span class="eyebrow">해석</span><p><b>진입 직후의 순위.</b> 진입 후 3개월 안에 10위 안에 든 캐릭터의 안착률은 Danbooru 40.9%, Pixiv 34.1%, 니코니코 33.3%였고, 61위 이하로 진입한 캐릭터는 Danbooru 8.4%, Pixiv 5.5%였다. 다른 특성을 통제한 회귀에서도 진입 순위는 세 사이트 모두에서 가장 강한 변수였다(순위가 2.7배 낮아질 때 안착 오즈 0.24~0.51배). 3.18절에서 본 것처럼 안착 여부는 진입 직후의 반응으로 대부분 결정된다.</p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p><b>진입 직후의 순위.</b> 진입 후 3개월 안에 10위 안에 든 캐릭터의 안착률은 Danbooru 40.9%, Pixiv 34.1%, 니코니코 33.3%였고, 61위 이하로 진입한 캐릭터는 Danbooru 8.4%, Pixiv 5.5%였다. 다른 특성을 통제한 회귀에서도 진입 순위는 세 사이트 모두에서 가장 강한 변수였다(순위가 2.7배 낮아질 때 안착 오즈 0.24~0.51배). 다만 안착 판정에 쓰는 12개월에는 진입 후 첫 3개월이 포함될 수 있어 이 차이는 실제보다 크게 나타난다. 기간을 분리하면 10위 이내 23.2%, 61위 이하 2.9%(Danbooru)로 비율은 낮아지지만 순서는 유지된다(3.22.1절).</p></div>
     <div class="interp"><span class="eyebrow">해석</span><p><b>작품의 규모와 시기.</b> 순위권 캐릭터가 31명 이상인 작품의 캐릭터는 Danbooru에서 19.8%가 안착하였으나, 순위권 캐릭터가 한 명뿐인 작품은 0.8%였다. 작품의 첫 캐릭터가 순위권에 들어온 뒤 3년 안에 진입한 캐릭터의 안착률은 16.9~18.0%였고, 3년 이후 진입한 캐릭터는 7.9~9.0%로 절반 수준이었다(Pixiv에서도 15.2~17.0% 대 6.1~6.4%). 작품 규모를 통제하면 Danbooru에서 같은 작품의 두 번째 이후 캐릭터는 첫 캐릭터보다 안착 오즈가 0.49배였다(p=0.009). 대형 작품은 캐릭터를 계속 추가하여 작품 전체의 안착 캐릭터 수를 늘리지만, 출시 후 시간이 지날수록 새 캐릭터 한 명이 안착할 가능성은 낮아진다.</p></div>
     <div class="interp"><span class="eyebrow">해석</span><p><b>시기와 원작 국가의 상호작용.</b> 중국·한국 원작의 높은 안착률은 특정 시기에 집중되었다. Danbooru에서 중국 원작은 2018~2020년 진입 집단(원신 출시 시기)에서 37.9%, 한국 원작은 2021~2023년 진입 집단(블루 아카이브 확장 시기)에서 27.6%가 안착하였다. 반면 2024~2026년 진입 집단에서는 중국 7.6%, 한국 5.9%로 같은 시기 일본 원작(12.2%)보다 낮았다. 관측 기간이 짧은 영향은 세 집단에 같게 작용하므로, 최근 진입한 중국·한국 원작 캐릭터는 수가 많아졌으나 안착하는 비율은 낮아진 것으로 볼 수 있다.</p></div>
     <div class="interp"><span class="eyebrow">해석</span><p><b>성인 그림 비율과 진입 분기.</b> Danbooru에서 성인 등급 그림 비율이 10~35%인 캐릭터의 안착률은 20% 내외로, 10% 미만(11.0%)이나 35% 이상(7.3%)보다 높았다. 그러나 다른 특성을 통제하면 유의한 관련은 없었다(10%p당 오즈비 0.91, p=0.12). 성인 그림의 비율은 팬층의 규모를 반영할 뿐 안착의 독립적인 요인은 아니었다. 진입 분기에 따른 차이도 크지 않았다(13.2~16.7%).</p></div>
@@ -822,17 +837,17 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <div class="lg-host" data-part="extra"></div>
     <div class="interp"><span class="eyebrow">해석</span><p>진입 시점에 알 수 있는 정보만으로 장기 유지 여부를 구분한 로지스틱 회귀 모형의 AUC는 0.83이었다. 버튜버(오즈비 12.0), 진입 전 6개월 동안 이미 상위 1,000위 안에 있던 캐릭터(7.3), 중국·한국 원작(3.6)의 장기 유지 가능성이 높았고, 게임 원작 여부와 성인 그림 비율은 유의하지 않았다. 인기가 최고치의 절반으로 줄어드는 기간은 게임 캐릭터가 1개월, 애니메이션 캐릭터와 버튜버가 2개월이었다(중앙값).</p></div>
 
-<h3 class="subh">3.22.1 처음 3개월로 장기 안착을 미리 알 수 있는가: 해마다 새로 만든 기준의 검증</h3>
-    <p class="body">3.18절과 3.22절은 안착이 진입 직후에 대부분 정해지고, 진입 시점의 정보로 장기 유지를 구분할 수 있음을 보였다. 그러나 같은 자료로 기준을 만들고 같은 자료로 평가하면 정확도가 실제보다 높게 나오며, 12년 동안 시장이 바뀌었으므로 한 번 만든 기준이 계속 맞는다는 보장도 없다. 이를 확인하기 위해 해마다 기준을 새로 만들었다. 각 연도 Y에 대해 직전 3년(Y−3~Y−1)에 순위권(상위 100위)에 들어온 캐릭터로 기준을 만들고, Y년에 들어온 캐릭터에 적용하였다. 검증 연도는 2018~2023년의 6개이며, 안착 여부를 아직 알 수 없는 2024년 이후 진입 캐릭터는 제외하였다. 기준에 쓴 정보는 진입 후 처음 3개월의 최고 순위, 그 3개월 중 상위 100위 안에 있었던 개월 수, 같은 작품에 이미 안착한 캐릭터가 있는지, 게임 원작인지의 네 가지이며, 모두 진입 3개월 시점에 알 수 있다. "3개월 기준값"은 기준 작성 구간에서 안착 캐릭터를 가장 잘 가려낸 최고 순위 경계(5~100위 중 선택)이다.</p>
-    <div class="card"><div class="ch"><div><div class="eyebrow">표 · 해마다 새로 만든 기준의 검증</div><h3>직전 3년으로 만든 기준을 다음 해 진입 캐릭터에 적용한 결과</h3></div></div>
-      <div class="ch" style="margin-top:0"><div><h3 style="font-size:15px">Danbooru · 연도 합산 AUC 0.80, 검증 안착률 16.5%</h3></div></div>
-      <div class="scroll"><table><thead><tr><th>검증 연도</th><th class="n">기준 작성 구간</th><th class="n">검증 캐릭터 (안착률)</th><th class="n">AUC</th><th class="n">3개월 기준값</th><th class="n">기준값 적용 정밀도 / 재현율</th><th class="n">3개월 20위 이내 안착률</th><th class="n">게임 원작 효과 (오즈비)</th></tr></thead><tbody><tr><td>2018</td><td class='n'>2015~2017 (432명)</td><td class='n'>147명 (6.8%)</td><td class='n'><b>0.77</b></td><td class='n'>70위</td><td class='n'>8.7% / 90.0%</td><td class='n'>6.1% (33명)</td><td class='n'>2.52배</td></tr><tr><td>2019</td><td class='n'>2016~2018 (434명)</td><td class='n'>138명 (15.9%)</td><td class='n'><b>0.82</b></td><td class='n'>40위</td><td class='n'>25.0% / 63.6%</td><td class='n'>37.9% (29명)</td><td class='n'>2.19배</td></tr><tr><td>2020</td><td class='n'>2017~2019 (432명)</td><td class='n'>191명 (25.7%)</td><td class='n'><b>0.78</b></td><td class='n'>30위</td><td class='n'>32.9% / 46.9%</td><td class='n'>42.0% (50명)</td><td class='n'>3.16배</td></tr><tr><td>2021</td><td class='n'>2018~2020 (476명)</td><td class='n'>146명 (17.8%)</td><td class='n'><b>0.85</b></td><td class='n'>40위</td><td class='n'>36.4% / 76.9%</td><td class='n'>47.1% (34명)</td><td class='n'>1.10배</td></tr><tr><td>2022</td><td class='n'>2019~2021 (475명)</td><td class='n'>139명 (19.4%)</td><td class='n'><b>0.81</b></td><td class='n'>20위</td><td class='n'>44.1% / 55.6%</td><td class='n'>44.1% (34명)</td><td class='n'>0.88배</td></tr><tr><td>2023</td><td class='n'>2020~2022 (476명)</td><td class='n'>163명 (11.0%)</td><td class='n'><b>0.91</b></td><td class='n'>40위</td><td class='n'>20.8% / 83.3%</td><td class='n'>34.4% (32명)</td><td class='n'>0.77배</td></tr></tbody></table></div><div class="ch" style="margin-top:20px"><div><h3 style="font-size:15px">Pixiv 랭킹 · 연도 합산 AUC 0.76, 검증 안착률 15.3%</h3></div></div>
-      <div class="scroll"><table><thead><tr><th>검증 연도</th><th class="n">기준 작성 구간</th><th class="n">검증 캐릭터 (안착률)</th><th class="n">AUC</th><th class="n">3개월 기준값</th><th class="n">기준값 적용 정밀도 / 재현율</th><th class="n">3개월 20위 이내 안착률</th><th class="n">게임 원작 효과 (오즈비)</th></tr></thead><tbody><tr><td>2018</td><td class='n'>2015~2017 (710명)</td><td class='n'>176명 (10.8%)</td><td class='n'><b>0.77</b></td><td class='n'>50위</td><td class='n'>14.3% / 78.9%</td><td class='n'>19.3% (57명)</td><td class='n'>2.30배</td></tr><tr><td>2019</td><td class='n'>2016~2018 (576명)</td><td class='n'>222명 (15.3%)</td><td class='n'><b>0.65</b></td><td class='n'>20위</td><td class='n'>24.6% / 44.1%</td><td class='n'>24.6% (61명)</td><td class='n'>2.15배</td></tr><tr><td>2020</td><td class='n'>2017~2019 (572명)</td><td class='n'>197명 (17.3%)</td><td class='n'><b>0.82</b></td><td class='n'>20위</td><td class='n'>28.6% / 47.1%</td><td class='n'>28.6% (56명)</td><td class='n'>2.34배</td></tr><tr><td>2021</td><td class='n'>2018~2020 (595명)</td><td class='n'>193명 (20.2%)</td><td class='n'><b>0.84</b></td><td class='n'>40위</td><td class='n'>28.7% / 69.2%</td><td class='n'>48.9% (47명)</td><td class='n'>1.81배</td></tr><tr><td>2022</td><td class='n'>2019~2021 (612명)</td><td class='n'>190명 (14.2%)</td><td class='n'><b>0.74</b></td><td class='n'>20위</td><td class='n'>27.1% / 48.1%</td><td class='n'>27.1% (48명)</td><td class='n'>0.81배</td></tr><tr><td>2023</td><td class='n'>2020~2022 (580명)</td><td class='n'>187명 (13.4%)</td><td class='n'><b>0.81</b></td><td class='n'>30위</td><td class='n'>25.0% / 64.0%</td><td class='n'>32.0% (50명)</td><td class='n'>1.18배</td></tr></tbody></table></div>
-      <p class="note" style="margin-top:12px">AUC는 안착한 캐릭터와 안착하지 않은 캐릭터를 하나씩 골랐을 때 기준이 안착한 쪽을 더 높게 평가할 확률이다(0.5 무작위, 1 완벽). 정밀도는 기준값을 넘은 캐릭터 가운데 실제로 안착한 비율, 재현율은 실제 안착 캐릭터 가운데 기준값으로 미리 찾아낸 비율이다. 게임 원작 효과는 처음 3개월 성적이 같을 때 게임 원작 캐릭터의 안착 오즈가 몇 배인지를 뜻한다.</p></div>
-    <div class="interp"><span class="eyebrow">해석</span><p>해마다 새로 만든 기준은 다음 해 캐릭터에도 대체로 맞았다. 연도별 AUC는 Danbooru 0.77~0.91(합산 0.80), Pixiv 랭킹 0.65~0.84(합산 0.76)였고, 기준 점수 상위 10%의 실제 안착률은 53.3%, 55.2%로 평균의 3.24배, 3.61배였다. 같은 자료로 평가한 3.22절(0.83)보다 조금 낮은 것은 시장 변화가 반영되었기 때문이다. 네 정보 가운데 해마다 가장 큰 역할을 한 것은 최고 순위가 아니라 처음 3개월 중 상위 100위에 머문 개월 수였다. 한 번 높이 오르는 것보다 3개월 내내 순위권에 머무는 것이 더 좋은 신호이며, 이 관계는 6년 내내 같은 방향이었다.</p>
-      <p>반면 기준값과 그 의미는 해마다 달랐다. Danbooru의 3개월 기준값은 2018년 70위에서 2022년 20위까지 오르내렸고, 처음 3개월 안에 20위 안에 든 캐릭터의 실제 안착률은 2018년 6.1%, 2020~2022년 42.0~47.1%, 2023년 34.4%였다. Pixiv 랭킹도 19.3%(2018년)에서 48.9%(2021년)를 거쳐 32.0%(2023년)로 움직였다. 같은 초기 성적이 해마다 다른 결과로 이어진다는 것은, 고정된 순위 기준(예: "3개월 안에 20위")을 여러 해 동안 그대로 쓰면 판단이 틀어질 수 있다는 뜻이다. 기준은 최근 2~3년 자료로 매년 다시 맞추어야 한다.</p>
-      <p>가장 뚜렷한 트렌드 변화는 게임 원작의 효과에서 나타났다. 처음 3개월 성적이 같을 때 게임 원작 캐릭터의 안착 오즈는 2018~2020년 기준에서 2.5~3.2배(Danbooru)로 높았으나, 2022~2023년 기준에서는 0.88배, 0.77배로 이점이 사라졌다. Pixiv 랭킹도 2.3배(2018년)에서 0.81배(2022년)로 같은 방향이었다. 가챠 게임이 많아지면서 "게임 캐릭터라서 오래 남는" 이점은 줄었고, 지금은 게임이라도 처음 3개월에 순위권을 지키지 못하면 다른 매체 캐릭터와 다르지 않다. 또한 안착 캐릭터의 약 절반(재현율 Danbooru 50.0%, Pixiv 랭킹 52.8%)만이 처음 3개월 안에 20위 안에 들었다. 키류 코코(2020년 3월 진입, 2021년 6월 안착), 명일방주의 아미야와 스카디처럼 데뷔 이후 활동이나 작품 확장으로 뒤늦게 안착한 경우가 나머지를 이룬다. 처음 3개월의 성적은 유망한 캐릭터를 고르는 데에는 쓸 만하지만, 성적이 낮다는 이유로 캐릭터를 포기하는 근거로 쓰기에는 놓치는 비율이 크다.</p></div>
-
+<h3 class="subh">3.22.1 처음 3개월로 이후 1년의 유지를 미리 알 수 있는가</h3>
+    <p class="body">3.18절과 3.20절의 안착 판정에는 문제가 하나 있다. 진입 직후 안착한 캐릭터는 안착을 판정하는 12개월 안에 첫 3개월이 들어 있어, 첫 3개월의 성적으로 안착을 예측하면 답의 일부를 미리 보고 맞히는 셈이 된다. 실제로 안착 캐릭터의 77%가 여기에 해당하였다(Danbooru 77.4%, Pixiv 랭킹 76.9%). 이 절에서는 두 기간을 완전히 나누었다. 예측에는 진입 후 1~3개월만 쓰고, 결과는 4~15개월째의 12개월 가운데 9개월 이상 상위 100위에 있었는지(이하 "유지")만으로 정하였다.</p>
+    <p class="body">시장이 바뀌므로 기준은 해마다 새로 만들었다. 각 검증 연도에 대해 직전 몇 해의 진입 캐릭터 가운데 그해가 시작되기 전에 결과가 이미 나온 캐릭터만으로 기준을 만들고, 그해 진입한 캐릭터에 적용하였다. 예측에 쓴 정보는 처음 3개월의 최고 순위, 그 3개월 중 상위 100위에 있었던 개월 수, 같은 작품에 이미 안착한 캐릭터가 있는지, 게임 원작인지의 네 가지이다. 검증 연도는 2018~2024년이다.</p>
+    <div class="ctl"><div><span class="lb">사이트</span><div class="seg" id="h4-site"></div></div></div>
+    <div class="grid g2">
+      <div class="card"><div class="ch"><div><div class="eyebrow">그림 · 머문 개월 수</div><h3>첫 3개월 중 순위권에 있던 개월 수별 유지 비율</h3></div></div><div class="chart" id="c-h4m" role="img" aria-label="첫 3개월 중 순위권 개월 수별 이후 1년 유지 비율"></div></div>
+      <div class="card"><div class="ch"><div><div class="eyebrow">그림 · 최고 순위</div><h3>첫 3개월의 최고 순위별 유지 비율</h3></div></div><div class="chart" id="c-h4r" role="img" aria-label="첫 3개월 최고 순위별 이후 1년 유지 비율"></div></div>
+    </div>
+    <div class="card"><div class="ch"><div><div class="eyebrow">표 · 해마다 새로 만든 기준의 검증</div><h3 id="h4-title"></h3></div></div><div class="scroll"><table id="t-h4"></table></div>
+      <p class="note">AUC는 유지된 캐릭터와 그렇지 않은 캐릭터를 하나씩 골랐을 때 기준이 유지된 쪽을 더 높게 평가할 확률이다(0.5 무작위, 1 완벽). 유지된 캐릭터가 한 해 2~24명으로 적어 연도별 값은 크게 흔들리므로, 판정에는 전체를 합친 값을 썼다. 게임 원작 효과는 처음 3개월의 성적이 같을 때 게임 원작 캐릭터의 유지 오즈가 몇 배인지이다.</p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p>기간을 분리해도 첫 3개월의 성적은 이후 1년을 잘 가려냈다. 전체 AUC는 Danbooru 0.81(95% 범위 0.76~0.86), Pixiv 랭킹 0.86(0.81~0.90)이었고, 예측 점수 상위 10%의 유지 비율은 21.6%와 27.4%로 전체 평균(7.4%, 6.1%)의 2.9배와 4.5배였다. 두 사이트 모두 95% 범위의 아래쪽 끝이 0.6을 넘어 H4를 지지한다.</p><p>가장 뚜렷한 신호는 최고 순위보다 머문 개월 수였다. 첫 3개월 내내 상위 100위에 있던 캐릭터는 27.7%(Danbooru)와 24.1%(Pixiv 랭킹)가 이후 1년도 순위권을 지켰지만, 한 달만 있던 캐릭터는 두 사이트 모두 0.8%였다. 최고 순위로 나누면 10위 이내 23.2%, 61위 이하 2.9%(Danbooru)였다. 반대로 초기 신호가 강하다고 해서 유지가 보장되는 것은 아니다. 가장 유망한 묶음에서도 넷 중 셋은 1년을 지키지 못하였다.</p><p>초기 성적이 낮은 캐릭터가 뒤늦게 살아남는 경우는 드물었다. 유지된 캐릭터 가운데 예측 점수가 중간값보다 낮았던 캐릭터는 두 사이트 모두 8.4%였다. 다만 "20위 안"처럼 순위 하나로 자르면 유지될 캐릭터의 45%(Danbooru)와 24%(Pixiv 랭킹)를 놓친다. 높이 오르지 않아도 꾸준히 머문 캐릭터가 여기에 해당한다.</p><p>같은 순위의 의미는 해마다 달랐다. 처음 3개월 안에 20위 안에 든 캐릭터의 유지 비율은 Danbooru에서 0%(2018년)부터 31.4%(2022년)까지, Pixiv 랭킹에서 7.0%(2018년)부터 26.5%(2021년)까지 움직였다. 게임 원작의 이점도 Danbooru에서는 2021년까지 1.9~2.9배였다가 2022년 이후 0.4배로 뒤집혔다. Pixiv 랭킹에서도 1.6~1.8배에서 0.5~1.1배로 줄었다. 해마다 유지된 캐릭터 수가 적어 정확한 배수보다는 방향으로 읽어야 하지만, 고정된 기준을 여러 해 그대로 쓰면 판단이 틀어질 수 있다는 점은 분명하다.</p></div>
     <h3 class="subh">3.22.2 외형과 성별의 차이는 캐릭터 때문인가, 작품 때문인가: 같은 작품 안의 비교</h3>
     <p class="body">3.20절은 매체, 진입 시기, 진입 순위를 통제한 뒤에도 남성 캐릭터의 안착 오즈가 여성보다 낮고 일부 외형 특성이 안착과 관련됨을 보였다. 그러나 남성 캐릭터와 특정 외형은 특정 작품에 몰려 있다. 예를 들어 남성 캐릭터는 애니메이션·만화 원작에 많고, 헤일로는 블루 아카이브에 몰려 있다. 이 경우 차이의 원인이 캐릭터의 성별·외형인지, 그 캐릭터가 속한 작품인지 구분할 수 없다. 이를 가리기 위해 같은 작품에 속한 캐릭터끼리만 비교하는 방법(작품별로 나눈 표를 합친 맨텔-헨젤 오즈비)을 썼다. 이 방법에서는 그 속성을 가진 캐릭터와 갖지 않은 캐릭터가 모두 있는 작품만 비교에 들어간다.</p>
     <div class="card"><div class="ch"><div><div class="eyebrow">표 · 같은 작품 안 비교</div><h3>속성별 안착률: 전체 비교와 같은 작품 안 비교</h3></div></div>
@@ -905,7 +920,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <p>외형과 성인 그림 비중도 비교하였다. 머리색은 어느 사이트에서도 안착률과 유의한 관계가 없었다(Danbooru 분홍 19.4%, 보라 20.9%, 초록 9.1%, 모두 q &gt; 0.2). 머리색 × 진입 시기 교차에서도 Pixiv 랭킹 2024~2026년 회색 머리(2.2%) 외에는 유의한 값이 없었으며, 이 값도 우측 절단의 영향을 받는다. 머리 길이는 Danbooru에서만 차이가 있었다. 긴 머리 캐릭터의 안착률은 17.3%(q = 0.010), 짧은 머리는 11.3%(q = 0.015)였다. 다만 짧은 머리에는 남성 캐릭터가 많아 성별 차이가 겹쳐 있을 가능성이 크다. 성인 그림 비중은 Danbooru 순위권 게시물 가운데 성인 등급의 비율로 나누었다. 비중이 15~35%인 캐릭터의 안착률은 21.5%(q &lt; 0.001)로, 15% 미만(12.6%, q = 0.007)과 35% 이상(7.3%, q = 0.016)보다 높았다. 성인 그림이 거의 없거나 대부분인 캐릭터보다 두 종류의 자료가 함께 쌓이는 캐릭터가 오래 남은 것이다.</p>
       <p>성별을 게임 장르와 원작 국가로 나누면 차이가 더 분명해졌다. Pixiv 랭킹에서 여성 리듬·아이돌 가챠 캐릭터의 안착률은 36.1%, 여성 가챠 캐릭터는 19.2%였고(모두 q &lt; 0.001), 여성 콘솔·PC 게임 캐릭터는 2.9%였다(q = 0.001). 남성 가챠 캐릭터는 Pixiv 랭킹 14.2%, Danbooru 14.3%로 평균 수준이었으나, 니코니코에서는 27.9%로 높았다(q = 0.006). 원작 국가와 교차하면 Danbooru의 일본 원작 남성 캐릭터 안착률은 6.2%(q &lt; 0.001)로 낮았고, 중국 원작 남성 캐릭터는 22.9%였다(48명, q = 0.30). 한국 원작 여성 캐릭터는 Danbooru 20.7%, Pixiv 랭킹 20.6%(q = 0.034)였으며 Pixiv 랭킹에서의 안착 유지 기간 중앙값은 27개월로 가장 길었다. 남성 캐릭터의 낮은 안착률은 일본 원작, 특히 애니메이션과 만화 원작에 집중된 현상이며, 중국 가챠 게임의 남성 캐릭터에는 해당하지 않는다고 볼 수 있다.</p>
       <p>버튜버(35.3%, 37.0%, 34.8%)는 모든 사이트에서 가장 안착률이 높은 분류였다. 원작 정보나 성별을 확인하지 못한 캐릭터는 안착률이 1~4%로 낮았다. 이들은 대부분 순위권에 잠시 나타난 소규모 작품의 캐릭터이다.</p></div>
-    <div class="card bridge"><span class="eyebrow">소결 · H4 · 장기 안착의 조건</span><p>안착은 진입 직후의 순위와 작품의 규모, 연차에 크게 좌우되었다. 처음 3개월 안에 10위 안에 든 캐릭터의 안착률은 40.9%로, 61위 아래로 들어온 캐릭터(8.4%)의 약 5배였다. 작품 출시 3년 이내에 진입한 캐릭터는 그 이후에 진입한 캐릭터보다 약 2배 많이 안착하였다. 원작 국가 자체보다 진입 시기와 작품의 크기가 더 직접적인 변수였다는 점은, 장기 자리가 대형 작품의 출시 시기에 몰리는지를 묻는 H5로 이어진다.</p></div>
+    <div class="card bridge"><span class="eyebrow">소결 · H4 · 장기 안착의 조건</span><p>안착은 진입 직후의 순위와 작품의 규모, 연차에 크게 좌우되었다. 처음 3개월의 성적과 결과를 재는 기간을 분리한 검증에서도, 3개월 내내 순위권에 있던 캐릭터는 24~28%가 이후 1년을 지켰고 한 달만 있던 캐릭터는 0.8%였다(AUC 0.81~0.86). 따라서 H4는 지지된다. 작품 출시 3년 이내에 진입한 캐릭터는 그 이후에 진입한 캐릭터보다 약 2배 많이 안착하였다. 원작 국가 자체보다 진입 시기와 작품의 크기가 더 직접적인 변수였다는 점은, 장기 자리가 대형 작품의 출시 시기에 몰리는지를 묻는 H5로 이어진다.</p></div>
 
     <div class="part" id="part-h5"><div class="eyebrow">H5 · 대형 작품과 시장 구조</div><h2>장기 자리는 대형 작품이 나올 때 채워지는가</h2><p class="body">H5는 장기 유지 캐릭터가 대형 작품이 출시된 시기에 집중적으로 나타난다는 가설이다. 이를 검토하려면 캐릭터가 아니라 작품을 단위로 보아야 한다. 이 부분에서는 먼저 12년 동안 작품들의 궤적과 순위권 구성비, 원작 국가와 매체의 변화를 보이고, 작품 단위의 생애주기와 작품별 프로필을 제시한다. 이어 대형 작품의 출시와 장기 캐릭터의 관계를 직접 검정하고, 주요 게임과 IP의 내부 구성을 캐릭터 세대별로 나누어 분석한다. 끝으로 작품 단위의 급등이 출시, 방영, 업데이트와 얼마나 겹치는지를 확인한다.</p></div>
 <h3 class="subh">3.26 12년의 흐름: 누가 오르고, 버티고, 사라졌는가</h3>
@@ -1177,7 +1192,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <p class="note">사이트마다 이용자층이 달라 같은 시기에도 구성이 다르다. 이 차이 때문에 사이트별 결과를 합산하지 않고 따로 판정하였다.</p>
     </div>
 
-    <div class="interp"><span class="eyebrow">해석</span><p>Danbooru와 Pixiv 랭킹의 상위 50명 목록은 대부분 달랐다. 두 목록의 자카드 계수는 관측 기간 평균 0.26이었고, 공통 캐릭터의 순위 상관도 0.44에 그쳤다. 사이트별 구성도 달라 보컬로이드는 니코니코에서 47.7%를 차지하였으나 Danbooru에서는 2.1%였다. 두 사이트 모두 상위 50위에 든 캐릭터 642명 가운데 53%는 같은 달에 진입하였고, Pixiv가 먼저인 경우(33%)가 Danbooru가 먼저인 경우(15%)보다 많았다. 사이트마다 이용자층과 구성이 다르므로 사이트별 결과를 합산하지 않고 따로 판정한 것은 타당하며, 동시에 같은 결론(H1의 평탄, H4의 초기 결정)이 서로 다른 사이트에서 반복된다는 점은 결과가 한 사이트의 특성만으로 생긴 것이 아님을 뒷받침한다.</p></div>
+    <div class="interp"><span class="eyebrow">해석</span><p>Danbooru와 Pixiv 랭킹의 상위 50명 목록은 대부분 달랐다. 두 목록의 자카드 계수는 관측 기간 평균 0.26이었고, 공통 캐릭터의 순위 상관도 0.44에 그쳤다. 사이트별 구성도 달라 보컬로이드는 니코니코에서 47.7%를 차지하였으나 Danbooru에서는 2.1%였다. 두 사이트 모두 상위 50위에 든 캐릭터 642명 가운데 53%는 같은 달에 진입하였고, Pixiv가 먼저인 경우(33%)가 Danbooru가 먼저인 경우(15%)보다 많았다. 사이트마다 이용자층과 구성이 다르므로 사이트별 결과를 합산하지 않고 따로 판정한 것은 타당하며, 동시에 같은 결론(H3의 장기·단기 차이, H4의 초기 신호)이 서로 다른 사이트에서 반복된다는 점은 결과가 한 사이트의 특성만으로 생긴 것이 아님을 뒷받침한다.</p></div>
 <h3 class="subh">3.37 어느 사이트에서 먼저 뜨는가</h3>
     <p class="body">작품 단위로 각 사이트에서 처음 순위권에 든 달과 점유율이 정점에 이른 달을 비교하였다. 순위 깊이가 다른 사이트를 같은 조건에서 비교하기 위해 모든 사이트에서 매달 상위 18명(4chan /a/의 신뢰 깊이)만 사용하였고, 3개월 평균 점유율이 한 번이라도 2% 이상인 작품만 포함하였다. 관측 시작 후 6개월 안에 이미 순위권에 있던 작품은 제외하였다.</p>
     <div class="card"><div class="ch"><div><div class="eyebrow">표 44</div><h3>사이트 쌍별 선행 비율</h3></div></div>
@@ -1217,49 +1232,51 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
 <section class="view" id="v-discussion" data-view="discussion">
   <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">4 · Discussion</div><h2>고찰</h2><p class="lead">3장의 결과를 가설의 순서대로 정리하면, 2차 창작 시장에서 의미 있는 몫을 가진 캐릭터의 자리는 일정 수준에서 더 늘지 않았고(H1), 새 캐릭터는 그 자리를 기존 캐릭터와 나누어 가지는 방식으로 들어왔다(H2). 오래 남는 캐릭터와 잠깐 머무는 캐릭터의 수는 서로 다른 방식으로 움직였으며(H3), 오래 남을 캐릭터는 진입 초기의 순위와 작품의 연차로 상당 부분 구분되었다(H4). 대형 작품은 장기 캐릭터를 공급하였으나 그 효과는 작품 안의 세대에 따라 크게 달랐다(H5). 이 장에서는 먼저 각 결론의 근거를 다시 확인하고 같은 결과를 낳을 수 있는 다른 설명을 검토한다(4.1~4.7절). 이어서 같은 결과를 작품, 캐릭터, 애니메이션, 시기별 흐름의 네 관점에서 다시 읽고(4.8~4.11절), 하나의 설명으로 종합한 뒤(4.12절), 운영 관점의 시사점과 연구의 한계를 정리한다(4.13~4.15절).</p></div>
+    <div class="head"><div class="eyebrow blue">4 · Discussion</div><h2>고찰</h2><p class="lead">3장의 결과를 가설의 순서대로 정리하면, 2차 창작 시장에서 의미 있는 몫을 가진 캐릭터의 자리는 그림보다 훨씬 느리게 늘었으나 한계가 있다고 확정할 수는 없었고(H1), 새 캐릭터는 그 자리를 기존 캐릭터와 나누어 가지는 방식으로 들어왔다(H2). 오래 남는 캐릭터와 잠깐 머무는 캐릭터의 수는 서로 다른 방식으로 움직였으며(H3), 오래 남을 캐릭터는 첫 3개월의 성적과 작품의 연차로 상당 부분 구분되었다(H4). 대형 작품의 출시가 장기 캐릭터의 수를 좌우하는지는 확인되지 않았고, 같은 대형 작품이라도 신규 캐릭터의 힘은 크게 달랐다(H5). 이 장에서는 먼저 각 결론의 근거를 다시 확인하고 같은 결과를 낳을 수 있는 다른 설명을 검토한다(4.1~4.7절). 이어서 같은 결과를 작품, 캐릭터, 애니메이션, 시기별 흐름의 네 관점에서 다시 읽고(4.8~4.11절), 하나의 설명으로 종합한 뒤(4.12절), 운영 관점의 시사점과 연구의 한계를 정리한다(4.13~4.15절).</p></div>
 
     <h3 class="subh">4.1 가설별 결론</h3>
-    <div class="card"><div class="tw"><table class="tbl"><thead><tr><th>가설</th><th>판정</th><th>핵심 근거</th><th>근거 위치</th></tr></thead><tbody>
-      <tr><td><b>H1</b> 의미 있는 몫을 가진 캐릭터 수에는 상한이 있다</td><td><span class="vt yes">Danbooru 지지</span> <span class="vt yes">Pixiv 지지</span></td><td>공급이 1% 늘 때 자리 수 증가는 Danbooru −0.01~0.12%(그림 4.2배), Pixiv 0.21~0.51%(새 캐릭터 1.6배)로, 모든 기준에서 95% 범위 위쪽 끝이 1% 미만이었다. 원래의 구간 검정에서는 Danbooru 지지(2020-05 이후 평균 439명, 연 +1.04명), Pixiv 유보(마지막 구간 44개월)였다.</td><td><a data-go="3.6">3.6</a> · <a data-go="3.6.1">3.6.1</a> · <a data-go="3.7">3.7</a> · <a data-go="3.8">3.8</a></td></tr>
+    <div class="card"><div class="tw"><table class="tbl vtab"><thead><tr><th>가설</th><th>판정</th><th>핵심 근거</th><th>근거 위치</th></tr></thead><tbody>
+      <tr><td><b>H1</b> 의미 있는 몫을 가진 캐릭터 수에는 상한이 있다</td><td><span class="vt na">판정 유보</span> <span class="vt part">Danbooru 부분 지지</span> <span class="vt na">Pixiv 유보</span></td><td>Danbooru의 탄력성은 0.12(95% 범위 0.06~0.19)로 한계가 없는 가상 시장(0.36~0.64)보다 뚜렷하게 낮았고 2020년 5월 이후 0.00이었다. 그러나 12년 전체로는 311명에서 438명으로 늘었다. Pixiv의 탄력성 0.51은 가상 시장(0.06~0.52)과 구분되지 않았다.</td><td><a data-go="3.6">3.6</a> · <a data-go="3.6.1">3.6.1</a> · <a data-go="3.7">3.7</a> · <a data-go="3.8">3.8</a></td></tr>
       <tr><td><b>H2</b> 신규 진입은 기존 캐릭터의 이탈과 짝을 이룬다</td><td><span class="vt yes">몫 기준 지지</span> <span class="vt no">절대량 기준 기각</span></td><td>점유율 0.1% 이상 자리 수는 월평균 276.5개(변동계수 4.9%)로 일정하였고, 월 진입 85.1명과 이탈 84.9명은 상관 0.558(블록 부트스트랩 95% 범위 0.156~0.676)로 함께 움직였다. 그림 수의 절대 변화로 보면 신규와 기존의 상관은 0.006으로 관계가 없었다.</td><td><a data-go="3.9">3.9</a> · <a data-go="3.10">3.10</a></td></tr>
-      <tr><td><b>H3</b> 장기 캐릭터와 단기 캐릭터는 다르게 움직인다</td><td><span class="vt yes">지지</span></td><td>상위 50위 신규 진입은 연 약 96명으로 안정적이었으나(변동계수 14%), 그중 24개월 가운데 12개월 이상 남은 캐릭터는 진입 연도별 2~15명(변동계수 57%)으로 크게 흔들렸다. 정의를 29가지로 바꾸어도 같은 결론이 유지되었다.</td><td><a data-go="3.13">3.13</a> · <a data-go="3.14">3.14</a> · <a data-go="3.16">3.16</a></td></tr>
-      <tr><td><b>H4</b> 장기 안착은 진입 초기에 결정된다</td><td><span class="vt yes">지지</span></td><td>안착 캐릭터의 66%는 진입 직후 안착하였다. 첫 3개월 안에 상위 10위에 오른 캐릭터의 안착률은 40.9%, 61위 이하는 8.4%였다. 작품 출시 3년 안에 진입한 캐릭터의 안착률은 그 이후 진입보다 약 2배였다. 해마다 직전 3년 자료로 만든 기준도 다음 해 캐릭터를 가려냈다(AUC 0.76~0.80).</td><td><a data-go="3.18">3.18</a> · <a data-go="3.20">3.20</a> · <a data-go="3.22">3.22</a> · <a data-go="3.22.1">3.22.1</a></td></tr>
-      <tr><td><b>H5</b> 대형 작품의 출시가 장기 캐릭터 공급을 결정한다</td><td><span class="vt part">부분 지지</span></td><td>장기 캐릭터가 많았던 해(Danbooru 2020년 49명)는 대형 작품의 출시 시기와 겹쳤으나, 대형 신작에서 나온 장기 캐릭터 수와 전체 장기 캐릭터 수의 순위 상관은 Danbooru −0.156(p=0.63), Pixiv 0.503(p=0.096)으로 유의하지 않았다. 같은 대형 작품 안에서도 신규 캐릭터의 힘은 작품마다 달랐다.</td><td><a data-go="3.33">3.33</a> · <a data-go="3.34">3.34</a></td></tr>
+      <tr><td><b>H3</b> 장기 캐릭터와 단기 캐릭터는 다르게 움직인다</td><td><span class="vt yes">지지</span></td><td>우연으로 생기는 변동을 뺀 연도별 초과 변동은 장기 캐릭터 43.7%(Danbooru), 46.3%(Pixiv), 단기 캐릭터 3.1%, 7.0%였고 차이는 두 사이트 모두 유의하였다(p = 0.008). 기준을 다섯 가지로 바꾸어도 Danbooru는 모두, Pixiv는 네 가지에서 같았다.</td><td><a data-go="3.13">3.13</a> · <a data-go="3.14">3.14</a> · <a data-go="3.16">3.16</a></td></tr>
+      <tr><td><b>H4</b> 장기 안착은 진입 초기에 결정된다</td><td><span class="vt yes">지지</span></td><td>첫 3개월의 성적만으로 4~15개월째의 유지 여부를 가려낸 AUC는 Danbooru 0.81(0.76~0.86), Pixiv 0.86(0.81~0.90)이었다. 3개월 내내 순위권에 있던 캐릭터는 24~28%가 유지되었고, 한 달만 있던 캐릭터는 0.8%였다. 작품 출시 3년 안에 진입한 캐릭터의 안착률은 그 이후 진입보다 약 2배였다.</td><td><a data-go="3.18">3.18</a> · <a data-go="3.20">3.20</a> · <a data-go="3.22">3.22</a> · <a data-go="3.22.1">3.22.1</a></td></tr>
+      <tr><td><b>H5</b> 대형 작품의 출시가 장기 캐릭터 공급을 결정한다</td><td><span class="vt na">판정 유보</span></td><td>장기 캐릭터가 많았던 해(Danbooru 2020년 49명)는 대형 작품의 출시 시기와 겹쳤으나, 대형 신작에서 나온 장기 캐릭터 수와 전체 장기 캐릭터 수의 순위 상관은 Danbooru −0.156(p=0.63), Pixiv 0.503(p=0.096)으로 유의하지 않았다. 같은 대형 작품 안에서도 신규 캐릭터의 힘은 작품마다 달랐다.</td><td><a data-go="3.33">3.33</a> · <a data-go="3.34">3.34</a></td></tr>
     </tbody></table></div></div>
 
         <h3 class="subh">4.2 H1: 자리 수의 상한</h3>
-    <p class="body"><b>결과의 해석.</b> H1의 핵심 결과는 그림의 총량과 의미 있는 몫을 가진 캐릭터의 수가 서로 다르게 움직였다는 점이다. Danbooru 상위 1,000명의 월 그림 합계는 2019년 26,606건에서 2026년 133,562건으로 5배 늘었고, 월 100건 이상 그려진 캐릭터도 29명에서 421명으로 늘었다. 그러나 월 점유율 0.1% 이상을 차지한 캐릭터의 수는 2016년 이후 매년 268~288명 사이에 머물렀고, 0.5% 이상인 캐릭터는 오히려 35명에서 14명으로 줄었다(3.7절). 유효 캐릭터 수도 2020년 5월 이후 79개월 동안 평균 439명에서 평탄하였다(3.6절). 즉 늘어난 그림은 새로운 자리를 만들지 않았고, 정해진 수의 자리를 더 많은 그림으로 채웠다.</p>
-    <p class="body"><b>메커니즘.</b> 이 결과는 2차 창작 시장의 수요가 그림의 수가 아니라 관심의 배분으로 제한된다는 해석과 맞는다. 그림을 그리는 사람은 많이 보이는 캐릭터를 그릴수록 반응을 얻기 쉽고, 보는 사람의 관심은 한 달 동안 기억하고 소비할 수 있는 캐릭터의 수를 넘기 어렵다. 이런 구조에서는 시장이 커질수록 같은 자리의 캐릭터가 더 많이 그려질 뿐, 동시에 의미 있는 몫을 가질 수 있는 캐릭터의 수는 크게 늘지 않는다. 0.5% 이상 캐릭터가 줄고 0.1% 이상 캐릭터는 유지되었다는 점은, 최상위 몇 명이 독점하던 몫이 그 아래 수백 명에게 넓게 나뉘는 방향으로 분포가 평평해졌음을 함께 보여 준다(3.19절의 지프 지수 0.98에서 0.66).</p>
-    <p class="body"><b>사이트 간 차이와 판정 기준.</b> 두 사이트의 결론은 같지만 근거의 성격은 다르다. Danbooru는 그림 총량이 4배 넘게 늘어난 "커지는 시장"에서 자리가 늘지 않았음을 보여 주고, Pixiv 랭킹은 하루 100칸으로 고정된 "칸 수가 정해진 무대"에서 새로 오르는 캐릭터가 63% 늘어도 실제로 몫을 나눈 캐릭터 수가 그대로였음을 보여 준다. 처음 정한 구간 검정에서 Pixiv가 유보였던 것은 2019~2023년의 큰 오르내림 때문에 마지막 구간이 44개월로 짧게 끊겼기 때문이며, 늘어나는 추세가 있었기 때문이 아니다. 이 점에서 원래 기준은 "지금 평탄한가"를 물었고 H1은 "공급만큼 늘지 않는가"를 묻기 때문에, 판정 기준을 공급 대비로 바꾼 것은 가설의 뜻에 맞춘 조정이다. 다만 결과를 본 뒤의 변경이라는 한계는 남으며, 이를 줄이기 위해 원래 기준의 결과를 함께 제시하였다. 니코니코는 보컬로이드가 상위권의 절반 가까이를 고정적으로 차지하고 판정 가능한 깊이가 39위에 그쳐 참고로만 사용하였다.</p>
-    <p class="body"><b>다른 설명 가능성.</b> 세 가지 대안을 검토하였다. 첫째, 상위 1,000명으로 자른 자료가 인위적인 천장을 만들었을 가능성이다. 그러나 유효 캐릭터 수(약 440명)가 자료의 깊이보다 훨씬 작고, 50·100·300·1,000위 기준에서 모두 같은 판정이 나왔으므로 잘린 꼬리가 결과를 좌우하였다고 보기 어렵다. 둘째, 소수의 다작 작가가 같은 캐릭터를 반복해서 올려 집중도가 유지되었을 가능성이다. 작가 단위 자료가 없어 직접 검증하지 못하였으나, 같은 기간 유효 작품 수는 5.9개에서 25.7개로 늘고 상위 5개 작품의 점유율은 낮아졌으므로(3.29절), 특정 집단이 계속 몫을 독점하는 구조로 보기는 어렵다. 셋째, Danbooru 이용자층의 취향이 결과를 만들었을 가능성이다. 실제로 동방 프로젝트는 2026년 상위 100위 점유율이 Danbooru 17.7%, Pixiv 6.3%로 Danbooru에서 유독 높았다. 그러나 이는 자리를 누가 차지하느냐의 문제이며, 자리의 수가 일정하다는 결론과는 별개이다.</p>
-    <p class="body"><b>한계의 영향과 새로운 점.</b> 인기는 그림 수로만 측정되었고 조회수나 북마크 같은 보는 쪽의 지표는 포함하지 못하였다. 보는 사람의 관심이 그리는 사람보다 넓게 퍼져 있다면 실제 자리 수는 더 클 수 있다. 그럼에도 "콘텐츠가 늘면 인기 캐릭터도 늘어난다"는 일반적인 기대와 달리, 그림이 5배 늘어나는 동안 의미 있는 몫을 가진 캐릭터 수가 거의 변하지 않았다는 것은 이 시장이 양이 아니라 몫의 경쟁이라는 점을 수치로 보여 준다. 이 결과는 고정 순위의 진입 문턱(100위 월 75건에서 239건)만으로는 얻을 수 없는데, 문턱은 그림 총량과 함께 기계적으로 오르기 때문이다. 자리 수가 정해져 있다면 다음 질문은 그 자리가 어떻게 교체되는가이다.</p>
+    <p class="body"><b>결과의 해석.</b> H1의 핵심 결과는 그림의 총량과 의미 있는 몫을 가진 캐릭터의 수가 서로 다르게 움직였다는 점이다. Danbooru 상위 1,000명의 월 그림 합계는 2019년 26,606건에서 2026년 133,562건으로 5배 늘었고, 월 100건 이상 그려진 캐릭터도 29명에서 421명으로 늘었다. 그러나 월 점유율 0.1% 이상을 차지한 캐릭터의 수는 2016년 이후 매년 268~288명 사이에 머물렀다(3.7절). 이 정체가 시장의 한계 때문인지 확인하기 위해 한계가 없는 가상 시장과 비교한 결과, Danbooru의 자리는 가상 시장의 3분의 1 이하의 속도로 늘었다(3.6.1절). 캐릭터끼리 관심을 두고 경쟁하지 않는다면 나오기 어려운 결과이다.</p>
+    <p class="body"><b>한계인가, 느린 증가인가.</b> 그렇다고 고정된 상한이 확인된 것은 아니다. Danbooru의 유효 캐릭터 수는 12년 동안 311명에서 438명으로 41% 늘었다. 증가는 2020년 이전에 몰려 있었고, 이후 79개월 동안은 그림이 3.37배 느는 동안 평균 439명에서 멈추었다. 두 가지 해석이 가능하다. 하나는 시장이 2020년 무렵 상한에 도달하였다는 것이고, 다른 하나는 상한이 시장의 조건에 따라 천천히 움직이는데 최근 몇 해 동안 멈추어 보일 뿐이라는 것이다. 관측 기간 안에 멈춘 구간이 한 번뿐이므로 두 해석을 가를 수 없다. 이 때문에 Danbooru는 부분 지지로 판정하였다.</p>
+    <p class="body"><b>메커니즘.</b> 자리가 느리게 느는 이유로는 관심의 배분을 들 수 있다. 그림을 그리는 사람은 많이 보이는 캐릭터를 그릴수록 반응을 얻기 쉽고, 보는 사람의 관심은 한 달 동안 기억하고 소비할 수 있는 캐릭터의 수를 넘기 어렵다. 이런 구조에서는 시장이 커질수록 같은 자리의 캐릭터가 더 많이 그려지고, 동시에 의미 있는 몫을 가지는 캐릭터의 수는 천천히 늘어난다. 0.5% 이상을 차지한 캐릭터는 35명에서 14명으로 줄고 0.1% 이상인 캐릭터는 유지되었다는 점은, 최상위 몇 명이 독점하던 몫이 그 아래 수백 명에게 넓게 나뉘었음을 함께 보여 준다(3.19절의 지프 지수 0.98에서 0.66). 다만 이 메커니즘은 자료로 직접 확인한 것이 아니라 결과와 맞는 추정이다.</p>
+    <p class="body"><b>사이트 간 차이.</b> Pixiv 랭킹은 하루 100칸으로 고정된 순위표이고 공급도 1.63배밖에 늘지 않아, 한계가 있는 시장과 없는 시장이 같은 모습으로 나타난다. 순위에 오른 캐릭터가 많은 달에는 같은 칸을 더 많은 캐릭터가 나누므로, 공급과 자리 수가 자료의 구조 때문에 함께 움직이는 면도 있다. 유효 캐릭터 수가 12년 전과 같다는 사실은 눈에 띄지만 이 자료만으로는 H1의 증거도 반증도 되지 못하므로 유보하였다. 이 연구가 두 번째로 썼던 기준(탄력성이 1보다 작으면 지지)에서는 두 사이트가 모두 지지였으나, 그 기준은 한계가 없는 시장도 통과하는 것이어서 현재 기준으로 바꾸었다(2.4절).</p>
+    <p class="body"><b>다른 설명 가능성.</b> 세 가지 대안을 검토하였다. 첫째, 상위 1,000명으로 자른 자료가 인위적인 천장을 만들었을 가능성이다. 가상 시장도 똑같이 상위 1,000명으로 잘랐으므로, Danbooru와 가상 시장의 차이는 자료를 자른 결과가 아니다. 반면 상위 50위에서는 이 천장이 결과를 좌우하여 가상 시장과 차이가 없었고, 이 깊이의 결과는 근거에서 제외하였다. 둘째, 소수의 다작 작가가 같은 캐릭터를 반복해서 올려 집중도가 유지되었을 가능성이다. 작가 단위 자료가 없어 직접 검증하지 못하였으나, 같은 기간 유효 작품 수는 5.9개에서 25.7개로 늘고 상위 5개 작품의 점유율은 낮아졌으므로(3.29절), 특정 집단이 계속 몫을 독점하는 구조로 보기는 어렵다. 셋째, Danbooru 이용자층의 취향이 결과를 만들었을 가능성이다. 동방 프로젝트의 2026년 상위 100위 점유율은 Danbooru 17.7%, Pixiv 6.3%로 Danbooru에서 유독 높았다. 이는 자리를 누가 차지하느냐의 문제이지만, 한 사이트의 특성이 자리 수에도 영향을 주었을 가능성은 다른 사이트에서 같은 결과가 나와야 배제할 수 있다.</p>
+    <p class="body"><b>한계의 영향과 새로운 점.</b> 가상 시장은 공급이 새 캐릭터의 추가만으로 늘어난다고 가정하였다. 실제로는 기존 캐릭터의 그림도 함께 늘어나므로(4.3절), 가상 시장과의 차이 가운데 일부는 관심의 한계가 아니라 이 가정에서 왔을 수 있다. 또한 인기는 그림 수로만 측정하였으므로, 보는 사람의 관심이 더 넓게 퍼져 있다면 실제 자리 수는 더 클 수 있다. 그럼에도 "콘텐츠가 늘면 인기 캐릭터도 그만큼 늘어난다"는 기대가 맞지 않는다는 점은 분명하다. 그림이 5배 늘어도 의미 있는 몫을 가진 캐릭터는 거의 늘지 않았고, 이 시장의 경쟁은 양이 아니라 몫을 두고 일어난다. 자리가 쉽게 늘지 않는다면 다음 질문은 그 자리가 어떻게 교체되는가이다.</p>
     <h3 class="subh">4.3 H2: 자리의 교체 방식</h3>
-    <p class="body"><b>결과의 해석.</b> Danbooru에서 점유율 0.1% 이상의 자리는 월평균 276.5개(변동계수 4.9%)로 일정하였고, 매달 평균 85.1명이 새로 자리를 얻고 84.9명이 자리를 잃었다. 두 수의 상관은 0.558(블록 부트스트랩 95% 범위 0.156~0.676)로, 진입이 많은 달에 이탈도 많았다(3.10절). 칸 수를 고정하지 않은 기준에서도 진입과 이탈이 짝을 이룬다는 것은 자리 수를 일정하게 유지하는 힘이 있다는 뜻이며, H1과 H2를 함께 지지한다.</p>
+    <p class="body"><b>결과의 해석.</b> Danbooru에서 점유율 0.1% 이상의 자리는 월평균 276.5개(변동계수 4.9%)로 일정하였고, 매달 평균 85.1명이 새로 자리를 얻고 84.9명이 자리를 잃었다. 두 수의 상관은 0.558(블록 부트스트랩 95% 범위 0.156~0.676)로, 진입이 많은 달에 이탈도 많았다(3.10절). 칸 수를 고정하지 않은 기준에서도 진입과 이탈이 짝을 이룬다는 것은 자리 수를 일정하게 유지하는 힘이 있다는 뜻이며, H2를 지지하고 H1과도 어긋나지 않는다.</p>
     <p class="body"><b>메커니즘.</b> 그러나 같은 질문을 그림의 절대 수로 다시 물으면 관계가 사라졌다(r = 0.006). 새 캐릭터의 그림이 늘어난 달에 기존 캐릭터의 그림이 줄지 않았고, 대체로 함께 늘었다. 따라서 교체는 잠식(기존 캐릭터의 그림을 빼앗는 것)이 아니라 희석(전체가 커지는 가운데 기존 캐릭터의 몫이 작아지는 것)으로 일어난다. 이 차이는 실무에서 중요하다. 기존 인기 캐릭터의 그림 수가 유지되거나 늘더라도, 그 캐릭터가 시장에서 차지하는 위치는 떨어지고 있을 수 있다.</p>
     <p class="body"><b>교체 속도.</b> 교체의 속도 자체는 12년 동안 빨라지지 않았다. 계절 성분을 제거한 신규 진입률의 기울기는 유의하지 않았고(p = 0.069), 상위 50위의 월간 잔존율은 약 63%, 연간 신규 진입은 약 96명(변동계수 14%)으로 안정적이었다(3.9절, 3.11절). 반면 상위 100명의 연간 잔존율은 2015~2019년 평균 66%에서 2021~2026년 59%로 낮아졌고, 남은 캐릭터 사이의 순위 상관도 0.65~0.79에서 0.39~0.55로 낮아졌다(3.12절). 즉 순위권 전체의 교체 속도는 같지만, 최상위권에서는 순서가 더 자주 바뀌게 되었다. 가장 큰 변화는 원신과 홀로라이브가 함께 커진 2020→2021년(잔존율 43%)에 일어났다.</p>
     <p class="body"><b>사이트 간 차이와 다른 설명.</b> Pixiv 랭킹에서는 진입과 이탈의 상관이 0.085로 유의하지 않았고, 절대량 기준에서는 −0.41의 음의 상관이 나타났다. 후자는 칸이 고정된 랭킹에서 한 캐릭터가 늘면 다른 캐릭터가 줄 수밖에 없는 기계적 결과이므로 잠식의 증거로 쓰지 않았다. 또한 Danbooru의 진입·이탈 상관은 자리의 경계(0.1%) 근처에서 오르내리는 캐릭터가 많아서 생긴 것일 수도 있다. 이 가능성을 점검하기 위해 0.2%와 0.5% 기준의 자리 수도 함께 계산하였다. 더 높은 기준의 자리 수는 관측 기간 동안 오히려 줄었고(2014년에서 2026년까지 0.2% 기준 126명에서 89명, 0.5% 기준 35명에서 14명), 어느 기준에서도 자리 수가 그림 총량을 따라 늘지 않았다(3.7절). 따라서 자리 수의 정체는 특정 경계의 산물로 보기 어렵다. "신작이 기존 작품의 그림을 빼앗는다"는 통념은 몫의 관점에서만 맞고, 양의 관점에서는 맞지 않는다.</p>
     <h3 class="subh">4.4 H3: 오래 남는 캐릭터와 잠깐 머무는 캐릭터</h3>
-    <p class="body"><b>결과의 해석.</b> 순위권에 들어온 캐릭터의 대다수는 짧게 머물렀다. 진입 후 36개월의 궤적은 단기 소멸형 51%(유지 중앙값 8개월), 초기 정점 후 감소형 31%(19개월), 지속형 18%(43개월)로 나뉘었고(3.14절), 6개월 뒤에도 순위권에 남은 비율은 진입 연도별 9.8~17.1%였다(3.21절). 상위 50위 신규 진입은 매년 약 96명으로 안정적이었지만, 그중 24개월 가운데 12개월 이상 남은 캐릭터는 진입 연도에 따라 2~15명(변동계수 57%)으로 크게 흔들렸다(3.13절, 3.16절). 단기 진입은 매달 일정하게 일어나는 흐름이고 장기 안착은 특정 시기에 몰려 일어나는 사건이라는 H3의 예측과 일치한다.</p>
-    <p class="body"><b>메커니즘.</b> 두 흐름이 다르게 움직이는 이유는 원인이 다르기 때문으로 보인다. 단기 진입은 매주 공개되는 애니메이션 회차, 게임의 정기 업데이트, 한 번의 화제처럼 늘 일정하게 공급되는 자극에 반응한다. 반면 장기 안착은 2020년(원신, 홀로라이브)과 2022년(블루 아카이브)처럼 대형 작품이 순위권에 들어온 시기에 집중되었다. 장기 캐릭터의 공급은 개별 캐릭터의 매력보다 작품 단위의 사건에 크게 의존한다. 이 점은 이탈 후 복귀에서도 확인된다. 6개월 이상 이탈했다가 돌아온 캐릭터는 34%였고, 그중 38%는 복귀 시점에 소속 작품의 점유율이 직전 6개월 평균의 1.5배 이상이었다(3.21절).</p>
+    <p class="body"><b>결과의 해석.</b> 순위권에 들어온 캐릭터의 대다수는 짧게 머물렀다. 진입 후 36개월의 궤적은 단기 소멸형 51%(유지 중앙값 8개월), 초기 정점 후 감소형 31%(19개월), 지속형 18%(43개월)로 나뉘었고(3.14절), 6개월 뒤에도 순위권에 남은 비율은 진입 연도별 9.8~17.1%였다(3.21절). 상위 50위에 들어와 두 달 안에 사라진 캐릭터는 해마다 60명 안팎으로 우연 수준으로만 흔들렸지만, 24개월 가운데 12개월 이상 남은 캐릭터는 진입 연도에 따라 2~15명으로 크게 달랐다. 수가 적어 생기는 우연 변동을 빼도 장기 캐릭터의 초과 변동은 43.7%(Danbooru)와 46.3%(Pixiv 랭킹)로 단기 캐릭터(3.1%, 7.0%)보다 뚜렷하게 컸다(3.13절, 3.16절). 단기 진입은 매달 일정하게 일어나는 흐름이고 장기 안착은 특정 시기에 몰려 일어나는 사건이라는 H3의 예측과 일치한다.</p>
+    <p class="body"><b>메커니즘.</b> 두 흐름이 다르게 움직이는 이유는 원인이 다르기 때문으로 보인다. 단기 진입은 매주 공개되는 애니메이션 회차, 게임의 정기 업데이트, 한 번의 화제처럼 늘 일정하게 공급되는 자극에 반응한다. 반면 장기 안착은 2020년(원신, 홀로라이브)과 2022년(블루 아카이브)처럼 대형 작품이 순위권에 들어온 시기에 집중되었다. 장기 캐릭터를 낸 작품의 수는 해마다 우연 수준으로만 달라졌으므로(3.13절), 해마다의 차이는 몇몇 작품이 한꺼번에 여러 명을 남기는 데에서 왔다. 장기 캐릭터의 공급은 개별 캐릭터의 매력보다 작품 단위의 사건에 크게 의존하는 것으로 보인다. 이 점은 이탈 후 복귀에서도 확인된다. 6개월 이상 이탈했다가 돌아온 캐릭터는 34%였고, 그중 38%는 복귀 시점에 소속 작품의 점유율이 직전 6개월 평균의 1.5배 이상이었다(3.21절).</p>
     <p class="body"><b>시간에 따른 변화.</b> 최근 12개월 중 9개월 이상 상위 50위에 있던 안착 캐릭터는 2015~2016년 약 30명에서 2024년 이후 약 16명으로 줄었다(3.19절). 자리 수는 같지만 그 자리를 오래 지키는 캐릭터가 줄었으므로, 상위권은 소수 캐릭터에 고정되던 구조에서 더 자주 바뀌는 구조로 변하였다. 이는 4.3절에서 본 최상위권 잔존율의 하락과 같은 방향이다.</p>
-    <p class="body"><b>다른 설명과 한계.</b> 장기 캐릭터 수의 연도별 차이는 정의의 산물일 수 있으므로, 관찰 기간과 단기·장기 기준을 29가지로 바꾸어 다시 계산하였고 결과는 유지되었다. 궤적 군집의 실루엣 계수는 0.1 안팎으로 낮아 유형의 경계가 뚜렷하지 않으며, 세 유형은 연속적인 분포를 요약한 것으로 읽어야 한다. 또한 최근 진입 집단은 관측 기간이 짧아 장기 여부가 아직 판정되지 않은 캐릭터가 포함되어 있으므로(우측 절단), 2024년 이후 장기 캐릭터 수의 감소는 과대평가되었을 수 있다.</p>
-        <p class="body">안착과 하락의 시간 구조. 안착이 언제 일어나는지도 H3의 해석을 뒷받침한다. Danbooru에서 한 번이라도 안착한 캐릭터 355명 가운데 진입 시점을 알 수 있는 276명의 66%는 판정이 가능한 가장 이른 시점(진입 후 9개월 이내)에 안착하였고, 진입 2년 뒤에 안착한 캐릭터는 12%였다(3.18절). 점유율의 정점은 안착 판정보다 중앙값 5개월 앞서 나타났고, 하락 판정 뒤 순위권에서 완전히 빠지기까지는 중앙값 6개월이 걸렸다. Pixiv 랭킹(이른 안착 64%)에서도 같았다. 즉 장기 캐릭터는 "서서히 쌓이는" 캐릭터가 아니라 "처음부터 크게 들어와 내려오지 않는" 캐릭터이며, 내려오기 시작한 캐릭터는 반년 안에 사라진다. 상위권의 분포 모양도 같은 방향으로 바뀌었다. 순위와 점유율의 관계를 나타내는 지프 지수는 0.98에서 0.66으로 낮아져(p = 0.001, 3.19절), 1위와 하위 순위 사이의 격차가 줄었다. 순위권을 누적 체류 기간으로 나눈 구성비(3.15절)에서도 2017년 이후 장기 체류 캐릭터의 몫이 늘지 않았고, 최근 2년 동안 새로 정착한 캐릭터는 젠레스 존 제로, 붕괴: 스타레일, 명조, 우마무스메, 블루 아카이브 등 운영형 게임에 집중되었다. 특정 달에만 반복적으로 나타나는 행사형 캐릭터는 매달 순위권의 1% 미만이어서, 계절 행사가 자리의 교체를 설명하지는 않는다.</p>
+    <p class="body"><b>다른 설명과 한계.</b> 장기 캐릭터는 한 해 평균 7명 정도에 불과하여, 연도별 차이가 우연이나 정의의 산물일 수 있다. 우연 변동을 뺀 뒤에도 차이는 남았고, 기준을 다섯 가지로 바꾸어도 Danbooru는 모두, Pixiv 랭킹은 네 가지에서 유지되었다. 나머지 한 가지(6개월 이상을 장기로 본 기준)에서는 유의하지 않았다(p = 0.094). 또한 Danbooru의 차이는 2020년 한 해에 많이 기대고 있어, 이 해를 빼면 유의하지 않다(p = 0.10). 궤적 군집의 실루엣 계수는 0.1 안팎으로 낮아 유형의 경계가 뚜렷하지 않으며, 세 유형은 연속적인 분포를 요약한 것으로 읽어야 한다. 또한 최근 진입 집단은 관측 기간이 짧아 장기 여부가 아직 판정되지 않은 캐릭터가 포함되어 있으므로(우측 절단), 2024년 이후 장기 캐릭터 수의 감소는 과대평가되었을 수 있다.</p>
+        <p class="body">안착과 하락의 시간 구조. 안착이 언제 일어나는지도 H3의 해석을 뒷받침한다. Danbooru에서 한 번이라도 안착한 캐릭터 355명 가운데 진입 시점을 알 수 있는 276명의 66%는 판정이 가능한 가장 이른 시점(진입 후 9개월 이내)에 안착하였고, 진입 2년 뒤에 안착한 캐릭터는 12%였다(3.18절). 점유율의 정점은 안착 판정보다 중앙값 5개월 앞서 나타났고, 하락 판정 뒤 순위권에서 완전히 빠지기까지는 중앙값 6개월이 걸렸다. Pixiv 랭킹(이른 안착 64%)에서도 같았다. 장기 캐릭터의 다수는 서서히 쌓이기보다 처음부터 순위권에 들어와 내려오지 않은 캐릭터이며, 내려오기 시작한 캐릭터는 반년 안에 사라진다. 상위권의 분포 모양도 같은 방향으로 바뀌었다. 순위와 점유율의 관계를 나타내는 지프 지수는 0.98에서 0.66으로 낮아져(p = 0.001, 3.19절), 1위와 하위 순위 사이의 격차가 줄었다. 순위권을 누적 체류 기간으로 나눈 구성비(3.15절)에서도 2017년 이후 장기 체류 캐릭터의 몫이 늘지 않았고, 최근 2년 동안 새로 정착한 캐릭터는 젠레스 존 제로, 붕괴: 스타레일, 명조, 우마무스메, 블루 아카이브 등 운영형 게임에 집중되었다. 특정 달에만 반복적으로 나타나는 행사형 캐릭터는 매달 순위권의 1% 미만이어서, 계절 행사가 자리의 교체를 설명하지는 않는다.</p>
     <h3 class="subh">4.5 H4: 오래 남는 캐릭터의 조건</h3>
-    <p class="body"><b>진입 초기의 결정.</b> 장기 안착은 대부분 진입 직후에 판가름 났다. 안착 캐릭터의 66%는 진입 직후 안착하였고, 첫 3개월 안에 상위 10위에 오른 캐릭터의 안착률은 40.9%, 61위 이하는 8.4%였다(3.20절). 진입 시점에 알 수 있는 정보만으로 장기 유지 여부를 예측한 모형의 AUC는 0.83이었으며, 버튜버(오즈비 12.0), 진입 전 6개월 동안 이미 상위 1,000위 안에 있던 캐릭터(7.3), 중국·한국 원작(3.6)이 유리하였다(3.22절). 작품 출시 3년 안에 진입한 캐릭터의 안착률은 그 이후 진입보다 약 2배였다. 초기 순위가 높은 캐릭터가 더 많은 2차 창작을 끌어들이고 그것이 순위를 유지시키는 누적 효과로 해석할 수 있으나, 원래 매력이 큰 캐릭터가 처음부터 높은 순위를 얻는 것일 수도 있다. 관찰 자료로는 두 설명을 구분할 수 없으므로 본 연구는 초기 순위를 원인이 아닌 조기 지표로 해석한다. 조기 지표로서의 쓸모는 해마다 직전 3년 자료로 기준을 새로 만들어 다음 해 진입 캐릭터에 적용하는 방식으로 확인되었다(2018~2023년). 연도 합산 AUC는 0.80(Danbooru), 0.76(Pixiv 랭킹)였고, 기준 점수 상위 10%의 실제 안착률은 평균의 3.24배, 3.61배였다(3.22.1절). 가장 큰 신호는 최고 순위보다 처음 3개월 동안 순위권에 머문 개월 수였다. 그러나 같은 초기 성적의 의미는 해마다 달랐고, 처음 3개월 성적이 같을 때의 게임 원작 이점은 2018~2020년 오즈비 2배 이상에서 2022~2023년 1배 안팎으로 사라졌다. 또 안착 캐릭터의 약 절반은 처음 3개월에 상위 20위 조건을 만족하지 못하였고, 데뷔 이후 활동이나 작품 확장 뒤에 뒤늦게 안착하였다. 초기 지표는 유망한 캐릭터를 고르는 데에는 유효하지만, 낮은 초기 성적을 포기의 근거로 삼기에는 놓치는 비율이 크다.</p>
+    <p class="body"><b>진입 초기의 결정.</b> 오래 남을 캐릭터는 진입 초기에 상당 부분 드러났다. 처음 3개월만 보고 4~15개월째에 순위권을 지킬지를 가려낸 AUC는 Danbooru 0.81, Pixiv 랭킹 0.86이었다(3.22.1절). 안착 캐릭터의 66%가 가장 이른 시점에 안착하였다는 결과(3.18절)와 첫 3개월 최고 순위별 안착률의 차이(3.20절)도 같은 방향이지만, 이 두 수치에는 첫 3개월이 안착 판정 기간과 겹치는 문제가 있어 판정의 근거로는 기간을 분리한 결과만 썼다. 가장 큰 신호는 최고 순위보다 머문 개월 수였다. 3개월 내내 순위권에 있던 캐릭터는 24~28%가 이후 1년을 지켰고, 한 달만 있던 캐릭터는 0.8%였다.</p>
+    <p class="body"><b>"결정된다"의 의미.</b> 이 결과를 초기 성적이 미래를 정한다는 뜻으로 읽어서는 안 된다. 첫째, 가장 유망한 묶음에서도 넷 중 셋은 1년을 지키지 못하였다. 초기에 정해지는 것은 "남을 캐릭터"라기보다 "남지 못할 캐릭터"이다. 둘째, 초기 순위가 높은 캐릭터가 더 많은 2차 창작을 끌어들여 순위를 유지하는 누적 효과일 수도 있고, 원래 매력이 큰 캐릭터가 처음부터 높은 순위를 얻는 것일 수도 있다. 관찰 자료로는 두 설명을 구분할 수 없으므로, 본 연구는 초기 성적을 원인이 아닌 조기 지표로 해석한다. 셋째, 같은 성적의 의미는 해마다 달랐다. 처음 3개월 안에 20위 안에 든 캐릭터의 유지 비율은 Danbooru에서 0%(2018년)부터 31.4%(2022년)까지 움직였고, 게임 원작이라는 이점은 2022년 이후 나타나지 않았다. 진입 시점의 정보만으로 장기 유지를 예측한 모형에서는 버튜버(오즈비 12.0), 진입 전 6개월 동안 이미 상위 1,000위 안에 있던 캐릭터(7.3), 중국·한국 원작(3.6)이 유리하였고(3.22절), 작품 출시 3년 안에 진입한 캐릭터의 안착률은 그 이후 진입보다 약 2배였다.</p>
     <p class="body"><b>공급 방식: 매체와 장르.</b> 게임 원작과 애니메이션 원작의 차이는 사이트마다 방향이 달랐다. 캐릭터 안착률은 Danbooru에서 게임 15.0%, 애니메이션 20.6%(p = 0.082)였고, Pixiv 랭킹에서는 게임 14.2%, 애니메이션 7.9%(p = 0.005)였다(3.24절). 매체라는 구분보다 더 일관된 차이를 만든 것은 게임 안의 장르, 즉 콘텐츠를 공급하는 방식이었다. Pixiv 랭킹에서 리듬·아이돌 가챠 캐릭터의 안착률은 35.5%, 일반 가챠는 15.0%, 콘솔·PC 패키지는 2.8%였고(모두 q &lt; 0.01), 이 순서는 기준 순위를 바꾸어도 유지되었다(3.8절). 작품 단위에서도 반짝 유형의 비율은 수집형 가챠 13.3%(Danbooru), 콘솔·PC 패키지 38.5%, 애니메이션 원작 57.9%였다. 정점 이후의 흐름을 보면 차이는 더 분명하다. Danbooru에서 애니메이션 원작 작품의 점유율은 정점 3개월 뒤 정점의 16%, 6개월 뒤에는 중앙값 0이었지만, 가챠 게임은 6개월 뒤 40%, 24개월 뒤에도 19%였다. 새 캐릭터와 이벤트를 계속 공급하는 작품은 관심을 오래 유지하고, 방영이 끝나면 공급이 멈추는 작품은 빠르게 사라진다. 리듬·아이돌 가챠가 가장 높은 것은 같은 캐릭터를 노래, 의상, 이벤트로 반복 노출하는 구조 때문으로 보인다.</p>
     <p class="body"><b>성별과 외형.</b> 여성 캐릭터의 안착률은 남성보다 높았고(Danbooru 17.3% 대 8.0%, q &lt; 0.001), 매체·시기·진입 순위를 통제한 뒤에도 남성의 안착 오즈는 여성의 0.53배(Danbooru), 0.56배(Pixiv 랭킹)였다. 이 차이는 모든 기준 순위에서 유지되었다. 다만 그 크기는 매체에 따라 달랐다. 애니메이션 원작 남성 캐릭터의 안착률 0%는 상위 100위 기준에서만 성립하였고 1,000위 기준에서는 41.0%였으며, 게임 원작에서는 성별 차이가 작았다(Pixiv 여성 18.5%, 남성 12.9%). 즉 남성 캐릭터는 순위권에 남지 못하는 것이 아니라 최상위권에 오래 머물기 어렵다. 더 중요한 것은 이 차이의 대부분이 작품에서 온다는 점이다. 같은 작품에 속한 캐릭터끼리만 비교하면 남성 캐릭터의 안착 오즈비는 0.81(Danbooru, 95% 범위 0.52~1.27), 0.79(Pixiv 랭킹)로 1과 구분되지 않았다(3.22.2절). 남성 캐릭터가 덜 남는 것처럼 보인 주된 이유는, 남성 캐릭터가 많은 애니메이션·만화 원작이 원래 오래 남는 캐릭터를 적게 내는 작품이기 때문이다. 이 결과는 그림 사이트의 특성이기도 하다. 토론 사이트(레딧, 4chan)에서는 남성 캐릭터의 비율이 34.2%로 그림 사이트(6.8%)의 5배였다(3.38절). 외형 특성 가운데 머리색은 어느 기준에서도 안착률과 관련이 없었고, 긴 머리(Danbooru 17.3% 대 짧은 머리 11.3%)와 성인 그림 비중(15~35% 구간 21.5%, 15% 미만 12.6%, 35% 이상 7.3%)은 상위 50위 기준에서 유의하지 않았다. 블루 아카이브의 헤일로처럼 한 작품의 디자인 요소가 짧은 기간 순위권 구성을 바꾼 사례도 있었으나(2021~2023년 안착률 평균의 2.0배), 다음 시기에는 평균 아래로 내려갔다(3.17절). 외형 특성의 효과는 기준과 시기에 따라 바뀌고, 같은 작품 안에서 비교하면 긴 머리(1.47 → 1.09), 학교 설정(1.52 → 0.97), 안경(0.30 → 0.76)의 차이도 사라졌다(3.22.2절). 따라서 장기 안착을 설명할 때는 캐릭터 개인의 외형보다 작품과 시기의 조건을 먼저 보아야 한다. 같은 작품 안 비교는 비교 가능한 작품이 9~47개로 적어 작은 효과까지 배제하지는 못하지만, 전체 비교에서 보인 크기의 차이는 작품 안에서는 나타나지 않았다.</p>
     <p class="body"><b>원작 국가.</b> 원작 국가만으로 나누면 상위 100위 기준의 안착률 차이는 유의하지 않았고(Danbooru 중국 18.4%, 일본 15.2%, 한국 17.3%), 300위 이상의 넓은 기준에서만 중국·한국 원작이 유의하게 높았다(26~31% 대 18~22%). 중국·한국 원작 캐릭터는 최상위권보다 그 아래의 넓은 순위권에 오래 머무는 경향이 있다. 국가별 안착률은 진입 시기와도 겹쳐, 중국 원작은 2018~2020년, 한국 원작은 2021~2023년 진입 집단에서 가장 높았다. 이는 국가 자체의 효과라기보다 대형 작품이 출시된 시기의 효과로 보는 것이 타당하며, 다음 절의 작품 단위 분석으로 이어진다.</p>
     <h3 class="subh">4.6 H5: 대형 작품, 작품 안의 세대, 시장 구조</h3>
-    <p class="body"><b>대형 작품과 장기 캐릭터.</b> 장기 캐릭터가 많이 나온 해는 대형 작품의 출시 시기와 겹쳤다. Danbooru에서 장기 캐릭터가 가장 많았던 2020년 진입 집단(49명) 가운데 12명이 그 무렵 처음 순위권에 든 대형 작품 출신이었다. 그러나 연도별 대형 신작 출신 장기 캐릭터 수와 전체 장기 캐릭터 수의 순위 상관은 Danbooru −0.156(p = 0.63), Pixiv 랭킹 0.503(p = 0.096)으로 유의하지 않았고, 대형 신작이 없던 2015~2016년에도 장기 캐릭터는 30명 안팎 나왔다(3.33절). 연도가 12개뿐이어서 검정력이 낮다는 점을 고려하면, 대형 작품이 장기 캐릭터의 중요한 공급원이라는 방향은 확인되었으나 공급량을 결정한다고 말할 근거는 부족하다. 따라서 H5는 부분 지지로 판정한다.</p>
+    <p class="body"><b>대형 작품과 장기 캐릭터.</b> 장기 캐릭터가 많이 나온 해는 대형 작품의 출시 시기와 겹쳤다. Danbooru에서 장기 캐릭터가 가장 많았던 2020년 진입 집단(49명) 가운데 12명이 그 무렵 처음 순위권에 든 대형 작품 출신이었다. 그러나 연도별 대형 신작 출신 장기 캐릭터 수와 전체 장기 캐릭터 수의 순위 상관은 Danbooru −0.156(p = 0.63), Pixiv 랭킹 0.503(p = 0.096)으로 유의하지 않았고, 대형 신작이 없던 2015~2016년에도 장기 캐릭터는 30명 안팎 나왔다(3.33절). 연도가 12개뿐이어서 관계가 있더라도 찾아내기 어려운 자료이므로, 이 결과는 관계가 없다는 증거도 아니다. 대형 작품에서 장기 캐릭터가 나온 해가 있었다는 사실과, 대형 작품이 많은 해에 장기 캐릭터가 많아진다는 주장은 구분하여야 하며, 후자는 어느 사이트에서도 확인되지 않았다. 따라서 H5는 유보로 판정한다. 다만 장기 캐릭터의 연도별 차이가 작품의 수가 아니라 한 작품이 남기는 캐릭터의 수에서 왔다는 점(3.13절)은, 출시 여부보다 작품 안의 구성이 더 중요한 변수임을 시사한다.</p>
     <p class="body"><b>작품 안의 세대.</b> 작품 단위로 보면 같은 대형 작품이라도 신규 캐릭터가 새 관심을 끌어오는 정도가 크게 달랐다(3.34절). 원신은 Danbooru 점유율이 2022년 12.3%에서 최근 4.4%로 낮아지는 동안, 신규 캐릭터의 첫 6개월 점유율 중앙값도 2020년 0.153%에서 2026년 0.030%로 줄었다(순위 상관 −0.96). 캐릭터가 늘어날수록 새 캐릭터 한 명이 받는 관심이 작아진 것이다. 블루 아카이브는 점유율이 2023년 14.3%에서 9.1%로 낮아졌으나 신규 캐릭터의 초기 점유율은 변하지 않았고, 대신 최근 2년 안에 들어온 캐릭터의 몫이 7%에 그친 채 출시 첫해 캐릭터가 작품 몫의 50%를 유지하며 해마다 조금씩 줄었다. 신규 캐릭터는 꾸준히 추가되지만 새 2차 창작을 크게 끌어오지 못하고, 작품의 몫은 초기 인기 캐릭터가 서서히 줄어드는 속도를 따른다. 반대로 젠레스 존 제로와 명조는 최근 캐릭터가 작품 몫의 56%와 68%를 차지하여 신규 캐릭터가 작품을 이끌었다. 24개 작품 가운데 Danbooru 기준 16개가 기존 캐릭터 유지형이었다는 점은, 대부분의 장기 운영 작품에서 작품의 인기가 초기 캐릭터에 기대어 유지된다는 것을 뜻한다. 이는 4.5절의 작품 연차 효과(출시 3년 이후 캐릭터의 낮은 안착률)를 작품 내부에서 설명해 준다.</p>
     <p class="body"><b>버튜버.</b> 버튜버는 세 사이트 모두에서 안착률이 가장 높았고(Danbooru 35.3%, Pixiv 37.0%, 니코니코 34.8%) 이 결과는 모든 기준 순위에서 유지되었다. 그러나 그룹 단위로 보면 이는 특정 시기의 현상이었다. 홀로라이브의 Danbooru 점유율은 2021년 10.9%에서 최근 4.2%로 낮아졌고, 최근 2년 안에 순위권에 든 멤버의 몫은 1.6%에 그쳐, 작품 몫의 98%를 그 이전에 순위권에 든 초기·중간 세대가 차지하였다. 니지산지는 신규 멤버의 첫 6개월 점유율이 진입 연도가 늦을수록 유의하게 낮아졌다(순위 상관 −0.81). Danbooru의 버튜버 신규 진입은 2020~2021년에 54명이 몰린 뒤 연 2~6명으로 줄었고, 안착 상태의 버튜버는 2022년 11월 18명에서 2026년 11월 1명으로 감소하였다. 버튜버의 높은 안착률은 2020년 전후 그룹의 확장기에 진입한 세대의 성과이며, 이후 세대에서는 재현되지 않았다.</p>
-    <p class="body"><b>시장 구조의 변화.</b> 순위권의 원작 국가 구성은 12년 동안 크게 바뀌었다. Danbooru에서 일본 원작의 점유율은 94.3%에서 58.4%로 낮아지고 중국 원작은 0.1%에서 20.1%로, 한국 원작은 0.2%에서 13.0%로 높아졌다. 다만 최근 5년 동안 중국 원작의 증가는 유의하지 않아, 확대는 2020~2022년에 집중된 뒤 정체되었다(3.29절). 같은 기간 유효 작품 수는 5.9개에서 25.7개로 늘었고, 작품 간 점유율 변화의 상관은 평균 0에 가까워 특정 작품끼리 몫을 주고받는 직접 대체는 드물었다(3.31절). 수집형 가챠는 Danbooru에서 12년 내내 39.8~41.6%를 유지하는 가운데 그 안의 선두 작품만 함대 컬렉션, Fate, 원신, 블루 아카이브 순으로 교체되었고, Pixiv 랭킹에서는 2015년 21.0%에서 2021년 60.5%로 커졌다. 자리의 총수(H1)는 고정되어 있지만, 그 자리를 나누는 작품은 많아지고 원작 국가는 다양해졌다. 동방 프로젝트처럼 작품 몫이 줄어도 핵심 캐릭터의 순위가 유지된 예외도 있었는데, 동방은 초기 캐릭터가 작품 몫의 96%를 차지하는 전형적인 기존 캐릭터 유지형이며 그 높은 점유율은 Danbooru 이용자층의 특성이 크게 반영된 결과이다.</p>
+    <p class="body"><b>시장 구조의 변화.</b> 순위권의 원작 국가 구성은 12년 동안 크게 바뀌었다. Danbooru에서 일본 원작의 점유율은 94.3%에서 58.4%로 낮아지고 중국 원작은 0.1%에서 20.1%로, 한국 원작은 0.2%에서 13.0%로 높아졌다. 다만 최근 5년 동안 중국 원작의 증가는 유의하지 않아, 확대는 2020~2022년에 집중된 뒤 정체되었다(3.29절). 같은 기간 유효 작품 수는 5.9개에서 25.7개로 늘었고, 작품 간 점유율 변화의 상관은 평균 0에 가까워 특정 작품끼리 몫을 주고받는 직접 대체는 드물었다(3.31절). 수집형 가챠는 Danbooru에서 12년 내내 39.8~41.6%를 유지하는 가운데 그 안의 선두 작품만 함대 컬렉션, Fate, 원신, 블루 아카이브 순으로 교체되었고, Pixiv 랭킹에서는 2015년 21.0%에서 2021년 60.5%로 커졌다. 자리의 총수는 2020년 이후 늘지 않았지만, 그 자리를 나누는 작품은 많아지고 원작 국가는 다양해졌다. 동방 프로젝트처럼 작품 몫이 줄어도 핵심 캐릭터의 순위가 유지된 예외도 있었는데, 동방은 초기 캐릭터가 작품 몫의 96%를 차지하는 전형적인 기존 캐릭터 유지형이며 그 높은 점유율은 Danbooru 이용자층의 특성이 크게 반영된 결과이다.</p>
     <p class="body"><b>급등의 성격.</b> 작품 단위의 급등은 대부분 짧았다. Danbooru 급등 186건에서 점유율이 급등 직전 평균의 1.25배 미만으로 돌아오기까지의 기간은 중앙값 2개월이었다(3.11절). 급등은 출시·방영·업데이트와 우연보다 3~5배 자주 겹쳤으나, 일정과 일치하지 않은 급등 371건의 76%는 다른 사이트에서는 나타나지 않아, 일정과 일치한 급등(46%)보다 한 사이트에 국한되는 경우가 뚜렷하게 많았다(p &lt; 0.001). 코미케가 열리는 달에 몰리는 경향은 우연과 구별되지 않았다(3.35절). 일정표로 설명되지 않는 급등의 다수는 플랫폼을 가리지 않는 외부 사건보다 한 사이트 안의 유행이나 투고 집중에 가까운 것으로 판단된다. 24개월 안에 원래 수준으로 돌아오지 않은 소수의 급등은 우마무스메, 원신, 블루 아카이브처럼 이후 대형 작품이 된 출시 직후의 급등이었다. 급등 그 자체보다 급등 이후에 공급이 이어지는지가 장기 몫을 결정한다.</p>
         <p class="body">작품의 수명을 정하는 것. 작품 단위의 궤적은 캐릭터보다 더 극단적이었다. Danbooru에서 분류 대상 작품 99개 가운데 47개(47%)가 반짝 유형이었고 31개가 하락하였으며, 12년 동안 장기 유지 유형으로 분류된 작품은 동방 프로젝트와 보컬로이드 둘뿐이었다(3.26절). 오래 유지된 작품의 공통점은 대표 캐릭터 한 명의 인기가 아니라 순위권에 함께 오르는 캐릭터의 수였다. 작품의 유지 기간은 순위권 캐릭터 수와 강하게 관련되었고(상관 0.79), 특정 캐릭터에 대한 쏠림과는 반대로 관련되었다(−0.50, 3.30절). 작품 점유율이 1% 늘 때 순위권 캐릭터 수는 0.73% 늘었고(95% 범위 0.70~0.76), 동시에 순위권에 든 캐릭터가 가장 많았던 작품은 함대 컬렉션(218명), 포켓몬스터(147명), 동방 프로젝트(120명)였다(3.31절). 게임 원작 작품은 한 작품 안에서 여러 자리를 동시에 차지하는 방식으로 몫을 확보하며, 이 방식이 작품을 캐릭터 한 명의 부침으로부터 보호한다. 이 해석은 4.8절의 세대 분석과 연결된다. 작품이 늙을 때 상위 3명의 비중이 높아지는 것은 함께 오르는 캐릭터의 수가 줄어든다는 뜻이며, 이는 작품 수명의 감소와 같은 현상의 두 측면이다. 작품 단위에서 중국 원작은 10개로 수는 적었으나 정점 점유율 중앙값이 6.0%로 일본 원작(2.9%)의 약 2배였다. 소수의 대형 작품에 개발 자원을 집중하는 운영 방식의 결과로 추정되나, 이 자료로 확인할 수는 없다.</p>
     <h3 class="subh">4.7 사이트 차이와 측정의 의미</h3>
     <p class="body">본 연구는 사이트별 결과를 합산하지 않고 따로 판정하였다. 그 근거는 사이트마다 측정하는 관심의 종류가 다르다는 점이다. Danbooru와 Pixiv 랭킹의 상위 50명 목록은 자카드 계수 평균 0.26으로 대부분 달랐고, 공통 캐릭터의 순위 상관도 0.44에 그쳤다(3.36절). 니코니코에서는 보컬로이드가 점유율의 47.7%를 차지하였으나 Danbooru에서는 2.1%였다. 그림 사이트와 토론 사이트의 차이는 더 컸다. 그림 사이트 상위권의 65.6%가 게임 원작 캐릭터였던 반면 토론 사이트에서는 8.6%였고, 토론 사이트에서는 만화 원작이 57.2%를 차지하였다(3.38절). 그림 2차 창작은 오래 반복해서 그릴 수 있는 캐릭터, 특히 게임의 여성 캐릭터를 향하고, 토론은 이야기가 진행 중인 작품의 인물을 향한다.</p>
-    <p class="body">그럼에도 핵심 결론은 사이트를 넘어 반복되었다. Danbooru 안착 캐릭터 276명 중 223명이 Pixiv 상위권에도 나타났고 그중 62%는 Pixiv에서도 안착하였으며, 공급 대비 판정에서는 두 사이트 모두 H1이 지지되었다. 화제의 시점도 대부분 일치하여, 두 사이트에 모두 나타난 작품의 58%가 같은 달에 진입하였다(3.37절). 최근에는 원신, 프리렌, 요르 포저처럼 그림과 토론 양쪽에서 모두 비중이 큰 캐릭터가 늘어 두 사이트군의 순위 상관이 0.09(2015~2020년)에서 0.52(2021~2026년)로 높아졌다. 따라서 본 연구의 결론은 그림 2차 창작이라는 특정한 관심의 형태에 대한 것이며, 토론이나 시청 같은 다른 형태의 관심에는 그대로 적용되지 않을 수 있다.</p>
+    <p class="body">그럼에도 핵심 결론은 사이트를 넘어 반복되었다. Danbooru 안착 캐릭터 276명 중 223명이 Pixiv 상위권에도 나타났고 그중 62%는 Pixiv에서도 안착하였으며, 첫 3개월의 신호로 이후 유지를 가려내는 정확도도 두 사이트에서 비슷하였다(AUC 0.81, 0.86). 화제의 시점도 대부분 일치하여, 두 사이트에 모두 나타난 작품의 58%가 같은 달에 진입하였다(3.37절). 최근에는 원신, 프리렌, 요르 포저처럼 그림과 토론 양쪽에서 모두 비중이 큰 캐릭터가 늘어 두 사이트군의 순위 상관이 0.09(2015~2020년)에서 0.52(2021~2026년)로 높아졌다. 따라서 본 연구의 결론은 그림 2차 창작이라는 특정한 관심의 형태에 대한 것이며, 토론이나 시청 같은 다른 형태의 관심에는 그대로 적용되지 않을 수 있다.</p>
     <p class="body">관심의 종류에 따른 차이는 보조 지표에서도 확인되었다. 장기 유지 여부와의 상관은 Pixiv 일간 랭킹(0.37), Pixiv 소설(0.32), DLsite(0.23), 니코니코(0.23), Danbooru(0.20) 순으로 높았던 반면, 구글 트렌드 검색량은 상관이 없거나 음의 값이었다(일본 웹 −0.18, 3.39절). 검색은 새로 알게 된 대상에 몰리고, 창작은 이미 애착이 생긴 대상에 쌓이기 때문으로 해석된다. 따라서 검색량의 급증은 신규 캐릭터의 화제성을 보여 줄 수는 있어도 장기 몫을 예고하지는 않으며, 장기 성과의 조기 지표로는 팬이 직접 만드는 창작물의 양이 더 적합하다. 사이트별 구성비(3.28절)에서도 측정 대상의 차이가 드러났다. 버튜버는 Danbooru 순위권에서 2020~2022년에만 큰 몫을 차지하였고, 보컬로이드는 Danbooru에서는 작지만 꾸준히 늘었으며 니코니코에서는 절반 가까이를 차지하였다. 같은 캐릭터라도 어떤 플랫폼의 관심을 보느냐에 따라 시장에서의 위치가 달리 보인다.</p>
     <h3 class="subh">4.8 작품별 고찰: 같은 점유율, 다른 내부 구조</h3>
     <p class="body">4.2~4.6절은 가설 단위로 결과를 해석하였다. 그러나 가설 단위의 요약은 개별 작품의 사정을 평균 속에 감춘다. 4.8~4.11절에서는 작품, 캐릭터, 애니메이션, 시기라는 네 가지 관점에서 결과를 다시 읽는다. 각 절은 3장의 수치를 근거로 삼으며, 자료로 직접 확인되지 않은 해석은 추정임을 밝힌다.</p>
@@ -1284,33 +1301,33 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
     <p class="body">후속 시즌의 효과는 러브라이브에서 확인할 수 있다. 선샤인(2016년), 니지가사키(2020년), 슈퍼스타(2021년)는 방영마다 작품 점유율을 1.13~1.34배 늘렸고, 작품 안의 몫은 매번 새 시리즈의 캐릭터로 넘어갔다(2026년 2014년 진입 캐릭터의 몫 4.8%). 러브라이브는 한 시리즈의 캐릭터가 오래 남는 대신, 새 시리즈로 캐릭터 묶음 전체를 교체하면서 작품의 몫을 유지하였다. 이는 애니메이션의 짧은 수명을 작품 차원에서 극복하는 한 가지 방식이다. 애니메이션 원작의 신규 진입이 2016~2017년 연 31~35명에서 2019년 이후 연 2~18명으로 줄어든 것(3.23절)과 함께 보면, 2차 창작 사이트에서 애니메이션 원작 캐릭터가 차지하던 자리는 지속적으로 공급되는 게임으로 넘어갔다.</p>
         <p class="body">개별 작품의 사례는 이 구조가 방영 일정과 얼마나 정확히 맞물리는지 보여 준다. 스파이 패밀리(2022년 4월 방영), 체인소 맨(2022년 10월), 봇치 더 락(2022년 10월)은 방영 시작 후 1~2개월 안에 Danbooru 월간 점유율의 정점에 이르렀고, 2쿨 연속 방영된 장송의 프리렌은 방영 종료 달인 2024년 3월에 정점(3.2%)에 이르렀다(3.26절). 이후 경로는 갈렸다. 스파이 패밀리는 Pixiv 랭킹에서 2022년 11월 이후 사라졌고 Danbooru에서는 2024년 4월 하락 판정을 받았다. 봇치 더 락과 프리렌은 Danbooru에서 안착 판정을 받아 2026년에도 순위권에 남아 있다. 후속 영상은 관심을 다시 끌어올렸다. 체인소 맨은 극장판 개봉 직후인 2025년 10월 Pixiv 랭킹 점유율 정점(18.6%)을 기록하였고, 프리렌은 2기 방영(2026년 1월) 전후 Pixiv 랭킹 월간 순위가 75위에서 17위로 올랐다가 방영이 끝난 뒤 다시 100위 밖으로 내려갔다. 만화 원작 애니메이션은 방영 중의 관심을 다음 방영까지 이어 주는 장치가 원작 연재뿐이며, 연재만으로는 그림 사이트의 순위권을 유지하지 못하였다. 따라서 만화·애니메이션 IP의 2차 창작 수명은 "후속 영상 사이의 공백을 얼마나 짧게 유지하느냐"에 달려 있다고 할 수 있다.</p>
     <h3 class="subh">4.11 시기별 흐름에 대한 고찰: 2014~2026년의 변화</h3>
-    <p class="body">4.8~4.10절의 작품, 캐릭터, 매체 단위의 관찰은 하나의 시간 흐름으로 이어진다. 이 절에서는 12년의 변화를 시기 순으로 정리하고, 각 변화가 H1의 고정된 자리 수와 어떻게 함께 나타났는지를 논의한다.</p>
+    <p class="body">4.8~4.10절의 작품, 캐릭터, 매체 단위의 관찰은 하나의 시간 흐름으로 이어진다. 이 절에서는 12년의 변화를 시기 순으로 정리하고, 각 변화가 2016년 이후 거의 늘지 않은 자리 수와 어떻게 함께 나타났는지를 논의한다.</p>
     <p class="body">첫 번째 시기(2014~2017년)는 소수 작품의 시대였다. 2014년 Danbooru 상위 1,000명 게시물의 절반을 함대 컬렉션과 동방 프로젝트 두 작품이 차지하였고(함대 컬렉션 39.31%), 유효 작품 수는 5.9개였다. 같은 시기 애니메이션 원작은 해마다 30명 넘는 신규 캐릭터를 순위권에 들여보냈다. 함대 컬렉션은 신규 캐릭터의 첫 6개월 점유율 중앙값이 2014년 0.096%에서 2015년 0.012%로 떨어진 뒤 줄어들었고, 그 몫은 2015년 일본 출시 후 2017년 북미 출시를 거친 Fate/Grand Order가 이어받았다. Fate 시리즈의 점유율은 2018년 14.55%로 정점이었다.</p>
     <p class="body">두 번째 시기(2018~2021년)는 중국 원작과 버튜버가 등장한 시기이다. 벽람항로(2017년 일본 출시), 명일방주(2020년 글로벌 출시), 원신(2020년 10월)이 차례로 순위권에 들어왔고, Danbooru 상위권에서 중국 원작의 점유율은 2014년 0.1%에서 2026년 20.1%로 늘었다. 같은 시기 홀로라이브는 2021년 10.89%로 정점에 이르렀다. 상위 100명의 연간 잔존율이 가장 낮았던 해도 원신과 홀로라이브가 함께 커진 2020→2021년(43%)이었다. 이 교체는 기존 작품이 줄어든 자리에 새 작품이 들어오는 방식이었다. 자리 수 자체는 이 시기에도 268~288명 범위에 머물렀다(3.7절).</p>
     <p class="body">세 번째 시기(2022~2026년)는 분산의 시기이다. 블루 아카이브가 2023년 14.34%로 정점에 이른 뒤, 붕괴: 스타레일(2023년), 명조와 젠레스 존 제로(2024년)가 뒤를 이었으나 어느 작품도 이전 시기의 정점에 이르지 못하였다. 유효 작품 수는 25.7개로 늘었고, 2026년에는 10개 작품이 있어야 상위 1,000명 게시물의 절반에 이르렀다. 한국 원작의 점유율은 블루 아카이브와 함께 13.0%로 늘었다. 중국 원작은 2025년 Danbooru 신규 진입의 40%를 차지하였으나, 2024~2026년 진입 캐릭터의 안착률은 7.6%로 같은 시기 일본 원작(12.2%)보다 낮았다(3.20절). 중국 원작의 확장은 진입 수에서는 계속되었으나, 장기 캐릭터를 만드는 힘은 2018~2020년 진입 집단(37.9%)보다 약해졌다.</p>
     <p class="body">외형과 성별의 변화는 사이트마다 방향이 달랐다. 블루 아카이브의 헤일로는 2021~2023년 신규 진입 캐릭터의 14.8%(Danbooru)에 나타났고, 동물 귀와 여러 색이 섞인 머리도 같은 시기에 늘었다(q &lt; 0.01). 이는 한 작품의 디자인 관습이 순위권 전체의 외형 구성을 바꿀 만큼 작품 단위 교체가 컸다는 뜻이다. 남성 캐릭터의 비율은 Danbooru 신규 진입에서 2015~2017년 12.4%에서 2024~2026년 23.1%로 늘었으나, Pixiv 랭킹에서는 21.8%에서 11.6%로 줄었다(모두 q &lt; 0.01). 따라서 남성 캐릭터가 늘었다는 해석은 Danbooru에만 해당한다. Danbooru의 증가는 남성 캐릭터 비중이 큰 중국 게임(원신, 붕괴: 스타레일, 젠레스 존 제로)의 진입과 시기가 겹친다. 다만 늘어난 남성 캐릭터의 안착률은 2024~2026년 6.1%로 낮아, 진입은 늘었으나 자리를 차지하지는 못하였다.</p>
         <p class="body">정점을 맞은 캐릭터의 내용도 시기에 따라 바뀌었다(3.27절). 2014~2016년 정점 캐릭터의 대표는 함대 컬렉션의 함선 소녀(호포, 카가, 카시마)와 동방 프로젝트, 리제로의 렘이었고, 학생 교복(30.1%)과 군복·제복(8.6%)을 입은 일본 원작 캐릭터가 중심이었다. 2017~2019년에는 Fate/Grand Order의 서번트(아르토리아, 마슈, 잔 다르크 얼터)와 제로투, 2B, 서벌이, 2020~2022년에는 원신(감우, 라이덴 쇼군, 야에 미코)과 홀로라이브(가우르 구라, 호쇼 마린)가, 2023~2026년에는 블루 아카이브(선생, 아스마 토키), 원신(푸리나, 스카라무슈), 붕괴: 스타레일(반디)과 함께 봇치 더 락, 프리렌이 정점을 맞았다. 그 결과 2023~2026년 정점 캐릭터에서 비인간 요소를 가진 비율은 38.3%(Danbooru), 42.4%(Pixiv 랭킹)로 2014~2016년(11.8%, 8.4%)의 3~5배가 되었고, 여러 색 머리는 1.1%에서 23.9%로 늘었으며, 학생 교복은 30.1%에서 10.3%로, 군복·제복은 8.6%에서 0%로 줄었다(모두 q &lt; 0.01). Pixiv 랭킹에서는 긴 머리가 44.9%에서 76.2%로 늘었다. 이 변화는 개별 디자인의 유행이라기보다 순위권을 차지한 작품이 함대 컬렉션과 러브라이브의 교복·제복 세계에서 원신과 블루 아카이브의 판타지 세계로 바뀐 결과로 보는 것이 자연스럽다. 속성과 작품이 함께 바뀌었으므로, 특정 속성 자체가 인기의 원인이라고 말할 수는 없다. 다만 운영형 게임이 한 작품 안에 많은 캐릭터를 공급하는 구조에서는 그 작품의 디자인 관습이 곧 시장 전체의 외형 구성이 되며, 헤일로가 2021~2023년 신규 진입 캐릭터의 14.8%를 차지한 것은 그 단적인 예이다.</p>
-    <p class="body">수집형 가챠의 비중은 사이트에 따라 다르게 나타났다. Danbooru에서는 12년 동안 39.8~41.6%로 거의 일정하였고, 그 안에서 함대 컬렉션, Fate/Grand Order, 원신, 블루 아카이브 순으로 작품만 교체되었다. Pixiv 랭킹에서는 2015년 21.0%에서 2021년 60.5%로 커졌다. 그러나 Danbooru에서 가챠 비중이 일정하였다는 점은, 수집형 가챠라는 범주의 자리가 정해져 있고 그 안에서 작품이 바뀌었다는 해석을 가능하게 한다. 이는 H1이 캐릭터 단위에서 확인한 고정된 자리 수가 장르 단위에서도 비슷하게 나타날 수 있음을 시사한다. 다만 장르 단위의 상한은 본 연구에서 검정한 가설이 아니며, 추정으로 남긴다.</p>
+    <p class="body">수집형 가챠의 비중은 사이트에 따라 다르게 나타났다. Danbooru에서는 12년 동안 39.8~41.6%로 거의 일정하였고, 그 안에서 함대 컬렉션, Fate/Grand Order, 원신, 블루 아카이브 순으로 작품만 교체되었다. Pixiv 랭킹에서는 2015년 21.0%에서 2021년 60.5%로 커졌다. 그러나 Danbooru에서 가챠 비중이 일정하였다는 점은, 수집형 가챠라는 범주의 자리가 정해져 있고 그 안에서 작품이 바뀌었다는 해석을 가능하게 한다. 이는 Danbooru의 캐릭터 단위에서 나타난 자리 수의 정체가 장르 단위에서도 비슷하게 나타날 수 있음을 시사한다. 다만 장르 단위의 상한은 본 연구에서 검정한 가설이 아니며, 추정으로 남긴다.</p>
     <p class="body">12년의 흐름을 정리하면, 그림이 5배 늘어나는 동안 주인공은 소수의 일본 작품에서 여러 국가의 운영형 게임으로 바뀌었다. 그 과정에서 자리 수는 거의 변하지 않았다. 변화는 자리의 수가 아니라 자리를 나누는 작품의 수와 국가, 그리고 한 작품이 자리를 유지하는 방식에서 일어났다. 이 결론은 4.2절의 H1 판정과 4.6절의 H5 판정을 시간 순서로 다시 읽은 것이며, 다음 절에서 이를 운영 관점의 시사점으로 정리한다.</p>
     <p class="body"><b>작품의 생애 속도는 빨라졌는가.</b> 최근 작품일수록 더 빨리 뜨고 더 빨리 진다는 통념을 확인하기 위해, 2015~2023년에 처음 순위권에 든 작품을 등장 시기별로 나누고 등장 후 36개월만 같은 길이로 비교하였다(최근 작품의 관찰 기간이 짧아 생기는 착시를 막기 위함이다). 게임 원작 작품이 첫 6개월 안에 정점을 맞은 비율은 Danbooru에서 55%(2015~2017년), 33%(2018~2020년), 38%(2021~2023년), Pixiv 랭킹에서 58%, 61%, 79%로, 두 사이트의 방향이 엇갈렸고 어느 쪽도 유의하지 않았다(Fisher 검정 p = 0.28, 0.29). 기간을 고정하지 않고 보면 최근 게임의 정점까지 기간이 41.5개월에서 4개월로 줄어든 것처럼 보이지만, 이는 최근 작품이 늦게 정점을 맞을 시간이 아직 없었기 때문이다. 반면 매체 간 차이는 시기와 관계없이 일정하였다. 애니메이션·만화 원작은 65~94%가 6개월 안에 정점을 맞았고, 3년째 평균 몫이 정점의 2~7%(Danbooru)였던 반면 게임은 9~20%를 유지하였다. 따라서 바뀐 것은 작품 하나의 생애 속도가 아니라, 이 절 앞부분에서 본 작품 수와 국적의 구성이다.</p>
-    <h3 class="subh">4.12 종합: 고정된 자리를 나누는 방식의 변화</h3>
-    <p class="body">4.2~4.11절의 결과는 하나의 설명으로 묶을 수 있다. 출발점은 H1의 고정된 자리이다. 그림의 총량이 5배 늘어도 월 점유율 0.1% 이상의 캐릭터는 268~288명에 머물렀다. 한 달 동안 창작자와 감상자가 의미 있게 관심을 나눌 수 있는 캐릭터의 수에는 상한이 있고, 시장의 성장은 이 자리의 수가 아니라 자리마다 쌓이는 그림의 양을 늘렸다. 이 상한 아래에서 나머지 결과는 "누가 자리를 차지하고, 얼마나 오래 지키는가"의 문제로 정리된다.</p>
-    <p class="body">첫째, 자리는 빼앗기지 않고 희석된다(H2). 새 캐릭터의 그림이 늘어도 기존 캐릭터의 그림은 줄지 않았고, 기존 캐릭터는 전체가 커지는 동안 몫이 작아져서 자리를 잃었다. 둘째, 자리를 지키는 기간이 짧아졌다(H3). 최상위권에 오래 머무는 캐릭터는 약 30명에서 16명으로 줄었고, 상위 100명의 연간 잔존율은 66%에서 59%로, 지프 지수는 0.98에서 0.66으로 낮아졌다. 그러나 교체의 속도 자체는 빨라지지 않았고, 진입 후 24개월 동안의 체류도 시기와 관계없이 비슷하였다. 짧아진 것은 개별 캐릭터의 수명이 아니라 소수가 최상위권을 독점하는 기간이다. 셋째, 자리를 차지할 캐릭터는 진입 직후에 대부분 정해진다(H4). 안착의 66%가 진입 직후에 일어나고, 첫 3개월의 순위가 장기 유지를 가장 잘 예측하였다. 넷째, 자리를 오래 지키는 힘은 캐릭터가 아니라 작품의 공급 방식에서 나온다(H4, H5). 애니메이션 원작 작품은 정점 6개월 뒤 몫이 0%로 줄었으나 수집형 가챠는 40%를 유지하였고, 작품의 수명은 함께 순위권에 오르는 캐릭터의 수와 상관 0.79로 관련되었다.</p>
-    <p class="body">다섯째, 작품 안에서도 자리를 나누는 방식이 세대에 따라 바뀐다(H5). 출시 초기의 대형 작품은 신규 캐릭터로 몫을 늘리지만(젠레스 존 제로, 명조), 시간이 지나면 신규 캐릭터 한 명의 힘이 줄고(원신, ρ = −0.96) 초기·중간 세대가 몫을 지키는 단계로 넘어가며(블루 아카이브, 우마무스메, 홀로라이브), 마지막에는 소수의 대표 캐릭터만 남는다(함대 컬렉션, 소녀전선). 여섯째, 이 과정이 반복되면서 시장의 얼굴이 바뀌었다. 자리를 나누는 작품의 수는 5.9개에서 25.7개로 늘었고, 일본 원작의 몫은 94.3%에서 58.4%로 줄었으며, 정점을 맞는 캐릭터의 외형은 교복·제복에서 비인간 요소와 여러 색 머리로 바뀌었다. 정리하면, 2차 창작 시장은 크기가 고정된 무대 위에서 작품 단위로 배역이 교체되는 구조이며, 지난 12년의 변화는 무대의 크기가 아니라 배역을 나누는 작품의 수와 국적, 그리고 한 작품이 배역을 유지하는 방식에서 일어났다.</p>
-    <p class="body">이 설명은 몇 가지 검증 가능한 예측을 낳는다. 상한이 관심의 배분에서 온다면, 조회수나 북마크처럼 보는 쪽의 지표에서도 비슷한 크기의 상한이 나타나야 한다. 공급 방식이 수명을 정한다면, 같은 IP의 캐릭터라도 게임화나 정기 업데이트가 시작된 뒤에는 정점 이후의 하락 속도가 느려져야 한다. 작품의 세대 구성이 수명의 선행 지표라면, 상위 3명 비중의 상승과 신규 캐릭터 첫 6개월 점유율의 하락이 작품 점유율의 하락보다 먼저 나타나야 한다. 본 연구의 자료로는 세 번째 예측만 부분적으로 확인되며(원신, 함대 컬렉션), 나머지는 4.15절의 향후 과제로 남는다.</p>
+    <h3 class="subh">4.12 종합: 쉽게 늘지 않는 자리를 나누는 방식의 변화</h3>
+    <p class="body">4.2~4.11절의 결과는 하나의 설명으로 묶을 수 있다. 출발점은 쉽게 늘지 않는 자리이다. Danbooru에서 그림의 총량이 5배 늘어도 월 점유율 0.1% 이상의 캐릭터는 268~288명에 머물렀고, 자리가 늘어나는 속도는 한계가 없는 가상 시장보다 뚜렷하게 느렸다. 이것이 고정된 상한인지는 확정하지 못하였으나, 시장의 성장이 자리의 수보다 자리마다 쌓이는 그림의 양을 늘렸다는 점은 확인되었다. 이 조건에서 나머지 결과는 "누가 자리를 차지하고, 얼마나 오래 지키는가"의 문제로 정리된다.</p>
+    <p class="body">첫째, 자리는 빼앗기지 않고 희석된다(H2). 새 캐릭터의 그림이 늘어도 기존 캐릭터의 그림은 줄지 않았고, 기존 캐릭터는 전체가 커지는 동안 몫이 작아져서 자리를 잃었다. 둘째, 자리를 지키는 기간이 짧아졌다(H3). 최상위권에 오래 머무는 캐릭터는 약 30명에서 16명으로 줄었고, 상위 100명의 연간 잔존율은 66%에서 59%로, 지프 지수는 0.98에서 0.66으로 낮아졌다. 그러나 교체의 속도 자체는 빨라지지 않았고, 진입 후 24개월 동안의 체류도 시기와 관계없이 비슷하였다. 짧아진 것은 개별 캐릭터의 수명이 아니라 소수가 최상위권을 독점하는 기간이다. 셋째, 자리를 차지할 캐릭터는 진입 직후에 상당 부분 드러난다(H4). 첫 3개월 내내 순위권에 있던 캐릭터는 24~28%가 이후 1년을 지켰고, 한 달만 있던 캐릭터는 0.8%였다. 넷째, 자리를 오래 지키는 힘은 캐릭터가 아니라 작품의 공급 방식에서 나온다(H4, H5). 애니메이션 원작 작품은 정점 6개월 뒤 몫이 0%로 줄었으나 수집형 가챠는 40%를 유지하였고, 작품의 수명은 함께 순위권에 오르는 캐릭터의 수와 상관 0.79로 관련되었다.</p>
+    <p class="body">다섯째, 작품 안에서도 자리를 나누는 방식이 세대에 따라 바뀐다(H5). 출시 초기의 대형 작품은 신규 캐릭터로 몫을 늘리지만(젠레스 존 제로, 명조), 시간이 지나면 신규 캐릭터 한 명의 힘이 줄고(원신, ρ = −0.96) 초기·중간 세대가 몫을 지키는 단계로 넘어가며(블루 아카이브, 우마무스메, 홀로라이브), 마지막에는 소수의 대표 캐릭터만 남는다(함대 컬렉션, 소녀전선). 여섯째, 이 과정이 반복되면서 시장의 얼굴이 바뀌었다. 자리를 나누는 작품의 수는 5.9개에서 25.7개로 늘었고, 일본 원작의 몫은 94.3%에서 58.4%로 줄었으며, 정점을 맞는 캐릭터의 외형은 교복·제복에서 비인간 요소와 여러 색 머리로 바뀌었다. 정리하면, 2차 창작 시장은 좀처럼 넓어지지 않는 무대 위에서 작품 단위로 배역이 교체되는 구조이며, 지난 12년의 변화는 무대의 크기가 아니라 배역을 나누는 작품의 수와 국적, 그리고 한 작품이 배역을 유지하는 방식에서 일어났다.</p>
+    <p class="body">이 설명은 몇 가지 검증 가능한 예측을 낳는다. 자리의 정체가 관심의 배분에서 온다면, 조회수나 북마크처럼 보는 쪽의 지표에서도 한계가 없는 가상 시장보다 느린 증가가 나타나야 한다. 공급 방식이 수명을 정한다면, 같은 IP의 캐릭터라도 게임화나 정기 업데이트가 시작된 뒤에는 정점 이후의 하락 속도가 느려져야 한다. 작품의 세대 구성이 수명의 선행 지표라면, 상위 3명 비중의 상승과 신규 캐릭터 첫 6개월 점유율의 하락이 작품 점유율의 하락보다 먼저 나타나야 한다. 본 연구의 자료로는 세 번째 예측만 부분적으로 확인되며(원신, 함대 컬렉션), 나머지는 4.15절의 향후 과제로 남는다.</p>
     <h3 class="subh">4.13 퍼블리셔 관점의 시사점</h3>
     <p class="body">4.2~4.12절의 논의를 캐릭터 수집형 게임의 운영 관점에서 정리하면 다음과 같다. 각 항목은 관찰 자료에서 나타난 연관성에 근거하며, 효과의 크기는 사이트와 기준 순위에 따라 달라질 수 있다.</p>
     <div class="card"><ol class="list">
       <li><span>01</span><div><b>출시 초기의 순위 확보.</b> 순위권에 새로 진입한 캐릭터의 절반 이상은 한 달 만에 이탈하였고, 6개월 뒤에도 남은 비율은 Danbooru에서 진입 연도별 10~17%였다. 진입 순위가 2배 낮아질 때(예: 50위에서 100위) 이탈 위험은 Danbooru에서 1.37배, Pixiv에서 1.24배 높았다. 출시 직후 높은 순위로 진입하는 것이 이후의 유지 기간과 밀접하게 관련된다.</div></li>
       <li><span>02</span><div><b>작품 단위의 캐릭터 구성.</b> 같은 작품에서 함께 순위권에 있는 캐릭터 수가 2배일 때 이탈 위험은 Danbooru에서 3%, Pixiv에서 4% 낮았다. 작품 점유율이 1% 늘 때 순위권 캐릭터 수는 0.73% 늘었으며, 게임 원작은 상위 10% 작품이 동시에 33명 이상을 순위권(Danbooru 1,000위)에 올렸다. 단일 캐릭터보다 작품 전체의 캐릭터 구성이 유지 기간에 유리하게 작용하는 것으로 보인다.</div></li>
       <li><span>03</span><div><b>화제 공급의 간격.</b> 작품 단위 급등의 효과는 중앙값 2개월 만에 급등 직전 6개월 평균의 1.25배 미만으로 줄었고, 6~24개월 뒤의 점유율 중앙값은 급등 직전 평균의 0.7~1.0배였다. 단발성 이벤트만으로는 점유율이 유지되지 않으므로, 업데이트와 미디어 노출을 일정한 간격으로 이어 가는 운영이 필요하다.</div></li>
-      <li><span>04</span><div><b>경쟁 환경.</b> 의미 있는 몫(월 점유율 0.1% 이상)을 가진 캐릭터의 자리는 약 280개로 고정되어 있으므로, 신작 캐릭터가 이 자리에 들어오려면 기존 캐릭터의 몫을 가져와야 한다. 다만 그림의 절대량은 5배 늘었으므로 기존 캐릭터의 그림 수가 줄어드는 것은 아니며, 교체는 몫의 이동으로 일어난다. 작품 간 점유율 변화의 평균 상관은 0에 가까워, 특정 작품끼리 직접 대체하기보다는 시장 전체에 걸쳐 몫이 분산되는 경쟁에 가깝다.</div></li>
+      <li><span>04</span><div><b>경쟁 환경.</b> 의미 있는 몫(월 점유율 0.1% 이상)을 가진 캐릭터의 자리는 2016년 이후 약 280개에서 거의 늘지 않았으므로(Danbooru), 신작 캐릭터가 이 자리에 들어오려면 기존 캐릭터의 몫을 가져와야 한다. 다만 그림의 절대량은 5배 늘었으므로 기존 캐릭터의 그림 수가 줄어드는 것은 아니며, 교체는 몫의 이동으로 일어난다. 작품 간 점유율 변화의 평균 상관은 0에 가까워, 특정 작품끼리 직접 대체하기보다는 시장 전체에 걸쳐 몫이 분산되는 경쟁에 가깝다.</div></li>
       <li><span>05</span><div><b>원작 국가와 매체.</b> 버튜버, 애니메이션, 중국 원작 캐릭터는 게임·일본 원작 캐릭터보다 이탈 위험이 낮았다. 중국과 한국 원작의 점유율은 관측 기간 동안 크게 높아졌으나, 중국 원작은 최근 5년 동안 추가 증가가 유의하지 않았다.</div></li>
-<li><span>06</span><div><b>출시 후 첫 1년의 운영.</b> 장기 캐릭터 여부는 진입 후 1년 안에 대부분 결정되었고, 정점은 안착 판정보다 먼저 나타났다. 신규 캐릭터의 노출과 홍보는 출시 직후 3개월에 집중하는 것이 유지 기간 측면에서 효과적일 것으로 판단된다.</div></li>
+<li><span>06</span><div><b>출시 후 첫 1년의 운영.</b> 첫 3개월 내내 순위권을 지킨 캐릭터는 이후 1년도 지킬 가능성이 높았고(24~28%), 한 달 만에 빠진 캐릭터는 거의 돌아오지 못하였다(0.8%). 한 번의 높은 순위보다 석 달 동안 순위권에 머무는 것이 중요하므로, 노출과 홍보를 출시 첫 주에 몰기보다 첫 3개월에 나누어 배치하는 방식을 검토할 만하다.</div></li>
 <li><span>07</span><div><b>작품 연차와 신규 캐릭터.</b> 작품 출시 3년 이후에 추가된 캐릭터는 3년 이내보다 안착률이 약 절반이었고, 같은 작품에서 나중에 진입한 캐릭터일수록 안착 확률이 낮았다(오즈비 0.49, p=0.009). 장기 운영 작품의 신규 캐릭터는 기존 인기 캐릭터와 경쟁해야 하므로, 기존 캐릭터와의 관계나 신규 의상처럼 기존 관심을 활용하는 방식이 필요할 것으로 보인다.</div></li>
 <li><span>08</span><div><b>하락의 조기 신호.</b> 하락 판정 이후 순위권을 벗어나기까지는 중앙값 6개월이 걸렸다. 12개월 중 순위권 체류 개월 수가 6개월 미만으로 떨어지는 시점을 관리 지표로 쓰면 재조명 이벤트를 계획할 시간을 확보할 수 있다.</div></li>
     <li><span>09</span><div><b>작품 안의 세대 관리.</b> 작품 점유율이 유지되는 것과 신규 캐릭터가 2차 창작을 끌어오는 것은 다른 문제이다. 원신은 신규 캐릭터의 첫 6개월 점유율이 해마다 줄었고, 블루 아카이브는 작품 점유율의 절반 이상을 출시 첫해 캐릭터가 차지한다(3.34절). 작품 점유율과 별도로 세대별 몫과 신규 캐릭터의 초기 점유율을 관리 지표로 두는 것이 바람직하다.</div></li>
-    <li><span>10</span><div><b>신규 캐릭터의 평가 기준.</b> 그림 수는 시장 전체의 성장(2019~2026년 5배)을 따라 저절로 늘므로 성과 지표가 될 수 없다. 월 점유율 0.1% 이상 여부(자리 확보), 첫 3개월의 최고 순위(상위 10위 진입 시 안착률 40.9%, 61위 이하 8.4%), 진입 24개월 시점 점유율의 정점 대비 비율(최근 운영형 게임 세대 0.58)을 함께 보는 것이 바람직하다.</div></li>
+    <li><span>10</span><div><b>신규 캐릭터의 평가 기준.</b> 그림 수는 시장 전체의 성장(2019~2026년 5배)을 따라 저절로 늘므로 성과 지표가 될 수 없다. 월 점유율 0.1% 이상 여부(자리 확보), 첫 3개월 중 순위권에 머문 개월 수(3개월 27.7%, 1개월 0.8%가 이후 1년 유지, Danbooru), 진입 24개월 시점 점유율의 정점 대비 비율(최근 운영형 게임 세대 0.58)을 함께 보는 것이 바람직하다.</div></li>
     <li><span>11</span><div><b>중기 강세 구간의 관리.</b> 성공한 캐릭터 대부분이 누리는 수명은 2~6년이었다(Danbooru 164명, 장기 유지 39명의 4배 이상). 이 구간의 캐릭터는 성인 그림 비중이 중간 수준(중앙값 18.4%)인 경우가 많아, 일반 창작과 성인 창작 양쪽의 관심을 함께 받았다. 정점 뒤 하락은 6개월 안에 진행되므로, 이 구간의 캐릭터에는 신규 의상과 스토리 재등장처럼 정점 직후의 공급을 끊지 않는 운영이 필요하다.</div></li>
     <li><span>12</span><div><b>남성 캐릭터와 서사 중심 캐릭터.</b> 남성 캐릭터는 반짝 유형에서 비율이 3배 높았고(31.4% 대 10.8%), 2023년 이후 반짝 캐릭터의 37.8%가 남성이었다. 남성 캐릭터는 순위권에 들어오는 힘은 있으나 유지가 어렵다. 그림 사이트의 점유율만으로 평가하면 과소평가될 수 있으므로(토론 사이트의 남성 비율 34.2%), 남성 캐릭터 중심의 IP는 그림 외의 관심 지표를 함께 보아야 한다.</div></li>
     </ol>
@@ -1333,6 +1350,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <li><span>13</span><div><b>급등 원인 조사의 미완료.</b> 사건 표와 일치하지 않은 급등 371건(세 사이트 합계)의 원인(밈, 성우, 굿즈, 협업)을 웹 자료로 확인하는 작업은 웹 조회 도구의 사용 한도로 완료하지 못하였다. 3.35절에서는 자료 안에서 확인 가능한 특징으로만 분류하였으며, 그 결과 이들 급등의 76%는 한 사이트에서만 나타났다.</div></li>
         <li><span>14</span><div><b>캐릭터 속성의 측정.</b> 3.27절의 속성은 공식 설정이 아니라 Safebooru 단독 그림의 태그 비율로 판정하였으므로, 팬이 그리는 모습과 태그 관습을 반영한다. 또한 속성의 변화는 순위권을 차지한 작품의 교체와 함께 일어났기 때문에, 이 자료만으로는 특정 속성의 효과와 작품의 효과를 분리할 수 없다. 역할·직업은 의상 태그로 간접 추정하였으며, 설정상의 직업(예: 학생이지만 교복을 입지 않는 캐릭터)과 다를 수 있다.</div></li>
         <li><span>15</span><div><b>최근 집단의 우측 절단.</b> 2023~2026년에 정점을 맞은 캐릭터와 2024년 이후 진입한 캐릭터는 관측 기간이 짧아, 반감 기간, 안착 여부, 궤적 유형(특히 현재 상승과 완만한 감소)이 앞으로 바뀔 수 있다. 시기 간 비교에는 진입 후 24개월처럼 같은 길이의 구간을 우선 사용하였다.</div></li>
+        <li><span>16</span><div><b>가상 시장의 가정.</b> 3.6.1절의 가상 시장은 공급이 새 캐릭터의 추가만으로 늘고, 캐릭터의 인기 분포가 기준 연도와 같다고 가정한다. 다른 가정을 쓰면 비교 범위가 달라질 수 있다. 기준 연도를 첫해와 2019년으로 바꾸어도 판정은 같았다. 또한 H1의 판정 기준은 결과를 본 뒤 두 차례 바뀌었으므로, 새로 쌓이는 자료로 현재 기준을 다시 확인하여야 한다.</div></li>
       </ol></div>
       <div class="card"><div class="ch"><h3>오류와 수정</h3></div><ol class="list">
         <li><span>01</span><div>의상 변형 태그로 인해 대표 캐릭터가 "모호"로 분류되어 누락되던 매칭 오류를 수정하였다(원 캐릭터로 통합).</div></li>
@@ -1343,11 +1361,14 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
         <li><span>06</span><div>표본만으로 순위를 산출하지 않았다. 4chan은 표본에서 후보만 추출하고 전체 검색 건수로 다시 집계하였다.</div></li>
         <li><span>07</span><div>3.37절에서 여러 사이트가 같은 달에 진입한 작품(68개 중 26개)을 사이트 목록 순서상 앞에 있는 Danbooru의 선행으로 세던 오류를 수정하였다. 수정 전에는 Danbooru가 25개 작품에서 가장 먼저 진입한 것으로 나타났으나, 단독 선행은 5개였다.</div></li>
         <li><span>08</span><div>3.38절에서 일반 단어와 구별되지 않는 이름(sakamoto, premiere 등 6개)이 토론 사이트 상위권에 잡혀 있었고, 원작 정보가 없는 캐릭터가 토론 사이트 점유율의 17.5%를 차지하였다. 오탐 이름을 제외하고 31명의 원작을 직접 확인하여 채웠다.</div></li>
-        <li><span>09</span><div>다섯 사이트의 캐릭터 목록 전체를 점검하여 네 종류의 오류를 수정하였다. 첫째, 성우·가수·유튜버 등 실존 인물과 일반 단어가 캐릭터로 집계되어 있었다. 이를 153건의 제외 목록으로 걸러냈으며, 제외된 자료는 순위권 점유율 기준으로 니코니코 12.1%, 레딧 4.2%, 4chan /a/ 2.5%, Pixiv 0.3%, Danbooru 0.1% 미만이었다. 둘째, 작품이 공개되기 전의 달에 같은 이름의 다른 단어가 캐릭터로 잡혀 있었다(예: 2016년 Pixiv의 명조 캐릭터, 2018년 니코니코의 리코리스 리코일 캐릭터). 공개 월 표로 이전 자료를 제외하였으며, 그 몫은 니코니코 1.1%, Pixiv 0.2%, 레딧 0.1%였다. 셋째, 붕괴3rd와 붕괴: 스타레일이 하나의 작품으로 묶여 있어 둘로 나누었다. 넷째, 원작 매체가 미상인 캐릭터의 몫이 니코니코 34.7%, 레딧 24.3%, 4chan /a/ 19.9%, Pixiv 12.6%에 이르렀다. 작품 지정과 매체 보완으로 이를 각각 7.2%, 7.2%, 1.3%, 1.4%로 낮추었다. 정제 후 니코니코의 순위 깊이는 54위에서 39위로 얕아져 판정 기준(50위)에 미달하였다. 원래의 구간 검정으로는 H1이 Danbooru에서만 지지되었으나, 공급 대비 판정(3.6.1절)에서는 Danbooru와 Pixiv 랭킹 모두에서 지지되어 2개 사이트 이상이라는 기준을 충족하였다.</div></li>
-      <li><span>10</span><div>Danbooru의 100위 진입 문턱이 3배 이상 상승하였다는 기존 해석을 철회하였다. 같은 기간 상위 1,000명의 월 그림 합계가 5배 늘었으므로 고정 순위의 문턱 상승은 자료량 증가의 결과에 가깝다. H1 판정은 처음부터 점유율 기반 지표로 하였으므로 판정은 바뀌지 않았으며, 절대량 기준과 점유율 기준의 자리 수를 3.7절에 함께 제시하였다.</div></li>
+        <li><span>09</span><div>다섯 사이트의 캐릭터 목록 전체를 점검하여 네 종류의 오류를 수정하였다. 첫째, 성우·가수·유튜버 등 실존 인물과 일반 단어가 캐릭터로 집계되어 있었다. 이를 153건의 제외 목록으로 걸러냈으며, 제외된 자료는 순위권 점유율 기준으로 니코니코 12.1%, 레딧 4.2%, 4chan /a/ 2.5%, Pixiv 0.3%, Danbooru 0.1% 미만이었다. 둘째, 작품이 공개되기 전의 달에 같은 이름의 다른 단어가 캐릭터로 잡혀 있었다(예: 2016년 Pixiv의 명조 캐릭터, 2018년 니코니코의 리코리스 리코일 캐릭터). 공개 월 표로 이전 자료를 제외하였으며, 그 몫은 니코니코 1.1%, Pixiv 0.2%, 레딧 0.1%였다. 셋째, 붕괴3rd와 붕괴: 스타레일이 하나의 작품으로 묶여 있어 둘로 나누었다. 넷째, 원작 매체가 미상인 캐릭터의 몫이 니코니코 34.7%, 레딧 24.3%, 4chan /a/ 19.9%, Pixiv 12.6%에 이르렀다. 작품 지정과 매체 보완으로 이를 각각 7.2%, 7.2%, 1.3%, 1.4%로 낮추었다. 정제 후 니코니코의 순위 깊이는 54위에서 39위로 얕아져 판정 기준(50위)에 미달하였다. 원래의 구간 검정으로는 H1이 Danbooru에서만 지지되었으나, 현재의 본 판정인 가상 시장과의 비교(3.6.1절)에서는 Danbooru 부분 지지, Pixiv 랭킹 유보이다.</div></li>
+      <li><span>10</span><div>Danbooru의 100위 진입 문턱이 3배 이상 상승하였다는 기존 해석을 철회하였다. 같은 기간 상위 1,000명의 월 그림 합계가 5배 늘었으므로 고정 순위의 문턱 상승은 자료량 증가의 결과에 가깝다. H1 판정은 처음부터 점유율 기반 지표로 하였으므로 이 수정으로 판정이 바뀌지는 않았으며, 절대량 기준과 점유율 기준의 자리 수를 3.7절에 함께 제시하였다.</div></li>
         <li><span>11</span><div>사건 표에서 Fate 작품의 일정이 옛 작품 이름으로 입력되어 Fate의 급등 9건이 모두 "일정 없음"으로 분류되던 오류를 수정하였다. 2026년 프리큐어 신작(2월 방영 시작)도 추가하였다.</div></li>
         <li><span>12</span><div>동방 프로젝트로 분류되어 있던 작가 창작 캐릭터 2명(동방 그림의 0.19%)을 창작 캐릭터로 재분류하였다. 동방의 높은 점유율은 오류가 아니라 Danbooru 이용자층의 특성이다(2026년 상위 100위 점유율 Danbooru 17.7%, Pixiv 6.3%).</div></li>
         <li><span>13</span><div>3.27절(어떤 캐릭터가 뜨는가)을 추가하면서 결과 장의 이후 절 번호가 하나씩 밀렸다. 본문 안의 절 참조는 모두 새 번호로 고쳤다. 또한 그림과 표에 영문 태그로 표시되던 작품 70개(젠레스 존 제로, 명조, 승리의 여신: 니케 등)의 한국어 이름을 보완하였다.</div></li>
+        <li><span>14</span><div>H1의 판정 기준이 한계가 없는 시장도 통과할 만큼 느슨하였던 문제를 수정하였다. 가상 시장과 비교한 결과 판정은 두 사이트 지지에서 Danbooru 부분 지지, Pixiv 랭킹 유보로 약해졌다.</div></li>
+        <li><span>15</span><div>H4의 예측 검증에서 첫 3개월이 안착 판정 기간과 겹치고(안착 캐릭터의 77%), 기준을 만들 때 검증 시점에는 아직 알 수 없는 결과가 일부 쓰이던 문제를 수정하였다. 수정 뒤 AUC는 0.80에서 0.81(Danbooru), 0.76에서 0.86(Pixiv 랭킹)으로 유지되거나 높아졌으나, 유지 비율은 크게 낮아졌다(최고 순위 10위 이내 40.9%에서 23.2%, 정의가 다름). "안착 캐릭터의 약 절반이 뒤늦게 안착하였다"는 서술은 "첫 3개월에 20위 안에 들지 못하였다"를 잘못 옮긴 것이어서 삭제하였다.</div></li>
+        <li><span>16</span><div>H3의 근거를 원래의 변동계수(57% 대 14%)에서 우연 변동을 뺀 초과 변동으로 바꾸었다. H5는 두 사이트 모두 관계가 유의하지 않으므로 부분 지지에서 유보로 고쳤다. 채택 사이트 수가 7개로 잘못 적힌 곳도 5개로 바로잡았다.</div></li>
       </ol></div>
     </div>
         <h3 class="subh">4.15 향후 과제</h3>
@@ -1365,24 +1386,24 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
 <section class="view" id="v-conclusion" data-view="conclusion">
   <div class="wrap sec">
-    <div class="head"><div class="eyebrow blue">5 · Conclusion</div><h2>결론</h2><p class="lead">2차 창작 시장에서 의미 있는 몫을 가진 캐릭터의 자리는 그림이 늘어도 늘지 않았다. 새 캐릭터는 그 자리를 기존 캐릭터와 나누어 가지는 방식으로 들어왔고, 오래 남는 캐릭터는 진입 직후의 순위와 작품의 공급 방식으로 대부분 갈렸다. 지난 12년의 변화는 자리의 수가 아니라 자리를 나누는 작품의 수와 국적, 작품 안의 세대 구성, 그리고 캐릭터의 내용에서 일어났다.</p></div>
+    <div class="head"><div class="eyebrow blue">5 · Conclusion</div><h2>결론</h2><p class="lead">2차 창작 시장에서 의미 있는 몫을 가진 캐릭터의 자리는 그림보다 훨씬 느리게 늘었다. 다만 고정된 한계가 있다고 확정할 수는 없었다. 새 캐릭터는 그 자리를 기존 캐릭터와 나누어 가지는 방식으로 들어왔고, 오래 남는 캐릭터는 첫 3개월의 성적과 작품의 공급 방식으로 상당 부분 갈렸다. 지난 12년의 변화는 자리의 수보다 자리를 나누는 작품의 수와 국적, 작품 안의 세대 구성, 그리고 캐릭터의 내용에서 일어났다.</p></div>
     <h3 class="subh">5.1 연구 질문에 대한 답</h3>
-    <p class="body">본 연구는 2014년 12월부터 2026년 11월까지 144개월 동안 Danbooru, Pixiv 랭킹, 니코니코, 레딧, 4chan의 캐릭터 순위 자료를 이용하여, 서브컬처 2차 창작 시장에서 동시에 의미 있는 몫을 가질 수 있는 캐릭터의 수에 상한이 있는지를 검토하였다. 답은 Danbooru에서 "있다"이다. Danbooru의 그림 총량은 2019년 이후 5배 늘었지만, 매달 전체 그림의 0.1% 이상을 차지한 캐릭터는 2016년 이후 268~288명에서 더 늘지 않았고, 유효 캐릭터 수도 2020년 5월 이후 평균 439명에서 평탄하였다. 이 결론은 기준 순위를 상위 50위에서 1,000위까지 바꾸어도 유지되었다. Pixiv 랭킹에서도 새로 순위에 오르는 캐릭터가 63% 늘 동안 유효 캐릭터 수는 75.8명에서 75.9명으로 거의 같았다. 공급이 1% 늘 때 자리 수 증가는 Danbooru −0.01~0.12%, Pixiv 0.21~0.51%로, 모든 기준에서 1%에 유의하게 못 미쳤다. 따라서 "판정 가능한 사이트 2곳 이상에서 지지" 기준에 따라 H1은 지지된다. 처음 정한 구간 검정에서는 Pixiv가 마지막 구간이 짧아 유보였으며, 판정 기준을 공급 대비로 바꾼 것은 결과를 본 뒤의 결정이었다는 점을 함께 밝힌다.</p>
+    <p class="body">본 연구는 2014년 12월부터 2026년 11월까지 144개월 동안 Danbooru, Pixiv 랭킹, 니코니코, 레딧, 4chan의 캐릭터 순위 자료를 이용하여, 서브컬처 2차 창작 시장에서 동시에 의미 있는 몫을 가질 수 있는 캐릭터의 수에 상한이 있는지를 검토하였다. 답은 "아직 확정할 수 없으나, 자리는 쉽게 늘지 않는다"이다. Danbooru의 그림 총량이 12년 동안 4.2배 느는 사이 유효 캐릭터 수는 311명에서 438명으로 늘었다. 한계가 없는 가상 시장이었다면 706~773명이 되었어야 하므로, 실제 증가는 뚜렷하게 느렸다. 2020년 5월 이후에는 그림이 3.37배 느는 동안에도 평균 439명에서 멈추었고, 매달 전체 그림의 0.1% 이상을 차지한 캐릭터도 2016년 이후 268~288명에 머물렀다. 그러나 12년 전체로는 자리가 41% 늘었으므로 Danbooru는 부분 지지로 판정하였다. Pixiv 랭킹은 칸 수가 고정되고 공급의 증가가 작아 한계가 있는 시장과 없는 시장을 구분할 수 없었다. 두 곳 이상의 사이트에서 지지되어야 한다는 기준에 따라 H1은 유보한다. 판정 기준은 결과를 본 뒤 두 차례 바뀌었으며, 앞선 두 기준의 결과는 3.6.1절에 남겼다.</p>
     <h3 class="subh">5.2 핵심 발견</h3>
     <p class="body">본 연구의 결과는 여덟 가지 발견으로 정리된다. 앞의 다섯 가지는 사전에 세운 가설(H2~H5)에 대한 답이고, 뒤의 세 가지는 가설을 검토하는 과정에서 드러난 시장의 변화이다.</p>
     <p class="body"><b>첫째, 교체는 잠식이 아니라 희석으로 일어난다(H2).</b> 점유율 0.1% 이상의 자리는 월평균 276.5개로 일정하였고, 매달 약 85명이 자리를 얻고 85명이 자리를 잃었으며 두 수는 함께 움직였다(상관 0.558). 그러나 같은 분석을 그림 수로 하면 관계가 사라졌다(r = 0.006). 새 캐릭터의 그림이 늘어난 달에 기존 캐릭터의 그림은 줄지 않았다. 기존 인기 캐릭터는 덜 그려져서가 아니라 전체가 커지는 동안 몫이 작아져서 자리를 잃는다. 따라서 그림 수가 유지되는 캐릭터도 시장 안의 위치는 떨어지고 있을 수 있다.</p>
-    <p class="body"><b>둘째, 단기 진입은 일정하고 장기 안착은 몰려서 일어나며, 최상위권의 독점은 약해졌다(H3).</b> 상위 50위에는 해마다 약 96명이 새로 들어왔지만 그중 오래 남은 캐릭터는 진입 연도에 따라 2~15명(변동계수 57%)으로 크게 달랐고, 원신·홀로라이브가 들어온 2020년과 블루 아카이브가 확장된 2022년에 몰렸다. 진입 후 36개월의 궤적은 단기 소멸형 51%, 감소형 31%, 지속형 18%였다. 최상위권에 오래 머무는 캐릭터는 약 30명에서 16명으로 줄었고, 상위 100명의 연간 잔존율은 66%에서 59%로, 지프 지수는 0.98에서 0.66으로 낮아졌다. 교체의 속도는 빨라지지 않았으므로, 바뀐 것은 개별 캐릭터의 수명이 아니라 소수가 최상위권을 독점하는 기간이다.</p>
-    <p class="body"><b>셋째, 장기 안착은 진입 직후에 대부분 결정된다(H4).</b> 안착 캐릭터의 66%는 판정이 가능한 가장 이른 시점에 안착하였고, 진입 2년 뒤에 안착한 경우는 12%였다. 첫 3개월 안에 상위 10위에 든 캐릭터의 안착률은 40.9%로 61위 이하(8.4%)의 약 5배였고, 진입 시점의 정보만으로 장기 유지 여부를 예측한 모형의 AUC는 0.83이었고, 해마다 직전 3년 자료로 만든 기준을 다음 해 캐릭터에 적용해도 0.80(Danbooru), 0.76(Pixiv 랭킹)를 유지하였다. 다만 같은 초기 성적의 의미는 해마다 달라 기준은 매년 다시 맞추어야 했고, 게임 원작의 이점은 2022년 이후 사라졌다. 안착 캐릭터의 약 절반은 처음 3개월의 성적이 낮았다가 뒤늦게 안착하였다. 하락이 시작된 캐릭터는 중앙값 6개월 뒤 순위권에서 사라졌다.</p>
+    <p class="body"><b>둘째, 단기 진입은 일정하고 장기 안착은 몰려서 일어나며, 최상위권의 독점은 약해졌다(H3).</b> 상위 50위에 들어왔다가 두 달 안에 사라진 캐릭터는 해마다 60명 안팎으로 일정했지만, 오래 남은 캐릭터는 진입 연도에 따라 2~15명으로 크게 달랐다. 우연으로 생기는 변동을 빼도 장기 캐릭터의 변동은 44~46%, 단기 캐릭터는 3~7%였다. 장기 캐릭터는 원신·홀로라이브가 들어온 2020년과 블루 아카이브가 확장된 2022년에 몰렸다. 진입 후 36개월의 궤적은 단기 소멸형 51%, 감소형 31%, 지속형 18%였다. 최상위권에 오래 머무는 캐릭터는 약 30명에서 16명으로 줄었고, 상위 100명의 연간 잔존율은 66%에서 59%로, 지프 지수는 0.98에서 0.66으로 낮아졌다. 교체의 속도는 빨라지지 않았으므로, 바뀐 것은 개별 캐릭터의 수명이 아니라 소수가 최상위권을 독점하는 기간이다.</p>
+    <p class="body"><b>셋째, 오래 남을 캐릭터는 첫 3개월에 상당 부분 드러난다(H4).</b> 첫 3개월의 성적만으로 이후 1년(4~15개월째)의 유지 여부를 가려낸 AUC는 Danbooru 0.81, Pixiv 랭킹 0.86이었다. 가장 좋은 신호는 최고 순위보다 머문 기간이었다. 3개월 내내 순위권에 있던 캐릭터는 24~28%가 이후 1년을 지켰고, 한 달만 있던 캐릭터는 0.8%였다. 초기 점수가 중간보다 낮았는데도 살아남은 경우는 유지 캐릭터의 8.4%에 그쳤다. 다만 가장 유망한 캐릭터도 넷 중 셋은 1년을 지키지 못하였고, 같은 순위의 의미가 해마다 달라 기준은 매년 다시 맞추어야 한다. 하락이 시작된 캐릭터는 중앙값 6개월 뒤 순위권에서 사라졌다.</p>
     <p class="body"><b>넷째, 인기의 수명은 매체가 아니라 공급 방식이 정한다(H4).</b> 게임과 애니메이션의 단순 비교는 사이트마다 방향이 달랐으나, 콘텐츠를 계속 공급하는 방식의 차이는 일관되었다. 애니메이션 원작 작품은 정점 6개월 뒤 몫이 0%(중앙값)로 줄었고, 수집형 가챠 작품은 6개월 뒤 40%, 24개월 뒤 19%를 유지하였다. 반짝 유형의 비율은 애니메이션 원작 57.9%, 수집형 가챠 13.3%(Danbooru)였고, 캐릭터 안착률은 리듬·아이돌 가챠 35.5%, 일반 가챠 15.0%, 콘솔·PC 패키지 2.8%(Pixiv 랭킹)였다. 만화·애니메이션 IP는 후속 영상(새 시즌, 극장판)이 나올 때만 순위권으로 돌아왔다. 남성 캐릭터의 안착 오즈는 매체를 통제해도 여성의 0.53~0.56배였으나, 같은 작품의 캐릭터끼리 비교하면 0.79~0.81배로 유의하지 않았다. 성별과 외형의 차이로 보였던 것의 대부분은 그 캐릭터가 속한 작품의 공급 방식에서 왔다.</p>
-    <p class="body"><b>다섯째, 대형 작품은 장기 캐릭터의 주요 공급원이지만, 작품 안의 세대 구성에 따라 그 힘이 달라진다(H5).</b> 대형 작품의 출시와 장기 캐릭터가 많은 해는 겹쳤으나 연도별 관계는 유의하지 않아 H5는 부분 지지에 그쳤다. 작품 안을 세대별로 나누면 세 유형이 구분되었다. 젠레스 존 제로와 명조는 최근 2년 안의 신규 캐릭터가 작품 몫의 56%, 68%를 이끌었다. 원신은 신규 캐릭터의 첫 6개월 점유율이 2020년 0.153%에서 2026년 0.030%로 해마다 줄었다(ρ = −0.96). 블루 아카이브는 신규 캐릭터의 몫이 7%에 그친 채 초기 캐릭터가 작품 몫의 절반을 지켰다. 주요 24개 작품 가운데 16개가 기존 캐릭터 유지형이었다. 작품의 수명은 함께 순위권에 오르는 캐릭터의 수와 관련이 깊었고(상관 0.79), 작품이 쇠퇴할 때는 상위 3명의 비중이 높아졌다(함대 컬렉션 51.4%, 소녀전선 56.8%).</p>
-    <p class="body"><b>여섯째, 자리의 총수는 고정되었지만 그 자리를 나누는 작품과 국가는 크게 바뀌었다.</b> 유효 작품 수는 5.9개에서 25.7개로 늘었고, 점유율 0.5% 이상인 작품은 약 19개에서 37개로 늘었다. 일본 원작의 점유율은 94.3%에서 58.4%로 낮아지고 중국(20.1%)과 한국(13.0%) 원작이 늘었으나, 중국 원작의 증가는 최근 5년 동안 정체되었고 2024~2026년 진입 캐릭터의 안착률도 일본 원작보다 낮았다(7.6% 대 12.2%). 연간 1위 작품은 함대 컬렉션, Fate, 홀로라이브, 원신, 블루 아카이브 순으로 1~3년마다 바뀌었다.</p>
+    <p class="body"><b>다섯째, 대형 작품이 나온다고 장기 캐릭터가 늘어난다고는 말할 수 없으며, 작품 안의 세대 구성이 더 중요하였다(H5).</b> 원신과 블루 아카이브처럼 대형 작품에서 장기 캐릭터가 나온 해가 있었으나, 연도별 관계는 두 사이트 모두 유의하지 않아 H5는 유보하였다. 작품 안을 세대별로 나누면 세 유형이 구분되었다. 젠레스 존 제로와 명조는 최근 2년 안의 신규 캐릭터가 작품 몫의 56%, 68%를 이끌었다. 원신은 신규 캐릭터의 첫 6개월 점유율이 2020년 0.153%에서 2026년 0.030%로 해마다 줄었다(ρ = −0.96). 블루 아카이브는 신규 캐릭터의 몫이 7%에 그친 채 초기 캐릭터가 작품 몫의 절반을 지켰다. 주요 24개 작품 가운데 16개가 기존 캐릭터 유지형이었다. 작품의 수명은 함께 순위권에 오르는 캐릭터의 수와 관련이 깊었고(상관 0.79), 작품이 쇠퇴할 때는 상위 3명의 비중이 높아졌다(함대 컬렉션 51.4%, 소녀전선 56.8%).</p>
+    <p class="body"><b>여섯째, 자리의 수는 조금 늘었을 뿐이지만 그 자리를 나누는 작품과 국가는 크게 바뀌었다.</b> 유효 작품 수는 5.9개에서 25.7개로 늘었고, 점유율 0.5% 이상인 작품은 약 19개에서 37개로 늘었다. 일본 원작의 점유율은 94.3%에서 58.4%로 낮아지고 중국(20.1%)과 한국(13.0%) 원작이 늘었으나, 중국 원작의 증가는 최근 5년 동안 정체되었고 2024~2026년 진입 캐릭터의 안착률도 일본 원작보다 낮았다(7.6% 대 12.2%). 연간 1위 작품은 함대 컬렉션, Fate, 홀로라이브, 원신, 블루 아카이브 순으로 1~3년마다 바뀌었다.</p>
     <p class="body"><b>일곱째, 지금 뜨는 캐릭터의 내용은 12년 전과 다르다.</b> 2023~2026년에 정점을 맞은 캐릭터는 동물 귀, 뿔, 날개, 헤일로 같은 비인간 요소를 가진 비율이 38.3%(Danbooru), 42.4%(Pixiv 랭킹)로 2014~2016년(11.8%, 8.4%)의 3~5배였고, 여러 색 머리(1.1% → 23.9%)가 늘고 학생 교복(30.1% → 10.3%)과 군복·제복(8.6% → 0%)이 줄었다. 현재 상승 중인 캐릭터의 45%가 중국 원작이었다. 다만 진입 후 24개월 동안의 체류와 상승 속도는 시기와 관계없이 비슷하였고, 최근 운영형 게임 세대는 정점 뒤에 덜 내려왔다(24개월 시점 정점 대비 0.58, 이전 0.43). 최근 캐릭터의 차이는 오르는 방식이 아니라 내려오는 속도와 캐릭터의 내용에 있다. 이 변화는 순위권을 차지한 작품의 교체와 함께 일어났으므로, 특정 속성이 인기의 원인이라고 단정할 수는 없다.</p>
-    <p class="body"><b>여덟째, 인기는 측정하는 관심의 종류에 따라 다르게 보인다.</b> Danbooru와 Pixiv 랭킹의 상위 50명은 자카드 계수 0.26으로 대부분 달랐고, 그림 사이트 상위권의 65.6%가 게임 원작인 반면 토론 사이트에서는 8.6%였다. 장기 유지와의 상관은 창작 활동 지표(Pixiv 일간 랭킹 0.37)에서 높고 검색량(구글 트렌드 −0.18)에서는 나타나지 않았다. 그럼에도 자리 수의 상한, 희석에 의한 교체, 진입 직후의 결정이라는 핵심 결론은 두 그림 사이트에서 같은 방향으로 나타났다.</p>
+    <p class="body"><b>여덟째, 인기는 측정하는 관심의 종류에 따라 다르게 보인다.</b> Danbooru와 Pixiv 랭킹의 상위 50명은 자카드 계수 0.26으로 대부분 달랐고, 그림 사이트 상위권의 65.6%가 게임 원작인 반면 토론 사이트에서는 8.6%였다. 장기 유지와의 상관은 창작 활동 지표(Pixiv 일간 랭킹 0.37)에서 높고 검색량(구글 트렌드 −0.18)에서는 나타나지 않았다. 그럼에도 장기 캐릭터와 단기 캐릭터의 차이(H3)와 첫 3개월의 신호(H4)는 두 그림 사이트에서 같게 나타났다. 반면 자리 수의 정체(H1)와 진입·이탈의 짝(H2)은 Danbooru에서만 확인되었다.</p>
 <h3 class="subh">5.3 서브컬처 게임의 캐릭터·IP 운영에 주는 의미</h3>
     <p class="body">이상의 결과를 캐릭터 수집형 게임의 운영 관점에서 정리하면 다음과 같다. 각 항목은 관찰 자료의 연관성에 근거하며 인과 효과를 추정한 것은 아니다.</p>
     <div class="card"><ol class="list">
-      <li><span>01</span><div><b>성과는 그림 수가 아니라 점유율로 본다.</b> 시장 전체의 그림은 2019~2026년 5배 늘었고 월 100건 이상 그려진 캐릭터도 29명에서 421명으로 늘었다. 반면 월 점유율 0.1% 이상의 자리는 268~288개로 고정되어 있었다. 신규 캐릭터가 "자리를 얻었는가"는 월 점유율 0.1% 이상 여부로 판단하고, 그림 수는 시장 성장분을 뺀 뒤에 해석한다.</div></li>
-      <li><span>02</span><div><b>첫 3개월이 장기 성과의 조기 지표이다.</b> 첫 3개월 안에 상위 10위에 든 캐릭터의 안착률은 40.9%, 61위 이하는 8.4%였고, 장기 캐릭터의 66%는 진입 직후 안착하였다. 직전 3년 자료로 만든 기준을 다음 해 캐릭터에 적용해도 맞았다(연도 합산 AUC 0.76~0.80). 가장 좋은 신호는 최고 순위보다 3개월 내내 순위권에 머문 개월 수였다. 다만 "몇 위 안이면 유망한가"의 기준값과 그 적중률은 해마다 달랐으므로(처음 3개월 20위 이내의 안착률 Danbooru 6.1~47.1%), 기준은 최근 2~3년 자료로 매년 다시 맞춘다. 같은 초기 성적이면 게임 캐릭터라는 이점은 2022년 이후 사라졌다. 신규 캐릭터의 노출과 이벤트는 출시 후 3개월에 집중하고 이 시점의 성적으로 우선순위를 정하되, 안착 캐릭터의 약 절반은 초기 성적이 낮았다가 뒤늦게 안착하였으므로 초기 성적만으로 캐릭터를 포기하지는 않는다.</div></li>
+      <li><span>01</span><div><b>성과는 그림 수가 아니라 점유율로 본다.</b> 시장 전체의 그림은 2019~2026년 5배 늘었고 월 100건 이상 그려진 캐릭터도 29명에서 421명으로 늘었다. 반면 월 점유율 0.1% 이상의 자리는 268~288개에 머물렀다(Danbooru, 2016년 이후). 신규 캐릭터가 "자리를 얻었는가"는 월 점유율 0.1% 이상 여부로 판단하고, 그림 수는 시장 성장분을 뺀 뒤에 해석한다.</div></li>
+      <li><span>02</span><div><b>첫 3개월은 최고 순위보다 머문 기간으로 본다.</b> 첫 3개월 내내 순위권에 있던 캐릭터는 24~28%가 이후 1년도 지켰고, 두 달이면 2~6%, 한 달이면 0.8%였다. 출시 직후의 순위가 높아도 다음 달에 빠지면 오래 가기 어렵다. 따라서 노출과 이벤트를 첫 주에 몰지 않고 3개월에 나누어 배치하고, 3개월째에 후속 투자의 우선순위를 정한다. 20위 안에 들지 못하였어도 3개월을 채운 캐릭터는 후보에 남긴다. "20위 안"만으로 자르면 유지될 캐릭터의 24~45%를 놓친다. 같은 순위의 의미는 해마다 달랐으므로(20위 이내의 유지 비율 Danbooru 0~31.4%) 기준은 최근 2~3년 자료로 매년 다시 맞춘다.</div></li>
       <li><span>03</span><div><b>작품 점유율과 함께 세대 지표를 둔다.</b> 같은 점유율 하락이라도 원신형(신규 캐릭터 한 명의 힘 감소)과 블루 아카이브형(초기 캐릭터가 버티고 신규 캐릭터가 새 관심을 끌지 못함)은 대응이 다르다. 세대별 몫(초기·중간·최근 캐릭터), 신규 캐릭터의 첫 6개월 점유율, 작품 안 상위 3명 비중을 분기마다 함께 본다. 상위 3명 비중이 오르고 신규 캐릭터의 첫 6개월 점유율이 내려가면 작품의 후기 단계로 들어선 신호로 읽는다(함대 컬렉션 상위 3명 비중 10.7% → 51.4%).</div></li>
       <li><span>04</span><div><b>정점 뒤 6개월의 공급을 끊지 않는다.</b> 하락이 시작된 캐릭터는 중앙값 6개월 뒤 순위권에서 사라졌고, 작품 단위 급등은 중앙값 2개월 만에 원래 수준으로 돌아왔다. 최근 12개월 중 순위권 개월 수가 6개월 미만으로 떨어지는 시점을 하락 신호로 두고, 그 뒤 6개월 안에 신규 의상, 스토리 재등장, 협업 같은 공급을 배치한다.</div></li>
       <li><span>05</span><div><b>새 매체로의 확장은 작은 IP에서 효과가 크다.</b> TV 애니메이션 방영은 급등과 우연보다 3~7배 자주 겹쳤으나, 게임의 애니메이션화가 점유율을 늘린 정도는 방영 전 몫이 작았던 작품(샤이니 컬러즈 3.09배, 소녀전선 2.50배)에서 컸고 이미 큰 작품(블루 아카이브 0.87배)에서는 작았다. 후속작 출시도 IP 전체를 다시 끌어올렸다(명일방주: 엔드필드 2.53배). 대형 IP의 애니메이션은 점유율 확대보다 기존 캐릭터의 유지 수단으로 기대치를 잡는 것이 현실적이다.</div></li>
@@ -1392,8 +1413,8 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
       <li><span>09</span><div><b>검색량보다 창작량을 본다.</b> 장기 유지와의 상관은 Pixiv 일간 랭킹(0.37)에서 가장 높았고 구글 트렌드 검색량(−0.18)에서는 나타나지 않았다. 신규 캐릭터의 화제성은 검색량으로, 장기성은 팬 창작물의 양으로 판단한다.</div></li>
     </ol></div>
 <h3 class="subh">5.4 한계와 향후 과제</h3>
-    <p class="body">본 연구의 인기 지표는 그림 수와 순위에 한정되며, 조회수나 북마크처럼 보는 사람의 관심과 중국어권·한국어권 플랫폼의 자료를 포함하지 못하였다. H1은 Danbooru와 Pixiv 랭킹에서 지지되었지만, 판정 기준을 결과를 본 뒤 구간 평탄성에서 공급 대비로 바꾸었고(2.4절) 원래 기준으로는 Pixiv가 유보였다. 또한 두 사이트 모두 일본·영어권 그림 사이트이므로, 이 결론을 다른 형태의 관심이나 다른 지역으로 일반화하는 데에는 신중하여야 한다. 캐릭터 속성은 팬 그림의 태그로 판정하였다. 같은 작품 안 비교로 안착에 대한 속성의 효과는 대부분 작품의 효과였음을 확인하였으나, 시기별 속성 구성의 변화가 작품 교체의 결과인지 선호의 변화인지는 아직 분리하지 못하였다. 최근 2~3년의 집단은 관측 기간이 짧아 안착 여부와 궤적 유형이 바뀔 수 있다. 또한 모든 결과는 관찰 자료의 연관성이며, 초기 순위나 공급 방식이 장기 안착의 원인이라고 단정할 수 없다.</p>
-    <p class="body">향후 연구는 4.12절의 세 가지 예측을 검증하는 방향으로 진행할 수 있다. 첫째, 조회수와 북마크 자료로 보는 쪽의 관심에도 같은 크기의 상한이 있는지 확인한다. 둘째, 같은 IP 안에서 게임화나 정기 업데이트 전후의 하락 속도를 비교하여 공급 방식의 효과를 추정한다. 셋째, 작품 안 세대 지표(상위 3명 비중, 신규 캐릭터의 첫 6개월 점유율)가 작품 점유율의 하락을 앞서는지 더 많은 작품으로 검증한다. 이와 함께 일정표로 설명되지 않는 급등의 원인을 밈, 성우, 굿즈·협업 일정과 대조하고, 작가 단위 자료로 소수 다작 작가의 영향을 확인하며, 같은 작품 안 비교를 정점 높이와 하락 속도로 넓혀 속성 구성의 변화를 해석할 필요가 있다.</p>
+    <p class="body">본 연구의 인기 지표는 그림 수와 순위에 한정되며, 조회수나 북마크처럼 보는 사람의 관심과 중국어권·한국어권 플랫폼의 자료를 포함하지 못하였다. H1의 판정 기준은 결과를 본 뒤 두 차례 바뀌었고(2.4절), 현재 기준의 가상 시장도 공급이 새 캐릭터로만 늘어난다는 가정에 기대고 있다. 또한 두 사이트 모두 일본·영어권 그림 사이트이므로, 이 결론을 다른 형태의 관심이나 다른 지역으로 일반화하는 데에는 신중하여야 한다. 캐릭터 속성은 팬 그림의 태그로 판정하였다. 같은 작품 안 비교로 안착에 대한 속성의 효과는 대부분 작품의 효과였음을 확인하였으나, 시기별 속성 구성의 변화가 작품 교체의 결과인지 선호의 변화인지는 아직 분리하지 못하였다. 최근 2~3년의 집단은 관측 기간이 짧아 안착 여부와 궤적 유형이 바뀔 수 있다. 또한 모든 결과는 관찰 자료의 연관성이며, 초기 순위나 공급 방식이 장기 안착의 원인이라고 단정할 수 없다.</p>
+    <p class="body">향후 연구는 4.12절의 세 가지 예측을 검증하는 방향으로 진행할 수 있다. 첫째, 보는 쪽의 관심을 나타내는 자료에서도 자리가 가상 시장보다 느리게 늘어나는지, 그리고 Danbooru의 정체가 앞으로도 이어지는지 확인한다. 둘째, 같은 IP 안에서 게임화나 정기 업데이트 전후의 하락 속도를 비교하여 공급 방식의 효과를 추정한다. 셋째, 작품 안 세대 지표(상위 3명 비중, 신규 캐릭터의 첫 6개월 점유율)가 작품 점유율의 하락을 앞서는지 더 많은 작품으로 검증한다. 이와 함께 일정표로 설명되지 않는 급등의 원인을 밈, 성우, 굿즈·협업 일정과 대조하고, 작가 단위 자료로 소수 다작 작가의 영향을 확인하며, 같은 작품 안 비교를 정점 높이와 하락 속도로 넓혀 속성 구성의 변화를 해석할 필요가 있다.</p>
 
   </div>
 </section>
@@ -1470,7 +1491,7 @@ footer::after{content:"CAPACITY";display:block;text-align:center;font:900 clamp(
 
 </main>
 <footer><div class="wrap">
-  <div><b>Character Capacity Report</b><br>중간 보고서 · 2026-12-21 빌드</div>
+  <div><b>Character Capacity Report</b><br>중간 보고서 · 2026-12-22 빌드</div>
   <div>기간 2014-12 ~ 2026-11 · 144개월 · UTC<br><span id="st-sites">사이트 —</span></div>
 </div></footer>
 
@@ -1558,7 +1579,7 @@ function renderAbstract(){
   $('abs-figs').innerHTML = [
     [`${last.mean.toFixed(0)}<small>명</small>`, `${last.from} 이후 Danbooru 유효 캐릭터 수의 평균(연 기울기 ${fmtSlope(last.slope)}, 평탄 판정)`],
     [`268~288<small>명</small>`, `2016년 이후 매달 전체 그림의 0.1% 이상을 차지한 캐릭터 수(같은 기간 그림 총량은 2019년 대비 5.0배)`],
-    el.threshold ? [`${el.threshold.beta.toFixed(2)} <small>vs</small> ${el.eff_n.beta.toFixed(2)}`, `자료량이 1% 증가할 때 진입 문턱은 ${el.threshold.beta.toFixed(2)}%, 유효 캐릭터 수는 ${el.eff_n.beta.toFixed(2)}% 증가(탄력성)`] : null
+    [`438 <small>대</small> 706<small>명</small>`, `12년 뒤 Danbooru의 실제 유효 캐릭터 수와 한계가 없는 가상 시장(첫해 기준)의 예상치`]
   ].filter(Boolean).map(([f,l]) => `<div><div class="fig">${f}</div><div class="figl">${esc(l)}</div></div>`).join('');
   $('abs-verdicts').innerHTML = S.sum.sites.map(s => { const v = verdictKo(s.verdict);
     return `<div class="vc"><div class="site">${esc(s.name)}</div><div class="meta">${esc(s.region)} · 깊이 ${s.depth}</div>
@@ -1610,7 +1631,7 @@ const MM = {
 };
 function renderResults(){
   const s = site(S.site), ser = s.series[S.metric], v = verdictKo(s.verdict);
-  $('r-title').textContent = `3.13.1 사이트별 결과: ${s.name} ${METRIC[S.metric]}의 장기 추세(${SV[ser.verdict]})`;
+  $('r-title').textContent = `사이트별 결과: ${s.name} ${METRIC[S.metric]}의 장기 추세(${SV[ser.verdict]})`;
   $('r-fig').textContent = `${$('r-fig').dataset.n} · ${s.name}`; $('r-sub').textContent = `${METRIC[S.metric]} 월별 추이와 변화 구간`;
   const ch = $('r-verdict'); ch.className = 'vt ' + (v.ref ? '' : v.cls); ch.textContent = '사이트 종합 ' + v.text + (v.ref ? ' · 참고용' : '');
   drawSeries('c-main', S.site, S.metric, S.layer, false);
@@ -2592,7 +2613,7 @@ async function renderSeats(){
   const mn = Math.min(...a.slice(2)), mx = Math.max(...a.slice(2));
   $('seat-interp').innerHTML = S.seat2 === 'pixiv_ranking'
     ? `Pixiv 랭킹에서 점유율 ${lab(k1).slice(4)}인 캐릭터 수는 ${ys[0]}년 ${a[0]}명, ${ys[last]}년 ${a[last]}명으로 ${Math.min(...a)}~${Math.max(...a)}명 사이에서 움직였다. 그러나 Pixiv 랭킹은 하루 상위 100개 작품만 기록하므로 게시물 총량 자체가 거의 고정되어 있고, 게시물 수 기준의 선도 같은 이유로 총량을 따라 오르지 않는다. 따라서 Pixiv 랭킹의 두 그림은 자리 수의 상한을 판정하는 근거라기보다, 고정된 칸 안에서 캐릭터가 얼마나 넓게 나뉘어 있는지를 보여 주는 보조 자료로 읽어야 한다. 이 때문에 Pixiv의 본 판정(3.6.1절)은 그림 총량이 아니라 순위에 오른 캐릭터 수를 공급으로 삼았다.`
-    : `왼쪽 그림에서 월 점유율 0.1% 이상인 캐릭터 수는 ${ys[0]}년 ${a[0]}명에서 2016년 이후 ${mn}~${mx}명 범위에 머물렀다. 기준을 0.5%로 높이면 그 수는 ${D.seats[k3][0]}명에서 ${D.seats[k3][last]}명으로 오히려 줄었다. 반면 오른쪽 그림에서 월 ${lab(p1)} 그려진 캐릭터 수는 2019년 ${b[i19]}명에서 ${ys[last]}년 ${b[last]}명으로 늘었다. 같은 기간 상위 1,000명의 월 게시물 합계는 ${t[i19].toLocaleString()}건에서 ${t[last].toLocaleString()}건으로 ${(t[last] / t[i19]).toFixed(1)}배가 되었다. 즉 게시물이 늘면 일정 건수를 넘는 캐릭터는 함께 늘지만, 전체에서 일정한 몫을 차지하는 캐릭터의 수는 늘지 않았다. 늘어난 그림은 새로운 자리를 만들지 않고 기존의 자리를 더 많은 그림으로 채운 것이다. 이는 H1의 예측과 일치하며, 고정 순위의 진입 문턱 상승(100위 월 75건에서 239건)이 자리의 제한보다는 총량 증가의 결과에 가깝다는 점도 함께 보여 준다.`;
+    : `왼쪽 그림에서 월 점유율 0.1% 이상인 캐릭터 수는 ${ys[0]}년 ${a[0]}명에서 2016년 이후 ${mn}~${mx}명 범위에 머물렀다. 기준을 0.5%로 높이면 그 수는 ${D.seats[k3][0]}명에서 ${D.seats[k3][last]}명으로 오히려 줄었다. 반면 오른쪽 그림에서 월 ${lab(p1)} 그려진 캐릭터 수는 2019년 ${b[i19]}명에서 ${ys[last]}년 ${b[last]}명으로 늘었다. 같은 기간 상위 1,000명의 월 게시물 합계는 ${t[i19].toLocaleString()}건에서 ${t[last].toLocaleString()}건으로 ${(t[last] / t[i19]).toFixed(1)}배가 되었다. 즉 게시물이 늘면 일정 건수를 넘는 캐릭터는 함께 늘지만, 전체에서 일정한 몫을 차지하는 캐릭터의 수는 늘지 않았다. 늘어난 그림은 새로운 자리를 만들지 않고 기존의 자리를 더 많은 그림으로 채운 것이다. 한계가 없는 가상 시장에서는 0.1% 이상인 캐릭터가 같은 기간 259명에서 328명으로 늘었어야 하지만 실제로는 256명에서 278명으로 늘어(첫 12개월과 마지막 12개월 평균, 3.6.1절), 이 정체는 분포의 모양만으로 설명되지 않는다. 이는 H1의 예측과 같은 방향이며, 고정 순위의 진입 문턱 상승(100위 월 75건에서 239건)이 자리의 제한보다는 총량 증가의 결과에 가깝다는 점도 함께 보여 준다.`;
 }
 async function renderH2(){
   const H = await hypD(), sk = S.h2s || 'danbooru', D = H[sk].h2, ms = H[sk].months.slice(1);
@@ -2605,7 +2626,61 @@ async function renderH2(){
   $('t-h2').innerHTML = '<thead><tr><th>사이트</th><th class="n">자리 기준</th><th class="n">월평균 자리 수</th><th class="n">변동계수</th><th class="n">월평균 진입</th><th class="n">월평균 이탈</th><th class="n">진입·이탈 상관(95% 범위)</th><th class="n">신규·기존 게시물 변화 상관</th></tr></thead><tbody>'
     + SITES2.map(([k, n]) => { const x = H[k].h2; return `<tr><td>${n}</td><td class="n">${(x.seat * 100).toFixed(1)}% 이상</td><td class="n">${x.seats_mean}</td><td class="n">${x.seats_cv}%</td><td class="n">${x.e_mean}</td><td class="n">${x.x_mean}</td><td class="n">${x.r.toFixed(3)} (${ci(x.ci)}), p ${fp(x.p)}</td><td class="n">${x.abs_r.toFixed(3)}, p ${fp(x.abs_p)}</td></tr>`; }).join('') + '</tbody>';
   const d = H.danbooru.h2, q = H.pixiv_ranking.h2;
-  $('h2-interp').innerHTML = `Danbooru에서 점유율 0.1% 이상의 자리는 월평균 ${d.seats_mean}개였고 변동계수는 ${d.seats_cv}%에 그쳤다. 매달 평균 ${d.e_mean}명이 새로 자리를 얻고 ${d.x_mean}명이 자리를 잃었으며, 두 수의 상관은 ${d.r.toFixed(3)}(95% 범위 ${ci(d.ci)})으로 진입이 많은 달에 이탈도 많았다. 칸 수를 고정하지 않았는데도 진입과 이탈이 짝을 이룬다는 것은 자리 수가 일정하게 유지되는 힘이 있음을 뜻하며, H1과 H2를 함께 지지한다.</p><p>그러나 같은 질문을 게시물의 절대 수로 물으면 답이 달라진다. 신규 캐릭터의 게시물이 늘어난 달에 기존 캐릭터의 게시물이 줄어드는 관계는 나타나지 않았다(상관 ${d.abs_r.toFixed(3)}). 새 캐릭터는 기존 캐릭터의 그림을 빼앗는 것이 아니라, 늘어나는 전체 그림 가운데 몫을 나누어 가지는 방식으로 자리를 얻는다. 따라서 H2는 몫 기준에서 지지되고 절대량 기준에서 기각된다. Pixiv 랭킹에서는 진입과 이탈의 상관이 ${q.r.toFixed(3)}(p ${fp(q.p)})로 유의하지 않았고 자리 수의 변동계수도 ${q.seats_cv}%로 컸다. 절대량 기준의 음의 상관(${q.abs_r.toFixed(3)})은 랭킹의 칸이 고정되어 있어 한 캐릭터의 증가가 다른 캐릭터의 감소로 기계적으로 이어지기 때문이므로 교체의 증거로 쓰지 않았다.`;
+  $('h2-interp').innerHTML = `Danbooru에서 점유율 0.1% 이상의 자리는 월평균 ${d.seats_mean}개였고 변동계수는 ${d.seats_cv}%에 그쳤다. 매달 평균 ${d.e_mean}명이 새로 자리를 얻고 ${d.x_mean}명이 자리를 잃었으며, 두 수의 상관은 ${d.r.toFixed(3)}(95% 범위 ${ci(d.ci)})으로 진입이 많은 달에 이탈도 많았다. 칸 수를 고정하지 않았는데도 진입과 이탈이 짝을 이룬다는 것은 자리 수가 일정하게 유지되는 힘이 있음을 뜻하며, H2를 지지하고 H1과도 어긋나지 않는다.</p><p>그러나 같은 질문을 게시물의 절대 수로 물으면 답이 달라진다. 신규 캐릭터의 게시물이 늘어난 달에 기존 캐릭터의 게시물이 줄어드는 관계는 나타나지 않았다(상관 ${d.abs_r.toFixed(3)}). 새 캐릭터는 기존 캐릭터의 그림을 빼앗는 것이 아니라, 늘어나는 전체 그림 가운데 몫을 나누어 가지는 방식으로 자리를 얻는다. 따라서 H2는 몫 기준에서 지지되고 절대량 기준에서 기각된다. Pixiv 랭킹에서는 진입과 이탈의 상관이 ${q.r.toFixed(3)}(p ${fp(q.p)})로 유의하지 않았고 자리 수의 변동계수도 ${q.seats_cv}%로 컸다. 절대량 기준의 음의 상관(${q.abs_r.toFixed(3)})은 랭킹의 칸이 고정되어 있어 한 캐릭터의 증가가 다른 캐릭터의 감소로 기계적으로 이어지기 때문이므로 교체의 증거로 쓰지 않았다.`;
+}
+/* ---------- no-limit market, chance variation, landmark check (3.6.1, 3.13, 3.22.1) ---------- */
+let RIG = null;
+const rigD = async () => RIG || (RIG = await getJSON('data/rigor.json'));
+const pv = (x, d = 2) => { const t = Math.abs(x).toFixed(d); return (x < 0 && +t ? '−' : '') + t; };
+async function renderNull(){
+  const D = (await rigD()).h1[S.nls], B = D.bases[S.nlb].null;
+  const keys = Object.keys(D.observed), lab = k => k === 'seats' ? '0.1% 이상' : '상위 ' + k.slice(3) + '위';
+  const rows = keys.map(k => ({k, o:D.observed[k], n:B[k]}));
+  const all = rows.flatMap(r => [r.o.e[1], r.o.e[2], r.n.lo, r.n.hi]).concat(0);
+  const band = isLight() ? 'rgba(80,85,127,.26)' : 'rgba(185,189,249,.28)';
+  chart('c-null').setOption(base({grid:{left:84, right:28, top:36, bottom:44}, legend:legendOn(),
+    xAxis:Object.assign({type:'value', min:Math.floor(Math.min(...all) * 10) / 10, max:Math.ceil(Math.max(...all) * 10) / 10}, AX, {axisLabel:Object.assign({}, AX.axisLabel, {formatter:v => pv(v, 1) + '%'})}),
+    yAxis:Object.assign({type:'category', inverse:true, data:keys.map(lab)}, AX, {splitLine:{show:false}}),
+    tooltip:Object.assign({}, TIP, {trigger:'axis', axisPointer:{type:'shadow'}, formatter:ps => { const r = rows[ps[0].dataIndex];
+      return `<b>${lab(r.k)}</b><br>실제 ${pv(r.o.e[0])}% (${pv(r.o.e[1])} ~ ${pv(r.o.e[2])})<br>가상 시장 ${pv(r.n.lo)} ~ ${pv(r.n.hi)}%`; }}),
+    series:[
+      {name:'한계가 없는 가상 시장', type:'custom', itemStyle:{color:band}, data:rows.map((r, i) => [r.n.lo, i, r.n.hi]), encode:{x:[0, 2], y:1},
+        renderItem:(p, api) => { const a = api.coord([api.value(0), api.value(1)]), b = api.coord([api.value(2), api.value(1)]), h = Math.min(30, api.size([0, 1])[1] * .55);
+          return {type:'rect', shape:{x:a[0], y:a[1] - h / 2, width:Math.max(2, b[0] - a[0]), height:h, r:4}, style:{fill:band}}; }},
+      {name:'실제 자료', type:'custom', itemStyle:{color:CAT[1]}, data:rows.map((r, i) => [r.o.e[0], i, r.o.e[1], r.o.e[2]]), encode:{x:[0, 2, 3], y:1}, z:5,
+        renderItem:(p, api) => { const y = api.value(1), c = api.coord([api.value(0), y]), a = api.coord([api.value(2), y]), b = api.coord([api.value(3), y]);
+          return {type:'group', children:[{type:'line', shape:{x1:a[0], y1:a[1], x2:b[0], y2:b[1]}, style:{stroke:CAT[1], lineWidth:2}}, {type:'circle', shape:{cx:c[0], cy:c[1], r:6}, style:{fill:CAT[1]}}]}; }}]}), true);
+  $('t-null').innerHTML = '<thead><tr><th>기준</th><th class="n">실제 자리 수<br>(첫해 → 마지막 해)</th><th class="n">가상 시장의 자리 수</th><th class="n">실제 탄력성<br>[95% 범위]</th><th class="n">가상 시장 범위</th><th>비교</th></tr></thead><tbody>'
+    + rows.map(r => { const o = r.o.e, n = r.n, c = o[2] < n.lo ? '<b>뚜렷하게 느림</b>' : o[1] > n.hi ? '<b>뚜렷하게 빠름</b>' : '구분되지 않음';
+      return `<tr><td>${lab(r.k)}</td><td class="n">${r.o.first.toFixed(1)} → ${r.o.last.toFixed(1)}</td><td class="n">${n.first.toFixed(1)} → ${n.last.toFixed(1)}</td><td class="n">${pv(o[0])} [${pv(o[1])}, ${pv(o[2])}]</td><td class="n">${pv(n.lo)} ~ ${pv(n.hi)}</td><td>${c}</td></tr>`; }).join('') + '</tbody>';
+}
+async function renderH3n(){
+  const A = (await rigD()).h3, D = A[S.h3ns], mob = innerWidth < 700;
+  const g = mob ? [{left:44, right:16, top:44, height:'33%'}, {left:44, right:16, bottom:30, height:'33%'}] : [{left:44, width:'43%', top:44, bottom:32}, {right:20, width:'43%', top:44, bottom:32}];
+  const parts = [['short', '단기 (2개월 이하)'], ['long', '장기 (12개월 이상)']];
+  const lim = k => { const m = D[k].mean, d = 2 * Math.sqrt(m); return [Math.max(0, m - d), m + d]; };
+  const band = isLight() ? 'rgba(80,85,127,.18)' : 'rgba(185,189,249,.20)';
+  chart('c-h3n').setOption(base({grid:g,
+    title:parts.map(([k, n], i) => ({text:n, left:mob ? 8 : (i ? '53%' : 8), top:mob ? (i ? '49%' : 4) : 6, textStyle:{color:'#dfe1fb', fontSize:14, fontFamily:FONT}})),
+    xAxis:parts.map((p, i) => Object.assign({type:'category', gridIndex:i, data:D.years}, AX, {splitLine:{show:false}, axisLabel:Object.assign({}, AX.axisLabel, {formatter:v => "'" + v.slice(2)})})),
+    yAxis:parts.map((p, i) => Object.assign({type:'value', gridIndex:i}, AX)),
+    tooltip:Object.assign({}, TIP, {trigger:'item', formatter:p => { const k = parts[p.seriesIndex][0], [a, b] = lim(k); return `<b>${p.name}년 진입</b><br>${parts[p.seriesIndex][1]} ${p.value}명<br>우연 범위 ${a.toFixed(1)} ~ ${b.toFixed(1)}명`; }}),
+    series:parts.map(([k], i) => { const [a, b] = lim(k); return {type:'bar', xAxisIndex:i, yAxisIndex:i, barMaxWidth:26,
+      data:D[k].values.map(v => ({value:v, itemStyle:{color:v < a || v > b ? CAT[2] : CAT[0], borderRadius:[4,4,0,0]}})),
+      label:{show:true, position:'top', color:'#dfe1fb', fontSize:12}, markArea:{silent:true, itemStyle:{color:band}, data:[[{yAxis:a}, {yAxis:b}]]}}; })}), true);
+  $('t-h3n').innerHTML = '<thead><tr><th>사이트</th><th>구분</th><th class="n">연평균</th><th class="n">실제 변동</th><th class="n">우연만으로 생기는 변동</th><th class="n">우연을 뺀 변동</th></tr></thead><tbody>'
+    + SITES2.map(([s, n]) => parts.map(([k, l]) => `<tr><td>${n}</td><td>${l}</td><td class="n">${A[s][k].mean.toFixed(1)}명</td><td class="n">${A[s][k].cv.toFixed(1)}%</td><td class="n">${A[s][k].poisson_cv.toFixed(1)}%</td><td class="n"><b>${A[s][k].excess_cv.toFixed(1)}%</b></td></tr>`).join('')).join('') + '</tbody>';
+}
+async function renderH4(){
+  const A = (await rigD()).h4, D = A[S.h4s];
+  const bar = (id, o, f) => { const ks = Object.keys(o); chart(id).setOption(base({grid:{left:48, right:16, top:28, bottom:36},
+    xAxis:Object.assign({type:'category', data:ks.map(f)}, AX, {splitLine:{show:false}}), yAxis:Object.assign({type:'value'}, AX, {axisLabel:Object.assign({}, AX.axisLabel, {formatter:'{value}%'})}),
+    tooltip:Object.assign({}, TIP, {trigger:'item', formatter:p => `<b>${p.name}</b><br>이후 1년 유지 ${p.value}%<br>캐릭터 ${o[ks[p.dataIndex]].n}명`}),
+    series:[{type:'bar', barMaxWidth:56, data:ks.map(k => o[k].rate), itemStyle:{color:CAT[0], borderRadius:[4,4,0,0]}, label:{show:true, position:'top', color:'#dfe1fb', fontSize:13, fontWeight:700, formatter:'{c}%'}}]}), true); };
+  bar('c-h4m', D.by_months, k => k + '개월'); bar('c-h4r', D.bands, k => k === '61+' ? '61위 이하' : k.replace('-', '~') + '위');
+  $('h4-title').textContent = `${SN2[S.h4s]} · 전체 AUC ${D.auc.toFixed(2)} (95% 범위 ${D.auc_ci[0].toFixed(2)}~${D.auc_ci[1].toFixed(2)}), 유지 비율 ${D.base}%`;
+  $('t-h4').innerHTML = '<thead><tr><th>검증 연도</th><th class="n">기준을 만든 캐릭터</th><th class="n">검증 캐릭터 (유지 비율)</th><th class="n">AUC</th><th class="n">3개월 안 20위 이내의 유지 비율</th><th class="n">게임 원작 효과 (오즈비)</th></tr></thead><tbody>'
+    + D.years.map(y => `<tr><td>${y.year}</td><td class="n">${y.n_train}명</td><td class="n">${y.n_test}명 (${y.base}%)</td><td class="n"><b>${y.auc.toFixed(2)}</b></td><td class="n">${y.top20.toFixed(1)}%</td><td class="n">${Math.exp(y.coef_game).toFixed(1)}배</td></tr>`).join('') + '</tbody>';
 }
 async function renderH5(){
   const H = await hypD(), sk = S.h5s || 'danbooru', D = H[sk].h5;
@@ -2617,7 +2692,7 @@ async function renderH5(){
     series:[{name:'대형 신작 소속', type:'bar', stack:'a', data:D.from_new, barMaxWidth:28, itemStyle:{color:CAT[0]}},
             {name:'그 밖의 캐릭터', type:'bar', stack:'a', data:rest, barMaxWidth:28, itemStyle:{color:'rgba(124,134,246,.35)', borderRadius:[4,4,0,0]}}]}), true);
   const d = H.danbooru.h5, p = H.pixiv_ranking.h5, mxI = d.settled.indexOf(Math.max(...d.settled));
-  $('h5-interp').innerHTML = `Danbooru에서 장기 안착 캐릭터가 가장 많았던 진입 연도는 ${d.years[mxI]}년(${d.settled[mxI]}명)이었고, 그 가운데 ${d.from_new[mxI]}명이 그 무렵 처음 순위권에 든 대형 작품의 캐릭터였다. 대형 신작 출신의 장기 캐릭터는 2017~2022년에 몰려 있었으며, 이는 원신, 블루 아카이브, 우마무스메, 홀로라이브 등이 순위권에 처음 들어온 시기와 겹친다. 그러나 연도별로 보면 대형 신작 출신 장기 캐릭터 수와 전체 장기 캐릭터 수의 순위 상관은 Danbooru ${d.rho}(p=${d.p}), Pixiv 랭킹 ${p.rho}(p=${p.p})로 모두 유의하지 않았다. Danbooru 2015~2016년처럼 대형 신작이 없던 해에도 장기 캐릭터는 30명 안팎 나왔다. 대형 작품은 장기 캐릭터의 중요한 공급원이지만, 그것만으로 해마다의 공급량이 결정되지는 않는다. 연도 수가 12개로 적어 검정력이 낮다는 점을 고려하여 H5는 부분 지지로 판정한다. 같은 대형 작품 안에서도 신규 캐릭터의 힘이 크게 다를 수 있으므로, 다음 절에서는 작품 안을 세대별로 나누어 본다.`;
+  $('h5-interp').innerHTML = `Danbooru에서 장기 안착 캐릭터가 가장 많았던 진입 연도는 ${d.years[mxI]}년(${d.settled[mxI]}명)이었고, 그 가운데 ${d.from_new[mxI]}명이 그 무렵 처음 순위권에 든 대형 작품의 캐릭터였다. 대형 신작 출신의 장기 캐릭터는 2017~2022년에 몰려 있었으며, 이는 원신, 블루 아카이브, 우마무스메, 홀로라이브 등이 순위권에 처음 들어온 시기와 겹친다. 그러나 연도별로 보면 대형 신작 출신 장기 캐릭터 수와 전체 장기 캐릭터 수의 순위 상관은 Danbooru ${d.rho}(p=${d.p}), Pixiv 랭킹 ${p.rho}(p=${p.p})로 모두 유의하지 않았다. Danbooru 2015~2016년처럼 대형 신작이 없던 해에도 장기 캐릭터는 30명 안팎 나왔다. 대형 작품은 장기 캐릭터의 중요한 공급원이지만, 그것만으로 해마다의 공급량이 결정되지는 않는다. 연도 수가 12개로 적어 관계가 있더라도 찾아내기 어려운 자료이므로, 관계가 없다고 단정할 수도 없다. 이에 따라 H5는 유보로 판정한다. 같은 대형 작품 안에서도 신규 캐릭터의 힘이 크게 다를 수 있으므로, 다음 절에서는 작품 안을 세대별로 나누어 본다.`;
 }
 const KIND = {new:'신규 캐릭터 견인형', old:'기존 캐릭터 유지형', mixed:'혼합형'};
 async function renderMajor(){
@@ -2667,6 +2742,11 @@ function initMajor(){
   S.seat2 = 'danbooru'; S.h2s = 'danbooru'; S.h5s = 'danbooru'; S.mjs = 'danbooru'; S.mjip = 'blue_archive';
   seg('st-site2', S.seat2, v => { S.seat2 = v; renderSeats(); }, SITES2);
   seg('h2-site', S.h2s, v => { S.h2s = v; renderH2(); }, SITES2);
+  S.nls = 'danbooru'; S.nlb = 'first'; S.h3ns = 'danbooru'; S.h4s = 'danbooru';
+  seg('nl-site', S.nls, v => { S.nls = v; renderNull(); }, SITES2);
+  seg('nl-base', S.nlb, v => { S.nlb = v; renderNull(); }, [['first', '첫 12개월'], ['2019', '2019년']]);
+  seg('h3n-site', S.h3ns, v => { S.h3ns = v; renderH3n(); }, SITES2);
+  seg('h4-site', S.h4s, v => { S.h4s = v; renderH4(); }, SITES2);
   seg('h5-site', S.h5s, v => { S.h5s = v; renderH5(); }, SITES2);
   seg('mj-site', S.mjs, v => { S.mjs = v; renderMajor(); }, SITES2);
   $('mj-ip').addEventListener('change', e => { S.mjip = e.target.value; renderMajor(); });
@@ -3339,7 +3419,7 @@ function toggleTheme(){
   if (S.sum && R[cur]) R[cur]();
   if (cur === 'results' && window.LG) LG.render();
 }
-const R = {explore:() => { renderCX(); renderExplore(); }, abstract:renderAbstract, methods:renderData, results:async () => { renderComp(); renderIpp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); renderHist(); renderTraitOut(); renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); renderDeep(); renderEv(); renderConc(); renderGenre(); renderAxes(); renderRb(); renderSeats(); renderH2(); renderH5(); renderMajor(); renderSK(); renderCT(); }};
+const R = {explore:() => { renderCX(); renderExplore(); }, abstract:renderAbstract, methods:renderData, results:async () => { renderComp(); renderIpp(); renderResults(); renderCompare(); renderNames(); renderCharLife(); renderHist(); renderTraitOut(); renderCases(); await renderMarket(); renderLifeGroups(); renderPatterns(); await renderCross(); await renderClasses(); renderLinked(); renderDeep(); renderEv(); renderConc(); renderGenre(); renderAxes(); renderRb(); renderNull(); renderSeats(); renderH2(); renderH3n(); renderH4(); renderH5(); renderMajor(); renderSK(); renderCT(); }};
 let cur = null;
 function route(){
   const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'abstract';
@@ -3365,7 +3445,37 @@ function buildToc(){
   });
   document.addEventListener('click', e => { const t = e.target.closest('.tocbtn'); if (t){ const box = t.parentElement, o = box.classList.toggle('open'); t.setAttribute('aria-expanded', String(o)); t.querySelector('span').textContent = o ? '▴' : '▾'; return; }
     const g = e.target.closest('[data-go]'); if (!g) return;
-    const el = document.getElementById('sec-' + g.dataset.go.replace(/\./g, '-')); if (el) { e.preventDefault(); el.scrollIntoView({behavior:'smooth', block:'start'}); } });
+    e.preventDefault(); goSec(g.dataset.go, !g.closest('.toc')); });
+  $('backbtn').onclick = () => { const p = BACK.pop(); $('backbtn').hidden = !BACK.length; if (!p) return;
+    if (p.v !== cur) { location.hash = p.v; settle(() => scrollTo({top:p.y, behavior:'instant'})); } else scrollTo({top:p.y, behavior:'smooth'}); };
+  const bar = $('readbar'); let tick = 0;
+  addEventListener('scroll', () => { if (tick) return; tick = requestAnimationFrame(() => { tick = 0; const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; }); }, {passive:true});
+  let lt = 0; const run = () => { lt = 0; linkRefs(document.querySelector('main')); };
+  new MutationObserver(() => { if (!lt) lt = setTimeout(run, 200); }).observe(document.querySelector('main'), {childList:true, subtree:true}); run();
+}
+/* "3.22.1절" in running text jumps to that section; the back button returns to the reading position */
+const BACK = [];
+const secEl = n => document.getElementById('sec-' + n.replace(/\./g, '-'));
+function settle(fn){ /* charts above the target keep changing the page height while they render, so re-aim until the user scrolls */
+  let n = 0, stop = false; const halt = () => { stop = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(k => addEventListener(k, halt, {once:true, passive:true}));
+  const t = () => { if (stop) return; fn(); if (++n < 16) setTimeout(t, 250); }; setTimeout(t, 60); }
+function goSec(n, remember){
+  const el = secEl(n); if (!el) return;
+  const v = el.closest('.view').dataset.view;
+  if (remember) { BACK.push({v:cur, y:scrollY}); if (BACK.length > 20) BACK.shift(); $('backbtn').hidden = false; }
+  if (v !== cur) { location.hash = v; settle(() => el.scrollIntoView({behavior:'instant', block:'start'})); }
+  else el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start'});
+}
+function linkRefs(root){
+  const re = /\d\.\d+(?:\.\d+)?(?:\s?[·~,]\s?\d\.\d+(?:\.\d+)?)*절/;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {acceptNode:t => re.test(t.nodeValue) && !t.parentElement.closest('button,a,h1,h2,h3,script,style,svg,.chart,[hidden]') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT});
+  const hits = []; while (w.nextNode()) hits.push(w.currentNode);
+  hits.forEach(t => { const f = document.createDocumentFragment(); let rest = t.nodeValue, m, any = false;
+    while ((m = rest.match(re))) { f.append(rest.slice(0, m.index));
+      m[0].split(/(\d\.\d+(?:\.\d+)?)/).forEach(p => { if (/^\d\.\d/.test(p) && secEl(p)) { const b = document.createElement('button'); b.type = 'button'; b.className = 'xref'; b.dataset.go = p; b.textContent = p; f.append(b); any = true; } else f.append(p); });
+      rest = rest.slice(m.index + m[0].length); }
+    f.append(rest); if (any) t.replaceWith(f); });
 }
 async function start(){
   buildToc();
@@ -3375,7 +3485,7 @@ async function start(){
     S.sum = await getJSON('data/summary.json', n => $('load').textContent = '불러오는 중 ' + (n/1024).toFixed(0) + ' KB');
   } catch(err){ $('load').textContent = '데이터를 불러오지 못했다: ' + err.message; return; }
   $('load').textContent = '';
-  S.sum.sites.forEach(x => { if (x.site === 'pixiv_ranking' && /^inconclusive/.test(x.verdict)) x.verdict = 'support'; });
+  S.sum.sites.forEach(x => { if (x.site === 'danbooru') x.verdict = 'support (partly)'; if (x.site === 'pixiv_ranking') x.verdict = 'inconclusive'; });
   lgStart().then(()=>{ if(cur==='results') LG.render(); }).catch(e=>console.error('legacy',e));
   S.sum.sites.sort((a,b) => a.reference_only - b.reference_only);
   if (typeof echarts === 'undefined'){ $('load').textContent = '차트 라이브러리를 불러오지 못했다.'; return; }
