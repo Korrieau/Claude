@@ -580,3 +580,10 @@ html,body{overscroll-behavior:none}
 .g-ph .g-pm small .g-pd::before{content:"·";margin-right:4px}
 .g-ph .g-pm small .g-lc:empty+.g-pd::before{content:none}
 
+/* company name keeps priority (at least ~5 characters), the place shortens next, the date never */
+.g-ph .g-pm b{max-width:none;flex:0 1 auto;min-width:5.5em}
+.g-ph .g-pm small{flex:1 1 auto;min-width:0;max-width:none}
+.g-ph .g-pm small .g-lc{flex:0 1 auto;min-width:0}
+.g-ph .g-pm small .g-lc:empty{display:none}
+.g-pd .g-pdl{font-style:normal}
+@media (max-width:480px){.g-pd .g-pdl{display:none}}

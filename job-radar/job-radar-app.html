@@ -1800,6 +1800,13 @@ html,body{overscroll-behavior:none}
 .g-ph .g-pm small .g-pd::before{content:"·";margin-right:4px}
 .g-ph .g-pm small .g-lc:empty+.g-pd::before{content:none}
 
+/* company name keeps priority (at least ~5 characters), the place shortens next, the date never */
+.g-ph .g-pm b{max-width:none;flex:0 1 auto;min-width:5.5em}
+.g-ph .g-pm small{flex:1 1 auto;min-width:0;max-width:none}
+.g-ph .g-pm small .g-lc{flex:0 1 auto;min-width:0}
+.g-ph .g-pm small .g-lc:empty{display:none}
+.g-pd .g-pdl{font-style:normal}
+@media (max-width:480px){.g-pd .g-pdl{display:none}}
 
 /*/GK-UI-CSS*/
 </style>
@@ -3083,12 +3090,25 @@ function bBase(){
   if(S.ko) L=L.filter(x=>x.sc.koWanted);
   return L;
 }
-function bTabs(){ return [["rec","추천"],["soon","마감 임박"],["new","새 공고"],["all","전체"]]; }
+function bTabs(){ return [["rec","추천"],["match","맞춤"],["soon","마감 임박"],["new","새 공고"],["all","전체"]]; }
+/* 맞춤 (user 2026-12-22): apply now with a real chance + close to what the user wants.
+   now: required experience ≤ 1 year; every unmet required language is Japanese below native, or Chinese at basic/learning level;
+   no other unmet required condition. wants: core role (roleTier 0) at an S or A company (tools/company_tiers.json). */
+function isMatch(x){ const j=x.j, sc=x.sc;
+  if(j.closed||sc.far) return false;
+  if(roleTier(j)!==0||!["S","A"].includes(COMPANY_TIERS[j.company_id])) return false;
+  if((needMonths(j).m||0)>12) return false;
+  return sc.reqs.every(r=>{ if(!(r.kind==="must"&&r.status==="no")) return true;
+    if(!(r.rule&&r.rule.type==="lang")) return false;
+    const any=r.rule.any||[], mn=r.rule.min||"원어민"; if(mn==="원어민") return false;
+    if(any.includes("ja")) return true;
+    return any.includes("zh")&&["기초","학습 중"].includes(mn); }); }
 function bPool(tab){
   const base=bBase(), open=base.filter(x=>!x.j.closed), weekAgo=new Date(Date.now()-7*864e5).toISOString().slice(0,10);
   if(tab==="saved"){ const gone=j=>!!j.closed||(daysLeft(j.deadline_date)??0)<0; return (S.allJobs||S.jobs).filter(j=>S.status[j.id]).map(j=>({j,sc:score(j)})).sort((a,b)=>(gone(a.j)-gone(b.j))||(a.j.deadline_date||"9999").localeCompare(b.j.deadline_date||"9999")); }
   if(tab==="soon") return open.filter(x=>{const d=daysLeft(x.j.deadline_date);return d!==null&&d>=0&&d<=21}).sort((a,b)=>a.j.deadline_date.localeCompare(b.j.deadline_date)||b.sc.total-a.sc.total);
   if(tab==="new") return open.filter(x=>(x.j.added||"")>=weekAgo).sort((a,b)=>(b.j.added||"").localeCompare(a.j.added||"")||b.sc.total-a.sc.total);
+  if(tab==="match") return open.filter(isMatch).sort((a,b)=>b.sc.total-a.sc.total);
   if(tab==="rec") return open.filter(x=>(x.sc.mustNo===0||(x.sc.total>=60&&x.sc.reqs.every(r=>!(r.kind==="must"&&r.status==="no")||(r.rule&&r.rule.type==="lang"&&(r.rule.min||"원어민")!=="원어민"))))&&!x.sc.far&&S.status[x.j.id]?.status!=="종료").sort((a,b)=>b.sc.total-a.sc.total);
   const s=S.sort||"fit";
   return base.sort(s==="new"?(a,b)=>(!!a.j.closed-!!b.j.closed)||(b.j.added||"").localeCompare(a.j.added||"")
@@ -3157,7 +3177,7 @@ function gArt(a){ return a?`style="--art:url('${esc(a)}')"`:""; }
 function gLangHtml(j){ const it=langItems(j).map(x=>gLangT(x.t)+(x.must?" 필수":"")), n=it.length;
   return n?esc(it.slice(0,2).join(" · "))+(n>2?` <i class="g-lm">+${n-2}</i>`:""):"언어 조건 없음"; }
 function gPost(j,sc){ const posted=j.added||j.posted, lk=gLangOk(j), D=gDl(j), a=artInfo(j).src, yr=gYears(j).replace(/^경력\s*/,"")||"무관", w=S.watch.find(x=>x.id===j.company_id);
-  return `<header class="g-ph">${gLogo(j.company_id,j.company,"sm")}<span class="g-pm"><b><span>${esc(shortName(j.company)||"회사 미상")}</span>${w?'<i class="g-ver" aria-label="관심 회사"></i>':""}</b><small><span class="g-lc">${esc(gLoc(j))}</span>${posted?`<span class="g-pd">${gMD(posted)} 등록</span>`:""}</small><em class="g-dd ${D.c}">${esc(D.b)}</em></span></header>
+  return `<header class="g-ph">${gLogo(j.company_id,j.company,"sm")}<span class="g-pm"><b><span>${esc(shortName(j.company)||"회사 미상")}</span>${w?'<i class="g-ver" aria-label="관심 회사"></i>':""}</b><small><span class="g-lc">${esc(gLoc(j))}</span>${posted?`<span class="g-pd">${gMD(posted)}<i class="g-pdl"> 등록</i></span>`:""}</small><em class="g-dd ${D.c}">${esc(D.b)}</em></span></header>
     <span class="g-bd"><span class="g-pic ${a?"":"noart"}" ${gArt(a)}>${a?"":gLogo(j.company_id,j.company)}${isNew(j)?`<em class="g-new">NEW</em>`:""}</span>
     <span class="g-tx"><span class="g-tr"><h3 class="g-pt">${esc(j.title)}</h3><span class="g-ft ${sc.total>=80?"ga":""}" aria-label="적합도 ${sc.total}점"><small>적합</small><b>${sc.total}</b></span></span>
     <span class="g-fx"><b class="g-lg ${lk}">${gLangHtml(j)}</b><i class="g-sp">·</i><b>경력 ${esc(yr)}</b><i class="g-sp">·</i><b>${esc(typeOf(j).label)}</b></span></span></span>`; }
