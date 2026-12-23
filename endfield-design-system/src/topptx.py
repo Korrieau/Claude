@@ -29,6 +29,11 @@ def free_chart(s, g):
     a.major_tick_mark = XL_TICK_MARK.NONE; t = a.tick_labels.font; t.size = Pt(12); t.name = 'Noto Sans KR'; t.color.rgb = hx(d['ink']); a.format.line.color.rgb = hx(d['ink']); a.format.line.width = Pt(1.5)
     p = c.plots[0]; p.gap_width = d['gap']; p.has_data_labels = True; L = p.data_labels; L.position = XL_LABEL_POSITION.OUTSIDE_END; L.font.size = Pt(17); L.font.bold = True; L.font.name = 'Outfit'; L.font.color.rgb = hx(d['ink'])
     for i, q in enumerate(d['cols']): z = p.series[0].points[i].format; z.fill.solid(); z.fill.fore_color.rgb = hx(q)
+    for i, q in enumerate(g.get('bf') or []):
+        if not q: continue
+        im = c.part.package.get_or_add_image_part(q); rid = c.part.relate_to(im, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image')
+        sp = p.series[0].points[i]._ser.find('.//{*}dPt[{*}idx][%d]/{*}spPr' % (i+1)); fl = sp.find('{*}solidFill')
+        sp.replace(fl, __import__('pptx.oxml',fromlist=['x']).parse_xml('<a:blipFill xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><a:blip r:embed="%s"/><a:stretch><a:fillRect/></a:stretch></a:blipFill>' % rid))
     C = '{http://schemas.openxmlformats.org/drawingml/2006/chart}'; pa = c._chartSpace.find('.//'+C+'plotArea'); old = pa.find(C+'layout')
     if old is not None: pa.remove(old)
     pa.insert(0, etree.fromstring('<c:layout xmlns:c="%s"><c:manualLayout><c:layoutTarget val="inner"/><c:xMode val="edge"/><c:yMode val="edge"/><c:x val="0"/><c:y val="%.5f"/><c:w val="1"/><c:h val="%.5f"/></c:manualLayout></c:layout>' % (C[1:-1], T/H, g['h']/H)))
@@ -42,7 +47,7 @@ def native(s, d):
     elif d['k'] == 'line': s.paths([d['pts']], None, (h(d['col']), d['w'], 'dash') if d.get('dash') else (h(d['col']), d['w']), d['n'], closed=False)
     elif d['k'] == 'dot': s.rect(d['x']-d['r'], d['y']-d['r'], 2*d['r'], 2*d['r'], h(d['f']), ln() if d.get('line') and d.get('lw') else None, d['n'], geom='ellipse')
     elif d['k'] == 'hatch': s.hatch(d['x'], d['y'], d['w'], d['h'], h(d['col']), d['g'], d['t'], d['n'])
-THEME = [('dk1', '141414', 'tx1'), ('lt1', 'FFFFFF', 'bg1'), ('dk2', '0C1738', 'tx2'), ('lt2', 'ECEBE8', 'bg2'), ('accent1', 'FFF01F', None), ('accent2', '3F66E8', None), ('accent3', 'A9B8E6', None), ('accent4', '5E5E5C', None), ('accent5', 'C9C8C4', None), ('accent6', '33457F', None)]
+THEME = [('dk1', '141414', 'tx1'), ('lt1', 'FFFFFF', 'bg1'), ('dk2', '232F54', 'tx2'), ('lt2', 'ECEBE8', 'bg2'), ('accent1', 'FFF01F', None), ('accent2', '3B6FF0', None), ('accent3', 'FF2A1A', None), ('accent4', '5E5E5C', None), ('accent5', 'C9C8C4', None), ('accent6', '19D3D6', None)]
 def themed(prs):
     """Bind the palette to the deck theme: changing a theme colour in PowerPoint recolours every slide."""
     A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'; M = {v: r or k for k, v, r in THEME}
