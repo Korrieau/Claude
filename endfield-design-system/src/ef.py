@@ -5,6 +5,7 @@ from lxml import etree
 from pptx import Presentation
 from pptx.util import Emu
 from pptx.oxml.ns import qn
+from pptx.oxml import parse_xml
 from PIL import ImageFont
 
 PX = 6350
@@ -57,7 +58,7 @@ class Deck:
         self.prs = Presentation(); self.prs.slide_width = Emu(e(1920)); self.prs.slide_height = Emu(e(1080))
     def slide(self, bg='FFFFFF', name=''):
         s = self.prs.slides.add_slide(self.prs.slide_layouts[6])
-        x = etree.fromstring(f'<p:bg {NS}><p:bgPr>{fill_xml(bg)}<a:effectLst/></p:bgPr></p:bg>')
+        x = parse_xml(f'<p:bg {NS}><p:bgPr>{fill_xml(bg)}<a:effectLst/></p:bgPr></p:bg>')
         s._element.cSld.insert(0, x)
         return Stage(s)
     def save(self, p): self.prs.save(p)
@@ -71,7 +72,7 @@ class Stage:
         class G:
             def __enter__(g):
                 st.n += 1
-                x = etree.fromstring(f'<p:grpSp {NS}><p:nvGrpSpPr><p:cNvPr id="{st.n}" name="{esc(name)}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:grpSp>')
+                x = parse_xml(f'<p:grpSp {NS}><p:nvGrpSpPr><p:cNvPr id="{st.n}" name="{esc(name)}"/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr/></p:grpSp>')
                 st.parents[-1].append(x); st.parents.append(x); g.x = x
             def __exit__(g, *a):
                 st.parents.pop(); b = []
@@ -81,7 +82,7 @@ class Stage:
                 if not b: g.x.getparent().remove(g.x); return
                 x0, y0 = min(i[0] for i in b), min(i[1] for i in b); w, h = max(i[2] for i in b)-x0, max(i[3] for i in b)-y0
                 gp = g.x.find(qn('p:grpSpPr'))
-                gp.append(etree.fromstring(f'<a:xfrm {NS}><a:off x="{x0}" y="{y0}"/><a:ext cx="{w}" cy="{h}"/><a:chOff x="{x0}" y="{y0}"/><a:chExt cx="{w}" cy="{h}"/></a:xfrm>'))
+                gp.append(parse_xml(f'<a:xfrm {NS}><a:off x="{x0}" y="{y0}"/><a:ext cx="{w}" cy="{h}"/><a:chOff x="{x0}" y="{y0}"/><a:chExt cx="{w}" cy="{h}"/></a:xfrm>'))
         return G()
     def _sp(self, x, y, w, h, geom, fill, line=None, name='shape', rot=0, body='', fx='', tb=False, flip=''):
         self.n += 1
@@ -89,7 +90,7 @@ class Stage:
         xml = (f'<p:sp {NS}><p:nvSpPr><p:cNvPr id="{self.n}" name="{esc(name)}"/><p:cNvSpPr{" txBox=%s1%s" % (chr(34),chr(34)) if tb else ""}/><p:nvPr/></p:nvSpPr>'
                f'<p:spPr><a:xfrm{r}><a:off x="{e(x)}" y="{e(y)}"/><a:ext cx="{max(e(w),0)}" cy="{max(e(h),0)}"/></a:xfrm>{geom}{fill_xml(fill)}{ln_xml(line)}{fx}</p:spPr>'
                f'{body or "<p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang=%sko-KR%s/></a:p></p:txBody>" % (chr(34),chr(34))}</p:sp>')
-        el = etree.fromstring(xml); self.parents[-1].append(el); return el
+        el = parse_xml(xml); self.parents[-1].append(el); return el
     def rect(self, x, y, w, h, fill, line=None, name='rect', rot=0, shadow=None, soft=None, glow=None, geom='rect', adj=None):
         av = f'<a:avLst>{"".join(f"<a:gd name=%s{k}%s fmla=%sval {v}%s/>" % ((chr(34),)*4) for k,v in (adj or {}).items())}</a:avLst>'
         return self._sp(x, y, w, h, f'<a:prstGeom prst="{geom}">{av}</a:prstGeom>', fill, line, name, rot, fx=fx_xml(shadow, soft, glow))
@@ -184,12 +185,12 @@ class Stage:
         self.n = max(self.n, 1000) + 1; el.nvPicPr.cNvPr.set('id', str(self.n)); p.name = name
         if crop: p.crop_left, p.crop_top, p.crop_right, p.crop_bottom = crop
         sp = el.spPr
-        if line: sp.append(etree.fromstring(ln_xml(line).replace('<a:ln', f'<a:ln {NS}', 1)))
+        if line: sp.append(parse_xml(ln_xml(line).replace('<a:ln', f'<a:ln {NS}', 1)))
         fx = fx_xml(shadow, soft)
-        if fx: sp.append(etree.fromstring(fx.replace('<a:effectLst', f'<a:effectLst {NS}', 1)))
+        if fx: sp.append(parse_xml(fx.replace('<a:effectLst', f'<a:effectLst {NS}', 1)))
         blip = el.find('.//'+qn('a:blip'))
-        if alpha: blip.append(etree.fromstring(f'<a:alphaModFix {NS} amt="{alpha*1000}"/>'))
-        if gray: blip.append(etree.fromstring(f'<a:grayscl {NS}/>'))
+        if alpha: blip.append(parse_xml(f'<a:alphaModFix {NS} amt="{alpha*1000}"/>'))
+        if gray: blip.append(parse_xml(f'<a:grayscl {NS}/>'))
         return p
     # ---- Endfield textures (each one is a single recolorable native shape)
     def hatch(self, x, y, w, h, color, gap=10, t=2, name='hatch', back=False):

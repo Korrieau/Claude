@@ -3,7 +3,7 @@ import re
 from lxml import etree
 NS = 'xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
 # recipe -> transition. dissolve = tile mosaic, strips = diagonal colour wipe, split = barcode closing on the centre
-TRANS = dict(chapter='<p:cut/>', board='<p:dissolve/>', result='<p:dissolve/>', steps='<p:dissolve/>', grid='<p:dissolve/>', profile='<p:strips dir="rd"/>', band='<p:cut thruBlk="1"/>', dial='<p:wipe dir="r"/>', table='<p:wipe dir="d"/>', chart='<p:push dir="l"/>', signal='<p:split orient="vert" dir="out"/>', axis='<p:fade thruBlk="1"/>', statement='<p:cut thruBlk="1"/>')
+TRANS = dict(free='<p:wipe dir="r"/>', chapter='<p:cut/>', board='<p:dissolve/>', result='<p:dissolve/>', steps='<p:dissolve/>', grid='<p:dissolve/>', profile='<p:strips dir="rd"/>', band='<p:cut thruBlk="1"/>', dial='<p:wipe dir="r"/>', table='<p:wipe dir="d"/>', chart='<p:push dir="l"/>', signal='<p:split orient="vert" dir="out"/>', axis='<p:fade thruBlk="1"/>', statement='<p:cut thruBlk="1"/>')
 # name pattern -> (effect, start ms, duration ms, stagger ms)
 RULES = [(r'pillar', 'wipe(up)', 0, 450, 40), (r'spectrum', 'barn(outVertical)', 250, 400, 0), (r'^TITLE GROUP|^TITLE$|^SCREEN', 'wipe(left)', 150, 350, 60), (r'GIANT WORD|BIG NUMBER|^VERTICAL WORD', 'stretch', 250, 300, 120), (r'^EMBLEM', 'zoom', 200, 350, 0), (r'^POSTER', 'wipe(down)', 250, 400, 100), (r'^(CARD|SLOT|TILE|STAGE|STEP|KPI|ROW|STAT|block)', 'rise', 400, 280, 60), (r'^(CHART|TABLE|chart plate)', 'wipe(left)', 450, 500, 0), (r'^(NOTE|BODY|SUBWORD|LINE)', 'fade', 700, 300, 60), (r'^(BUTTON|MESSAGE)', 'fade', 900, 200, 80)]
 def fx(effect, sid, dur, ids):
