@@ -28,6 +28,10 @@ def free_chart(s, g):
     from pptx.enum.chart import XL_TICK_MARK
     a.major_tick_mark = XL_TICK_MARK.NONE; t = a.tick_labels.font; t.size = Pt(12); t.name = 'Noto Sans KR'; t.color.rgb = hx(d['ink']); a.format.line.color.rgb = hx(d['ink']); a.format.line.width = Pt(1.5)
     p = c.plots[0]; p.gap_width = d['gap']; p.has_data_labels = True; L = p.data_labels; L.position = XL_LABEL_POSITION.OUTSIDE_END; L.font.size = Pt(17); L.font.bold = True; L.font.name = 'Outfit'; L.font.color.rgb = hx(d['ink'])
+    if d.get('inside'):
+        for i in range(len(d['cols'])):
+            z = i < d['inside']; l = p.series[0].points[i].data_label; l.position = XL_LABEL_POSITION.INSIDE_END if z else XL_LABEL_POSITION.OUTSIDE_END
+            l.font.size = Pt(18 if z else 17); l.font.bold = True; l.font.name = 'Outfit'; l.font.color.rgb = RGBColor(255, 255, 255) if z else RGBColor(0x5B, 0x5B, 0x60)
     for i, q in enumerate(d['cols']): z = p.series[0].points[i].format; z.fill.solid(); z.fill.fore_color.rgb = hx(q)
     for i, q in enumerate(g.get('bf') or []):
         if not q: continue
