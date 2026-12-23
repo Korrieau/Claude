@@ -7,7 +7,7 @@ const noise=seed=>{const p=new Uint8Array(512),r=rnd(seed);for(let i=0;i<256;i++
  n.fbm=(x,y,o=5)=>{let s=0,a=.5;for(;o--;){s+=a*n(x,y);x*=2.03;y*=2.03;a*=.5}return s};n.ridge=(x,y,o=6)=>{let s=0,a=.5,w=1;for(;o--;){let v=1-Math.abs(n(x,y))*1.6;v*=v*w;w=Math.min(1,v*2);s+=a*v;x*=2.07;y*=2.07;a*=.5}return s};return n};
 const hex=c=>{const n=parseInt(c.slice(1),16);return[n>>16,n>>8&255,n&255]};
 const px=(c,fn)=>{const w=c.width,h=c.height,x=c.getContext('2d'),d=x.createImageData(w,h);for(let j=0,k=0;j<h;j++)for(let i=0;i<w;i++,k+=4){const q=fn(i,j);d.data[k]=q[0];d.data[k+1]=q[1];d.data[k+2]=q[2];d.data[k+3]=q[3]}x.putImageData(d,0,0)};
-const WORDS='WATER GRIND BLOOM TEMP RATIO FLOW FILTER ROAST ORIGIN DOSE EXTRACT CUP NOTE LOG SCALE TIMER POUR BODY ACID SWEET BATCH LEVEL STEP HOLD MARK UNIT FIELD LINE DATA INDEX'.split(' ');
+const WORDS='SIGNAL GRID SECTOR TRACE RATIO FLOW FILTER RELAY ORIGIN PHASE EXTRACT LINK NOTE LOG SCALE TIMER ROUTE BODY AXIS NODE BATCH LEVEL STEP HOLD MARK UNIT FIELD LINE DATA INDEX'.split(' ');
 const T={
  /* contour lines with raised relief */
  topo(c,o){const w=c.width,h=c.height,x=c.getContext('2d'),n=noise(o.seed),S=+o.scale||260,L=+o.levels||12,s=4,W=w/s|0,H=h/s|0,F=[];for(let j=0;j<=H;j++){F[j]=[];for(let i=0;i<=W;i++)F[j][i]=n.fbm(i*s/S,j*s/S,4)*(+o.amp||1)}

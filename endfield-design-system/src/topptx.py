@@ -10,7 +10,7 @@ from pptx.enum.chart import XL_CHART_TYPE, XL_LABEL_POSITION
 from pptx.util import Emu, Pt
 from pptx.dml.color import RGBColor
 def chart(s, g):
-    d = g['d']; cd = CategoryChartData(number_format='0"%s"' % d['unit']); cd.categories = d['cat']; cd.add_series('값', d['val']); px = 6350; hx = lambda c: RGBColor.from_string(c[1:].upper())
+    d = g['d']; cd = CategoryChartData(number_format=('0.0' if any(v % 1 for v in d['val']) else '0')+'"%s"' % d['unit']); cd.categories = d['cat']; cd.add_series('값', d['val']); px = 6350; hx = lambda c: RGBColor.from_string(c[1:].upper())
     f = s.s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Emu(int(g['x']*px)), Emu(int(g['y']*px)), Emu(int(g['w']*px)), Emu(int(g['h']*px)), cd); f.name = 'CHART - edit data'; el = f._element; s.tree.remove(el); s.parents[-1].append(el); s.n = max(s.n, 1000)+1; el.nvGraphicFramePr.cNvPr.set('id', str(s.n))
     c = f.chart; c.has_legend = False; c.has_title = False; v = c.value_axis; v.maximum_scale = d['mx']; v.minimum_scale = 0; v.visible = False; v.major_gridlines.format.line.color.rgb = RGBColor(0xC8, 0xC8, 0xC8); a = c.category_axis; a.tick_labels.font.size = Pt(12); a.tick_labels.font.name = 'Noto Sans KR'; a.format.line.color.rgb = hx(d['c'][2]); a.has_major_gridlines = False
     p = c.plots[0]; p.gap_width = 66; p.has_data_labels = True; L = p.data_labels; L.position = XL_LABEL_POSITION.OUTSIDE_END; L.font.size = Pt(18); L.font.bold = True; L.font.name = 'Outfit'; L.font.color.rgb = hx(d['c'][2])
