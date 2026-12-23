@@ -1,0 +1,18 @@
+/* Endfield-style kit: tokens, plates, light and depth. Artboard is 1920x1080; the same classes work on sites and apps. */
+:root{--acc:#fff01f;--acc2:#1e8fe8;--ink:#161616;--paper:#ececea;--kr:"Noto Sans KR",sans-serif;--en:"Outfit","Noto Sans KR",sans-serif}
+*{box-sizing:border-box;margin:0}body{background:#000;font-family:var(--kr);-webkit-font-smoothing:antialiased}
+.stage{position:relative;width:1920px;height:1080px;overflow:hidden;isolation:isolate}
+.stage *{position:absolute}.stage span,.stage b,.stage i,.stage br{position:static;font-style:normal}
+.fill{inset:0}.cv{display:block;pointer-events:none}
+.t{white-space:pre;line-height:1.18;letter-spacing:-.035em}.en{font-family:var(--en);letter-spacing:0}
+.micro{font:500 6.5px/8.6px var(--en);letter-spacing:.03em;white-space:pre;text-transform:uppercase}
+/* lighting on plates: top bevel, contact shadow, long cast shadow */
+.lift1{box-shadow:0 1px 2px #0003,0 4px 10px #0002}.lift2{box-shadow:0 2px 3px #0004,4px 10px 18px #0004,10px 26px 60px #0003}
+.black{background:radial-gradient(#ffffff12 .9px,transparent 1.2px) 0 0/4px 4px,linear-gradient(100deg,#1b1b1b,#0f0f0f 60%,#191919);box-shadow:inset 0 1px 0 #ffffff26,0 3px 8px #0005,6px 14px 30px #0003}
+.hatch{background:repeating-linear-gradient(-45deg,var(--c,#fff6) 0 var(--t,2.2px),transparent var(--t,2.2px) var(--g,8px))}
+.scan{background:repeating-linear-gradient(0deg,#0004 0 1.4px,transparent 1.4px 5.5px)}
+.grain{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.25'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");mix-blend-mode:overlay;opacity:.32}
+.bar00{height:9px;background:#777;font:600 9px/9px var(--en);color:#ddd;padding-left:4px;letter-spacing:.04em}.bar00:after{content:"";position:absolute;left:calc(100% + 2px);top:0;width:15px;height:9px;background:repeating-linear-gradient(90deg,#777 0 1.6px,transparent 1.6px 4px)}
+.plus{width:18px;height:18px;background:linear-gradient(var(--c,#fff),var(--c,#fff)) 50%/100% 2px no-repeat,linear-gradient(var(--c,#fff),var(--c,#fff)) 50%/2px 100% no-repeat}
+.t[data-mw]{width:max-content}.print{background:#fff;box-shadow:0 1px 1px #0003,0 3px 8px #0003,8px 18px 40px #0003}.pic{background-size:cover;background-position:center}
+.slot{background:repeating-linear-gradient(-45deg,#ffffff0d 0 2px,transparent 2px 9px),linear-gradient(150deg,#5b6264,#24282a)}
