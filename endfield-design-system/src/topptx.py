@@ -22,7 +22,7 @@ def chart(s, g):
 def free_chart(s, g):
     """Chart whose plot area lands exactly on the drawn box, so annotations stay aligned."""
     d = g['d']; px = 6350; T, B = 70, 60; H = g['h']+T+B; hx = lambda c: RGBColor.from_string(c[1:].upper())
-    cd = CategoryChartData(number_format='0.0'); cd.categories = d['cat']; cd.add_series('값', d['val'])
+    cd = CategoryChartData(number_format='0.0' if any(v % 1 for v in d['val']) else '0'); cd.categories = d['cat']; cd.add_series('값', d['val'])
     f = s.s.shapes.add_chart(XL_CHART_TYPE.COLUMN_CLUSTERED, Emu(int(g['x']*px)), Emu(int((g['y']-T)*px)), Emu(int(g['w']*px)), Emu(int(H*px)), cd); f.name = 'CHART - edit data'; el = f._element; s.tree.remove(el); s.parents[-1].append(el); s.n = max(s.n, 1000)+1; el.nvGraphicFramePr.cNvPr.set('id', str(s.n))
     c = f.chart; c.has_legend = False; c.has_title = False; v = c.value_axis; v.maximum_scale = d['mx']; v.minimum_scale = 0; v.visible = False; v.has_major_gridlines = False; a = c.category_axis; a.has_major_gridlines = False
     from pptx.enum.chart import XL_TICK_MARK

@@ -16,7 +16,7 @@ Table in spec section 7. Talks: `kit/broadcast.js` (18 types). Working screens a
 - Five depths, always in order: far (graded, blurred photo), print (giant word, multiplied colour, halftone ghost), subject (sharp cut-out), glass (type), near (smeared). `F.img` ops: grade, ghost, subject, mirror, near, plane, bite.
 - No flat plate, ever. `F.glass` skins itself. For any other rect add `sf.dark`, `sf.light` or `sf.folder` from `kit/surface.js`; chart columns use `sf.bar`. One inner pattern per plate.
 - Titles carry two weights with `*stars*` on the part to remember. UI type is thin.
-- Photos come from the user or `examples/photos` (NASA placeholders, see credits.md). Ask for theirs when the subject is specific. Do not draw or model subjects.
+- Pictures are evidence. Before writing a deck about a real product, collect its real screens and official banners into `local/shots/<deck>/` (gitignored) and look at each at full size. Use `b.evidence` to bracket and number the parts being argued. Take the main hue from the subject's own interface. A picture that does not support the sentence beside it is removed. `examples/photos` (NASA) only tests parts; never use it in a real deck. Do not draw or model subjects.
 
 ## Make a deck
 1. Write one sentence per slide, then what that slide does (open, explain, rule, compare, system, table, goals).
@@ -29,7 +29,7 @@ Table in spec section 7. Talks: `kit/broadcast.js` (18 types). Working screens a
 - Never put copy on hatching. Put a white plate under it.
 - Line drawings only when they stand for a quantity or a gap. No invented 3D renders or character art.
 - No buttons in decks unless the slide shows a screen.
-- Never paste game captures, logos or characters. Mark invented numbers as examples and state sources.
+- The kit itself holds no game captures, logos or characters; an analysis deck may show them with a source line, kept out of git. Set `brand` to the subject. Mark invented numbers as examples and state sources.
 - Korean unit words such as 만 go in `k.head` or `k.display`, not inside `k.num` spans, or they lose weight in PowerPoint.
 - Charts from `k.bars` draw their own labels in PowerPoint; do not add a second set.
 - Write `/>` with a space before it after an unquoted SVG attribute.
