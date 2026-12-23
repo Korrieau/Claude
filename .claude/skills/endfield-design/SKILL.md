@@ -7,15 +7,20 @@ description: Build PowerPoint decks, websites or app screens in the Arknights En
 
 Work in `endfield-design-system/`. Read `endfield-design-spec.md` first; it picks the dialect. `endfield-anatomy.md` holds the evidence behind each rule.
 
-## Pick the dialect before drawing
-- One subject from start to end (report, analysis, product talk): `kit/program.js`, one coat for the whole deck. The page's job picks the ground. Model: `examples/endfield-2-analysis.js`.
-- A round-up of unlike news: `kit/skin.js`, one skin per item by its nature. Model: `examples/dialects.js`.
-- A working screen or app: `k.app` with `base`, `domain` or `event`, plus parts in `kit/core.js`. Exit, main button and selection never move.
-- New subject with its own season or brand: add a skin to `K` and one motif drawn from the subject. Set ground, hues, title frame, edge and motif together.
+## Pick the screen by what the content does
+Table in spec section 7. Talks: `kit/broadcast.js` (18 types). Working screens and apps: `kit/gameui.js` (13 types). Models: `examples/endfield-2-analysis.js`, `examples/screens-broadcast.js`, `examples/screens-ui.js`. If nothing fits, write a new type from the same parts; do not squeeze content into a near miss.
+- One subject: one or two hues for the whole deck. A round-up of unlike news: a hue per item. `kit/harmony.js` derives partner, shade and light from one hue name.
+- Standing content stays about 80 percent neutral. Limited or for-sale content lets the hue take the ground.
+
+## What makes it look finished
+- Five depths, always in order: far (graded, blurred photo), print (giant word, multiplied colour, halftone ghost), subject (sharp cut-out), glass (type), near (smeared). `F.img` ops: grade, ghost, subject, mirror, near, plane, bite.
+- No flat plate, ever. `F.glass` skins itself. For any other rect add `sf.dark`, `sf.light` or `sf.folder` from `kit/surface.js`; chart columns use `sf.bar`. One inner pattern per plate.
+- Titles carry two weights with `*stars*` on the part to remember. UI type is thin.
+- Photos come from the user or `examples/photos` (NASA placeholders, see credits.md). Ask for theirs when the subject is specific. Do not draw or model subjects.
 
 ## Make a deck
 1. Write one sentence per slide, then what that slide does (open, explain, rule, compare, system, table, goals).
-2. Write a deck `.js`. Copy is `k.head/body/cap/num/title`; plates are `k.rect/poly`; pictures and patterns are `k.S/tex/art`.
+2. Write a deck `.js`. Prefer the kit's screen types; inside a new one copy is `F.type/line` or `k.head/body/cap/num/title`; plates are `k.rect/poly`; pictures and patterns are `k.S/tex/art`.
 3. `src/build.sh deck.js out.pptx`, then `src/render.sh out.pptx dir`. Look at every rendered slide.
 4. `python3 src/measure.py dir program|ui|skin`. Fix every `CHECK` line and every flag by cutting parts or copy, not by shrinking type.
 
