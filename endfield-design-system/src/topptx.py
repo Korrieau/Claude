@@ -89,7 +89,7 @@ for sl in json.load(open(out+'/layers.json')):
             x, y, w, h = g['r']; im = Image.open(g['f']).convert('RGBA'); m = Image.new('L', (w*4, h*4), 0); ImageDraw.Draw(m).polygon([(0, 0), (480, 0), (-24, h*4), (0, h*4)], fill=255); im.putalpha(m.resize((w, h), Image.LANCZOS)); im.save(g['f']); s.pic(g['f'], x, y, w, h, name='SHARD (covers the word)')
         else:
             c = re.findall(r'[\d.]+', g['c']); col = '%02X%02X%02X' % tuple(int(float(v)) for v in c[:3]); fam = 'en' if g['en'] else 'kr'; w = INV[g['wt']]; al = {'left': 'l', 'start': 'l', 'center': 'c', 'right': 'r'}[g['a']]
-            runs = [(t, {'w': 'Bold'} if b else {}) for t, b in g['runs']]; n = ''.join(t for t, _ in runs).count('\n')+1
+            hv = g.get('hv'); hv = hv and [q[1:].upper() for q in hv.split(',')]; runs = [(t, ({'w': 'Black', 'color': {'g': [(0, hv[0], 100), (45, hv[0], 100), (100, hv[1], 100)], 'a': 90}} if hv else {'w': 'Bold'}) if b else {}) for t, b in g['runs']]; n = ''.join(t for t, _ in runs).count('\n')+1
             pad = g['s']*.6+8; bw = g['w']+pad; x = {'l': g['x'], 'c': g['x']-pad/2, 'r': g['x']-pad-g['ls']}[al]
             tx = s.text(x, g['y'], runs, size=g['s'], fam=fam, w=w, color=col, track=g['ls'], align=al, box=(bw, g['h']), anchor='m', nowrap=True, shadow=(14, 3, 90, 45) if g.get('sh') else None, pitch=g['lh'] if n > 1 else None, name='TITLE' if g.get('ph') else g['runs'][0][0][:24] if free else ('GIANT WORD' if g['en'] else 'TITLE') if g is top else g['runs'][0][0][:24]); live += 1
             if g.get('ph'): tx.find('.//{*}nvPr').append(etree.fromstring('<p:ph xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="title"/>'))
