@@ -4,7 +4,7 @@
    myth: ink speckle, double hairline, diamonds   blueprint: ruler edge, L brackets, arrow blocks   trailer: torn ink, scan lines, crosses */
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,lum=c=>{const n=parseInt(c.slice(1,7),16);return((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)/255},alpha=c=>c.length>7?parseInt(c.slice(7,9),16)/255:1;
 const SKIP=/^(GROUND|CAST|TITLE PLATE|FLOOR|LOWER|DOCK|HEADER|BOARD|DIALOG|GLOW LINE|TOP BAR|PLATE|SLAB|CUT|BRACKET|WHEN)$/;let uid=0;
-const DI={ui:{acc:'#ffe800',acc2:'#ff6a00'},character:{acc:'#1f8f2c',acc2:'#8be36a'},live:{acc:'#ffe800',acc2:'#1f5fe0'},myth:{acc:'#1026d8',acc2:'#8fa2ff'},blueprint:{acc:'#ffc21a',acc2:'#a08a64'},trailer:{acc:'#ffd91c',acc2:'#ff4a2a'}};
+const DI={ui:{acc:'#ffe800',acc2:'#ff6a00'},character:{acc:'#1f8f2c',acc2:'#8be36a'},live:{acc:'#ffe800',acc2:'#1f5fe0'},myth:{acc:'#1026d8',acc2:'#8fa2ff'},blueprint:{acc:'#ffc21a',acc2:'#a08a64'},trailer:{acc:'#ff5a1f',acc2:'#8fa0ae'}};
 const C=require('./craft.js');
 module.exports=(g,di,no,col)=>{const A={...DI[di],...(col||{})},{S,art,tex}=g,base={rect:g.rect,im:g.im,hexa:g.k.hexa,tex:g.tex};
  const t=(x,y,s,z,c,o={})=>`<text x="${x}" y="${y}" font-family="Outfit" font-size="${z}" font-weight="${o.w||600}" letter-spacing="${o.ls??.6}" fill="${c}" fill-opacity="${o.op??.75}" text-anchor="${o.a||'start'}">${s}</text>`;

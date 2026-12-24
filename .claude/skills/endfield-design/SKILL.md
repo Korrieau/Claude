@@ -1,49 +1,50 @@
 ---
 name: endfield-design
-description: Build PowerPoint decks, websites or app screens in the Arknights Endfield livestream and game UI graphic style. Use when the user asks for 엔드필드 디자인, 엔드필드 스타일, or names this design system.
+description: Build PowerPoint decks, mobile web pages or app screens in the Arknights Endfield livestream and game UI graphic style. Use when the user asks for 엔드필드 디자인, 엔드필드 스타일, or names this design system.
 ---
 
 # Endfield design system
 
-Work in `endfield-design-system/`. Read `endfield-design-spec.md` first; it picks the dialect. `endfield-anatomy.md` holds the evidence behind each rule.
+Work in `endfield-design-system/`. Read `endfield-design-spec.md` first: section 0 is the order of work and the list of past complaints with the rule that prevents each. `endfield-anatomy.md` holds the evidence.
 
-## Pick the screen by what the content does
-Table in spec section 7. Talks: `kit/broadcast.js` (18 types). Working screens and apps: `kit/gameui.js` (13 types). Models: `examples/endfield-2-analysis.js`, `examples/screens-broadcast.js`, `examples/screens-ui.js`. If nothing fits, write a new type from the same parts; do not squeeze content into a near miss.
-- One subject: one or two hues for the whole deck. A round-up of unlike news: a hue per item. `kit/harmony.js` derives partner, shade and light from one hue name.
-- Standing content stays about 80 percent neutral. Limited or for-sale content lets the hue take the ground.
+## Order of work
+1. Collect the subject's real screens, official art and numbers into `local/shots/<deck>/` (gitignored). Look at each at full size. Unknown facts are written as unknown.
+2. One sentence per slide or screen.
+3. Derive the shape from the sentence (seven shots = seven points, loss = shrinking dial, three into one = converging lines). Only then pick a screen type from spec section 7, or write a new one.
+4. Pick one look and keep it: table "컨셉 6종" in the spec. Main hue comes from the subject's own art.
+5. Build in five depths: far, print, subject, glass, near.
+6. Crop the original and your slide at 1:1, side by side, body slides included. Fix what looks empty. Repeat without asking the user.
+7. Lay all slides on one sheet. Rebuild the two weakest and any pair that shares a composition.
+8. `src/ship.sh deck.js name` builds, renders, audits and makes the sheet. Fix every `CHECK`. Open every rendered slide.
+9. Report what was checked and what was not (real PowerPoint is not available here).
 
-## What makes it look finished
-- Five depths, always in order: far (graded, blurred photo), print (giant word, multiplied colour, halftone ghost), subject (sharp cut-out), glass (type), near (smeared). `F.img` ops: grade, ghost, subject, mirror, near, plane, bite.
-- No flat plate, ever. `F.glass` skins itself. For any other rect add `sf.dark`, `sf.light` or `sf.folder` from `kit/surface.js`; chart columns use `sf.bar`. One inner pattern per plate.
-- Titles carry two weights with `*stars*` on the part to remember. UI type is thin.
-- Pictures are evidence. Before writing a deck about a real product, collect its real screens and official banners into `local/shots/<deck>/` (gitignored) and look at each at full size. Use `b.evidence` to bracket and number the parts being argued. Take the main hue from the subject's own interface. A picture that does not support the sentence beside it is removed. `examples/photos` (NASA) only tests parts; never use it in a real deck. Do not draw or model subjects.
+When the user names examples ("gradient, blur"), treat them as a direction, not the full list. Do not stop to collect feedback piece by piece.
 
-## Make a deck
-1. Write one sentence per slide, then what that slide does (open, explain, rule, compare, system, table, goals).
-2. Write a deck `.js`. Prefer the kit's screen types; inside a new one copy is `F.type/line` or `k.head/body/cap/num/title`; plates are `k.rect/poly`; pictures and patterns are `k.S/tex/art`.
-3. `src/build.sh deck.js out.pptx`, then `src/render.sh out.pptx dir`. Look at every rendered slide.
-4. `python3 src/measure.py dir program|ui|skin`. Fix every `CHECK` line and every flag by cutting parts or copy, not by shrinking type.
+## Where things are
+| Need | File |
+|---|---|
+| Finished looks to copy the method from | `examples/version-{character,game-ui,live,myth,blueprint,trailer}.js`, slides in `examples/concepts.js` |
+| Talk screens, working screens | `kit/broadcast.js`, `kit/gameui.js` |
+| Type sizes, palettes (automatic) | `kit/law.js` |
+| Title unit, glass, ground (automatic) | `kit/craft.js` |
+| Plate and picture finish per look (automatic) | `kit/detail.js` |
+| Look-specific material | `kit/hero.js` people and covers, `kit/dress.js` ui/myth/blueprint, `kit/monolith.js` trailer |
+| Plate surfaces, colour partners, photo grading | `kit/surface.js`, `kit/harmony.js`, `kit/finish.js` |
+
+Call `g.tx`, `g.rect(..., {n:'KEY'})`, `g.im` and a full `GROUND` rect so the automatic layers apply. `bare:1` on `tx` skips the title unit: use it for big numbers and when the slide draws its own title setting.
 
 ## Rules
-- Yellow is a field in talks and a mark in UI. One yellow value tile per slide. Red only for lack or decline.
-- Never put copy on hatching. Put a white plate under it.
-- Line drawings only when they stand for a quantity or a gap. No invented 3D renders or character art.
-- No buttons in decks unless the slide shows a screen.
-- The kit itself holds no game captures, logos or characters; an analysis deck may show them with a source line, kept out of git. Set `brand` to the subject. Mark invented numbers as examples and state sources.
-- Korean unit words such as 만 go in `k.head` or `k.display`, not inside `k.num` spans, or they lose weight in PowerPoint.
-- Charts from `k.bars` draw their own labels in PowerPoint; do not add a second set.
-- Write `/>` with a space before it after an unquoted SVG attribute.
+- A picture must prove the sentence beside it, with a source line. No stock filler, no presenters' faces, no drawn or modelled people and objects. `examples/photos` only tests parts.
+- At most three vivid hues per slide, about 3 to 1 in area. Yellow or the signal colour marks one thing. Light on dark plates is amber, never yellow.
+- Body slides are bright unless the look or the content is a night scene.
+- One composition once per deck; three equal cards at most once.
+- Each look uses only its own ornament. Ornament stays at the edges, never under copy.
+- Titles carry two weights with `*stars*`. Never put copy on hatching without a plate.
+- Buttons only when the slide shows a real screen. Invented numbers are marked as examples.
+- `k.bars` charts draw their own labels in PowerPoint. Korean unit words go in `k.head`, not `k.num`. Write `/>` with a space before it after an unquoted SVG attribute.
 
-## Web
-`kit/ef.js` draws the textures on canvas, `kit/ef.css` holds tokens. Follow the same dialect choice. Text must stay readable on phones; honour reduced motion.
+## Mobile web
+Spec section 10. Model: `examples/site/shu-3d/` (three.js, built with its `build.sh`). 3D means the official art pushed out by a depth map (Depth Anything V2 through onnxruntime, foreground removed and filled for the back layer) plus simple ground, water, blocks and light. Every screen gets its own composition. The thing the reader touches is the explanation. Test at 320 and 390 px wide with Playwright touch, reduced motion on, and no WebGL.
 
 ## Setup
-Node with Playwright and Chromium; Python with python-pptx, Pillow, lxml, fonttools, brotli; LibreOffice and Poppler for previews. Static Noto Sans KR and Outfit go in `~/.fonts` as `NotoSansKR_700Bold.ttf`, `Outfit_900Black.ttf` and so on.
-
-Version decks: `examples/version-*.js` are six complete looks (character, game-ui, live, myth, blueprint, trailer). Pick one, write slides with `slide()` from `examples/concepts.js`; `kit/detail.js` finishes every plate, picture and ground in that look. A bare flat rectangle on a content slide is a defect.
-
-Deck laws: `kit/law.js` snaps type sizes and colours on every draw call; do not bypass it. Never use one composition twice in a deck, and use three equal cards at most once: derive the shape from the sentence (seven shots = seven points on a dial, degree of control = slider, growing choice = stairs). Run `python3 src/audit.py deck.pptx` before delivery and compare every `twins` pair by eye.
-
-Craft: `kit/craft.js` adds the title unit, segmented rule, translucent gradient plates, mixed ground sheets and foreground scraps on its own. Call `g.tx`, `g.rect(..., {n:'KEY'})`, `g.im` and a full `GROUND` rect, never raw SVG replacements, or the slide loses its depth. Light on dark plates is amber, never yellow.
-
-Covers and people: use `kit/hero.js` (archive, plates, sheets, burst, arcs, spectrum, petals) as in `examples/version-live.js` slides 1, 3, 4, 5, 8, 9. Subject stays sharp, small print sits in the corners, the space beside a person shows what that person does.
+Node with Playwright and Chromium; Python with python-pptx, Pillow, lxml, fonttools, brotli; LibreOffice and Poppler. Static Noto Sans KR and Outfit go in `~/.fonts` as `NotoSansKR_700Bold.ttf`, `Outfit_900Black.ttf` and so on.

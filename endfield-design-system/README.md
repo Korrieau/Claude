@@ -6,7 +6,7 @@
 Claude에게 이렇게 말하면 됩니다: **"엔드필드 디자인으로 ○○ 발표자료 만들어줘"**
 (이 저장소를 연 세션에서 `endfield-design` 지침이 자동으로 쓰입니다.)
 
-직접 실행: `src/build.sh examples/endfield-2-analysis.js 결과.pptx`
+직접 실행: `src/ship.sh examples/endfield-2-analysis.js 이름` (만들기, 렌더링, 검사를 한 번에)
 
 예시로 볼 수 있습니다.
 - `examples/endfield-2-analysis.pptx`: 한 주제 발표 15장
@@ -30,9 +30,13 @@ Google Fonts에서 두 글꼴을 받아 압축 파일 안 `static` 폴더의 파
 
 ## 파일
 - `endfield-anatomy.md`: 해부. 무엇이 고정이고 무엇이 언제 바뀌는지
-- `endfield-design-spec.md`: 만드는 규칙. 옷 고르는 순서
+- `endfield-design-spec.md`: 만드는 순서, 받은 피드백과 막는 방법, 규칙
 - `kit/broadcast.js`: 발표 화면 18종. `kit/gameui.js`: 작업 화면 13종
 - `kit/finish.js`: 다섯 겹의 깊이와 글자. `kit/surface.js`: 판과 막대의 표면. `kit/harmony.js`: 색 계산. `src/finish.py`: 사진 보정
+- `kit/law.js`, `kit/craft.js`, `kit/detail.js`: 글자 크기·색표, 제목과 바탕의 깊이, 버전별 마감. 자동으로 입혀짐
+- `kit/hero.js`, `kit/dress.js`, `kit/monolith.js`: 버전마다 다른 재료
+- `examples/version-*.js`: 버전 6종. `examples/site/shu-3d/`: 3D 모바일 웹. 둘 다 게임 그림은 빠져 있어 직접 넣어야 만들어짐
+- `src/ship.sh`, `src/audit.py`: 한 번에 만들기와 검사
 - 이전 방식: `kit/program.js` 발표용 옷. `kit/skin.js`: 소식별 옷과 UI 세 단계. `kit/core.js`: UI 부품
 - `src/`: PPT와 사이트를 만드는 도구
 - `examples/`: 분석 PPT, 샘플 PPT 2개, 샘플 사이트
