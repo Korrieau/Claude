@@ -45,3 +45,5 @@ Version decks: `examples/version-*.js` are six complete looks (character, game-u
 Deck laws: `kit/law.js` snaps type sizes and colours on every draw call; do not bypass it. Never use one composition twice in a deck, and use three equal cards at most once: derive the shape from the sentence (seven shots = seven points on a dial, degree of control = slider, growing choice = stairs). Run `python3 src/audit.py deck.pptx` before delivery and compare every `twins` pair by eye.
 
 Craft: `kit/craft.js` adds the title unit, segmented rule, translucent gradient plates, mixed ground sheets and foreground scraps on its own. Call `g.tx`, `g.rect(..., {n:'KEY'})`, `g.im` and a full `GROUND` rect, never raw SVG replacements, or the slide loses its depth. Light on dark plates is amber, never yellow.
+
+Covers and people: use `kit/hero.js` (archive, plates, sheets, burst, arcs, spectrum, petals) as in `examples/version-live.js` slides 1, 3, 4, 5, 8, 9. Subject stays sharp, small print sits in the corners, the space beside a person shows what that person does.
