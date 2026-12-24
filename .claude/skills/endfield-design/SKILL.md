@@ -39,3 +39,5 @@ Table in spec section 7. Talks: `kit/broadcast.js` (18 types). Working screens a
 
 ## Setup
 Node with Playwright and Chromium; Python with python-pptx, Pillow, lxml, fonttools, brotli; LibreOffice and Poppler for previews. Static Noto Sans KR and Outfit go in `~/.fonts` as `NotoSansKR_700Bold.ttf`, `Outfit_900Black.ttf` and so on.
+
+Version decks: `examples/version-*.js` are six complete looks (character, game-ui, live, myth, blueprint, trailer). Pick one, write slides with `slide()` from `examples/concepts.js`; `kit/detail.js` finishes every plate, picture and ground in that look. A bare flat rectangle on a content slide is a defect.
