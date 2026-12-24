@@ -41,3 +41,5 @@ Table in spec section 7. Talks: `kit/broadcast.js` (18 types). Working screens a
 Node with Playwright and Chromium; Python with python-pptx, Pillow, lxml, fonttools, brotli; LibreOffice and Poppler for previews. Static Noto Sans KR and Outfit go in `~/.fonts` as `NotoSansKR_700Bold.ttf`, `Outfit_900Black.ttf` and so on.
 
 Version decks: `examples/version-*.js` are six complete looks (character, game-ui, live, myth, blueprint, trailer). Pick one, write slides with `slide()` from `examples/concepts.js`; `kit/detail.js` finishes every plate, picture and ground in that look. A bare flat rectangle on a content slide is a defect.
+
+Deck laws: `kit/law.js` snaps type sizes and colours on every draw call; do not bypass it. Never use one composition twice in a deck, and use three equal cards at most once: derive the shape from the sentence (seven shots = seven points on a dial, degree of control = slider, growing choice = stairs). Run `python3 src/audit.py deck.pptx` before delivery and compare every `twins` pair by eye.

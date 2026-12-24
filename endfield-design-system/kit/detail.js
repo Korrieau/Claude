@@ -4,7 +4,7 @@
    myth: ink speckle, double hairline, diamonds   blueprint: ruler edge, L brackets, arrow blocks   trailer: torn ink, scan lines, crosses */
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647,lum=c=>{const n=parseInt(c.slice(1,7),16);return((n>>16)*.3+((n>>8)&255)*.59+(n&255)*.11)/255},alpha=c=>c.length>7?parseInt(c.slice(7,9),16)/255:1;
 const SKIP=/^(GROUND|CAST|TITLE PLATE|FLOOR|LOWER|DOCK|HEADER|BOARD|DIALOG|GLOW LINE|TOP BAR|PLATE|SLAB|CUT|BRACKET|WHEN)$/;let uid=0;
-const DI={ui:{acc:'#ffe800',acc2:'#ff6a00'},character:{acc:'#1f8f2c',acc2:'#8be36a'},myth:{acc:'#1026d8',acc2:'#8fa2ff'},blueprint:{acc:'#ffc21a',acc2:'#a08a64'},trailer:{acc:'#ffd91c',acc2:'#ff4a2a'}};
+const DI={ui:{acc:'#ffe800',acc2:'#ff6a00'},character:{acc:'#1f8f2c',acc2:'#8be36a'},live:{acc:'#ffe800',acc2:'#1f5fe0'},myth:{acc:'#1026d8',acc2:'#8fa2ff'},blueprint:{acc:'#ffc21a',acc2:'#a08a64'},trailer:{acc:'#ffd91c',acc2:'#ff4a2a'}};
 module.exports=(g,di,no,col)=>{const A={...DI[di],...(col||{})},{S,art,tex}=g,base={rect:g.rect,im:g.im,hexa:g.k.hexa,tex:g.tex};
  const t=(x,y,s,z,c,o={})=>`<text x="${x}" y="${y}" font-family="Outfit" font-size="${z}" font-weight="${o.w||600}" letter-spacing="${o.ls??.6}" fill="${c}" fill-opacity="${o.op??.75}" text-anchor="${o.a||'start'}">${s}</text>`;
  const code=(x,y,w,h,c,sd,op=.8)=>{const r=rnd(sd*977+3);let q=x,o='';while(q<x+w){const a=1+Math.floor(r()*3);o+=`<rect x="${q.toFixed(1)}" y="${y}" width="${a}" height="${h}"/>`;q+=a+1+r()*3}return`<g fill="${c}" fill-opacity="${op}">${o}</g>`};
@@ -37,7 +37,7 @@ module.exports=(g,di,no,col)=>{const A={...DI[di],...(col||{})},{S,art,tex}=g,ba
  const rule=(x,y,w,h,f)=>S(x,y-6,w+330,44,di==='myth'?`<g fill="${f}"><path d="M${w+8} ${6+h/2-6}l6 6l-6 6l-6 -6Z"/><rect x="${w+22}" y="${6+h/2-.6}" width="120" height="1.2"/><rect x="0" y="${6+h+5}" width="${w*.36}" height="1.2" fill-opacity=".6"/></g>`+t(w+154,6+h/2+4,'CHALK CONTINENT',12,f,{ls:4,w:400}):
   `<rect x="0" y="${6+h+3}" width="${w*.42}" height="2" fill="${f}" fill-opacity=".7"/><rect x="${w+6}" y="6" width="26" height="${h}" fill="${f}"/><rect x="${w+37}" y="6" width="9" height="${h}" fill="${f}"/><rect x="${w+51}" y="6" width="4" height="${h}" fill="${f}"/>`+code(w+68,3,58,11,lineC(),no+3,.55)+t(w+136,13,'FILE '+String(no).padStart(2,'0')+' // ENDFIELD',11.5,lineC(),{op:.6,ls:1.6}));
  let gl=.9;const lineC=()=>gl<.45?'#ffffff':'#141415';
- g.rect=(x,y,w,h,f,o={})=>{const n=o.n||'';if(n==='GROUND'||(w>=1900&&h>=1000&&f))gl=lum(f);const b=base.rect(x,y,w,h,f,o);if(n==='KEY'&&h<=10&&w>150)return b+rule(x,y,w,h,f);
+ g.rect=(x,y,w,h,f,o={})=>{const n=o.n||'';if(n==='KEY'&&h<=10&&w>150){w=520;h=7}if(n==='GROUND'||(w>=1900&&h>=1000&&f))gl=lum(f);const b=base.rect(x,y,w,h,f,o);if(n==='KEY'&&h<=10&&w>150)return b+rule(x,y,w,h,f);
   if(!f||o.g||SKIP.test(n)||w<150||h<40||w>1840||h>760||/^#0000/.test(f)||alpha(f)<.7)return b;
   const pre=di==='character'&&h>=86&&n!=='CARD'?S(x+6,y+6,w+14,h+14,`<defs><pattern id="hp${++uid}" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="2.5" fill="${A.acc}"/></pattern></defs><rect x="8" y="8" width="${w}" height="${h}" fill="url(#hp${uid})" fill-opacity=".55"/>`):'';
   return pre+b+plate(x,y,w,h,f)};
