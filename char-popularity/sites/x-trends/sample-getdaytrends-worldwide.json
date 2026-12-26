@@ -1,0 +1,162 @@
+{
+  "source": "getdaytrends.com/<date>/3/ (worldwide, server-rendered)",
+  "note": "세 날짜의 목록이 동일함. 과거 데이터가 아님",
+  "samples": {
+    "2015-01-15 03:00": [
+      {
+        "rank": 1,
+        "term": "#IWillAlwaysSaveYouEP1",
+        "score": 461
+      },
+      {
+        "rank": 2,
+        "term": "#名字当てます",
+        "score": 287
+      },
+      {
+        "rank": 3,
+        "term": "#BallandoConLeStelle",
+        "score": 229
+      },
+      {
+        "rank": 4,
+        "term": "#GSvALN",
+        "score": 222
+      },
+      {
+        "rank": 5,
+        "term": "#民主主義まつり",
+        "score": 221
+      },
+      {
+        "rank": 6,
+        "term": "#ブルアカらいぶよいお年をSP",
+        "score": 199
+      },
+      {
+        "rank": 7,
+        "term": "#الاهلي_القادسيه",
+        "score": 194
+      },
+      {
+        "rank": 8,
+        "term": "#SixTONESANN",
+        "score": 193
+      },
+      {
+        "rank": 9,
+        "term": "#国会前集合1219",
+        "score": 191
+      },
+      {
+        "rank": 10,
+        "term": "#Strictly",
+        "score": 169
+      }
+    ],
+    "2020-01-15 03:00": [
+      {
+        "rank": 1,
+        "term": "#IWillAlwaysSaveYouEP1",
+        "score": 461
+      },
+      {
+        "rank": 2,
+        "term": "#名字当てます",
+        "score": 287
+      },
+      {
+        "rank": 3,
+        "term": "#BallandoConLeStelle",
+        "score": 229
+      },
+      {
+        "rank": 4,
+        "term": "#GSvALN",
+        "score": 222
+      },
+      {
+        "rank": 5,
+        "term": "#民主主義まつり",
+        "score": 221
+      },
+      {
+        "rank": 6,
+        "term": "#ブルアカらいぶよいお年をSP",
+        "score": 199
+      },
+      {
+        "rank": 7,
+        "term": "#الاهلي_القادسيه",
+        "score": 194
+      },
+      {
+        "rank": 8,
+        "term": "#SixTONESANN",
+        "score": 193
+      },
+      {
+        "rank": 9,
+        "term": "#国会前集合1219",
+        "score": 191
+      },
+      {
+        "rank": 10,
+        "term": "#Strictly",
+        "score": 169
+      }
+    ],
+    "2026-11-15 03:00": [
+      {
+        "rank": 1,
+        "term": "#IWillAlwaysSaveYouEP1",
+        "score": 461
+      },
+      {
+        "rank": 2,
+        "term": "#名字当てます",
+        "score": 287
+      },
+      {
+        "rank": 3,
+        "term": "#BallandoConLeStelle",
+        "score": 229
+      },
+      {
+        "rank": 4,
+        "term": "#GSvALN",
+        "score": 222
+      },
+      {
+        "rank": 5,
+        "term": "#民主主義まつり",
+        "score": 221
+      },
+      {
+        "rank": 6,
+        "term": "#ブルアカらいぶよいお年をSP",
+        "score": 199
+      },
+      {
+        "rank": 7,
+        "term": "#الاهلي_القادسيه",
+        "score": 194
+      },
+      {
+        "rank": 8,
+        "term": "#SixTONESANN",
+        "score": 193
+      },
+      {
+        "rank": 9,
+        "term": "#国会前集合1219",
+        "score": 191
+      },
+      {
+        "rank": 10,
+        "term": "#Strictly",
+        "score": 169
+      }
+    ]
+  }
+}
