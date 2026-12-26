@@ -1,5 +1,18 @@
 {
   "permissions": {
     "defaultMode": "bypassPermissions"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "cd \"$CLAUDE_PROJECT_DIR\"/char-popularity/scripts 2>/dev/null && ./start_all.sh >/dev/null 2>&1 || true",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
   }
 }
