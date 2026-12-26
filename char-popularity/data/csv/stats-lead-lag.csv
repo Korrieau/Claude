@@ -1,0 +1,6 @@
+geo,characters,median_same_month_corr,mean_best_lag,danbooru_first,same_month,trends_first
+jp,191,0.1415,0.1571,34,110,47
+kr,34,0.0306,0.3235,11,8,15
+us,33,0.022,0.0909,9,11,13
+tw,25,0.0452,-0.32,10,8,7
+world,33,0.0989,-0.0303,8,17,8
