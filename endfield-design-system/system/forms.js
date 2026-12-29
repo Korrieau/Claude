@@ -32,6 +32,7 @@ const poster=(c,L)=>{const {W,H,m,sp,C,T}=c,dark=L.ink==='#fff'||L.ink==='#fffff
  if(k){const kw=EF.measure(k,32*m,700,'kr',-.04)+52*m,ky=y0-lh*.5-66*m;c.rect(x,ky,kw,46*m,L.cvTag||A,{m:'line',d:0});c.rect(x-14*m,ky,9*m,46*m,fg);c.t(x+26*m,ky+24*m,k,32*m,{w:700,kr:1,c:ink(L.cvTag||A)});c.hatch(x+kw+10*m,ky,120*m,46*m,12*m,3.4*m,fg,.28);c.xs(x+kw+146*m,ky+11*m,22*m,3,1,fg,.7)}
  ls.forEach((t,i)=>{const Y=y0+i*lh;c.t(x-4*m,Y,t,z,{w:900,kr:1,ls:-.07,c:fg,sh:dark&&!T.lt?[22*m,0,7*m,mix(T.r?T.r[1]:'#000000','#000000',.4),.6]:null,m:'close',d:2+i})});
  let q=y0+(ls.length-1)*lh+z*.66;c.strip(x,q,w*.62,12*m,[[A,7],[T.c||T.b||'#ff2a1a',2],[fg,1]]);c.tris(x+w*.62+16*m,q-6*m,24*m,4,1,fg,'tl',.75);q+=44*m;if(C.date){EF.date(c,x,q+22*m,C.date,(tall?56:50)*m,fg);q+=66*m}if(C.sub)c.p(x,q,C.sub,(tall?34:30)*m,w*.86,{w:500,c:fg,max:3})};EF.poster=poster;
+EF.start=start;EF.head=head;EF.src=src;
 const def=(k,n,use,draw,o={})=>{F[k]={n,use,...o,draw(c,L){if(L.draw&&L.draw[k])return L.draw[k](c,L,EF);draw(c,L)}}};
 
 /* first free line below a title plate */

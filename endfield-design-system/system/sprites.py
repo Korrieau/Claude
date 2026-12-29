@@ -8,4 +8,4 @@ def g(l):
     o=Image.new('RGB',(1600,540))
     for i,f in enumerate(O):o.paste(Image.open(f'{M}/wide-{l}-{f}.jpg').convert('RGB').resize((320,180),3),(i%5*320,i//5*180))
     o.save(f'sprites/{l}.jpg',quality=80)
-with P(4) as p:list(p.map(g,L))
+with P(4) as p:list(p.map(g,sys.argv[2].split(',') if len(sys.argv)>2 else L))
