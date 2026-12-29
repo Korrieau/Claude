@@ -1,50 +1,44 @@
 ---
 name: endfield-design
-description: Build PowerPoint decks, mobile web pages or app screens in the Arknights Endfield livestream and game UI graphic style. Use when the user asks for 엔드필드 디자인, 엔드필드 스타일, or names this design system.
+description: Build PowerPoint decks, web and mobile pages, posters, banners or images in the Arknights Endfield 12/29 livestream and game UI style. Use when the user asks for 엔드필드 디자인, 엔드필드 스타일, or names this design system.
 ---
 
 # Endfield design system
 
-Work in `endfield-design-system/`. Read `endfield-design-spec.md` first: section 0 is the order of work and the list of past complaints with the rule that prevents each. `endfield-anatomy.md` holds the evidence.
+Everything is in `endfield-design-system/`. Read `design-rules.md` first. `broadcast/` explains, screen by screen, what was being said and why the design answered that way; open the segment that matches the user's subject.
 
-## Order of work
-1. Collect the subject's real screens, official art and numbers into `local/shots/<deck>/` (gitignored). Look at each at full size. Unknown facts are written as unknown.
-2. One sentence per slide or screen.
-3. Derive the shape from the sentence (seven shots = seven points, loss = shrinking dial, three into one = converging lines). Only then pick a screen type from spec section 7, or write a new one.
-4. Pick one look and keep it: table "컨셉 6종" in the spec. Main hue comes from the subject's own art.
-5. Build in five depths: far, print, subject, glass, near.
-6. Crop the original and your slide at 1:1, side by side, body slides included. Fix what looks empty. Repeat without asking the user.
-7. Lay all slides on one sheet. Rebuild the two weakest and any pair that shares a composition.
-8. `src/ship.sh deck.js name` builds, renders, audits and makes the sheet. Fix every `CHECK`. Open every rendered slide.
-9. Report what was checked and what was not (real PowerPoint is not available here).
+## Method
+1. Understand the content before drawing: what does each page have to do? Look it up in the table in `design-rules.md` section 1 and in `EF.purposes` (`system/guide.js`: 19 purposes with recommended scenes and a mixed set).
+2. Pick the space: `wide` 1920x1080, `phone` 1080x1920, `poster` 1240x1754, `square` 1080x1080, `banner` 1920x640.
+3. Per page pick a **scene** (closest to the broadcast, 21 of them, 2 to 5 tones) or a **look x form** (21 looks x 15 forms) for charts, tables and long lists. Never the same composition twice in a row, except chapter titles.
+4. Gather real pictures that prove the sentence beside them. No picture: leave `img` out and give an `icon`. Never fill with an unrelated picture, never draw or model people or objects, no presenters' faces.
+5. Write a job file, build, look at every page at full size, fix, build again.
 
-When the user names examples ("gradient, blur"), treat them as a direction, not the full list. Do not stop to collect feedback piece by piece.
+```json
+{"title":"...","mot":"talk","pages":[
+ {"scene":"edge","tone":"orange","space":"wide","content":{"title":"...","kicker":"...","date":"2027/01/28","sub":"...","img":"pic.jpg","word":"LATIN","brand":"OWN NAME"}},
+ {"look":"cobalt","form":"schedule","content":{"title":"...","axis":["1/7","1/14"],"items":[{"k":"...","t":"...","from":0,"to":1,"hot":1}]}}]}
+```
 
-## Where things are
-| Need | File |
-|---|---|
-| Finished looks to copy the method from | `examples/version-{character,game-ui,live,myth,blueprint,trailer}.js`, slides in `examples/concepts.js` |
-| Talk screens, working screens | `kit/broadcast.js`, `kit/gameui.js` |
-| Type sizes, palettes (automatic) | `kit/law.js` |
-| Title unit, glass, ground (automatic) | `kit/craft.js` |
-| Plate and picture finish per look (automatic) | `kit/detail.js` |
-| Look-specific material | `kit/hero.js` people and covers, `kit/dress.js` ui/myth/blueprint, `kit/monolith.js` trailer |
-| Plate surfaces, colour partners, photo grading | `kit/surface.js`, `kit/harmony.js`, `kit/finish.js` |
+```bash
+cd endfield-design-system/system; export NODE_PATH=$(npm root -g)
+node make.js job.json out.pptx          # or out.html, or a folder name for PNG
+node make.js job.json out.pptx --film   # --talk (PPT default), --film (web default), --still
+./preview.sh out.pptx dir               # LibreOffice preview
+```
 
-Call `g.tx`, `g.rect(..., {n:'KEY'})`, `g.im` and a full `GROUND` rect so the automatic layers apply. `bare:1` on `tx` skips the title unit: use it for big numbers and when the slide draws its own title setting.
+Picture paths are relative to the job file. Field names: `sample` in `scenes*.js` for scenes, `EF.fields` in `guide.js` and `samples.js` for forms. `box:[x,y,w,h]` places the picture in wide scenes. `word` and `brand` are Latin decoration. `*word*` is bold.
 
-## Rules
-- A picture must prove the sentence beside it, with a source line. No stock filler, no presenters' faces, no drawn or modelled people and objects. `examples/photos` only tests parts.
-- At most three vivid hues per slide, about 3 to 1 in area. Yellow or the signal colour marks one thing. Light on dark plates is amber, never yellow.
-- Body slides are bright unless the look or the content is a night scene.
-- One composition once per deck; three equal cards at most once.
-- Each look uses only its own ornament. Ornament stays at the edges, never under copy.
-- Titles carry two weights with `*stars*`. Never put copy on hatching without a plate.
-- Buttons only when the slide shows a real screen. Invented numbers are marked as examples.
-- `k.bars` charts draw their own labels in PowerPoint. Korean unit words go in `k.head`, not `k.num`. Write `/>` with a space before it after an unquoted SVG attribute.
+## Rules that get broken most
+- `make.js` prints `확인` for overlaps and cut text. Shorten the copy; do not shrink the type.
+- Colour has a meaning (rules section 2). Orange, yellow and lime together only for gifts; yellow in game UI only for selected or pressable.
+- With a presenter, pages stay still. Alone, they build in order. Do not mix.
+- Dates, amounts and names must be checked. Mark estimates and examples as such.
+- No official logos or copyright marks. The user's own word goes where a logo would.
+- Game captures and official art stay out of git: `system/art/`, `system/sprites/s-*.jpg` and `local/` are ignored.
+- LibreOffice cannot show gradient text; PowerPoint can. Say so if it matters.
 
-## Mobile web
-Spec section 10. Model: `examples/site/shu-3d/` (three.js, built with its `build.sh`). 3D means the official art pushed out by a depth map (Depth Anything V2 through onnxruntime, foreground removed and filled for the back layer) plus simple ground, water, blocks and light. Every screen gets its own composition. The thing the reader touches is the explanation. Test at 320 and 390 px wide with Playwright touch, reduced motion on, and no WebGL.
+## Changing the system
+`core.js` primitives, `scenes*.js` scenes, `scenes-tall.js` the other spaces, `looks-*.js`, `forms.js`, `web.js` motion and HTML, `pptx.js` PowerPoint, `studio.js` the chooser. After a change run `node scene-shots.js out ../local/art - - phone` (and the other spaces) and `node matrix.js out wide,phone`; both print layout faults. Then validate a PPTX with the pptx skill's `validate.py`.
 
-## Setup
-Node with Playwright and Chromium; Python with python-pptx, Pillow, lxml, fonttools, brotli; LibreOffice and Poppler. Static Noto Sans KR and Outfit go in `~/.fonts` as `NotoSansKR_700Bold.ttf`, `Outfit_900Black.ttf` and so on.
+Needs Node with Playwright and Chromium, Python with Pillow, LibreOffice and Poppler for previews, static Noto Sans KR and Outfit in `~/.fonts`.
