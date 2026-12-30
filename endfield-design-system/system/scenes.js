@@ -104,7 +104,7 @@ S.object={n:'물건 하나',src:'119:42',look:'goods',for:'제품, 굿즈, 결�
 
 /* ---------- 23:53 new operator ---------- */
 S.debut={n:'인물 첫 등장',src:'23:53',look:'operator',for:'인물, 팀, 주인공 소개',why:'이름을 처음 부르는 대목. 그림이 화면 전체이고 그 인물의 색이 왼쪽 그늘까지 물들인다. 깨진 글자와 별 모양 파편이 이름을 향해 모인다.',pic:'가로 전신 원화. 인물이 가운데나 오른쪽에 있는 것',
- tones:{crimson:{n:'진홍',a:'#e01a35',d:'#23060c',p:'#ff6a78',c:'#fff3d0',b:'#0a34ff'},gold:{n:'황금',a:'#eda400',d:'#241803',p:'#ffd264',c:'#fffbe0',b:'#2b4bff'},jade:{n:'비취',a:'#0fae7a',d:'#04211a',p:'#6ff0bd',c:'#efffe6',b:'#ffd000'},indigo:{n:'남색',a:'#3553f0',d:'#070c26',p:'#93a8ff',c:'#eaf4ff',b:'#ff3f5a'}},
+ tones:{crimson:{n:'진홍 (와파린)',a:'#e01a35',d:'#23060c',p:'#ff6a78',c:'#fff3d0',b:'#0a34ff'},gold:{n:'황금',a:'#eda400',d:'#241803',p:'#ffd264',c:'#fffbe0',b:'#2b4bff'},jade:{n:'비취',a:'#0fae7a',d:'#04211a',p:'#6ff0bd',c:'#efffe6',b:'#ffd000'},indigo:{n:'남색',a:'#3553f0',d:'#070c26',p:'#93a8ff',c:'#eaf4ff',b:'#ff3f5a'}},
  sample:{title:'와파린',kicker:'NEW\nOPERATOR',word:'WARFARIN',brand:'ARKNIGHTS ENDFIELD',img:'warfarin-kv',cut:1,sub:'‘특별 치료’를 준비해 두었지',source:'*이미지는 참고용으로 실제와 다를 수 있습니다.'},
  draw(c){const {T,C}=c;c.rect(0,0,1920,1080,{a:20,s:[[0,T.d],[.35,mix(T.d,T.a,.5)],[1,T.a]]});c.halftone(700,0,1220,1080,14,T.d,.25,{a:0});if(C.img)c.img(C.img,C.cut?300:0,C.cut?-60:0,C.cut?1760:1920,C.cut?1200:1080,{fx:C.fx,fy:C.fy??.2,z:C.z,m:'fade',d:0});else{c.arcs(1300,520,120,900,18,T.p,.3);c.g({sh:[60,0,0,T.p,.8]},()=>c.icon(C.icon||'account',900,120,820,'#fff'))}
   c.rect(0,0,1100,1080,{a:0,s:[[0,mix(T.d,'#000000',.45),.95],[.45,mix(T.d,'#000000',.4),.72],[1,T.d,0]]});c.rect(0,620,1920,460,{a:90,s:[[0,'#17181c',0],[1,'#17181c',.9]]});c.rect(0,0,1920,150,{a:90,s:[[0,T.a,.75],[1,T.a,0]]});

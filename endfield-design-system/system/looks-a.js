@@ -14,7 +14,7 @@ EF.corner=corner;
 const source=(c,col)=>{if(c.C.source)c.t(c.W-54*c.m,c.H-(c.sp==='wide'?40:34)*c.m,c.C.source,20*c.m,{a:'r',c:col,w:400,kr:1,mw:c.W*.7,ls:-.03})};EF.source=source;
 
 /* ================= signal: chapter title ================= */
-EF.looks.signal={n:'신호판 제목',cat:'방송 진행',for:'장이 바뀌는 순간, 표지',why:'진행자가 다음 주제를 부르는 순간에만 나온다. 배경 장면 위에 흰 판 하나를 띄우고 버전의 두 색을 가로로 통과시킨다.',src:'21:35 / 25:05 / 100:43',forms:['section','cover','closing'],
+EF.looks.signal={n:'버전 정보 타입',cat:'방송 진행',for:'장이 바뀌는 순간, 표지',why:'진행자가 다음 주제를 부르는 순간에만 나온다. 배경 장면 위에 흰 판 하나를 띄우고 버전의 두 색을 가로로 통과시킨다.',src:'21:35 / 25:05 / 100:43',forms:['section','cover','closing'],
  tones:{blue:{n:'파랑과 빨강',a:'#1f5fd0',b:'#d92a12',g:'#1a3fd8',k:'#0b0b0c'},orange:{n:'주황과 청록',a:'#ff6a13',b:'#0fb5c4',g:'#e2540a',k:'#0b0b0c'},green:{n:'초록과 노랑',a:'#0f8f6a',b:'#f2c200',g:'#0c7a5a',k:'#0b0b0c'}},
  ground(c){const {W,H,T,m}=c;if(c.C.img){c.img(c.C.img,0,0,W,H);c.rect(0,0,W,H,{a:90,s:[[0,'#000',.45],[.45,'#000',.25],[1,'#000',.62]]});return}
   c.rect(0,0,W,H,{a:70,s:[[0,'#17181b'],[.5,'#33363c'],[1,'#0c0c0e']]});c.dot(W*.5,H*.46,Math.max(W,H)*.42,{r:.5,s:[[0,mix(T.a,'#ffffff',.25),.75],[.45,T.a,.32],[1,T.a,0]]});c.arcs(W*.86,H*.1,40*m,W*.8,26*m,'#fff',.12);c.word(-W*.03,H*.8,word(c),H*(c.sp==='wide'?.46:.3),'#fff',{op:.07});c.topo(0,H*.55,W,H*.5,{op:.16,seed:8});c.halftone(0,H*.62,W,H*.38,13*m,'#000',.5,{a:90});c.grain(0,0,W,H,.3)},
@@ -35,7 +35,7 @@ EF.looks.signal={n:'신호판 제목',cat:'방송 진행',for:'장이 바뀌는 
 EF.lines2=(c,s,z,w,o={})=>{const out=[];for(const l of String(s).split('\n')){if(EF.measure(l,z,o.w||900,'kr',o.ls??-.07)<=w||!l.includes(' ')){out.push(l);continue}const p=l.split(' ');let b=[1e9];for(let i=1;i<p.length;i++){const a=p.slice(0,i).join(' '),d=p.slice(i).join(' '),q=Math.max(EF.measure(a,z,o.w||900,'kr',-.07),EF.measure(d,z,o.w||900,'kr',-.07));if(q<b[0])b=[q,a,d]}out.push(b[1],b[2])}return out};
 
 /* ================= cobalt: update sheet ================= */
-EF.looks.cobalt={emb:'slice',emA:T=>T.b,cvTag:'#ffff21',n:'코발트 공지판',cat:'방송 슬라이드',for:'새로 들어온 것, 바뀐 것 알리기',why:'제도와 물건 목록을 읽어 주는 대목. 하늘로 열리는 파랑 하나로 배경을 비우고, 노랑은 NEW에만 준다.',src:'95:00 통행증 / 96:38 교환소',forms:['cards','steps','list','stats','cover'],
+EF.looks.cobalt={emb:'slice',emA:T=>T.b,cvTag:'#ffff21',n:'통행증·교환소 타입',cat:'방송 슬라이드',for:'새로 들어온 것, 바뀐 것 알리기',why:'제도와 물건 목록을 읽어 주는 대목. 하늘로 열리는 파랑 하나로 배경을 비우고, 노랑은 NEW에만 준다.',src:'95:00 통행증 / 96:38 교환소',forms:['cards','steps','list','stats','cover'],
  tones:{pass:{n:'진열장 (통행증)',r:['#141722','#1c3aa0','#0f43e5','#2f62f7','#8ab4fe','#edf7fe'],a:'#ffff21',b:'#0f43e5',c:'#ff2a1a',v:'a'},sheet:{n:'안내판 (교환소)',r:['#161e3c','#142c8c','#1135d2','#3b6af4','#98cafe','#dff1fc'],a:'#ffff21',b:'#0a4cff',c:'#ff2a1a',v:'b'},night:{n:'먹청 (어두운 공간)',r:['#0b0d14','#10172e','#152a63','#1b3f9e','#3a6cc8','#a9c8ee'],a:'#ffff21',b:'#1a5cff',c:'#ff2a1a',v:'b'}},
  ground(c){const {W,H,T,m}=c,r=T.r,tall=c.sp==='tall';c.rect(0,0,W,H,{a:90,s:[[0,r[0]],[.13,r[1]],[.36,r[2]],[.52,r[3]],[.74,r[4]],[1,r[5]]]});c.rect(0,H*.08,W*.4,H*.2,{a:0,s:[[0,'#5f8bff',.3],[1,'#5f8bff',0]]},{op:.6});
   /* the giant word is cut into shifted slices */
@@ -68,7 +68,7 @@ EF.looks.cobalt={emb:'slice',emA:T=>T.b,cvTag:'#ffff21',n:'코발트 공지판',
  foot(c){const u=c.m,x=c.W/2,y=c.H-(c.sp==='wide'?112:c.sp==='tall'?84:0)*u;if(c.sp==='strip')return;c.rect(x-22*u,y-17*u,19*u,19*u,'#16307c');c.rect(x+3*u,y-17*u,19*u,19*u,'#16307c');c.X(x+6*u,y-14*u,13*u,'#fff');c.K(x-19*u,y-14*u,13*u,'#fff');c.spaced(x,y+17*u,brand(c)+' '+(/[가-힣]/.test(c.C.kicker||'')?'INDUSTRIES':c.C.kicker||'INDUSTRIES'),13*u,'#16307c',{a:'c',ls:.8,mw:c.W*.5})}};
 
 /* ================= board: summary of everything ================= */
-EF.looks.board={emb:'slice',emA:T=>T.a,cvInk:'#0d1430',cvTag:'#0d1430',n:'파랑 정리판',cat:'방송 슬라이드',for:'여러 소식을 한 장에 모아 다시 보여 주기',why:'긴 설명이 끝난 뒤 다시 훑는 대목. 사진이 말하고 판은 비켜선다. 가장자리에만 파랑을 세워 어디서 끊어 읽을지 알린다.',src:'93:12 / 107:10',forms:['board','list','cards','schedule','stats'],
+EF.looks.board={emb:'slice',emA:T=>T.a,cvInk:'#0d1430',cvTag:'#0d1430',n:'로도스 아일랜드 정리 타입',cat:'방송 슬라이드',for:'여러 소식을 한 장에 모아 다시 보여 주기',why:'긴 설명이 끝난 뒤 다시 훑는 대목. 사진이 말하고 판은 비켜선다. 가장자리에만 파랑을 세워 어디서 끊어 읽을지 알린다.',src:'93:12 / 107:10',forms:['board','list','cards','schedule','stats'],
  tones:{blue:{n:'하늘 파랑',r:['#1b67eb','#3392f4','#71cbfd','#abe8fd','#d7f6ff','#fbfcff','#f1f3f9'],a:'#0050ff',b:'#8ff0ff',c:'#ff2a1a'},lime:{n:'라임 아침',r:['#3f8f12','#74bb22','#b4e14a','#dcf59a','#f1fbd6','#fbfdf6','#f3f5ee'],a:'#2c7a10',b:'#f3ff5a',c:'#ff5a1a'},sand:{n:'모래 주황',r:['#d95a10','#f08a2c','#fbbd6a','#fddca6','#fff0d8','#fffdf9','#f7f3ee'],a:'#e04e00',b:'#ffe36b',c:'#0f8fa0'}},
  ground(c){const {W,H,T,m}=c,r=T.r;c.rect(0,0,W,H,{a:90,s:[[0,r[0]],[.13,r[1]],[.25,r[2]],[.37,r[3]],[.49,r[4]],[.73,r[5]],[1,r[6]]]});c.dot(W*.55,-H*.04,W*.34,{r:.5,s:[[0,'#e9fdff',.75],[1,r[2],0]]});c.arcs(W*.5,-H*.12,60*m,W*.8,13*m,'#fff',.28);c.word(c.sp==='wide'?W*.285:W*.18,H*(c.sp==='wide'?.155:.1),word(c),(c.sp==='wide'?250:210*m),'#fff',{op:.3});c.dots(0,H*.72,Math.ceil(W/(17*m)),Math.ceil(H*.3/(17*m)),17*m,3*m,mix(r[1],'#ffffff',.35),.35)},
  frame(c){return EF.frame(c,{hx:56,hy:86,x:80,y:218,w:1772,h:726})},
