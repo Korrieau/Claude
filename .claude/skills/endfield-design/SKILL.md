@@ -45,6 +45,8 @@ Numbers over time go in `gauge` (native line or bar chart; `items` line up with 
 
 To keep an abstract live ground (`settle-live`, `codex-live`, `dial-live`, `team-live`, `record-live`, `moment-live`, `relic-live`, `route-live`) under own content, pass `gimg` with `baked:1`.
 
+Colour: one hue per subject, the same `tone` on every page of a deck; vary only the ground (`content.mood`: `paper`, `night`, `peak`) and the amount of hue. Keep hue on the one thing being said (about 8% of the page), whites truly white, blacks truly black, `peak` on one or two pages at most. Never give chapters their own colours. See design-rules.md section 2.
+
 Sample plates: many scenes ship a live frame with the lettering lifted (`baked:1`, picture in `img` or `gimg`). It is used only for the first tone, wide space and unchanged `word`/`brand` (plus `sample.lock`); anything else switches to `other` (drawn ground + cut-out). `timg`/`tset` give the picture and its settings for the other spaces. For the user's own content set `img` and leave `baked`, `gimg` and `other` out. `edge` keeps its live side panel per tone (`plates`) with any picture. `other.tint` overrides pictures for the other tones. Scenes built from `groups` (`gearset`, `benefits`, `roadmap`) also accept a flat `items` list. Empty parts are left out, so give only the fields you have.
 
 ## Rules that get broken most
