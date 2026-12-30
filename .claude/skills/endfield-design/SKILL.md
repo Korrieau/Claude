@@ -12,6 +12,8 @@ Everything is in `endfield-design-system/`. Read `design-rules.md` first. `broad
 2. Pick the space: `wide` 1920x1080, `phone` 1080x1920, `poster` 1240x1754, `square` 1080x1080, `banner` 1920x640.
 3. Per page pick a **scene** (closest to the broadcast, 44 types named after what the broadcast used them for: "파괴된 프로토콜 타입", "와파린 타입", "축제의 선물 타입"...; name, key and group are in `system/scene-names.js`; when the user names a type, use that scene) or a **look x form** (21 looks x 15 forms) for charts, tables and long lists. Never the same composition twice in a row, except chapter titles.
 4. Gather real pictures that prove the sentence beside them. No picture: leave `img` out and give an `icon`. Never fill with an unrelated picture, never draw or model people or objects, no presenters' faces.
+   Analysis pages: `stage versus lanes trend merge parts ledger roster gauge panes` inside a `brief` frame; read "게임 화면으로 분석을 설명할 때" in `design-rules.md` (board fixed, only state changes, light only what is discussed, yellow = chosen, red = lost).
+   Anything newly drawn (plate, bar, chart, link) uses `system/material.js` (`slab sheet strap gold comb bar rod joint relicCard`), never a flat rectangle.
 5. Write a job file, build, look at every page at full size, fix, build again.
 
 ```json
