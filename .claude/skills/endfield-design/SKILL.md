@@ -29,6 +29,8 @@ node make.js job.json out.pptx --film   # --talk (PPT default), --film (web defa
 
 Picture paths are relative to the job file. Field names: `sample` in `scenes*.js` for scenes, `EF.fields` in `guide.js` and `samples.js` for forms. `box:[x,y,w,h]` places the picture in wide scenes. `word` and `brand` are Latin decoration. `*word*` is bold.
 
+Sample plates: many scenes ship a live frame with the lettering lifted (`baked:1`, picture in `img` or `gimg`). It is used only for the first tone, wide space and unchanged `word`/`brand` (plus `sample.lock`); anything else switches to `other` (drawn ground + cut-out). `timg`/`tset` give the picture and its settings for the other spaces. For the user's own content set `img` and leave `baked`, `gimg` and `other` out.
+
 ## Rules that get broken most
 - `make.js` prints `확인` for overlaps and cut text. Shorten the copy; do not shrink the type.
 - Colour has a meaning (rules section 2). Orange, yellow and lime together only for gifts; yellow in game UI only for selected or pressable.
