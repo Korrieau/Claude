@@ -1,0 +1,1278 @@
+{
+ "title": "파괴된 프로토콜 시스템 분석",
+ "mot": "talk",
+ "defaults": {
+  "space": "wide",
+  "content": {},
+  "brief": {
+   "title": "파괴된\n프로토콜",
+   "icon": "layers",
+   "chapters": [
+    {
+     "t": "결론",
+     "icon": "flag-checkered"
+    },
+    {
+     "t": "시작",
+     "icon": "speedometer"
+    },
+    {
+     "t": "한 턴",
+     "icon": "routes"
+    },
+    {
+     "t": "자원",
+     "icon": "ef-coin"
+    },
+    {
+     "t": "조합",
+     "icon": "cards"
+    },
+    {
+     "t": "대가",
+     "icon": "scale-balance"
+    },
+    {
+     "t": "결과",
+     "icon": "trophy"
+    },
+    {
+     "t": "의견",
+     "icon": "clipboard-check-outline"
+    }
+   ]
+  }
+ },
+ "pages": [
+  {
+   "scene": "protocol",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "*2.0 버전 미리보기 방송(12/29) 시연 화면 기준",
+    "title": "파괴된 프로토콜",
+    "kicker": "시스템 분석",
+    "img": "../../local/art/proto-city.webp",
+    "box": [
+     140,
+     350,
+     1660,
+     290
+    ]
+   }
+  },
+  {
+   "scene": "settle",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "",
+    "gimg": "../../local/art/settle-live.webp",
+    "baked": 1,
+    "kicker": "결론",
+    "title": "한 판을 만드는 세 숫자",
+    "stat": "7",
+    "stat2": "0",
+    "icon": "layers",
+    "items": [
+     {
+      "t": "고난 작전의 손실",
+      "n": "14",
+      "d": "시연에서 가장 큰 손실",
+      "icon": "cards-diamond-outline"
+     },
+     {
+      "t": "도감에 실린 특성",
+      "n": "119",
+      "sign": "",
+      "icon": "bird"
+     },
+     {
+      "t": "한 구역의 턴",
+      "n": "5",
+      "sign": "",
+      "icon": "ef-coin"
+     }
+    ],
+    "groups": [
+     {
+      "t": "마지막 전방 팀 (막대는 강도)",
+      "items": [
+       {
+        "t": "리노",
+        "img": "../../local/art/pa-rino.jpg",
+        "p": 62,
+        "s": 1
+       },
+       {
+        "t": "울프가드",
+        "img": "../../local/art/pa-wolf.jpg",
+        "p": 75,
+        "s": 2
+       },
+       {
+        "t": "장방이",
+        "img": "../../local/art/pa-zhuang.jpg",
+        "p": 100,
+        "s": 2,
+        "c": "violet"
+       },
+       {
+        "t": "아케쿠리",
+        "img": "../../local/art/set-4.webp",
+        "p": 12,
+        "s": 1
+       }
+      ]
+     },
+     {
+      "t": "후방 지원팀",
+      "items": [
+       {
+        "t": "질베르타",
+        "img": "../../local/art/set-5.webp",
+        "s": 1,
+        "c": "violet"
+       },
+       {
+        "t": "아비웨나",
+        "img": "../../local/art/pa-avy.jpg",
+        "s": 1
+       },
+       {
+        "t": "여풍",
+        "img": "../../local/art/set-6.webp",
+        "s": 1,
+        "c": "violet"
+       },
+       {}
+      ]
+     }
+    ]
+   },
+   "brief": {
+    "ch": 0,
+    "claim": "운으로 받은 카드를, 대가를 치러 내 조합으로 바꾸는 전투입니다",
+    "detail": "턴마다 카드를 뽑고 자리를 정하고 길을 고릅니다. 고를 때마다 안정도나 화폐가 나갑니다.",
+    "fig": "10",
+    "figk": "시연에서\n거친 턴",
+    "zoom": [
+     130,
+     0,
+     1730
+    ]
+   }
+  },
+  {
+   "scene": "dial",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "*2.0 버전 미리보기 방송(12/29) 시연 화면 기준",
+    "gimg": "../../local/art/dial-live.webp",
+    "baked": 1,
+    "title": "준비 단계/난도 선택",
+    "dlabel": "기억 획득률",
+    "stat": "80%",
+    "on": 2,
+    "action": "프로토콜 가동",
+    "rowpic": {
+     "gimg": "../../local/art/dial-on.webp"
+    },
+    "items": [
+     {
+      "k": "2",
+      "t": "제한 해제 · 2",
+      "d": "작전 단말기를 4레벨 이상으로 업그레이드할 때 공백 화폐 소모량 증가"
+     },
+     {
+      "k": "1",
+      "t": "제한 해제 · 1",
+      "d": "3층 잠금 해제"
+     },
+     {
+      "k": "기본",
+      "t": "여러 안전장치가 마련되어 있어 어려움 없이 진행할 수 있음",
+      "tag": "안전 모드"
+     }
+    ]
+   },
+   "brief": {
+    "ch": 1,
+    "claim": "난도를 올리면 규칙이 하나씩 더 붙습니다",
+    "detail": "1단계는 3층을 열고, 2단계는 단말기 강화 비용을 올립니다. 대신 기본 난도는 보상이 줄어듭니다.",
+    "fig": "80%",
+    "figk": "기본 난도\n기억 획득률",
+    "tips": [
+     {
+      "x": 60,
+      "y": 760,
+      "w": 470,
+      "icon": "arm-flex",
+      "c": "green",
+      "t": "차근차근",
+      "k": "시작 전에 고르는 전략 카드",
+      "d": "작전을 끝낼 때마다 안정도를 *2 회복*합니다. 시연에서 쓴 카드입니다."
+     }
+    ]
+   }
+  },
+  {
+   "scene": "route",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "*2.0 버전 미리보기 방송(12/29) 시연 화면 기준",
+    "gimg": "../../local/art/route-live.webp",
+    "baked": 1,
+    "title": "경로 선택",
+    "stat": "2-3",
+    "dlabel": "현재 턴",
+    "step": 2,
+    "total": 5,
+    "on": 1,
+    "side": "팀 확인",
+    "action": "경로 확인",
+    "cost": "10",
+    "cicon": "ef-coin",
+    "gopic": {
+     "gimg": "../../local/art/route-go.webp"
+    },
+    "kicker": "작전 상세 정보",
+    "tag": "적 상세 정보",
+    "body": "파조의 상에 부여된 *아츠 부착*과 *방어 불능*은 최대 *1*스택까지 중첩됨",
+    "sub": "추가 보상",
+    "items": [
+     {
+      "t": "일반 작전",
+      "lv": "easy",
+      "time": "00:50",
+      "d": "추천 작전 강도:",
+      "n": "22",
+      "pics": [
+       {
+        "img": "../../local/art/pa-m1.jpg"
+       },
+       {
+        "img": "../../local/art/pa-m2.jpg"
+       }
+      ],
+      "gets": [
+       "ef-shop"
+      ]
+     },
+     {
+      "t": "고난 작전 - 물결에 영원한 흔적은 없으리라",
+      "lv": "hard",
+      "time": "01:05",
+      "d": "추천 작전 강도:",
+      "n": "26",
+      "pics": [
+       {
+        "img": "../../local/art/pa-m3.jpg"
+       }
+      ],
+      "gets": [
+       "ef-box",
+       "ef-shop"
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "t": "구상화 소장품",
+      "d": "소장품 1개를 선택해 획득하기",
+      "icon": "ef-box"
+     },
+     {
+      "t": "오래된 단말기",
+      "d": "잃어버린 시간의 결정을 소모해 보급을 교환하기(현재 보유: 30)",
+      "icon": "ef-shop"
+     }
+    ]
+   },
+   "brief": {
+    "ch": 2,
+    "claim": "어려운 길의 보상은 돈이 아니라 소장품 한 개입니다",
+    "detail": "두 길 모두 공백 화폐 10과 시간의 결정 6을 줍니다. 고난 작전만 소장품을 하나 더 고릅니다.",
+    "fig": "+4",
+    "figk": "더 필요한\n작전 강도",
+    "tips": [
+     {
+      "x": 560,
+      "y": 600,
+      "w": 560,
+      "to": [
+       877,
+       431
+      ],
+      "r": 34,
+      "icon": "ef-box",
+      "c": "yellow",
+      "t": "이 상자 하나를 보고 들어갑니다",
+      "d": "시연에서는 이 길에서 안정도 *14*를 잃고 스탠드를 얻었습니다. 그 스탠드가 마지막 조합을 완성합니다."
+     }
+    ]
+   }
+  },
+  {
+   "scene": "relic",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "",
+    "gimg": "../../local/art/relic-live.webp",
+    "baked": 1,
+    "title": "세 가지 자원",
+    "sub": "쓰는 곳과 사라지는 때가 모두 다릅니다",
+    "icons": [
+     "cards-diamond-outline",
+     "bird",
+     "ef-coin"
+    ],
+    "on": 2,
+    "side": "",
+    "action": "",
+    "skip": "",
+    "items": [
+     {
+      "t": "안정도",
+      "k": "목숨",
+      "icon": "cards-diamond-outline",
+      "c": "red",
+      "sub": "작전에서 밀리거나 시간을 넘기면 깎이고, 0이 되면 판이 끝남",
+      "d": "중요한 순간에는 값으로도 냅니다."
+     },
+     {
+      "t": "잃어버린 시간의 결정",
+      "k": "모으는 돈",
+      "icon": "bird",
+      "c": "blue",
+      "sub": "오래된 단말기에서 오퍼레이터 복제, 특성, 특성 자리를 사는 데 사용",
+      "d": "다음 턴으로 이어집니다."
+     },
+     {
+      "t": "공백 화폐",
+      "k": "그 턴의 돈",
+      "icon": "ef-coin",
+      "c": "yellow",
+      "sub": "모집, 새로고침, 단말기 업그레이드에 사용. 턴이 끝나면 사라짐",
+      "d": "남기면 손해라 매 턴 다 쓰게 됩니다."
+     }
+    ]
+   },
+   "brief": {
+    "ch": 3,
+    "claim": "돈은 매 턴 사라지고, 목숨은 판 끝까지 이어집니다",
+    "detail": "화폐는 지금 다 쓰라고 재촉하고, 안정도는 아끼라고 붙잡습니다. 두 힘이 매 턴 부딪힙니다.",
+    "fig": "0",
+    "figk": "다음 턴으로\n넘어가는 화폐",
+    "zoom": [
+     200,
+     0,
+     1520
+    ]
+   }
+  },
+  {
+   "scene": "team",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD",
+    "source": "*2.0 버전 미리보기 방송(12/29) 시연 화면 기준",
+    "gimg": "../../local/art/team-live.webp",
+    "baked": 1,
+    "title": "기본",
+    "date": "1-2",
+    "stat": "42",
+    "stat2": "16",
+    "side": "구상화 소장품",
+    "sub": "빠른 모집",
+    "icons": [
+     {
+      "img": "../../local/art/tm-a.webp"
+     }
+    ],
+    "on": 1,
+    "total": 5,
+    "action": "공간 진입",
+    "action2": "새로고침",
+    "cost": "0",
+    "who": "단말기 업그레이드",
+    "whod": "01",
+    "groups": [
+     {
+      "t": "전방 팀",
+      "items": [
+       {
+        "t": "에스텔라",
+        "img": "../../local/art/pa-estella.jpg",
+        "fy": 0.4,
+        "n": 10,
+        "hc": 5,
+        "icon": "target"
+       },
+       {
+        "t": "아케쿠리",
+        "img": "../../local/art/tm-4.webp",
+        "fy": 0.5,
+        "n": 5,
+        "icon": "arrow-expand-all"
+       },
+       {
+        "t": "단말기 레벨",
+        "d": "Level 2",
+        "lock": 1
+       },
+       {
+        "t": "단말기 레벨",
+        "d": "Level 4",
+        "lock": 1
+       }
+      ]
+     },
+     {
+      "t": "후방 지원팀",
+      "items": [
+       {
+        "t": "아비웨나",
+        "img": "../../local/art/tm-5.webp",
+        "fy": 0.5,
+        "n": 5,
+        "icon": "water"
+       },
+       {
+        "t": "단말기 레벨",
+        "d": "Level 3",
+        "lock": 1
+       },
+       {
+        "t": "단말기 레벨",
+        "d": "Level 5",
+        "lock": 1
+       },
+       {
+        "t": "단말기 레벨",
+        "d": "Level 6",
+        "lock": 1
+       }
+      ]
+     },
+     {
+      "t": "대기",
+      "items": []
+     }
+    ],
+    "items": [
+     {},
+     {
+      "img": "../../local/art/pa-dragon.jpg",
+      "d": "준비",
+      "icon": "fast-forward",
+      "hc": 1,
+      "n": 2,
+      "off": 1,
+      "t": " "
+     },
+     {},
+     {
+      "t": "단말기 레벨",
+      "d": "Level 2",
+      "lock": 1
+     },
+     {
+      "t": "단말기 레벨",
+      "d": "Level 3",
+      "lock": 1
+     }
+    ]
+   },
+   "brief": {
+    "ch": 4,
+    "claim": "뒤에 둔 사람도 같은 줄 앞사람의 강도를 올립니다",
+    "detail": "아비웨나(강도 5)를 뒤에 놓자 에스텔라가 5에서 10이 됐습니다. 후방은 대기석이 아니라 두 번째 편성입니다.",
+    "fig": "5→10",
+    "figk": "에스텔라의\n강도",
+    "tips": [
+     {
+      "x": 640,
+      "y": 520,
+      "w": 560,
+      "to": [
+       1172,
+       410
+      ],
+      "icon": "account-arrow-up",
+      "c": "blue",
+      "t": "후방 1번은 전방 1번을 받칩니다",
+      "d": "자리 번호가 짝입니다. 누구를 앞에 세울지와 *몇 번째에 놓을지*를 함께 정합니다."
+     }
+    ]
+   }
+  },
+  {
+   "scene": "codex",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "*2.0 버전 미리보기 방송(12/29) 시연 화면 기준",
+    "gimg": "../../local/art/codex-live.webp",
+    "baked": 1,
+    "title": "파괴된 프로토콜/프로토콜 기록",
+    "sub": "특성",
+    "dlabel": "수집 진행도",
+    "stat": "119/119",
+    "action": "수집 완료",
+    "pick": {
+     "t": "동조",
+     "k": "기능",
+     "d": "전방: *아츠 부착* 또는 *방어 불능*을 부여할 때, 대응하는 후방 지원 오퍼레이터의 속성에 맞춰 대신 부여하며, 스택 수치 *+1*/2/3",
+     "c": "teal",
+     "rare": "violet",
+     "icon": "infinity"
+    },
+    "items": [
+     {
+      "t": "초월",
+      "c": "blue",
+      "rare": "red",
+      "icon": "chevron-triple-up",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 0
+     },
+     {
+      "t": "연마",
+      "c": "blue",
+      "rare": "red",
+      "icon": "arm-flex",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 1
+     },
+     {
+      "t": "진지",
+      "c": "green",
+      "rare": "red",
+      "icon": "checkerboard",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 2
+     },
+     {
+      "t": "종착점",
+      "c": "red",
+      "rare": "red",
+      "icon": "map-marker-star",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 3
+     },
+     {
+      "t": "박식",
+      "c": "blue",
+      "rare": "red",
+      "icon": "book-open-variant",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 4
+     },
+     {
+      "t": "원천",
+      "c": "violet",
+      "rare": "red",
+      "icon": "water",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 5
+     },
+     {
+      "t": "투영",
+      "c": "violet",
+      "rare": "red",
+      "icon": "hexagon-multiple",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 6
+     },
+     {
+      "t": "거울상",
+      "c": "violet",
+      "rare": "red",
+      "icon": "account-multiple",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 7
+     },
+     {
+      "t": "잔영",
+      "c": "yellow",
+      "rare": "gold",
+      "icon": "triangle",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 8
+     },
+     {
+      "t": "경쾌",
+      "c": "yellow",
+      "rare": "gold",
+      "icon": "radioactive",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 9
+     },
+     {
+      "t": "주술",
+      "c": "red",
+      "rare": "gold",
+      "icon": "magnify",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 10
+     },
+     {
+      "t": "정예",
+      "c": "blue",
+      "rare": "gold",
+      "icon": "sword-cross",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 11
+     },
+     {
+      "t": "'배신'",
+      "c": "violet",
+      "rare": "gold",
+      "icon": "drama-masks",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 12
+     },
+     {
+      "t": "통솔",
+      "c": "red",
+      "rare": "gold",
+      "icon": "flag",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 13
+     },
+     {
+      "t": "무아",
+      "c": "violet",
+      "rare": "gold",
+      "icon": "pac-man",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 14
+     },
+     {
+      "t": "태풍",
+      "c": "yellow",
+      "rare": "gold",
+      "icon": "weather-hurricane",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 15
+     },
+     {
+      "t": "폭발",
+      "c": "blue",
+      "rare": "gold",
+      "icon": "image-filter-hdr",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 16
+     },
+     {
+      "t": "이상 상태",
+      "c": "red",
+      "rare": "gold",
+      "icon": "alert",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 17
+     },
+     {
+      "t": "강압",
+      "c": "violet",
+      "rare": "gold",
+      "icon": "arrow-up-bold",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 18
+     },
+     {
+      "t": "조커",
+      "c": "yellow",
+      "rare": "gold",
+      "icon": "cat",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 19,
+      "mark": 1
+     },
+     {
+      "t": "핵심",
+      "c": "violet",
+      "rare": "gold",
+      "icon": "target",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 20,
+      "mark": 1
+     },
+     {
+      "t": "돌파",
+      "c": "blue",
+      "rare": "gold",
+      "icon": "account-arrow-up",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 21,
+      "mark": 1
+     },
+     {
+      "t": "헌신",
+      "c": "blue",
+      "rare": "gold",
+      "icon": "hand-heart",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 22,
+      "mark": 1
+     },
+     {
+      "t": "교관",
+      "c": "green",
+      "rare": "gold",
+      "icon": "school",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 23,
+      "mark": 1
+     },
+     {
+      "t": "금상첨화",
+      "c": "violet",
+      "rare": "gold",
+      "icon": "flower",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 24,
+      "mark": 1
+     },
+     {
+      "t": "영광",
+      "c": "blue",
+      "rare": "gold",
+      "icon": "crown",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 25,
+      "mark": 1
+     },
+     {
+      "t": "증여",
+      "c": "blue",
+      "rare": "gold",
+      "icon": "gift",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 26,
+      "mark": 1
+     },
+     {
+      "t": "의례",
+      "c": "blue",
+      "rare": "gold",
+      "icon": "candle",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 27,
+      "mark": 1
+     },
+     {
+      "t": "유산",
+      "c": "violet",
+      "rare": "gold",
+      "icon": "treasure-chest",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 28,
+      "mark": 1
+     },
+     {
+      "t": "비스트 무리",
+      "c": "violet",
+      "rare": "gold",
+      "icon": "paw",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 29,
+      "mark": 1
+     },
+     {
+      "t": "고고학",
+      "c": "blue",
+      "rare": "gold",
+      "icon": "pickaxe",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 30,
+      "mark": 1
+     },
+     {
+      "t": "선제",
+      "c": "blue",
+      "rare": "gold",
+      "icon": "flash",
+      "img": "../../local/art/codex-set.webp",
+      "cell": 31,
+      "mark": 1
+     }
+    ]
+   },
+   "brief": {
+    "ch": 4,
+    "claim": "같은 오퍼레이터도 붙은 특성에 따라 다른 카드가 됩니다",
+    "detail": "단말기에 뜰 때마다 특성이 바뀝니다. 같은 특성 세 개는 2레벨로 합쳐지고, 특성 하나를 덤으로 받습니다.",
+    "fig": "119",
+    "figk": "도감에 실린\n특성"
+   }
+  },
+  {
+   "scene": "trait",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "*2.0 버전 미리보기 방송(12/29) 시연 화면 기준",
+    "gimg": "../../local/art/trait-live.webp",
+    "baked": 1,
+    "title": "동조",
+    "tag": "기능",
+    "sub": "전방 오퍼레이터가 아츠 부착이나 방어 불능을 걸 때,\n같은 열 후방 오퍼레이터의 속성으로 바꾸고 스택을 더 쌓습니다.",
+    "who": "특성 하나로 보는 조합",
+    "whod": "프로토콜 특성",
+    "hex": 1,
+    "icon": "infinity",
+    "badge": "ef-chain"
+   },
+   "brief": {
+    "ch": 4,
+    "claim": "특성 하나가 뒷자리의 속성까지 전투로 끌어옵니다",
+    "detail": "울프가드 뒤에 전기 속성 아비웨나를 두자, 울프가드가 전기 부착을 걸기 시작했습니다.",
+    "fig": "+1",
+    "figk": "한 번에 더\n쌓이는 스택",
+    "tips": [
+     {
+      "x": 330,
+      "y": 790,
+      "w": 400,
+      "img": "../../local/art/pa-wolf.jpg",
+      "c": "violet",
+      "t": "울프가드",
+      "k": "전방 2번",
+      "d": "동조를 옮겨 받은 사람"
+     },
+     {
+      "x": 820,
+      "y": 790,
+      "w": 400,
+      "img": "../../local/art/pa-avy.jpg",
+      "c": "yellow",
+      "t": "아비웨나",
+      "k": "후방 2번",
+      "d": "전기 속성을 빌려주는 사람"
+     }
+    ]
+   }
+  },
+  {
+   "scene": "moment",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "SERVICE DEVICE",
+    "source": "*2.0 버전 미리보기 방송(12/29) 시연 화면 기준",
+    "gimg": "../../local/art/moment-live.webp",
+    "baked": 1,
+    "title": "미아",
+    "body": "와파린은 자신의 일부가 더는 예전 같지 않다는 느낌을 떨칠 수 없다고 했습니다.",
+    "icon": "help",
+    "skip": "건너뛰기",
+    "side": "팀 확인",
+    "action": "선택해 주세요.",
+    "off": 1,
+    "on": 0,
+    "items": [
+     {
+      "t": "사명을 다할 때까지",
+      "d": "전방 또는 후방 지원팀의 *관리자*을(를) *장방이*로(으로) 변화. 성급과 강도, 특성은 그대로 유지"
+     },
+     {
+      "t": "다시 한 번",
+      "d": "안정도 4포인트 감소[[(현재 안정도: 29)]], 위에 제시된 오퍼레이터 두 명 교체"
+     }
+    ]
+   },
+   "brief": {
+    "ch": 5,
+    "claim": "다시 고를 때마다 안정도를 2, 3, 4로 더 냅니다",
+    "detail": "시연에서는 두 번 다시 골라 5를 썼습니다. 그 끝에 2성 관리자가 4코스트 장방이로 바뀌었습니다.",
+    "fig": "2·3·4",
+    "figk": "다시\n고르는 값"
+   }
+  },
+  {
+   "scene": "gauge",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "*작전 두 번은 완료 회복 +2가 함께 반영됩니다",
+    "title": "안정도 기록",
+    "sub": "시연 한 판",
+    "stat": "29",
+    "stat2": "7",
+    "icon": "layers",
+    "chart": {
+     "type": "line",
+     "name": "남은 안정도",
+     "labels": [
+      "1-1",
+      "1-2",
+      "1-3",
+      "2-3",
+      "2-4",
+      "2-4 전투 뒤",
+      "2-5"
+     ],
+     "values": [
+      40,
+      42,
+      44,
+      54,
+      42,
+      34,
+      29
+     ],
+     "hot": [
+      4,
+      5,
+      6
+     ]
+    },
+    "items": [
+     {
+      "t": "시작",
+      "icon": "flag",
+      "c": "grey"
+     },
+     {
+      "n": "+2",
+      "t": "작전 완료",
+      "icon": "check-bold",
+      "c": "green"
+     },
+     {
+      "n": "+2",
+      "t": "작전 완료",
+      "icon": "check-bold",
+      "c": "green"
+     },
+     {
+      "n": "+10",
+      "t": "작전 다섯 번\n완료",
+      "icon": "fast-forward",
+      "c": "green"
+     },
+     {
+      "n": "-14",
+      "t": "고난 작전",
+      "icon": "skull-outline",
+      "c": "red"
+     },
+     {
+      "n": "-10",
+      "t": "일반 작전",
+      "icon": "sword-cross",
+      "c": "red"
+     },
+     {
+      "n": "-5",
+      "t": "다시 고르기\n두 번",
+      "icon": "help",
+      "c": "violet"
+     }
+    ]
+   },
+   "brief": {
+    "ch": 5,
+    "claim": "천천히 모은 안정도를 두 턴 만에 절반 가까이 썼습니다",
+    "detail": "54에서 29까지 내려갔습니다. 방송은 1-3 다음 2-3으로 건너뛰어, 그 사이 값은 표시하지 않았습니다.",
+    "fig": "-25",
+    "figk": "2-3에서\n2-5까지"
+   }
+  },
+  {
+   "scene": "record",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "*2.0 버전 미리보기 방송(12/29) 시연 화면 기준",
+    "gimg": "../../local/art/record-live.webp",
+    "baked": 1,
+    "title": "마지막 조합",
+    "kicker": "기본 난도",
+    "stat": "2-5",
+    "sub": "파괴된 프로토콜 · 시범 구축",
+    "dlabel": "구상화 소장품",
+    "icon": "layers",
+    "facts": [
+     [
+      "전투 전 안정도",
+      "29"
+     ],
+     [
+      "단말기 레벨",
+      "5"
+     ],
+     [
+      "진행한 턴",
+      "10"
+     ],
+     [
+      "마지막 상대",
+      "마블 아겔로미레"
+     ]
+    ],
+    "goods": [
+     {
+      "img": "../../local/art/rec-a.webp"
+     },
+     {
+      "img": "../../local/art/rec-b.webp"
+     }
+    ],
+    "action": "기록 보기",
+    "action2": "확인",
+    "items": [
+     {
+      "t": "리노",
+      "img": "../../local/art/rec-1.webp",
+      "n": 25,
+      "s": 1,
+      "r": "gold",
+      "hx": [
+       {
+        "c": "grey",
+        "icon": "lock-outline"
+       }
+      ]
+     },
+     {
+      "t": "울프가드",
+      "img": "../../local/art/rec-2.webp",
+      "n": 30,
+      "s": 2,
+      "r": "blue",
+      "hx": [
+       {
+        "c": "teal",
+        "icon": "infinity"
+       },
+       {
+        "c": "violet",
+        "icon": "asterisk"
+       },
+       {
+        "c": "blue",
+        "icon": "human-male"
+       }
+      ]
+     },
+     {
+      "t": "장방이",
+      "img": "../../local/art/rec-3.webp",
+      "n": 40,
+      "s": 2,
+      "r": "gold",
+      "hx": [
+       {
+        "c": "yellow",
+        "icon": "fan"
+       },
+       {
+        "c": "red",
+        "icon": "sword"
+       },
+       {
+        "c": "violet",
+        "icon": "asterisk"
+       }
+      ],
+      "top": {
+       "c": "yellow",
+       "icon": "fast-forward"
+      }
+     },
+     {
+      "t": "아케쿠리",
+      "img": "../../local/art/rec-4.webp",
+      "n": 5,
+      "s": 1,
+      "r": "blue",
+      "hx": [
+       {
+        "c": "teal",
+        "icon": "arrow-expand-all"
+       }
+      ]
+     },
+     {
+      "t": "질베르타",
+      "img": "../../local/art/rec-5.webp",
+      "n": 10,
+      "s": 1,
+      "r": "violet",
+      "hx": [
+       {
+        "c": "green",
+        "icon": "ef-chain"
+       }
+      ]
+     },
+     {
+      "t": "아비웨나",
+      "img": "../../local/art/rec-6.webp",
+      "n": 5,
+      "s": 1,
+      "r": "blue",
+      "hx": [
+       {
+        "c": "yellow",
+        "icon": "water"
+       }
+      ]
+     },
+     {
+      "t": "여풍",
+      "img": "../../local/art/rec-7.webp",
+      "n": 10,
+      "s": 1,
+      "r": "violet",
+      "hx": [
+       {
+        "c": "green",
+        "icon": "share-variant"
+       }
+      ]
+     },
+     {}
+    ]
+   },
+   "brief": {
+    "ch": 6,
+    "claim": "마지막 답은 초반에 2코스트로 사 둔 아비웨나였습니다",
+    "detail": "강한 전기 카드를 못 뽑자, 소장품으로 동조를 옮기고 아비웨나를 뒤에 붙여 같은 효과를 만들었습니다.",
+    "fig": "2",
+    "figk": "아비웨나\n모집 비용"
+   }
+  },
+  {
+   "scene": "protocol",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "*이미지는 참고용으로 실제와 다를 수 있습니다.",
+    "title": "파괴된 프로토콜",
+    "kicker": "프로세스 재구성",
+    "img": "../../local/art/proto-city.webp",
+    "box": [
+     140,
+     350,
+     1660,
+     290
+    ],
+    "rlabel": "이벤트 보상",
+    "items": [
+     {
+      "t": "오로베릴",
+      "img": "../../local/art/proto-r-1.webp"
+     },
+     {
+      "t": "존속의 흔적",
+      "img": "../../local/art/proto-r-2.webp"
+     },
+     {
+      "t": "버블 인형",
+      "d": "장신구",
+      "img": "../../local/art/proto-r-3.webp"
+     },
+     {
+      "t": "파괴된 프로토콜",
+      "d": "프로필",
+      "img": "../../local/art/proto-r-4.webp"
+     },
+     {
+      "t": "사라진 경계",
+      "d": "프로필 프레임",
+      "img": "../../local/art/proto-r-5.webp"
+     }
+    ]
+   },
+   "brief": {
+    "ch": 6,
+    "claim": "판을 마칠 때마다 기억 캡슐을 받아 보상과 바꿉니다",
+    "detail": "캡슐의 양은 진행도와 난도로 정해집니다. 갖고 있지 않은 오퍼레이터도 이 안에서는 쓸 수 있습니다.",
+    "fig": "5종",
+    "figk": "방송에서\n공개한 보상"
+   }
+  },
+  {
+   "scene": "panes",
+   "content": {
+    "word": "ENDFIELD",
+    "brand": "ENDFIELD INDUSTRIES",
+    "source": "",
+    "title": "설계 점검",
+    "sub": "방송 시연을 보고 쓴 의견",
+    "icon": "layers",
+    "groups": [
+     {
+      "t": "잘 맞물린 것",
+      "c": "blue",
+      "icon": "check-bold",
+      "tag": "좋음",
+      "items": [
+       {
+        "t": "버릴 카드가 적다",
+        "k": "편성",
+        "icon": "account-arrow-up",
+        "c": "blue",
+        "d": "약한 카드도 뒤에 두면 강도와 속성을 빌려줍니다. 아비웨나가 *2코스트로 마지막 판*을 풀었습니다."
+       },
+       {
+        "t": "어려운 길에 이유가 있다",
+        "k": "경로",
+        "icon": "routes",
+        "c": "violet",
+        "d": "고난 작전은 돈 대신 *소장품*을 줍니다. 위험을 고르는 까닭이 화면에 바로 보입니다."
+       },
+       {
+        "t": "목숨을 돈처럼 쓴다",
+        "k": "대가",
+        "icon": "cards-diamond-outline",
+        "c": "teal",
+        "d": "안정도로 다시 고르기를 삽니다. 살아남기와 욕심이 *같은 숫자*를 두고 다툽니다."
+       }
+      ]
+     },
+     {
+      "t": "걸리는 것과 제안",
+      "c": "red",
+      "icon": "alert-outline",
+      "tag": "주의",
+      "items": [
+       {
+        "t": "첫 턴부터 읽을 것이 많다",
+        "k": "배우기",
+        "icon": "book-open-variant",
+        "c": "red",
+        "d": "카드마다 특성 설명이 따로 붙습니다.\n*제안: 1-3까지는 특성 종류를 줄여 보여 줍니다.*"
+       },
+       {
+        "t": "안 나오면 손쓸 길이 없다",
+        "k": "운",
+        "icon": "help",
+        "c": "yellow",
+        "d": "2-5에서 화폐를 거의 다 써도 전기 카드가 없었습니다.\n*제안: 여러 번 새로고침하면 필요한 속성을 한 장 보장합니다.*"
+       },
+       {
+        "t": "한 판이 짧지 않다",
+        "k": "시간",
+        "icon": "clock-outline",
+        "c": "grey",
+        "d": "작전마다 50초에서 65초를 받고, 시연은 열 턴이었습니다.\n*제안: 구역이 끝나면 저장하고 나갈 수 있게 합니다.*"
+       }
+      ]
+     }
+    ]
+   },
+   "brief": {
+    "ch": 7,
+    "claim": "조합하는 재미는 분명하고, 배우는 부담은 남아 있습니다",
+    "detail": "직접 플레이하지 않고 방송만 본 의견입니다. 중간 저장이 이미 있는지는 방송에서 확인하지 못했습니다."
+   }
+  }
+ ]
+}

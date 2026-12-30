@@ -8,9 +8,9 @@ description: Build PowerPoint decks, web and mobile pages, posters, banners or i
 Everything is in `endfield-design-system/`. Read `design-rules.md` first. `broadcast/` explains, screen by screen, what was being said and why the design answered that way; open the segment that matches the user's subject.
 
 ## Method
-1. Understand the content before drawing: what does each page have to do? Look it up in the table in `design-rules.md` section 1 and in `EF.purposes` (`system/guide.js`: 19 purposes with recommended scenes and a mixed set).
+1. Understand the content before drawing: what does each page have to do? Look it up in the table in `design-rules.md` section 1 and in `EF.purposes` (`system/guide.js`: 20 purposes with recommended scenes and a mixed set).
 2. Pick the space: `wide` 1920x1080, `phone` 1080x1920, `poster` 1240x1754, `square` 1080x1080, `banner` 1920x640.
-3. Per page pick a **scene** (closest to the broadcast, 31 types named after what the broadcast used them for: "파괴된 프로토콜 타입", "와파린 타입", "축제의 선물 타입"...; name, key and group are in `system/scene-names.js`; when the user names a type, use that scene) or a **look x form** (21 looks x 15 forms) for charts, tables and long lists. Never the same composition twice in a row, except chapter titles.
+3. Per page pick a **scene** (closest to the broadcast, 44 types named after what the broadcast used them for: "파괴된 프로토콜 타입", "와파린 타입", "축제의 선물 타입"...; name, key and group are in `system/scene-names.js`; when the user names a type, use that scene) or a **look x form** (21 looks x 15 forms) for charts, tables and long lists. Never the same composition twice in a row, except chapter titles.
 4. Gather real pictures that prove the sentence beside them. No picture: leave `img` out and give an `icon`. Never fill with an unrelated picture, never draw or model people or objects, no presenters' faces.
 5. Write a job file, build, look at every page at full size, fix, build again.
 
@@ -29,6 +29,20 @@ node make.js job.json out.pptx --film   # --talk (PPT default), --film (web defa
 
 Picture paths are relative to the job file. Field names: `sample` in `scenes*.js` for scenes, `EF.fields` in `guide.js` and `samples.js` for forms. `box:[x,y,w,h]` places the picture in wide scenes. `word` and `brand` are Latin decoration. `*word*` is bold.
 
+Reading frame, for analysis and walkthrough decks: add `brief` to a wide page and the screen shrinks into a frame with a chapter rail on the left and one conclusion at the bottom. Shared parts go in `defaults.brief`.
+
+```json
+{"defaults":{"brief":{"title":"Deck\nname","icon":"layers","chapters":[{"t":"결론","icon":"flag-checkered"}]}},
+ "pages":[{"scene":"route","content":{},"brief":{"ch":0,"claim":"one-line conclusion","detail":"evidence","fig":"+4","figk":"what the\nnumber is",
+  "tips":[{"x":820,"y":520,"w":560,"to":[1010,380],"r":34,"t":"name","d":"text with *emphasis*","c":"yellow","icon":"routes"}],"zoom":[200,0,1520]}}]}
+```
+
+`tips` are game tooltips that point at the proof; keep them off the copy they explain. Tip and zoom coordinates are in the screen's own 1920x1080. Leave `brief` off the cover. `examples/protocol-analysis.json` is a full 13-page example: choose for each point the game screen that does the same job (difficulty dial for difficulty, trait book for variety, settlement for the conclusion), and put own opinion in `panes`, labelled as opinion.
+
+Numbers over time go in `gauge` (native line or bar chart; `items` line up with the points and say why each moved). Two sides go in `panes`.
+
+To keep an abstract live ground (`settle-live`, `codex-live`, `dial-live`, `team-live`, `record-live`, `moment-live`, `relic-live`, `route-live`) under own content, pass `gimg` with `baked:1`.
+
 Sample plates: many scenes ship a live frame with the lettering lifted (`baked:1`, picture in `img` or `gimg`). It is used only for the first tone, wide space and unchanged `word`/`brand` (plus `sample.lock`); anything else switches to `other` (drawn ground + cut-out). `timg`/`tset` give the picture and its settings for the other spaces. For the user's own content set `img` and leave `baked`, `gimg` and `other` out. `edge` keeps its live side panel per tone (`plates`) with any picture. `other.tint` overrides pictures for the other tones. Scenes built from `groups` (`gearset`, `benefits`, `roadmap`) also accept a flat `items` list. Empty parts are left out, so give only the fields you have.
 
 ## Rules that get broken most
@@ -37,10 +51,10 @@ Sample plates: many scenes ship a live frame with the lettering lifted (`baked:1
 - With a presenter, pages stay still. Alone, they build in order. Do not mix.
 - Dates, amounts and names must be checked. Mark estimates and examples as such.
 - No official logos or copyright marks. The user's own word goes where a logo would.
-- Game captures and official art stay out of git: `system/art/`, `system/sprites/s-*.jpg` and `local/` are ignored.
+- Game captures and official art stay out of git: `system/art/`, `system/sprites/s-*.jpg`, `system/sprites/scenes.jpg` and `local/` are ignored.
 - LibreOffice cannot show gradient text; PowerPoint can. Say so if it matters.
 
 ## Changing the system
-`core.js` primitives, `scenes*.js` scenes, `scenes-tall.js` the other spaces, `looks-*.js`, `forms.js`, `web.js` motion and HTML, `pptx.js` PowerPoint, `studio.js` the chooser. After a change run `node scene-shots.js out ../local/art - - phone` (and the other spaces) and `node matrix.js out wide,phone`; both print layout faults. Then validate a PPTX with the pptx skill's `validate.py`.
+`core.js` primitives, `scenes*.js` scenes, `scenes-tall.js` the other spaces, `looks-*.js`, `forms.js`, `web.js` motion and HTML, `pptx.js` PowerPoint, `studio.js` the chooser. After a change run `node scene-shots.js out ../local/art - - phone` (and the other spaces) and `node matrix.js out wide,phone`; both print layout faults. After adding a scene, name it in `scene-names.js`, give it an entry in `scenes-tall.js`, save `sprites/s-<key>.jpg` and run `python3 sheet.py`. Then validate a PPTX with the pptx skill's `validate.py`.
 
 Needs Node with Playwright and Chromium, Python with Pillow, LibreOffice and Poppler for previews, static Noto Sans KR and Outfit in `~/.fonts`.
