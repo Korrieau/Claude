@@ -7,6 +7,11 @@ description: Build PowerPoint decks, web and mobile pages, posters, banners or i
 
 Everything is in `endfield-design-system/`. Read `design-rules.md` first. `broadcast/` explains, screen by screen, what was being said and why the design answered that way; open the segment that matches the user's subject.
 
+## Which tool
+- Plain requests (a deck, report, notice, event) without game art: use the packaged skill, `endfield-design-system/plugin/skills/frontier-design/SKILL.md`. Screens are picked by code (CV SB NW EX CM DT FL ED, 69 in all; list in its `guide.md`).
+- A Claude Slides deck or Design canvas: link the design system artifact "프런티어 디자인 시스템" and follow its README.
+- Broadcast replicas with game art, other page sizes, or changes to the system itself: the method below.
+
 ## Method
 1. Understand the content before drawing: what does each page have to do? Look it up in the table in `design-rules.md` section 1 and in `EF.purposes` (`system/guide.js`: 20 purposes with recommended scenes and a mixed set).
 2. Pick the space: `wide` 1920x1080, `phone` 1080x1920, `poster` 1240x1754, `square` 1080x1080, `banner` 1920x640.
@@ -62,6 +67,15 @@ Sample plates: many scenes ship a live frame with the lettering lifted (`baked:1
 - LibreOffice cannot show gradient text; PowerPoint can. Say so if it matters.
 
 ## Changing the system
-`core.js` primitives, `scenes*.js` scenes, `scenes-tall.js` the other spaces, `looks-*.js`, `forms.js`, `web.js` motion and HTML, `pptx.js` PowerPoint, `studio.js` the chooser. After a change run `node scene-shots.js out ../local/art - - phone` (and the other spaces) and `node matrix.js out wide,phone`; both print layout faults. After adding a scene, name it in `scene-names.js`, give it an entry in `scenes-tall.js`, save `sprites/s-<key>.jpg` and run `python3 sheet.py`. Then validate a PPTX with the pptx skill's `validate.py`.
+`core.js` primitives, `scenes*.js` scenes, `scenes-tall.js` the other spaces, `looks-*.js`, `forms.js`, `web.js` motion and HTML, `pptx.js` PowerPoint, `catalog.js` the 69 codes, names, families and sets, `studio/` the Studio app. After a change run `node scene-shots.js out ../local/art - - phone` (and the other spaces) and `node matrix.js out wide,phone`; both print layout faults. After adding a scene, name it in `scene-names.js`, give it an entry in `scenes-tall.js`, give it a code in `catalog.js` and a neutral example in `starter.js`, and run `node studio/thumbs.js`. Then validate a PPTX with the pptx skill's `validate.py`.
 
 Needs Node with Playwright and Chromium, Python with Pillow, LibreOffice and Poppler for previews, static Noto Sans KR and Outfit in `~/.fonts`.
+
+## Releasing
+All in `system/`, with a fresh output folder each time:
+```bash
+node studio/build.js out links.json     # out/site (artifact files) and out/frontier-studio.html (single file)
+node claude/build.js ds && node claude/pack.js ds   # ds/project: the design system artifact; patch only changed files, design-system.json last
+node claude/ship.js ds/project ../plugin && claude plugin validate ../plugin
+```
+Nothing released may read `system/art/`: the open engine (`open.js`, `EF_OPEN=1`) leaves it out. Raise `VERSION` in `claude/ship.js` when the plugin changes.
