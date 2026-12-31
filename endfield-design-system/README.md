@@ -15,7 +15,7 @@ claude plugin marketplace add korrieau/claude
 claude plugin install frontier-design@frontier
 ```
 
-링크 두 개는 지금 만든 사람만 열 수 있습니다. 나누려면 claude.ai에서 그 페이지의 공유 단추를 누릅니다. 플러그인은 이 저장소를 볼 수 있는 사람만 설치할 수 있습니다.
+링크 두 개는 지금 만든 사람만 열 수 있습니다. 나누려면 claude.ai에서 그 페이지의 공유 단추를 누릅니다. 플러그인은 이 저장소의 기본 가지(main)에 합쳐진 뒤부터 누구나 설치할 수 있습니다.
 
 ## 분류
 **번호는 `갈래-순서`입니다.** 갈래는 생김새가 아니라 그 장이 하는 일입니다.
