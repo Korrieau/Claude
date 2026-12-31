@@ -46,5 +46,5 @@ EF.brief=(c,b)=>{const {T}=c,W=EF.world(c)||{...EF.world({T:{w:'yellow'},C:{}})}
  if(b.fig){const x=1920-fw,y=by+2,h=H-2;c.g({m:'pop',d:5,clip:[x,y,fw,h]},()=>{c.rect(x,y,fw,h,{a:0,s:[[0,Y],[1,YD]]});c.halftone(x+fw*.4,y,fw*.6,h,11,YL?'#e07a00':EF.hues[b.hue][2],YL?.4:.55,{a:0});c.arcs(x+fw,y+h,30,230,12,'#ffffff',.4,{sw:2});c.corners(x+14,y+12,fw-28,h-24,14,2.6,ON)});const r=b.figk||'',R=r.split('\n'),kw=Math.max(0,...R.map(q=>EF.measure(q,22,700,'kr',-.045)))*1.05,nw=EF.measure(String(b.fig),72,800,/[가-힣]/.test(b.fig)?'kr':'en',-.05),g=Math.max(96,Math.min(nw,fw-66-kw)),fz=Math.min(72,72*g/nw);c.t(x+28,y+h/2+2,String(b.fig),fz,{w:800,c:ON,ls:-.05,m:'close',d:5.4});c.p(x+28+g+14,y+h/2-(R.length*13.5),r,22,fw-g-46,{w:700,lh:1.22,c:ON,ls:-.045,max:3})}
  if(b.n)c.t(1920-fw-22,by+108,`${String(b.n).padStart(2,'0')} / ${String(b.total).padStart(2,'0')}`,19,{a:'r',w:600,c:dk?'#9a9aa2':'#55555c',ls:.02});
  (b.tips||[]).forEach((q,i)=>tip(c,full?{...q,x:(q.x-X0)/K,y:q.y/K}:q,i,[Z,ax,ay],LT,YL?null:[Y,YD]));return c};
-const make=EF.make;EF.make=o=>{const c=make(o);return o.brief&&(o.space||'wide')==='wide'?EF.brief(c,o.brief):c};
+const make=EF.make;EF.make=o=>{const c=make(o);return o.brief&&(o.space||'wide')==='wide'?Object.assign(EF.brief(c,o.brief)||c,{brief:o.brief}):c};
 })(EF);

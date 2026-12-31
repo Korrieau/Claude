@@ -2,7 +2,7 @@
 (function(EF){'use strict';
 const {mix,measure}=EF,S=EF.scenes;
 const kr=(t,z,w,ls=-.055)=>measure(String(t),z,w,'kr',ls);
-const W0=c=>(c.C.word||'FRONTIER').toUpperCase(),B0=c=>(c.C.brand||'VERSION 2.0 BRIEF').toUpperCase();
+const W0=c=>(c.C.word||'FRONTIER').toUpperCase(),B0=c=>(c.C.brand||(c.C.wire||c.C.word||'FRONTIER')+' BRIEF').toUpperCase();
 const SPEC=[[0,'#b8232a'],[.3,'#f59a4a'],[.5,'#cfc6c2'],[.7,'#2f6b4f'],[1,'#28305e']];
 const wide=(c,x0,x1,y,s,z,col,o={})=>{const n=[...s].length,w=measure(s,z,o.w||700,'en',0);c.t(x0,y,s,z,{fam:'en',w:o.w||700,ls:Math.max(0,(x1-x0-w)/(n*z)),c:col,art:1,...o})};
 /* the fog every protocol screen sits in: black lid, pale floor, blurred blocks */

@@ -96,13 +96,21 @@
 ## 이 시스템을 가져다 쓰는 법
 이름은 `Frontier`, 설치 폴더는 `frontier`입니다.
 
-**슬라이드**
+**슬라이드, 코드를 실행할 수 있을 때 (먼저 시도)**
+내 글의 길이와 개수에 맞춰 판까지 새로 그리는 방법입니다. 결과가 가장 좋습니다.
+1. 이 시스템에서 여덟 파일을 같은 폴더 구조로 저장합니다: `tools/make.js`, `components/bundle.js`, `tokens.json`, `fonts/noto-sans-kr.woff2`, `fonts/noto-serif-kr.woff2`, `fonts/outfit.woff2`, `assets/icons/icons.json`, `tools/example.json`(쓰는 법 예시).
+2. 장마다 화면을 고르고 `components/<폴더>/README.md` 끝의 JSON을 본떠 `deck.json`을 씁니다. `hue`에 대표색 하나를 적으면 모든 장이 따라갑니다. 분석 자료의 본문 장에는 `brief`(장 목록, 이번 장의 주장)를 붙입니다.
+3. `node tools/make.js deck.json out/`를 실행합니다. "비어 있음"은 예시 자리를 빠뜨렸다는 뜻이고 "확인"은 글자가 넘쳤다는 뜻입니다. 둘 다 없앱니다.
+4. `out/project/`의 파일을 슬라이드에 그대로 올립니다. `deck.json`의 `designSystems`에는 이 시스템의 주소와 버전을 채웁니다.
+5. 파워포인트는 `node tools/make.js deck.json deck.pptx`, 웹은 `deck.html`, 그림은 `png/ --png`입니다.
+
+**슬라이드, 코드를 실행할 수 없을 때**
 1. 이 README와 `project/tokens.json`을 읽고, 토큰을 `project/ds/frontier/tokens.json`으로 설치합니다.
 2. 장마다 화면을 고르고 `components/<폴더>/README.md`와 그 README가 가리키는 슬라이드 원본(`slide.html` 또는 `slide-<색>.html`)을 읽습니다. 고른 색이 원본과 다르면 README의 색 표대로 판 그림 이름과 글자색을 바꿉니다.
 3. `<section>` 하나를 새 슬라이드로 옮깁니다. `id`는 슬라이드 파일 이름에 맞춥니다. 상자의 위치, 크기, 순서는 그대로 두고 글자와 그림 주소, `alt`만 바꿉니다.
 4. 그 색의 `assets/plates/<번호>-<색>.webp` 한 장을 같은 이름으로 `project/ds/frontier/assets/plates/`에 복사합니다. 파일 안의 주소가 이미 그 자리를 가리킵니다. `data-crop`이 한 장에서 필요한 층만 보여 주므로 지우지 않습니다.
 5. `deck.json`의 `faces`에 구글 폰트 Noto Sans KR, Outfit(초대 화면은 Noto Serif KR도)을 넣습니다.
-6. 글자가 상자보다 길면 말을 줄입니다. 짧아져서 비어 보이면 자리가 적은 화면으로 바꿉니다.
+6. 이 방법은 판의 크기가 예시 글에 맞춰져 있습니다. README의 최대 글자 수를 지키고, 넘치면 말을 줄이거나 자리가 넓은 화면으로 바꿉니다. 짧아져서 비어 보이면 자리가 적은 화면으로 바꿉니다.
 
 **디자인 캔버스, 웹 화면**
 `project/components/bundle.js`와 `bundle.css`를 설치하고 `Frontier.Screen`을 씁니다. React 18이 필요합니다. 화면 전체를 다시 그리므로 항목 수가 달라져도 판이 맞춰집니다.

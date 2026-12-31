@@ -3,7 +3,7 @@
 const EF_SH=()=>!!(typeof window!=='undefined'?window:globalThis).EFSHAPES;
 const {mix,ink,measure}=EF,S=EF.scenes;
 const kr=(t,z,w,ls=-.055)=>measure(String(t),z,w,'kr',ls),en=(t,z,w,ls=-.03)=>measure(String(t),z,w,'en',ls);
-const W0=c=>(c.C.word||'FRONTIER').toUpperCase(),B0=c=>(c.C.brand||'VERSION 2.0 BRIEF').toUpperCase();
+const W0=c=>(c.C.word||'FRONTIER').toUpperCase(),B0=c=>(c.C.brand||(c.C.wire||c.C.word||'FRONTIER')+' BRIEF').toUpperCase();
 const mark=(c,x,y,h,col='#fff',o={})=>c.g({sh:o.sh===0?null:[h*.3,0,h*.06,o.sc||'#1b2140',o.sa??.5],m:'pop',d:o.d??4},()=>{c.KKO(x,y,h,col,{n:o.n});if(o.hang!==0)c.hang(x+h*.06,y+h*1.06,h*.5,o.hc||col)});
 const ghost=(c,x,y,s,z,cut,col='#fff',o={})=>c.g({clip:[x-20,y-z,3000,cut-(y-z)]},()=>c.g({sh:o.sh===0?null:[z*.12,0,3,'#1b2140',o.sa??.4]},()=>c.word(x,y,s,z,col,{ls:o.ls??-.045,op:o.op??1})));
 const cond=(c,x,y,s,z,k,col,o={})=>c.g({tf:`translate(${x} ${y}) scale(${k} 1)`,art:1},()=>c.word(0,0,s,z,col,{w:900,ls:-.03,...o}));

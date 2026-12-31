@@ -1,0 +1,102 @@
+{
+ "title": "하루 전력 점검",
+ "hue": "jade",
+ "pages": [
+  {
+   "id": "cover",
+   "screen": "CV-01",
+   "notes": "표지입니다.",
+   "content": {
+    "title": "하루 전력 점검",
+    "tag": "2027",
+    "wire": "REVIEW",
+    "word": "POWER",
+    "sub": "WHERE IT GOES / HOW IT RETURNS",
+    "img": "assets/photos/scope.webp"
+   }
+  },
+  {
+   "id": "purse",
+   "screen": "EX-07",
+   "notes": "네 장치가 배터리 하나를 나눠 씁니다.",
+   "content": {
+    "title": "전력은 하나",
+    "sub": "네 장치가 나눠 쓴다",
+    "icon": "flash",
+    "word": "POWER",
+    "tt": "전력을 쓰는 장치",
+    "team": [
+     {
+      "t": "탐사차",
+      "d": "지금 쓰는 중",
+      "img": "assets/photos/rover.webp",
+      "on": 1
+     },
+     {
+      "t": "망원경",
+      "img": "assets/photos/scope.webp"
+     },
+     {
+      "t": "통신",
+      "icon": "message"
+     },
+     {
+      "t": "난방",
+      "icon": "fire"
+     }
+    ],
+    "gt": "모두가 함께 쓰는 배터리",
+    "seg": [
+     1,
+     1,
+     0.42
+    ],
+    "cost": "한 번 이동에 한 칸",
+    "it": "다시 채우는 길",
+    "items": [
+     {
+      "t": "햇빛",
+      "n": "낮 내내",
+      "d": "날씨가 맑아야 찬다",
+      "icon": "white-balance-sunny",
+      "on": 1
+     },
+     {
+      "t": "예비 전지",
+      "n": "하루 1번",
+      "d": "비상용",
+      "icon": "battery-charging"
+     },
+     {
+      "t": "절전",
+      "n": "10%",
+      "d": "쉬는 장치를 끈다",
+      "icon": "power"
+     },
+     {
+      "t": "기지 연결",
+      "n": "가득",
+      "d": "돌아오면 채운다",
+      "icon": "home"
+     }
+    ],
+    "who": "한 칸을 쓰면",
+    "list": [
+     {
+      "t": "멈추는 시간이 생긴다",
+      "d": "다시 차는 데 *세 시간*",
+      "icon": "clock-outline",
+      "c": "grey"
+     },
+     {
+      "t": "순서를 정해야 한다",
+      "d": "급한 장치부터 켠다",
+      "icon": "format-list-numbered",
+      "c": "grey"
+     }
+    ],
+    "source": "※ 내용은 예시, 사진은 NASA"
+   }
+  }
+ ]
+}

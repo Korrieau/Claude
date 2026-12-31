@@ -3,7 +3,7 @@
 (function(EF){'use strict';
 const {mix,ink,measure}=EF,X2=[0,1],S=EF.scenes={};
 const kr=(t,z,w,ls=-.055)=>measure(t,z,w,'kr',ls),en=(t,z,w,ls=-.03)=>measure(t,z,w,'en',ls);
-const W0=c=>(c.C.word||'FRONTIER').toUpperCase(),B0=c=>(c.C.brand||'VERSION 2.0 BRIEF').toUpperCase();
+const W0=c=>(c.C.word||'FRONTIER').toUpperCase(),B0=c=>(c.C.brand||(c.C.wire||c.C.word||'FRONTIER')+' BRIEF').toUpperCase();
 /* arrow letters, open ring and the hanging block: the mark that always holds a title's left end */
 const mark=(c,x,y,h,col='#fff',o={})=>c.g({sh:o.sh===0?null:[h*.3,0,h*.06,o.sc||'#1b2140',o.sa??.55],m:'pop',d:o.d??4},()=>{c.KKO(x,y,h,col,{n:o.n});if(o.hang!==0)c.hang(x+h*.06,y+h*1.06,h*.5,col)});
 /* giant word cut by the plate in front of it */
