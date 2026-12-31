@@ -7,7 +7,7 @@ const {mix}=EF,K=948/1080,X0=1920-1920*K;
 /* move and scale nodes themselves, so copy, plates and charts stay native in PowerPoint */
 const pd=(d,k,dx,dy)=>{const T=d.match(/[a-zA-Z]|-?(?:\d*\.\d+|\d+\.?)(?:e-?\d+)?/g)||[],N={m:2,l:2,t:2,h:1,v:1,c:6,s:4,q:4,a:7,z:0},O=[],f=v=>Math.round(v*100)/100;let i=0,c='',first=true;while(i<T.length){if(/[a-zA-Z]/.test(T[i])){c=T[i++];O.push(c);if(/z/i.test(c))continue}const L=c.toLowerCase(),n=N[L],abs=c!==L||first&&L==='m';first=false;if(!n){i++;continue}for(let j=0;j<n;j++){const v=+T[i++];let r;if(L==='a'){r=j<2?v*k:j<5?v:abs?v*k+(j===5?dx:dy):v*k}else if(L==='h')r=abs?v*k+dx:v*k;else if(L==='v')r=abs?v*k+dy:v*k;else r=abs?v*k+(j%2?dy:dx):v*k;O.push(f(r))}if(c==='M')c='L';else if(c==='m')c='l';if(i<T.length&&!/[a-zA-Z]/.test(T[i]))O.push(c)}return O.join(' ')};
 const mv=(n,k,dx,dy)=>{const s=v=>v*k,X=v=>v*k+dx,Y=v=>v*k+dy;
- if(n.k==='raw'){n.svg=`<g transform="translate(${dx} ${dy}) scale(${k})">${n.svg}</g>`;return n}
+ if(n.k==='raw'){n.svg=`<g transform="translate(${dx} ${dy}) scale(${k})">${n.svg}</g>`;if(n.ic)n.ic={...n.ic,x:X(n.ic.x),y:Y(n.ic.y),s:s(n.ic.s)};return n}
  if(n.tf&&(n.k==='g'||n.k==='text')){n.tf=`translate(${dx} ${dy}) scale(${k}) ${n.tf}`;return n}
  if(n.sh&&n.sh!==1)n.sh=[s(n.sh[0]),s(n.sh[1]),s(n.sh[2]),n.sh[3],n.sh[4]];
  if(n.sw!=null)n.sw=s(n.sw);if(typeof n.dash==='string')n.dash=n.dash.split(/[ ,]+/).map(v=>+v*k).join(' ');if(n.mbox)n.mbox=[X(n.mbox[0]),Y(n.mbox[1]),s(n.mbox[2]),s(n.mbox[3])];else if(n.mask)n.mbox=[dx,dy,s(1920),s(1080)];
