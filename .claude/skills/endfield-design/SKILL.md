@@ -44,6 +44,8 @@ Reading frame, for analysis and walkthrough decks: add `brief` to a wide page an
 
 Numbers over time go in `gauge` (native line or bar chart; `items` line up with the points and say why each moved). Two sides go in `panes`.
 
+Own-content fields added after stress tests (worked examples: `system/examples/sample-*.json`): `hue` recolours any wide screen; `edge` without a picture takes `hero:{n,u,t}` (large printed number) and `dnote`; `panes` takes `on` (index of the side that carries the hue) and item `n` (big figure); `gauge` stays in the deck hue unless items have negative `n` or `bad:1`, and `chart.min` sets the axis start; `merge` `keep:1` = parts are not consumed; `voyage` items take `at:[x,y]`, `off:1` (not on the path), `icon`; `route` items take `good`/`less`, plus `clabel cicon ticon endicon`; `settle` prints signs exactly as given. Game words, skulls, stars and warnings appear only if you pass them.
+
 To keep an abstract live ground (`settle-live`, `codex-live`, `dial-live`, `team-live`, `record-live`, `moment-live`, `relic-live`, `route-live`) under own content, pass `gimg` with `baked:1`.
 
 Colour: one hue per subject, the same `tone` on every page of a deck; vary only the ground (`content.mood`: `paper`, `night`, `peak`) and the amount of hue. Keep hue on the one thing being said (about 8% of the page), whites truly white, blacks truly black, `peak` on one or two pages at most. Never give chapters their own colours. See design-rules.md section 2.

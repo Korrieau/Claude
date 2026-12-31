@@ -1,0 +1,420 @@
+{
+ "space": "wide",
+ "pages": [
+  {
+   "scene": "debut",
+   "tone": "crimson",
+   "note": "와파린 소개입니다.",
+   "content": {
+    "brand": "OPERATOR FILE",
+    "title": "와파린",
+    "kicker": "NEW\nOPERATOR",
+    "img": "../../local/art/warfarin-kv.webp",
+    "sub": "‘특별 치료’를 준비해 두었지",
+    "word": "WARFARIN",
+    "source": "*2.0 버전 미리보기 방송(12/29) 기준, 정식판과 다를 수 있음"
+   }
+  },
+  {
+   "scene": "thesis",
+   "tone": "red",
+   "note": "요약입니다.",
+   "content": {
+    "brand": "OPERATOR FILE",
+    "title": "세 가지 숫자",
+    "tag": "운용 요약",
+    "word": "BLOOD",
+    "items": [
+     {
+      "tag": "쌓기",
+      "k": "응고된 피",
+      "n": "6",
+      "u": "겹",
+      "t": "다 쌓이면\n배틀 스킬이 바뀐다",
+      "d": "표적 해리가 *핏빛 개화*로",
+      "img": "../../local/art/wfs-skill.jpg",
+      "fx": 0.4,
+      "fy": 0.4
+     },
+     {
+      "tag": "상태",
+      "k": "불안정 상태",
+      "n": "2",
+      "u": "단계",
+      "t": "다시 발동하면\n한 번 더 강해진다",
+      "d": "생명력을 *깎는 대신* 화력을 얻는다",
+      "img": "../../local/art/wfs-state.jpg",
+      "fx": 0.5,
+      "fy": 0.4
+     },
+     {
+      "tag": "궁극기",
+      "k": "오리지늄 아크",
+      "n": "3",
+      "u": "번",
+      "t": "다 쓰면\n마무리 일격이 열린다",
+      "d": "잠금은 *직접 조작*해야 풀린다",
+      "img": "../../local/art/wfs-arc.jpg",
+      "fx": 0.4,
+      "fy": 0.4
+     }
+    ],
+    "source": "*2.0 버전 미리보기 방송(12/29) 기준, 정식판과 다를 수 있음"
+   },
+   "brief": {
+    "hue": "red",
+    "chapters": [
+     {
+      "t": "한눈에",
+      "icon": "account"
+     },
+     {
+      "t": "쌓기",
+      "icon": "water"
+     },
+     {
+      "t": "상태",
+      "icon": "heart-pulse"
+     },
+     {
+      "t": "궁극기",
+      "icon": "sword"
+     },
+     {
+      "t": "편성",
+      "icon": "account-group"
+     }
+    ],
+    "n": 2,
+    "total": 7,
+    "title": "와파린\n운용 안내",
+    "icon": "water",
+    "dark": true,
+    "ch": 0,
+    "claim": "피를 쌓아 스스로를 몰아붙이고, 직접 조작할 때 가장 강합니다",
+    "detail": "세 가지만 기억하면 됩니다. 여섯 겹, 불안정 상태, 아크 세 번.",
+    "fig": "6성",
+    "figk": "스트라이커\n열기"
+   }
+  },
+  {
+   "scene": "merge",
+   "tone": "red",
+   "note": "쌓는 법입니다.",
+   "content": {
+    "brand": "OPERATOR FILE",
+    "title": "응고된 피",
+    "msg": "다 쌓이면 배틀 스킬이 바뀌고, 쓰면 모두 사라집니다",
+    "icon": "water",
+    "keep": 1,
+    "word": "BLOOD",
+    "groups": [
+     {
+      "t": "배틀 스킬로 쌓기",
+      "items": [
+       {
+        "t": "표적 해리",
+        "img": "../../local/art/wfs-skill.jpg"
+       },
+       {
+        "t": "열렬한 추적",
+        "img": "../../local/art/wfs-combo.jpg"
+       },
+       {
+        "t": "응고된 피 6겹",
+        "icon": "water",
+        "img": "../../local/art/wfs-stand.jpg"
+       }
+      ],
+      "out": {
+       "t": "핏빛 개화",
+       "img": "../../local/art/wfs-bloom.jpg",
+       "up": 1
+      },
+      "d": "넓은 범위에 *큰 열기 피해*",
+      "dd": "궁극기 에너지를 추가로 얻습니다"
+     },
+     {
+      "t": "재능을 두 번 켜기",
+      "items": [
+       {
+        "t": "핏빛 개화",
+        "img": "../../local/art/wfs-bloom.jpg"
+       },
+       {
+        "t": "불안정 상태",
+        "img": "../../local/art/wfs-state.jpg"
+       },
+       {
+        "t": "핏빛 개화",
+        "img": "../../local/art/wfs-bloom.jpg"
+       }
+      ],
+      "out": {
+       "t": "혈액학적 불안정",
+       "img": "../../local/art/wfs-cut.jpg",
+       "up": 1
+      },
+      "d": "강화 효과가 *훨씬 커짐*",
+      "dd": "지속 시간도 처음부터 다시 셉니다"
+     }
+    ],
+    "source": "*2.0 버전 미리보기 방송(12/29) 기준, 정식판과 다를 수 있음"
+   },
+   "brief": {
+    "hue": "red",
+    "chapters": [
+     {
+      "t": "한눈에",
+      "icon": "account"
+     },
+     {
+      "t": "쌓기",
+      "icon": "water"
+     },
+     {
+      "t": "상태",
+      "icon": "heart-pulse"
+     },
+     {
+      "t": "궁극기",
+      "icon": "sword"
+     },
+     {
+      "t": "편성",
+      "icon": "account-group"
+     }
+    ],
+    "n": 3,
+    "total": 7,
+    "title": "와파린\n운용 안내",
+    "icon": "water",
+    "dark": true,
+    "ch": 1,
+    "claim": "여섯 겹을 채우는 속도가 곧 화력입니다",
+    "detail": "배틀 스킬만으로는 느립니다. 연계 스킬이 불 붙은 적의 스택을 피로 바꿔 줍니다.",
+    "fig": "6겹",
+    "figk": "응고된 피\n최대"
+   }
+  },
+  {
+   "scene": "panes",
+   "tone": "red",
+   "note": "상태의 득실입니다.",
+   "content": {
+    "brand": "OPERATOR FILE",
+    "title": "불안정 상태",
+    "sub": "얻는 것과 내는 것",
+    "icon": "heart-pulse",
+    "word": "UNSTABLE",
+    "groups": [
+     {
+      "t": "얻는 것",
+      "c": "red",
+      "icon": "arrow-up-bold",
+      "tag": "화력",
+      "items": [
+       {
+        "t": "열기 증폭",
+        "k": "피해",
+        "icon": "fire",
+        "c": "red",
+        "d": "상태가 이어지는 동안 *열기 피해*가 커집니다."
+       },
+       {
+        "t": "궁극기 충전 속도",
+        "k": "충전",
+        "icon": "battery",
+        "c": "red",
+        "d": "두 단계 모두 *더 빨리* 찹니다."
+       },
+       {
+        "t": "일반 공격 마지막 두 동작",
+        "k": "변화",
+        "icon": "sword",
+        "c": "red",
+        "d": "동작이 바뀌고 *더 강해집니다.*"
+       }
+      ]
+     },
+     {
+      "t": "내는 것",
+      "c": "grey",
+      "icon": "arrow-down-bold",
+      "tag": "대가",
+      "items": [
+       {
+        "t": "생명력이 줄어든다",
+        "k": "손해",
+        "icon": "heart",
+        "c": "grey",
+        "d": "일정 수치 아래로는 *더 줄지 않습니다.*"
+       },
+       {
+        "t": "외상 처치 거부",
+        "k": "재능",
+        "icon": "shield",
+        "c": "grey",
+        "d": "치명적인 피해를 받으면 *치유와 보호*를 얻습니다."
+       },
+       {
+        "t": "재발동 대기",
+        "k": "주의",
+        "icon": "timer-sand",
+        "c": "grey",
+        "d": "보호는 일정 시간마다 *한 번*만 됩니다."
+       }
+      ]
+     }
+    ],
+    "source": "*2.0 버전 미리보기 방송(12/29) 기준, 정식판과 다를 수 있음"
+   },
+   "brief": {
+    "hue": "red",
+    "chapters": [
+     {
+      "t": "한눈에",
+      "icon": "account"
+     },
+     {
+      "t": "쌓기",
+      "icon": "water"
+     },
+     {
+      "t": "상태",
+      "icon": "heart-pulse"
+     },
+     {
+      "t": "궁극기",
+      "icon": "sword"
+     },
+     {
+      "t": "편성",
+      "icon": "account-group"
+     }
+    ],
+    "n": 4,
+    "total": 7,
+    "title": "와파린\n운용 안내",
+    "icon": "water",
+    "dark": true,
+    "ch": 2,
+    "claim": "생명력을 내고 화력을 삽니다. 이 소모만으로는 쓰러지지 않습니다",
+    "detail": "불안정 상태를 끊기지 않게 잇는 것이 핵심입니다.",
+    "fig": "2단계",
+    "figk": "다시 켜면\n더 강해짐"
+   }
+  },
+  {
+   "scene": "nodes",
+   "tone": "night",
+   "note": "궁극기 순서입니다.",
+   "content": {
+    "brand": "OPERATOR FILE",
+    "hue": "red",
+    "title": "궁극기를 여는 순서",
+    "kicker": "작전 파일 / 와파린",
+    "head": "자발성 오리지늄 발현",
+    "sub": "네 단계, 직접 조작이 열쇠",
+    "action": "지속 시간이 길어 서두를 필요 없음",
+    "word": "ULTIMATE",
+    "items": [
+     {
+      "t": "공간을 벤다",
+      "img": "../../local/art/wfs-ult.jpg",
+      "done": 1
+     },
+     {
+      "t": "일격으로 잠금을 푼다",
+      "img": "../../local/art/wfs-lock.jpg",
+      "done": 1
+     },
+     {
+      "t": "오리지늄 아크 3번",
+      "img": "../../local/art/wfs-arc.jpg",
+      "done": 1
+     },
+     {
+      "t": "귀환의 칙령",
+      "img": "../../local/art/wfs-end.jpg",
+      "done": 1,
+      "hot": 1
+     }
+    ],
+    "source": "*2.0 버전 미리보기 방송(12/29) 기준, 정식판과 다를 수 있음"
+   }
+  },
+  {
+   "scene": "weapon",
+   "tone": "red",
+   "note": "전용 무기입니다.",
+   "content": {
+    "brand": "OPERATOR FILE",
+    "title": "붉은색의 이정표",
+    "tag": "NEW",
+    "kicker": "한손검",
+    "img": "../../local/art/sword-live.webp",
+    "box": [
+     540,
+     196,
+     980,
+     740
+    ],
+    "stars": 6,
+    "word": "ARMAMENT",
+    "items": [
+     {
+      "t": "지능 증가"
+     },
+     {
+      "t": "공격력 증가"
+     },
+     {
+      "t": "억제"
+     }
+    ],
+    "source": "*2.0 버전 미리보기 방송(12/29) 기준, 정식판과 다를 수 있음"
+   }
+  },
+  {
+   "scene": "dialog",
+   "tone": "red",
+   "note": "편성 기준입니다.",
+   "content": {
+    "brand": "OPERATOR FILE",
+    "hue": "red",
+    "dtitle": "와파린을 편성할까요?",
+    "title": "편성 확인",
+    "sub": "내 의견으로 정리한 기준",
+    "who": "와파린",
+    "whod": "6성 / 스트라이커 / 열기",
+    "note": "직접 조작할 때 가장 강함",
+    "action": "확인",
+    "cancel": "보류",
+    "img": "../../local/art/warfarin-kv.webp",
+    "z": 2.6,
+    "fx": 0.62,
+    "fy": 0.16,
+    "word": "TEAM",
+    "items": [
+     {
+      "t": "적에게 *열기*를 묻히는 동료가 있다",
+      "k": "추천",
+      "img": "../../local/art/wfs-combo.jpg",
+      "n": "O",
+      "own": "울프가드, 카뮤 시연",
+      "hot": 1
+     },
+     {
+      "t": "메인 조작을 *다른 사람*에게 맡기고 싶다",
+      "k": "비추천",
+      "img": "../../local/art/wfs-lock.jpg",
+      "n": "X",
+      "own": "잠금을 풀 수 없음"
+     }
+    ],
+    "source": "*2.0 버전 미리보기 방송(12/29) 기준, 정식판과 다를 수 있음"
+   }
+  }
+ ]
+}
