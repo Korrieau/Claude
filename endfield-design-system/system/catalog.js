@@ -20,13 +20,19 @@ const C=[
 ['ED','결론과 마무리','한마디로 맺고 다음 할 일을 넘길 때',[
  ['thesis','결론과 숫자 셋','결론을 받치는 숫자','data'],['verdict','판정','앞선 것, 비슷한 것, 밀린 것','data'],['answer','문제와 해답 둘','문제 둘에 해답 둘','data'],['moves','제안','지금, 바꿀 것, 확인할 숫자','data'],['origins','출처와 기준','자료와 계산 방법','data']]]];
 EF.catalog=C.map(([code,n,d,l])=>({code,n,d,items:l.map(([k,name,use,fam],i)=>({k,id:code+'-'+String(i+1).padStart(2,'0'),n:name,use,fam}))}));
-EF.entry={};for(const g of EF.catalog)for(const e of g.items){e.g=g.n;e.gc=g.code;EF.entry[e.k]=e;EF.entry[e.id]=e;const s=EF.scenes[e.k];if(s){e.air=s.n;e.tones=Object.keys(s.tones);s.name=e.n;s.code=e.id;s.shelf=g.n}}
+EF.entry={};for(const g of EF.catalog)for(const e of g.items){e.g=g.n;e.gc=g.code;EF.entry[e.k]=e;EF.entry[e.id]=e;const s=EF.scenes[e.k];if(s){e.air=s.n;for(const t in s.tones)s.tones[t].n=s.tones[t].n.replace(/ \([^)]*\)/,'');e.tones=Object.keys(s.tones).filter(t=>e.k!=='settle'||s.tones[t].w);s.name=e.n;s.code=e.id;s.shelf=g.n}}
+/* the 21 base designs: a neutral name and where it belongs */
+const L={signal:['신호','발표의 표지, 장 제목','live'],cobalt:['코발트 진열','구성품과 새 물건','live'],board:['하늘 정리판','사진과 순서 정리','live'],split:['반쪽 소식판','소식 하나 자세히','event'],festival:['잔치','선물과 혜택','event'],goods:['흰 진열대','물건과 제품','hero'],operator:['인물 화보','어두운 인물 소개','hero'],armament:['장비 설명','물건과 특징','hero'],outfit:['잡지','새 모습 공개','hero'],party:['야외 모임','가벼운 모임, 초대','event'],glitch:['마감 알림','기간이 정해진 일','event'],console:['상황판','전체 상태','game'],protocol:['편성판','규칙과 배치','game'],voyage:['항로','경로와 거점','game'],theatre:['초대 극장','기념일, 저녁 행사','event'],stage:['공연 무대','공연, 큰 행사','event'],opener:['이야기 표지','새 이야기 시작','hero'],hub:['할 일 화면','메뉴와 할 일','game'],field:['지도','장소와 구역','game'],flow:['공정','순서와 흐름','game'],dossier:['기록철','인물 자료, 사건 기록','hero']};
+EF.lookEntry={};EF.lookOrder.forEach((k,i)=>{const [n,use,fam]=L[k];EF.lookEntry[k]={k,id:'BG-'+String(i+1).padStart(2,'0'),n,use,fam};if(EF.looks[k]){EF.looks[k].name=n;EF.looks[k].code='BG-'+String(i+1).padStart(2,'0')}});
+/* one hue for a whole deck: the closest colour each screen has */
+const NEAR={yellow:['yellow','gold','lemon','sun','signal','sand','silk','lime'],amber:['amber','gold','sand','orange','sun','lemon','yellow','silk'],cobalt:['cobalt','blue','navy','sky','indigo','night','cyan','teal','silver','ink','mint'],red:['red','crimson','coral','rose','plum','pink','orange'],orange:['orange','coral','sand','sun','amber','gold','crimson','yellow','red'],jade:['jade','green','mint','lime','moss','teal','olive','cyan']};
+EF.toneFor=(scene,hue)=>{const T=EF.entry[scene].tones;return (NEAR[hue]||[hue]).find(t=>T.includes(t))||T[0]};
 /* a set = pages in the order they are told. one family, one hue */
 EF.sets=[
  {k:'analysis',n:'분석 보고서',d:'구조를 풀고 숫자로 판단하는 자료',hue:'cobalt',fam:'data',pages:['title','thesis','hud','purse','census','rivals','months','causes','verdict','moves','origins']},
  {k:'weekly',n:'업무 보고',d:'한 일, 막힌 일, 정할 일',hue:'jade',fam:'data',pages:['edge','settle','months','ledger','route','moves']},
  {k:'system',n:'규칙과 시스템 설명',d:'처음 보는 사람에게 구조를 가르칠 때',hue:'yellow',fam:'game',pages:['protocol','dial','stage','lanes','merge','codex','trait','panes']},
- {k:'news',n:'업데이트 소식',d:'바뀐 것 여럿을 묶어 알릴 때',hue:'blue',fam:'live',pages:['title','guide','board','roadmap','edge','exchange','benefits']},
+ {k:'news',n:'업데이트 소식',d:'바뀐 것 여럿을 묶어 알릴 때',hue:'cobalt',fam:'live',pages:['title','guide','board','roadmap','edge','exchange','benefits']},
  {k:'person',n:'인물, 팀 소개',d:'한 사람이나 팀이 주인공일 때',hue:'red',fam:'hero',pages:['debut','triptych','weapon','outfit','merge','pickup']},
  {k:'product',n:'제품 소개',d:'물건을 보여 주고 고르게 할 때',hue:'orange',fam:'hero',pages:['product','object','weapon','gearset','rivals','dialog']},
  {k:'event',n:'행사 안내',d:'초대부터 신청까지',hue:'orange',fam:'event',pages:['invite','concert','lineup','tilt','gift','voyage','dialog']},
