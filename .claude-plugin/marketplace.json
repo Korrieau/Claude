@@ -1,0 +1,12 @@
+{
+ "name": "frontier",
+ "description": "프런티어 디자인 시스템: 발표, 분석, 소식, 행사 자료를 만드는 클로드 스킬",
+ "owner": { "name": "Korrieau" },
+ "plugins": [
+  {
+   "name": "frontier-design",
+   "source": "./endfield-design-system/plugin",
+   "description": "화면 69종으로 파워포인트, 웹, 그림 자료를 만드는 비공식 디자인 시스템"
+  }
+ ]
+}

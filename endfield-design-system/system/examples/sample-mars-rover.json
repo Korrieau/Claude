@@ -1,0 +1,514 @@
+{
+ "space": "wide",
+ "pages": [
+  {
+   "scene": "object",
+   "tone": "orange",
+   "note": "화성 탐사차 퍼서비어런스가 10월 11일에 주행 거리 기록을 새로 썼습니다.",
+   "content": {
+    "brand": "MARS 2020",
+    "title": "퍼서비어런스",
+    "alt": "화성 탐사차\n2021년 착륙",
+    "kicker": "다른 천체에서 가장 멀리 달린 차",
+    "status": "주행 기록 경신!",
+    "sub": "2026년 10월 11일, 누적 45.22km로 오퍼튜니티의 기록을 넘어섰습니다.",
+    "img": "../../local/art/ms-rover-cut.webp",
+    "box": [
+     250,
+     150,
+     1030,
+     880
+    ],
+    "word": "PERSEVERE",
+    "source": "*상상도: NASA/JPL-Caltech"
+   }
+  },
+  {
+   "scene": "thesis",
+   "tone": "orange",
+   "note": "요약입니다.",
+   "content": {
+    "brand": "MARS 2020",
+    "title": "한 장으로 보는 임무",
+    "tag": "2026년 10월",
+    "word": "RECORD",
+    "items": [
+     {
+      "tag": "거리",
+      "k": "누적 주행",
+      "n": "45.22",
+      "u": "km",
+      "t": "오퍼튜니티의\n45.16km를 넘었다",
+      "d": "오퍼튜니티는 *15년* 가까이 걸렸다",
+      "img": "../../local/art/ms-back.jpg",
+      "fx": 0.7,
+      "fy": 0.4
+     },
+     {
+      "tag": "운전",
+      "k": "스스로 판단한 길",
+      "n": "90",
+      "u": "% 이상",
+      "t": "지형을 직접 읽고\n길을 고른다",
+      "d": "오퍼튜니티의 첫 자동 주행은 *약 5%*",
+      "img": "../../local/art/ms-pixl.jpg",
+      "fx": 0.3,
+      "fy": 0.4
+     },
+     {
+      "tag": "시료",
+      "k": "채운 시료관",
+      "n": "30",
+      "u": "/ 38개",
+      "t": "돌, 흙, 대기를\n담아 두었다",
+      "d": "*8개*가 아직 비어 있다",
+      "img": "../../local/art/ms-tubes.jpg",
+      "z": 1.6,
+      "fx": 0.5,
+      "fy": 0.5
+     }
+    ],
+    "source": "*사진: NASA/JPL-Caltech"
+   },
+   "brief": {
+    "hue": "orange",
+    "chapters": [
+     {
+      "t": "기록",
+      "icon": "flag-checkered"
+     },
+     {
+      "t": "몸",
+      "icon": "robot"
+     },
+     {
+      "t": "길",
+      "icon": "routes"
+     },
+     {
+      "t": "발견",
+      "icon": "magnify"
+     },
+     {
+      "t": "남은 일",
+      "icon": "timer-sand"
+     }
+    ],
+    "n": 2,
+    "total": 8,
+    "title": "화성 탐사차\n퍼서비어런스",
+    "icon": "robot",
+    "ch": 0,
+    "claim": "계획한 거리의 두 배를 넘게 달렸고, 지금도 달립니다",
+    "detail": "처음 계획은 약 20km였습니다. 바퀴와 구동부는 모두 멀쩡하고, 임무는 2028년 말까지 늘어났습니다.",
+    "fig": "2.2배",
+    "figk": "계획한\n거리 대비"
+   }
+  },
+  {
+   "scene": "hud",
+   "tone": "orange",
+   "note": "몸의 구조입니다.",
+   "content": {
+    "brand": "MARS 2020",
+    "img": "../../local/art/ms-portrait.jpg",
+    "word": "ROVER",
+    "marks": [
+     {
+      "box": [
+       452,
+       40,
+       240,
+       150
+      ],
+      "x": 60,
+      "y": 250,
+      "w": 350,
+      "t": "돛대 카메라",
+      "d": "달리면서 땅을 찍어 *3차원 지도*를 만듭니다."
+     },
+     {
+      "nl": 1,
+      "box": [
+       985,
+       300,
+       190,
+       170
+      ],
+      "x": 1250,
+      "y": 180,
+      "w": 430,
+      "t": "로봇 팔",
+      "d": "끝에 *드릴과 분석 장비 둘, 카메라*가 달려 있습니다."
+     },
+     {
+      "box": [
+       545,
+       575,
+       440,
+       190
+      ],
+      "x": 1290,
+      "y": 520,
+      "w": 430,
+      "t": "시료 보관함",
+      "d": "뽑은 돌을 *관에 넣고 봉인*합니다."
+     },
+     {
+      "box": [
+       236,
+       770,
+       190,
+       262
+      ],
+      "x": 470,
+      "y": 850,
+      "w": 420,
+      "t": "알루미늄 바퀴",
+      "d": "한 바퀴에 *1.65m*. 네 바퀴는 따로 꺾입니다."
+     }
+    ],
+    "source": "*상상도: NASA/JPL-Caltech"
+   },
+   "brief": {
+    "hue": "orange",
+    "chapters": [
+     {
+      "t": "기록",
+      "icon": "flag-checkered"
+     },
+     {
+      "t": "몸",
+      "icon": "robot"
+     },
+     {
+      "t": "길",
+      "icon": "routes"
+     },
+     {
+      "t": "발견",
+      "icon": "magnify"
+     },
+     {
+      "t": "남은 일",
+      "icon": "timer-sand"
+     }
+    ],
+    "n": 3,
+    "total": 8,
+    "title": "화성 탐사차\n퍼서비어런스",
+    "icon": "robot",
+    "ch": 1,
+    "claim": "눈으로 보고, 팔로 긁고, 배 속에 담습니다",
+    "detail": "돌을 고르는 일부터 봉인까지 한 대가 다 합니다.",
+    "fig": "6개",
+    "figk": "바퀴마다\n모터 하나"
+   }
+  },
+  {
+   "scene": "gauge",
+   "tone": "orange",
+   "note": "차 다섯 대의 거리입니다.",
+   "content": {
+    "brand": "MARS 2020",
+    "title": "주행 거리",
+    "sub": "2026년 10월 11일 기준, km",
+    "icon": "road",
+    "word": "ODOMETER",
+    "chart": {
+     "type": "bar",
+     "labels": [
+      "소저너",
+      "스피릿",
+      "큐리오시티",
+      "오퍼튜니티",
+      "퍼서비어런스"
+     ],
+     "values": [
+      0.1,
+      7.7,
+      38.07,
+      45.16,
+      45.22
+     ],
+     "hot": [
+      4
+     ],
+     "name": "거리(km)"
+    },
+    "items": [
+     {
+      "t": "1997",
+      "n": "83솔",
+      "icon": "flag",
+      "c": "grey"
+     },
+     {
+      "t": "2004~2010",
+      "n": "6년",
+      "icon": "flag",
+      "c": "grey"
+     },
+     {
+      "t": "2012~ 운행 중",
+      "n": "14년",
+      "icon": "play",
+      "c": "grey"
+     },
+     {
+      "t": "2004~2018",
+      "n": "15년",
+      "icon": "flag",
+      "c": "grey"
+     },
+     {
+      "t": "2021~ 운행 중",
+      "n": "5년 반",
+      "icon": "play",
+      "c": "hue"
+     }
+    ]
+   },
+   "brief": {
+    "hue": "orange",
+    "chapters": [
+     {
+      "t": "기록",
+      "icon": "flag-checkered"
+     },
+     {
+      "t": "몸",
+      "icon": "robot"
+     },
+     {
+      "t": "길",
+      "icon": "routes"
+     },
+     {
+      "t": "발견",
+      "icon": "magnify"
+     },
+     {
+      "t": "남은 일",
+      "icon": "timer-sand"
+     }
+    ],
+    "n": 4,
+    "total": 8,
+    "title": "화성 탐사차\n퍼서비어런스",
+    "icon": "robot",
+    "ch": 0,
+    "claim": "화성에서 달린 차 다섯 대 중 가장 멀리 갔습니다",
+    "detail": "큐리오시티도 아직 달리고 있습니다. 둘의 거리는 지금도 늘어납니다.",
+    "fig": "45.22km",
+    "figk": "1위\n기록"
+   }
+  },
+  {
+   "scene": "panes",
+   "tone": "orange",
+   "note": "운전 방식입니다.",
+   "content": {
+    "brand": "MARS 2020",
+    "title": "운전 방식",
+    "sub": "사람이 정하는 것과 차가 정하는 것",
+    "icon": "steering",
+    "word": "AUTONAV",
+    "on": 1,
+    "groups": [
+     {
+      "t": "초기 탐사차",
+      "c": "grey",
+      "icon": "pause",
+      "tag": "1997, 2004",
+      "items": [
+       {
+        "t": "한 번에 살피는 점",
+        "n": "20곳",
+        "k": "소저너",
+        "icon": "eye",
+        "c": "grey",
+        "d": "멈춰서 보고, 멈춰서 정했습니다."
+       },
+       {
+        "t": "스스로 달린 길",
+        "n": "약 5%",
+        "k": "오퍼튜니티",
+        "icon": "routes",
+        "c": "grey",
+        "d": "나머지는 지구에서 길을 정해 주었습니다."
+       }
+      ]
+     },
+     {
+      "t": "퍼서비어런스",
+      "c": "orange",
+      "icon": "play",
+      "tag": "2021",
+      "items": [
+       {
+        "t": "한 번에 살피는 점",
+        "n": "60만 곳",
+        "k": "시야",
+        "icon": "eye",
+        "c": "orange",
+        "d": "달리는 동안 위험한 곳을 *지도로* 그립니다."
+       },
+       {
+        "t": "스스로 달린 길",
+        "n": "90% 이상",
+        "k": "길",
+        "icon": "routes",
+        "c": "orange",
+        "d": "사람은 *지나갈 점*만 찍어 줍니다."
+       }
+      ]
+     }
+    ]
+   },
+   "brief": {
+    "hue": "orange",
+    "chapters": [
+     {
+      "t": "기록",
+      "icon": "flag-checkered"
+     },
+     {
+      "t": "몸",
+      "icon": "robot"
+     },
+     {
+      "t": "길",
+      "icon": "routes"
+     },
+     {
+      "t": "발견",
+      "icon": "magnify"
+     },
+     {
+      "t": "남은 일",
+      "icon": "timer-sand"
+     }
+    ],
+    "n": 5,
+    "total": 8,
+    "title": "화성 탐사차\n퍼서비어런스",
+    "icon": "robot",
+    "ch": 2,
+    "claim": "멈춰서 생각하던 차가, 달리면서 생각합니다",
+    "detail": "NASA도 이번 기록의 공을 스스로 운전하는 능력에 돌렸습니다.",
+    "fig": "412m",
+    "figk": "하루 최장\n자율 주행"
+   }
+  },
+  {
+   "scene": "nodes",
+   "tone": "silk",
+   "note": "이동 경로입니다.",
+   "content": {
+    "brand": "MARS 2020",
+    "hue": "orange",
+    "title": "바닥에서 가장자리까지",
+    "kicker": "퍼서비어런스 / 이동 경로",
+    "head": "분화구 바닥에서 바깥으로",
+    "sub": "옛 강을 거슬러 올라 분화구 밖으로 나갔다",
+    "action": "다음 목적지: 이두비",
+    "word": "ROUTE",
+    "items": [
+     {
+      "t": "분화구 바닥",
+      "d": "2021년 4월",
+      "img": "../../local/art/ms-plain.jpg",
+      "done": 1
+     },
+     {
+      "t": "옛 강어귀",
+      "d": "2021년 12월",
+      "img": "../../local/art/ms-delta.jpg",
+      "done": 1
+     },
+     {
+      "t": "체야바 폭포 바위",
+      "d": "2024년 7월",
+      "img": "../../local/art/ms-selfie.jpg",
+      "done": 1
+     },
+     {
+      "t": "분화구 가장자리",
+      "d": "2024년 12월",
+      "img": "../../local/art/ms-rim.jpg",
+      "done": 1
+     }
+    ],
+    "source": "*사진: NASA/JPL-Caltech"
+   }
+  },
+  {
+   "scene": "board",
+   "tone": "sand",
+   "note": "가장 주목받은 바위입니다.",
+   "content": {
+    "brand": "MARS 2020",
+    "title": "체야바 폭포 바위",
+    "tag": "2024.07",
+    "word": "LEOPARD",
+    "img": "../../local/art/ms-selfie.jpg",
+    "groups": [
+     {
+      "t": "바위에서 본 것",
+      "items": [
+       {
+        "t": "표범 무늬 반점",
+        "img": "../../local/art/ms-leopard.jpg"
+       },
+       {
+        "t": "팔 끝의 분석 장비",
+        "img": "../../local/art/ms-pixl.jpg"
+       },
+       {
+        "t": "봉인한 시료관",
+        "img": "../../local/art/ms-tubes.jpg"
+       }
+      ]
+     },
+     {
+      "t": "시료관",
+      "k": "돌을 담는 관",
+      "img": "../../local/art/ms-tube.jpg"
+     }
+    ],
+    "source": "*사진과 상상도: NASA/JPL-Caltech"
+   }
+  },
+  {
+   "scene": "moment",
+   "tone": "red",
+   "note": "남은 질문입니다.",
+   "content": {
+    "brand": "MARS 2020",
+    "hue": "orange",
+    "title": "시료 회수",
+    "body": "시료관 30개는 화성에 있습니다. 반점이 생명의 흔적인지 가리려면 지구 실험실로 가져와야 하지만, 회수 임무는 아직 확정되지 않았습니다.",
+    "icon": "help",
+    "word": "RETURN",
+    "img": "../../local/art/ms-back.jpg",
+    "skip": "남은 질문",
+    "side": "시료 30개",
+    "action": "결정을 기다리는 중",
+    "on": 0,
+    "off": 1,
+    "items": [
+     {
+      "t": "지구로 가져온다",
+      "d": "실험실에서 *생명의 흔적인지* 직접 확인할 수 있음"
+     },
+     {
+      "t": "화성에 두고 더 달린다",
+      "d": "임무는 *2028년 말*까지 연장. 빈 시료관 *8개*"
+     }
+    ],
+    "source": "*사진: NASA/JPL-Caltech"
+   }
+  }
+ ]
+}

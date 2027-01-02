@@ -1,0 +1,453 @@
+{
+ "space": "wide",
+ "pages": [
+  {
+   "scene": "edge",
+   "tone": "teal",
+   "note": "주간 보고입니다.",
+   "content": {
+    "brand": "WEEKLY REPORT",
+    "hue": "jade",
+    "title": "1월 1주 업무 보고",
+    "kicker": "출시 준비팀",
+    "dlabel": "보고 기간",
+    "date": " 01/04 - 01/08",
+    "dnote": "",
+    "sub": "결제 점검이 이틀 밀렸고, 지금 속도로는 출시일까지 다 끝내지 못합니다.",
+    "hero": {
+     "n": 5,
+     "u": "주",
+     "t": "출시까지 남은 시간"
+    },
+    "word": "WEEK 01",
+    "source": "*모든 이름과 숫자는 예시"
+   }
+  },
+  {
+   "scene": "settle",
+   "tone": "jade",
+   "note": "결산입니다.",
+   "content": {
+    "brand": "WEEKLY REPORT",
+    "kicker": "W01",
+    "title": "주간 결산",
+    "word": "WEEK 01",
+    "icon": "clipboard-check",
+    "items": [
+     {
+      "t": "끝낸 일",
+      "n": "18",
+      "d": "이번 주 목표",
+      "v": "20",
+      "icon": "check-bold"
+     },
+     {
+      "t": "새로 들어온 일",
+      "n": "12",
+      "icon": "package-variant"
+     },
+     {
+      "t": "남은 주",
+      "n": "5",
+      "icon": "calendar"
+     }
+    ],
+    "groups": [
+     {
+      "t": "팀별 진행률",
+      "items": [
+       {
+        "t": "기획",
+        "icon": "pencil",
+        "p": 92
+       },
+       {
+        "t": "개발",
+        "icon": "cog",
+        "p": 81
+       },
+       {
+        "t": "디자인",
+        "icon": "palette",
+        "p": 88
+       },
+       {
+        "t": "품질",
+        "icon": "shield-check",
+        "p": 64
+       }
+      ]
+     },
+     {
+      "t": "도움이 필요한 팀",
+      "items": [
+       {
+        "t": "품질",
+        "icon": "shield-check"
+       },
+       {
+        "t": "운영",
+        "icon": "server"
+       },
+       {},
+       {}
+      ]
+     }
+    ],
+    "body": "다음 장에서 자세히 봅니다",
+    "source": "*모든 이름과 숫자는 예시"
+   }
+  },
+  {
+   "scene": "months",
+   "tone": "jade",
+   "note": "흐름입니다.",
+   "content": {
+    "brand": "WEEKLY REPORT",
+    "title": "남은 일의 흐름",
+    "icon": "chart-line",
+    "unit": "건, 매주 마지막 근무일 기준",
+    "word": "BACKLOG",
+    "chart": {
+     "type": "line",
+     "min": 30,
+     "max": 80,
+     "labels": [
+      "11/27",
+      "12/04",
+      "12/11",
+      "12/18",
+      "12/24",
+      "12/31",
+      "01/08"
+     ],
+     "series": [
+      {
+       "name": "남은 일",
+       "values": [
+        71,
+        74,
+        70,
+        66,
+        58,
+        52,
+        46
+       ],
+       "on": 1
+      },
+      {
+       "name": "계획",
+       "values": [
+        70,
+        65,
+        60,
+        55,
+        50,
+        45,
+        40
+       ]
+      }
+     ]
+    },
+    "who": "읽을 것",
+    "list": [
+     {
+      "t": "계획보다 6건 많다",
+      "icon": "alert-outline",
+      "d": "차이는 *12월 18일* 11건이 가장 컸고, 그 뒤로 줄고 있음"
+     },
+     {
+      "t": "새 일 12건 중 8건이 결제",
+      "icon": "credit-card",
+      "d": "18건을 끝냈지만 *12건*이 새로 들어옴"
+     },
+     {
+      "t": "속도를 바꿔야 한다",
+      "icon": "routes",
+      "d": "사람을 늘리거나 *할 일을 줄여야* 함. 5쪽에서 결정"
+     }
+    ],
+    "source": "*모든 이름과 숫자는 예시"
+   },
+   "brief": {
+    "hue": "jade",
+    "chapters": [
+     {
+      "t": "요약",
+      "icon": "clipboard-list"
+     },
+     {
+      "t": "흐름",
+      "icon": "chart-line"
+     },
+     {
+      "t": "막힌 일",
+      "icon": "alert-outline"
+     },
+     {
+      "t": "결정",
+      "icon": "routes"
+     },
+     {
+      "t": "다음 주",
+      "icon": "calendar-check"
+     }
+    ],
+    "n": 3,
+    "total": 6,
+    "title": "주간\n업무 보고",
+    "icon": "clipboard-list",
+    "ch": 1,
+    "claim": "줄고는 있지만, 지금 속도면 출시일에 16건이 남습니다",
+    "detail": "최근 두 주는 6건씩 줄었습니다. 남은 5주 동안 30건을 줄여도 46건에 모자랍니다.",
+    "fig": "16건",
+    "figk": "출시일에\n남는 일"
+   }
+  },
+  {
+   "scene": "ledger",
+   "tone": "jade",
+   "note": "막힌 일입니다.",
+   "content": {
+    "brand": "WEEKLY REPORT",
+    "title": "멈춘 일과 얻은 것",
+    "sub": "1월 1주",
+    "icon": "swap-horizontal",
+    "word": "BLOCKED",
+    "last": "금요일 기준",
+    "steps": [
+     "월",
+     "수",
+     "금"
+    ],
+    "dlabel": "잃은 것",
+    "tag": "얻은 것",
+    "items": [
+     {
+      "t": "결제 점검이 멈춤",
+      "icon": "credit-card",
+      "n": "-2",
+      "u": "일",
+      "at": 0,
+      "when": "이틀 뒤",
+      "out": {
+       "t": "중복 결제 발견",
+       "d": "출시 전에 고침",
+       "icon": "credit-card"
+      }
+     },
+     {
+      "t": "시안을 다시 그림",
+      "icon": "pencil",
+      "n": "-6",
+      "u": "시간",
+      "at": 1,
+      "when": "다음 날",
+      "out": {
+       "t": "안내 화면 통일",
+       "d": "문의가 줄 것으로 기대",
+       "icon": "palette"
+      }
+     },
+     {
+      "t": "서버 이전을 미룸",
+      "icon": "server",
+      "n": "-1",
+      "u": "주",
+      "at": 2,
+      "when": "다음 주",
+      "out": {
+       "t": "점검 시간 확보",
+       "d": "새벽 작업 없이 진행",
+       "icon": "server"
+      }
+     }
+    ],
+    "source": "*모든 이름과 숫자는 예시"
+   },
+   "brief": {
+    "hue": "jade",
+    "chapters": [
+     {
+      "t": "요약",
+      "icon": "clipboard-list"
+     },
+     {
+      "t": "흐름",
+      "icon": "chart-line"
+     },
+     {
+      "t": "막힌 일",
+      "icon": "alert-outline"
+     },
+     {
+      "t": "결정",
+      "icon": "routes"
+     },
+     {
+      "t": "다음 주",
+      "icon": "calendar-check"
+     }
+    ],
+    "n": 4,
+    "total": 6,
+    "title": "주간\n업무 보고",
+    "icon": "clipboard-list",
+    "ch": 2,
+    "claim": "이틀을 잃었고, 그 이틀로 큰 사고 하나를 막았습니다",
+    "detail": "멈춘 일마다 무엇을 얻었는지 함께 적었습니다.",
+    "fig": "-2일",
+    "figk": "결제\n점검"
+   }
+  },
+  {
+   "scene": "route",
+   "tone": "jade",
+   "note": "결정할 일입니다.",
+   "content": {
+    "brand": "WEEKLY REPORT",
+    "title": "이번 주에 정할 것",
+    "stat": "W02",
+    "dlabel": "다음 주",
+    "step": 2,
+    "total": 5,
+    "on": 1,
+    "icon": "routes",
+    "side": "담당 확인",
+    "action": "결정하기",
+    "cost": "1/13",
+    "cicon": "calendar",
+    "clabel": "결정 기한",
+    "kicker": "선택 상세",
+    "tag": "왜 지금",
+    "body": "지금 속도로는 16건이 남습니다. *1월 13일*까지 정하지 못하면 스토어 심사 제출이 한 주 밀립니다.",
+    "sub": "얻는 것",
+    "word": "DECIDE",
+    "items": [
+     {
+      "t": "일정대로, 인원 추가",
+      "lv": "easy",
+      "time": "5일",
+      "d": "추가 인원:",
+      "n": "2",
+      "pics": [
+       {
+        "icon": "account-multiple",
+        "n": 2
+       }
+      ],
+      "gets": [
+       "gift"
+      ],
+      "good": "기능을 *하나도 빼지 않고* 연다",
+      "less": "새 사람이 익히는 동안 *이틀*은 느리다"
+     },
+     {
+      "t": "인원 그대로, 범위 축소",
+      "lv": "hard",
+      "time": "5일",
+      "d": "빼는 기능:",
+      "n": "1",
+      "pics": [
+       {
+        "icon": "gift",
+        "n": 1
+       }
+      ],
+      "gets": [
+       "cash",
+       "shield-check"
+      ],
+      "good": "지금 인원으로 *제날짜*에 끝난다",
+      "less": "선물하기는 출시 *2주 뒤*에 연다"
+     }
+    ],
+    "groups": [
+     {
+      "t": "비용 유지",
+      "d": "추가 채용이나 야근 없이 진행",
+      "icon": "cash"
+     },
+     {
+      "t": "점검 품질",
+      "d": "선물하기 기능은 출시 2주 뒤 공개",
+      "icon": "shield-check"
+     }
+    ],
+    "source": "*모든 이름과 숫자는 예시"
+   }
+  },
+  {
+   "scene": "moves",
+   "tone": "jade",
+   "note": "다음 주입니다.",
+   "content": {
+    "brand": "WEEKLY REPORT",
+    "title": "다음 주 할 일",
+    "tag": "예시",
+    "icon": "calendar-check",
+    "word": "NEXT",
+    "cols": [
+     "지금",
+     "할 일",
+     "끝난 기준"
+    ],
+    "items": [
+     {
+      "t": "결제 점검",
+      "a": "수정 8건이 남음",
+      "b": "품질 1명을 붙여 *수요일*까지 처리",
+      "c": "남은 수정 0건"
+     },
+     {
+      "t": "스토어 심사",
+      "a": "자료 초안만 있음",
+      "b": "이미지와 설명을 확정해 *목요일* 제출",
+      "c": "접수 번호 확인"
+     },
+     {
+      "t": "서버 이전",
+      "a": "날짜만 잡힘",
+      "b": "되돌리는 순서를 *먼저* 연습",
+      "c": "연습 1회 성공"
+     }
+    ],
+    "source": "*모든 이름과 숫자는 예시"
+   },
+   "brief": {
+    "hue": "jade",
+    "chapters": [
+     {
+      "t": "요약",
+      "icon": "clipboard-list"
+     },
+     {
+      "t": "흐름",
+      "icon": "chart-line"
+     },
+     {
+      "t": "막힌 일",
+      "icon": "alert-outline"
+     },
+     {
+      "t": "결정",
+      "icon": "routes"
+     },
+     {
+      "t": "다음 주",
+      "icon": "calendar-check"
+     }
+    ],
+    "n": 6,
+    "total": 6,
+    "title": "주간\n업무 보고",
+    "icon": "clipboard-list",
+    "ch": 4,
+    "claim": "다음 주는 세 가지만 끝내면 됩니다",
+    "detail": "담당과 확인할 숫자를 함께 적었습니다. 나머지는 이 셋이 끝난 뒤에 봅니다.",
+    "fig": "3건",
+    "figk": "다음 주\n꼭 할 일"
+   }
+  }
+ ]
+}

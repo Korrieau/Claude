@@ -1,0 +1,333 @@
+{
+ "space": "wide",
+ "pages": [
+  {
+   "scene": "invite",
+   "tone": "lemon",
+   "note": "초대장입니다.",
+   "content": {
+    "brand": "WINTER NIGHT",
+    "baked": 1,
+    "title": "겨울 게임의 밤",
+    "kicker": "초대합니다",
+    "dlabel": "여는 시간",
+    "date": "2027/01/23 토요일 18:00",
+    "img": "../../local/art/invite-live.webp",
+    "icon": "gamepad-variant",
+    "word": "PLAY",
+    "source": "*행사, 장소, 경품은 모두 예시"
+   }
+  },
+  {
+   "scene": "concert",
+   "tone": "orange",
+   "note": "순서입니다.",
+   "content": {
+    "brand": "WINTER NIGHT",
+    "title": "오늘 밤의 순서",
+    "sub": "놀고, 겨루고, 나눠 갖는다",
+    "stat": "01/23",
+    "stat2": "18:00",
+    "dlabel": "입장은",
+    "tag": "30분 전부터",
+    "icon": "gamepad-variant",
+    "zone": "",
+    "year": "2027",
+    "kicker": "세 가지 순서",
+    "word": "TONIGHT",
+    "items": [
+     {
+      "t": "함께 하는 시간",
+      "facts": [
+       "게임 다섯 가지",
+       "자리마다 도우미",
+       "간식과 음료"
+      ],
+      "icon": "gamepad-variant"
+     },
+     {
+      "t": "작은 대회",
+      "facts": [
+       "두 명이 한 팀",
+       "세 판 이기면 결승"
+      ],
+      "icon": "trophy"
+     },
+     {
+      "t": "경품 추첨",
+      "facts": [
+       "행운권은 입장할 때",
+       "한 사람에 한 장"
+      ],
+      "icon": "gift"
+     }
+    ],
+    "source": "*행사, 장소, 경품은 모두 예시"
+   }
+  },
+  {
+   "scene": "lineup",
+   "tone": "sun",
+   "note": "게임 목록입니다.",
+   "content": {
+    "brand": "WINTER NIGHT",
+    "title": "다섯 게임",
+    "kicker": "이날 할 수 있는",
+    "dlabel": "준비된 자리",
+    "date": "게임마다 4석, 모두 20석",
+    "note": "하는 방법",
+    "body": "입구에서 번호표를 뽑고\n*빈 자리에 앉으면 됩니다.*\n30분마다 자리를 바꿉니다.",
+    "img": "../../local/art/i-booklet.webp",
+    "word": "LINEUP",
+    "items": [
+     {
+      "t": "엔드필드",
+      "img": "../../local/art/gm-endfield.jpg",
+      "icon": "factory"
+     },
+     {
+      "t": "원신",
+      "img": "../../local/art/gm-genshin.jpg",
+      "icon": "weather-windy"
+     },
+     {
+      "t": "명조",
+      "img": "../../local/art/gm-wuwa.jpg",
+      "icon": "waveform"
+     },
+     {
+      "t": "젠레스 존 제로",
+      "img": "../../local/art/gm-zzz.jpg",
+      "icon": "television"
+     },
+     {
+      "t": "이환",
+      "img": "../../local/art/gm-nte.jpg",
+      "icon": "car"
+     }
+    ],
+    "source": "*행사, 장소, 경품은 모두 예시"
+   }
+  },
+  {
+   "scene": "tilt",
+   "tone": "orange",
+   "note": "추첨입니다.",
+   "content": {
+    "brand": "WINTER NIGHT",
+    "title": "행운권 추첨",
+    "kicker": "20:30",
+    "body": "입장할 때 받은 행운권을 긁어 주세요. 다섯 칸에 *같은 그림이 셋* 나오면 당첨입니다.",
+    "img": "../../local/art/lottery.webp",
+    "icon": "gift",
+    "word": "LUCKY",
+    "items": [
+     {
+      "t": "01"
+     },
+     {
+      "t": "02"
+     },
+     {
+      "t": "03"
+     },
+     {
+      "t": "04"
+     },
+     {
+      "t": "05"
+     }
+    ],
+    "source": "*행사, 장소, 경품은 모두 예시"
+   }
+  },
+  {
+   "scene": "gift",
+   "tone": "sun",
+   "note": "경품입니다.",
+   "content": {
+    "brand": "WINTER NIGHT",
+    "title": "경품 세 가지",
+    "kicker": "PRIZE",
+    "tag": "FREE",
+    "unit": "NO.",
+    "word": "PRIZE",
+    "img": "../../local/art/exch-2.webp",
+    "box": [
+     850,
+     230,
+     900,
+     700
+    ],
+    "items": [
+     {
+      "k": "3등",
+      "t": "이용권 두 장",
+      "n": "10명",
+      "img": "../../local/art/i-pass.webp"
+     },
+     {
+      "k": "2등",
+      "t": "고양이 쿠션",
+      "n": "3명",
+      "img": "../../local/art/b-ct.webp"
+     },
+     {
+      "k": "1등",
+      "t": "한정판 음반",
+      "n": "1명",
+      "img": "../../local/art/exch-1.webp"
+     }
+    ],
+    "source": "*행사, 장소, 경품은 모두 예시"
+   }
+  },
+  {
+   "scene": "voyage",
+   "tone": "sand",
+   "note": "오시는 길입니다.",
+   "content": {
+    "brand": "WINTER NIGHT",
+    "title": "오시는 길",
+    "kicker": "행사장 안내",
+    "who": "주차장이 좁습니다",
+    "whod": "지하철을 이용해 주세요",
+    "stat": "행사장",
+    "stat2": "역에서 걸어서 7분",
+    "action": "지도 닫기",
+    "word": "ROUTE",
+    "items": [
+     {
+      "t": "지하철역 3번 출구",
+      "s": "now",
+      "at": [
+       430,
+       700
+      ]
+     },
+     {
+      "t": "횡단보도",
+      "s": "done",
+      "at": [
+       690,
+       560
+      ]
+     },
+     {
+      "t": "편의점",
+      "s": "done",
+      "at": [
+       960,
+       640
+      ]
+     },
+     {
+      "t": "행사장 2층",
+      "s": "gold",
+      "icon": "gamepad-variant",
+      "at": [
+       1250,
+       400
+      ]
+     },
+     {
+      "t": "공사 구간, 돌아가세요",
+      "s": "bad",
+      "off": 1,
+      "at": [
+       800,
+       350
+      ]
+     },
+     {
+      "t": "주차장 만석",
+      "s": "bad",
+      "off": 1,
+      "at": [
+       1260,
+       720
+      ]
+     }
+    ],
+    "groups": [
+     {
+      "t": "시설",
+      "items": [
+       {
+        "t": "20석",
+        "icon": "gamepad-variant"
+       },
+       {
+        "t": "2층",
+        "icon": "home"
+       },
+       {
+        "t": "무료",
+        "icon": "coffee"
+       }
+      ]
+     },
+     {
+      "t": "도우미",
+      "items": [
+       {
+        "t": "안내",
+        "icon": "account",
+        "n": 100
+       },
+       {
+        "t": "기기",
+        "icon": "wrench",
+        "n": 80
+       },
+       {
+        "t": "간식",
+        "icon": "food",
+        "n": 60
+       }
+      ]
+     }
+    ],
+    "source": "*행사, 장소, 경품은 모두 예시"
+   }
+  },
+  {
+   "scene": "dialog",
+   "tone": "yellow",
+   "note": "신청입니다.",
+   "content": {
+    "brand": "WINTER NIGHT",
+    "hue": "amber",
+    "dtitle": "참가 신청",
+    "title": "신청 확인",
+    "sub": "1월 20일까지",
+    "who": "겨울 게임의 밤",
+    "whod": "2027/01/23 18:00",
+    "note": "한 사람이 두 자리까지",
+    "action": "신청하기",
+    "cancel": "다음에",
+    "img": "../../local/art/i-trophy.webp",
+    "cut": 1,
+    "word": "JOIN",
+    "items": [
+     {
+      "t": "*놀러* 갑니다. 게임만 해 볼게요",
+      "k": "선택",
+      "img": "../../local/art/i-booklet.webp",
+      "n": "1",
+      "own": "남은 자리 12"
+     },
+     {
+      "t": "*대회*도 나갑니다. 팀을 짜 주세요",
+      "k": "현재 선택",
+      "img": "../../local/art/i-trophy.webp",
+      "n": "2",
+      "own": "남은 팀 3",
+      "hot": 1
+     }
+    ],
+    "source": "*행사, 장소, 경품은 모두 예시"
+   }
+  }
+ ]
+}

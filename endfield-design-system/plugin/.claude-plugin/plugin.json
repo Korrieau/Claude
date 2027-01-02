@@ -1,0 +1,14 @@
+{
+ "name": "frontier-design",
+ "version": "1.0.0",
+ "description": "발표, 분석, 소식, 행사 자료를 게임 방송과 게임 화면의 문법으로 만드는 디자인 시스템. 화면 69종, 파워포인트와 클로드 슬라이드와 웹으로 냅니다. 비공식.",
+ "author": {
+  "name": "Korrieau"
+ },
+ "keywords": [
+  "design-system",
+  "slides",
+  "pptx",
+  "presentation"
+ ]
+}
