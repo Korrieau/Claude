@@ -1,0 +1,12 @@
+years,kept_in_top50,jaccard,kendall_tau_kept,kept_names
+2014→2015,33,0.4925,0.5152,admiral_(kancolle); kirisame_marisa; hakurei_reimu; hatsune_miku; kaga_(kancolle); tenryuu_(kancolle); hibiki_(kancolle); remilia_scarlet; inazuma_(kancolle); shimakaze_(kancolle)
+2015→2016,25,0.3333,0.6467,admiral_(kancolle); hakurei_reimu; kirisame_marisa; kaga_(kancolle); hatsune_miku; kashima_(kancolle); hibiki_(kancolle); kongou_(kancolle); shigure_(kancolle); remilia_scarlet
+2016→2017,19,0.2346,0.4854,mash_kyrielight; hakurei_reimu; admiral_(kancolle); artoria_pendragon_(fate); kirisame_marisa; hatsune_miku; remilia_scarlet; hibiki_(kancolle); flandre_scarlet; kaga_(kancolle)
+2017→2018,25,0.3333,0.6333,artoria_pendragon_(fate); jeanne_d'arc_alter_(fate); admiral_(kancolle); abigail_williams_(fate); hatsune_miku; kirisame_marisa; mash_kyrielight; flandre_scarlet; hakurei_reimu; remilia_scarlet
+2018→2019,26,0.3514,0.6308,hatsune_miku; admiral_(kancolle); artoria_pendragon_(fate); hakurei_reimu; mash_kyrielight; kirisame_marisa; abigail_williams_(fate); remilia_scarlet; shigure_(kancolle); scathach_(fate)
+2019→2020,11,0.1236,0.4909,hatsune_miku; fujimaru_ritsuka_(male); artoria_pendragon_(fate); admiral_(kancolle); hakurei_reimu; flandre_scarlet; kagamine_rin; kirisame_marisa; konpaku_youmu; warrior_of_light_(ff14)
+2020→2021,25,0.3333,0.0933,ganyu_(genshin_impact); hatsune_miku; hakurei_reimu; komeiji_koishi; houshou_marine; lumine_(genshin_impact); artoria_pendragon_(fate); flandre_scarlet; gawr_gura; mori_calliope
+2021→2022,16,0.1905,0.3667,ganyu_(genshin_impact); hatsune_miku; warrior_of_light_(ff14); raiden_shogun; lumine_(genshin_impact); komeiji_koishi; flandre_scarlet; asuna_(blue_archive); hakurei_reimu; kirisame_marisa
+2022→2023,18,0.2195,-0.0458,sensei_(blue_archive); hatsune_miku; yuuka_(blue_archive); hakurei_reimu; asuna_(blue_archive); kirisame_marisa; flandre_scarlet; yor_briar; ganyu_(genshin_impact); aris_(blue_archive)
+2023→2024,20,0.25,0.2,hatsune_miku; sensei_(blue_archive); ishmael_(project_moon); yuuka_(blue_archive); hakurei_reimu; hina_(blue_archive); inkling_player_character; trailblazer_(honkai:_star_rail); lumine_(genshin_impact); kirisame_marisa
+2024→2025,21,0.2658,0.5333,hatsune_miku; sensei_(blue_archive); hakurei_reimu; scaramouche_(genshin_impact); kirisame_marisa; firefly_(honkai:_star_rail); trailblazer_(honkai:_star_rail); hina_(blue_archive); manhattan_cafe_(umamusume); kasane_teto
