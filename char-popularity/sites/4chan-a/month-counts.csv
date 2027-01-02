@@ -1,0 +1,14 @@
+window,board,total_found,note
+2015-01-01..2015-02-01 (ET),a,1524682,full month; end date is exclusive
+2020-01-01..2020-02-01 (ET),a,1258587,full month
+2026-11-01..2026-12-01 (ET),a,571942,full month
+2015-01-01..2015-01-31 (ET),a,1476761,wrong window (misses Jan 31); kept for reference only
+2015-01-01..2015-01-31 (ET),all boards,7741160,no board filter (shows board filter works)
+2015-01-01..2015-01-31 (ET),v (not on desuarchive),7741160,invalid board name is ignored silently: returns all boards
+2015-01-05..2015-01-06 (ET),a,48262,single day
+2015-01-05 00:00..01:00 (ET),a,2102,single hour
+2015-01-15..2015-01-16 (ET),a,47561,sample day used for name test
+2020-01-15..2020-01-16 (ET),a,38957,sample day used for name test
+2026-11-15..2026-11-16 (ET),a,18940,sample day used for name test
+2015-01 text=iskandar,a,89,name text search, full month
+2015-01 text=rem,a,19,name text search, full month (word-match noise not verified)

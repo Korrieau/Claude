@@ -1,0 +1,18 @@
+month,board_filter,total_found,note
+2015-01,none,0,no data in archive for any board
+2015-06,none,0,no data
+2015-09,none,0,no data
+2015-10,boards=v,2299977,first month with data for /v/
+2015-12,boards=vg,0,vg empty
+2019-01,boards=vg,0,vg empty
+2019-07,boards=vg,0,vg empty
+2019-08,boards=vg,245777,first vg data (partial month likely)
+2019-09,boards=vg,2735025,
+2019-10,boards=vg,2685640,
+2020-01,boards=v,3225428,
+2020-01,boards=vg,2698111,
+2020-01,none,6345768,all boards total
+2026-11,boards=v,1834452,
+2026-11,none,4923289,all boards total
+2020-01,text=miku boards=v,542,name noise check
+2026-11,text=miku boards=v,1482,name noise check
